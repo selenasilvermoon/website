@@ -78,6 +78,28 @@ body{margin:0;background:#1c0f2f}
 .ssm .app .positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:28px}
 .ssm .app .pos{border-top:1px solid #432c66;padding:9px 0}
 .ssm .app #out{overflow-wrap:break-word}
+.ssm .app{font-size:20px}
+.ssm .app .center{text-align:center}
+.ssm .app .eyebrow{margin:34px 0 4px}
+.ssm .app .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.ssm .app .bar.small button{background:transparent;color:#faf7ff;font-size:.9em;padding:7px 18px}
+.ssm .app details.sec{border:1px solid #432c66;border-radius:22px;background:#1d0f31;margin:12px 0;padding:0;scroll-margin-top:90px}
+.ssm .app details.sec>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;list-style:none}
+.ssm .app details.sec>summary::-webkit-details-marker{display:none}
+.ssm .app details.sec>summary h2{margin:0;font-size:31px;line-height:1.2}
+.ssm .app details.sec>summary::after{content:"+";color:#e8d3a8;font-size:34px;line-height:1}
+.ssm .app details.sec[open]>summary::after{content:"\2212"}
+.ssm .app details.sec>.secbody{padding:0 18px 18px}
+.ssm .app .when{text-align:center}
+.ssm .app svg.wheel{display:block;width:100%;max-width:720px;margin:10px auto;font-family:Raleway,"Segoe UI Symbol","Noto Sans Symbols",sans-serif}
+.ssm .app .key{text-align:center}
+.ssm .app .key span{display:inline-block;margin:0 9px}
+.ssm .app .err{color:#ffb4b4}
+.ssm .app .check input{width:22px;height:22px;vertical-align:-3px}
+.ssm .app #bplace{flex:1;min-width:0;width:100%}
+.ssm .app input,.ssm .app select{min-width:0}
+.ssm .app .item.current{background:#2a1846;border-radius:12px;padding:12px}
+.ssm .app [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -91,17 +113,75 @@ body{margin:0;background:#1c0f2f}
 <div class="hero pagehero"><div class="wrap">
 <p class="eyebrow">Astrology</p>
 <h1>Sky Today</h1>
-<p class="narrow">Pick a date to see what the sky is doing and learn the language as you go.</p>
+<p class="narrow">See what the sky is doing, explore your birth chart and find the theme of your year.</p>
 </div></div>
 <main class="app">
-<p><a class="btn" href="#dictionary">New to these terms? See the dictionary &darr;</a></p>
-<div class="card controls">
+<div class="bar">
+<button type="button" data-jump="picker">The sky</button>
+<button type="button" data-jump="birth-form">My birth chart</button>
+<button type="button" data-jump="prof-help">Profections</button>
+<button type="button" data-jump="dictionary">Dictionary</button>
+</div>
+<div class="bar small">
+<button type="button" id="openall">Open all sections</button>
+<button type="button" id="closeall">Close all sections</button>
+</div>
+<p class="soft center">Tap any title to open or close it. New to these terms? The dictionary is at the bottom.</p>
+
+<p class="eyebrow center">The sky</p>
+<details class="sec" id="picker" open><summary><h2>Pick a date</h2></summary><div class="secbody">
+<div class="controls">
 <label>Date <input type="date" id="date"></label>
 <label>Time <input type="time" id="time"></label>
-<button id="go">Show this sky</button>
-<button id="now">Right now</button>
+<button type="button" id="go">Show this sky</button>
+<button type="button" id="now">Right now</button>
 </div>
+<p><label>Lunar nodes <select id="nodetype"><option value="true">True node</option><option value="mean">Mean node</option></select></label></p>
+<p class="soft">The date and time use your device's time zone. The node choice also applies to your birth chart.</p>
+</div></details>
 <div id="out" aria-live="polite">The sky has not loaded. If this message stays here, the app code is not running.</div>
+
+<p class="eyebrow center">Your chart</p>
+<details class="sec" id="birth-form" open><summary><h2>My birth chart: enter details</h2></summary><div class="secbody">
+<div class="grid">
+<label>Birth date <input type="date" id="bdate" min="1900-01-01"></label>
+<label>Birth time <input type="time" id="btime"></label>
+</div>
+<p><label class="check"><input type="checkbox" id="notime"> I don't know the birth time</label></p>
+<label for="bplace">Birth city</label>
+<div class="controls"><input type="text" id="bplace" placeholder="City, State or Country" autocomplete="off"><button type="button" id="findplace">Find place</button></div>
+<p><select id="placepick" hidden aria-label="Matching places"></select></p>
+<p id="placemsg" class="soft" role="status"></p>
+<details class="keep" id="manualbox"><summary>Enter location by hand</summary>
+<p><label class="check"><input type="checkbox" id="manualplace"> Use these instead of the city search</label></p>
+<div id="manualfields" hidden><div class="grid">
+<label>Latitude (north is positive) <input type="number" id="lat" step="any"></label>
+<label>Longitude (west is negative) <input type="number" id="lng" step="any"></label>
+</div><p><label>Time zone <select id="tz"></select></label></p></div>
+</details>
+<details class="keep" id="timebox"><summary>Time zone options</summary>
+<p class="soft">Automatic uses the recorded clock rules for that place and date. Change it only if a birth record or trusted source says something different.</p>
+<p><label>Time rule <select id="tzmode"><option value="auto">Automatic (recommended)</option><option value="standard">Use standard time</option><option value="daylight">Use daylight saving time</option><option value="custom">Enter my own UTC offset</option></select></label></p>
+<p id="customwrap" hidden><label>UTC offset in hours <input type="number" id="custom" step="0.25" placeholder="-6"></label></p>
+</details>
+<p><button type="button" id="birthgo">Show my chart and profections</button></p>
+<p id="birtherr" class="err" role="alert"></p>
+<p class="soft">This app does not save your birth details. When you search for a city, the city name you type is sent to Open-Meteo to find its location and time zone. Your birth date and time are not sent with it. Place data: Open-Meteo.com and GeoNames.</p>
+</div></details>
+<div id="natal" aria-live="polite"></div>
+
+<p class="eyebrow center">Annual profections</p>
+<details class="sec" id="prof-help"><summary><h2>How profections work</h2></summary><div class="secbody">
+<p>Each year of your life activates one house. Age 0 is the 1st house, age 1 is the 2nd, and after the 12th house it starts over. The change happens on your birthday.</p>
+<p>The sign on that house is your year sign, and the planet that rules it is your year ruler. Everyone the same age shares the house number. The sign, year ruler and birth planets depend on your own chart.</p>
+<p><button type="button" data-jump="birth-form">Enter my birth date</button></p>
+<p class="soft">A birth date is enough for your house year. Add the time and place for your year sign and year ruler.</p>
+</div></details>
+<div id="prof" aria-live="polite"></div>
+
+<details class="sec" id="dictionary"><summary><h2>Astrology dictionary</h2></summary><div class="secbody" id="dictbody"></div></details>
+<p class="soft center">Uses the tropical (Western) zodiac, Whole Sign houses and traditional sign rulers. Planet positions come from Astronomy Engine. Chiron is calculated from NASA JPL starting positions.</p>
+
 </main>
 <div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
@@ -116,6 +196,7 @@ body{margin:0;background:#1c0f2f}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
+
 if(!window.Astronomy){document.getElementById("out").textContent="The planet calculation library did not load. Check your connection and refresh the page.";}
 const A=window.Astronomy;
 const SIGNS=[
@@ -151,7 +232,16 @@ const ASPECTS=[
 ["Opposition","☍",180,8,"Two sides facing off. It asks for awareness and balance, and often shows up through other people.","A tug-of-war between"]];
 const TERMS=[
 ["Transit","Where the planets are moving in the sky now."],
-["Natal chart","The map of the sky at your birth. This page shows the sky itself, not your chart."],
+["Natal chart","The map of the sky at the moment and place of your birth."],
+["Rising sign (Ascendant)","The sign coming up over the eastern horizon at your birth. It needs an accurate birth time and place."],
+["Midheaven (MC)","The point where the zodiac crosses the upper meridian. It is read for career and public life."],
+["House","One of 12 areas of life. Planets say what, signs say how, houses say where."],
+["Whole Sign houses","The whole rising sign is your 1st house, the next sign is your 2nd, and so on. This page uses this system."],
+["Lunar nodes (☊ ☋)","The two points where the Moon's path crosses the Sun's path. The North Node is read as growth you are reaching toward. The South Node is read as what is familiar. Mean is a smoothed position. True includes the wobble."],
+["Chiron (⚷)","A small body orbiting between Saturn and Uranus. It is read as a tender spot that can become a source of wisdom."],
+["Annual profection","A timing method where each year of life activates one house. Age 0 is the 1st house, and it repeats every 12 years."],
+["Year ruler","The planet that rules the sign of your profection house. It is read as the guide for that year."],
+["UTC offset","How many hours local clock time was ahead of or behind Universal Time. A wrong offset can change the rising sign."],
 ["Sign","One of 12 sections of 30° each. It describes the style a planet is expressing."],
 ["Degree","A planet's position within a sign, from 0° to 29°."],
 ["Aspect","A meaningful angle between two planets."],
@@ -205,47 +295,579 @@ function aspects(d){
  }
  return out.sort((x,y)=>x.orb-y.orb);
 }
-function aspectHTML(x){
- const [name,sym,angle,,mean,verb]=x.asp;
- return `<div class="item"><b>${P[x.a][0]} ${x.a} ${sym} ${name} ${P[x.b][0]} ${x.b}</b>
- <div>In plain words: ${verb} ${P[x.a][2]} on one side and ${P[x.b][2]} on the other.</div>
- <div class="soft">${name} = about ${angle}°. ${mean}<br>Orb ${x.orb.toFixed(1)}°, ${x.applying?"applying (building)":"separating (fading)"}.</div></div>`;
+/* ---------- ANNUAL PROFECTIONS WRITING ---------- */
+const HOUSE_ADULT=[
+["Self","your body, appearance, identity and how you start things"],
+["Money","income, spending, possessions and self-worth"],
+["Mind","communication, learning, siblings, neighbors, errands and short trips"],
+["Home","home, family, parents, roots and private life"],
+["Joy","creativity, play, pleasure, romance and children"],
+["Work and health","daily work, routines, health habits, chores and pets"],
+["Partners","committed partnership, close one-to-one bonds, contracts and open conflict"],
+["Deep change","shared money, debt, inheritance, trust, loss and deep change"],
+["Meaning","belief, higher learning, long travel, publishing and the bigger picture"],
+["Career","career, reputation, responsibility and public role"],
+["Community","friends, groups, networks, allies and hopes for the future"],
+["Retreat","rest, solitude, endings, hidden matters and the inner life"]];
+const HOUSE_YOUTH=[
+["Me","who you are, your body and trying new things"],
+["My things","belongings, saving, skills and feeling good about yourself"],
+["Learning","talking, reading, school basics, brothers, sisters and neighbors"],
+["Home","home, family, memories and feeling safe"],
+["Creativity","play, art, hobbies, fun and being yourself"],
+["Routines","daily habits, schoolwork, chores, caring for your body and pets"],
+["Fairness","friendship, teamwork, taking turns and working out disagreements"],
+["Big changes","trust, sharing, loss, strong feelings and asking for help"],
+["Exploring","big questions, new places, other cultures and beliefs"],
+["Goals","goals, effort, responsibility and what you are becoming known for"],
+["Groups","friend groups, clubs, teams and hopes"],
+["Quiet","rest, alone time, imagination, worries and endings"]];
+
+const STAGES={
+u10:{label:"Under 10",note:"Written to a parent or caregiver."},
+pre:{label:"Preteen (10 to 12)",note:"Written to you. A parent or trusted adult can read it with you."},
+teen:{label:"Teen (13 to 17)",note:"Written to you."},
+y18:{label:"Ages 18 and 19"},
+a20:{label:"In your 20s"},a30:{label:"In your 30s"},a40:{label:"In your 40s"},a50:{label:"In your 50s"},a60:{label:"In your 60s"},a70:{label:"At 70 and beyond"}};
+const stageOf=a=>a<10?"u10":a<13?"pre":a<18?"teen":a<20?"y18":a<70?"a"+Math.floor(a/10)*10:"a70";
+
+/* each entry: [what it may touch, the hard side, what to do or ask] */
+const TEXT={
+u10:{
+1:["Your child's sense of being their own person. You may see growth spurts, new opinions about clothes or hair, and a louder \"I can do it myself.\"","Pushback, big reactions when they feel controlled, and clumsiness or frustration while their abilities catch up with their will.","Offer two good choices instead of an open fight. Notice effort out loud. Ask: Where can I safely let them lead?"],
+2:["Belongings, favorite things, early ideas about saving and spending, and what they feel good at.","Possessiveness, trouble sharing, wanting what other kids have, or tying their worth to stuff.","Give them something that is truly theirs to care for. Praise skills and kindness more than things. Ask: What helps them feel secure?"],
+3:["Talking, questions, reading, brothers, sisters, cousins, neighbors and getting around familiar places.","Interrupting, sibling squabbles, trouble sitting still, or frustration when words come out wrong.","Read together and answer questions honestly at their level. If speech, reading or hearing worries you, get it checked. Ask: Do they feel listened to?"],
+4:["Home, family routines and feeling safe. A move, a new household member or a changed family schedule would belong here.","Clinginess, sleep troubles, or acting younger than their age when home feels unsettled. They may carry adult tension without words for it.","Keep a few rituals steady. Explain changes ahead of time. Keep adult conflicts off their shoulders. Ask: What does safe feel like to them?"],
+5:["Play, art, make-believe, performing, games and joy.","Hurt feelings over losing, wanting all the attention, or quitting when something they make is not perfect.","Protect unstructured play. Ask about what they made before judging how it looks. Ask: When do they light up?"],
+6:["Daily habits: sleep, meals, hygiene, chores, school rhythm and caring for pets.","Power struggles over routines, complaints about tummy or head when stressed, or feeling like they are always being corrected.","Make routines visible with pictures or a short list. Take repeated physical complaints to a doctor. Ask: Which routine needs to be easier?"],
+7:["Friendship basics: taking turns, fairness, teamwork and one special friend.","Bossiness, giving in to keep a friend, tattling, or heartbreak when a friend plays with someone else.","Practice simple words: \"I don't like that\" and \"Stop.\" Teach that a good friend listens to those words. Ask: Do they feel able to say no?"],
+8:["Big changes and big feelings. It may be a loss, a pet's death, a goodbye, new fears or questions about death.","Nightmares, intense reactions, worry about losing you, or keeping something to themselves because it feels too big.","Use true, simple words about hard things. Teach that any secret that makes them feel scared, sick or confused should be told to a safe adult, and they will not be in trouble. Ask: Who are their safe adults?"],
+9:["Curiosity about the world: trips, other places, animals, stories, faith and \"why\" questions.","Restlessness, exaggeration, or getting upset when people believe different things.","Go to the library, a museum or somewhere new nearby. It is fine to say, \"Let's find out.\" Ask: What are they wondering about?"],
+10:["Achievement and responsibility: a new school level, a skill goal, or being noticed by teachers and other adults.","Fear of getting it wrong, perfectionism, or behaving for others and falling apart at home.","Break goals into small steps. Make it clear your care does not depend on performance. Ask: How much pressure are they feeling?"],
+11:["Groups, clubs, teams, classmates and finding where they fit.","Feeling left out, copying others to belong, or group conflict.","Help them find one group built around something they enjoy. Ask who they sit with and how it feels. Ask: Do they have somewhere to belong?"],
+12:["Quiet, rest, imagination, dreams, and the end of a chapter such as leaving a school or a routine.","Withdrawal, fears at bedtime, daydreaming, or feelings they cannot name.","Give calm time and check in gently, often during drawing or a car ride. Talk with a doctor or counselor if changes are strong or keep going. Ask: What are they holding quietly?"]},
+pre:{
+11:["Friend groups, clubs, teams and figuring out where you fit. Online groups may start to matter too.","Being left out, drama in group chats, or going along with something that feels wrong so you can stay included.","Choose people who let you be yourself. Leave or tell a trusted adult if a group gets cruel, asks you to keep unsafe secrets, or someone online wants to talk privately. Ask: Do I like who I am around them?"],
+12:["More need for quiet and privacy. Something may be ending, like a school, an activity or a stage of childhood. Your imagination and feelings may run deep.","Feeling lonely even around people, worrying at night, staying up on screens, or hiding that you are struggling.","Protect your sleep. Put feelings into drawing, writing, music or movement. Tell a trusted adult if sadness or worry lasts, or right away if you feel unsafe. Ask: What do I need to let go of?"],
+1:["A fresh cycle. Your body, looks, interests and sense of who you are may be changing.","Feeling awkward or watched, comparing yourself with others, or mood swings.","Try something that is your idea. Bodies change on different schedules. Ask a trusted adult or doctor your real questions. Ask: Who am I becoming, in my own words?"]},
+teen:{
+2:["Money, belongings, skills and self-worth. You might earn some money, save for something, or discover a skill with real value.","Measuring yourself by what you own, how you look or what gets likes. Impulse spending, or pressure to send money or items to people.","Track what you earn and spend. Build one skill you are proud of. Check with a trusted adult before sharing any money information. Ask: What makes me valuable that nobody can buy?"],
+3:["Your voice and mind: school, writing, tests, messages, learning to get around, brothers, sisters and neighbors.","Misread texts, gossip, saying something online you cannot take back, or a packed and scattered mind.","Wait before sending a heated message. Learn how you study best. Ask: Is what I am about to say true, and is it mine to share?"],
+4:["Home and family. You may want more independence while still needing a safe base. Family changes may affect you.","Arguments, feeling misunderstood, or carrying problems that belong to the adults.","Ask for private time calmly and keep your agreements. If home does not feel safe, tell a trusted adult such as a relative, counselor or teacher. Ask: What helps me feel at home?"],
+5:["Creativity, talent, hobbies, performing, sports and fun. Wanting to be seen for who you are.","Risky choices for the thrill or the attention, quitting after criticism, or posting things to impress people.","Make things even if nobody sees them. Before a risk, ask who could get hurt and whether it can be undone. Ask: What do I enjoy when no one is rating it?"],
+6:["Habits: sleep, food, movement, schoolwork, chores, a first job and pets.","Overload, skipped sleep, stress showing up in your body, or being very hard on yourself.","Pick one habit to steady first. Ask for help before you are buried, and see a doctor about symptoms that stick around. Ask: What routine is draining me, and what would help?"]},
+y18:{
+7:["One-to-one agreements as a new adult: roommates, close friends, mentors, bosses, relationships and your first contracts.","Giving up your own plans to keep someone, signing things you have not read, or confusing control with care.","Read before you sign. Say what you expect and hear what they expect. Anyone who cuts you off from other people or scares you is a warning sign. Ask: Can I say no here and stay safe?"],
+8:["Debt, student loans, shared bills, trust and the first big endings of adult life.","Borrowing without knowing the total cost, shared money going wrong, or a loss that shakes you.","Learn the interest rate and total repayment before you borrow. Get support for grief. Ask: What am I tying myself to, and for how long?"]},
+a20:{
+9:["Study, travel, beliefs and testing the worldview you grew up with.","Chasing the next big idea without finishing anything, or being certain after hearing only one side.","Take the class or the trip you can honestly afford. Read someone who disagrees with you. Ask: Which beliefs are mine, and which did I inherit?"],
+10:["Career direction, first real authority, reputation and being judged on results.","Feeling behind, overworking to prove yourself, or chasing a title that impresses other people.","Pick one direction to test seriously. Keep a record of what you accomplish. Ask: What do I want to be trusted for?"],
+11:["Your chosen people: friendships, professional contacts, causes and long-range hopes.","Friend groups splitting as lives change, one-sided loyalty, or networking that feels hollow.","Show up for the people who show up for you. Join one group that matches where you are headed. Ask: Who is good for the person I am becoming?"],
+12:["Closing out a 12-year chapter: rest, solitude, reflection and what stays unspoken.","Burnout, isolation, numbing out, or patterns that undo your own plans.","Finish or drop loose ends. Make room to rest. See a counselor or doctor if low mood or exhaustion hangs on. Ask: What do I refuse to carry into the next cycle?"],
+1:["A new cycle at 24: identity, body, independence and a restart on your own terms.","Acting on impulse to prove you have changed, or realizing the old version of you no longer fits before you know what will.","Make one visible decision that is fully yours. Get overdue checkups. Ask: Who am I when I stop performing?"],
+2:["Income, bills, savings and what you believe your work is worth.","Debt catching up, undercharging, spending to feel better, or money fear.","Put real numbers on paper. Start a cushion, even a small one. Practice naming your rate or asking for a raise with evidence. Ask: What am I trading my time for?"],
+3:["Skills, certifications, writing, conversations, siblings and your everyday surroundings.","Information overload, half-finished courses, or old family roles showing up with siblings.","Choose one skill and finish. Have the direct conversation you keep rehearsing. Ask: What do I need to learn or say now?"],
+4:["Where you live, your relationship with parents or family, and building a base.","Old family wounds, housing stress, or discovering that the adults who raised you have limits.","Decide what home needs to include. Set one boundary you can keep. Ask: What am I repeating, and what am I building?"],
+5:["Creativity, romance, fun, risk and possibly children or questions about them.","Drama mistaken for chemistry, reckless bets, or all play while something important slides.","Make something and let it be seen. Use protection for both your body and your wallet when you take chances. Ask: What brings joy that still feels good the next day?"],
+6:["Job demands, health habits, daily structure and caring for people or animals.","Running on caffeine and no sleep, being undervalued at work, or ignoring symptoms.","Fix sleep and one daily system first. Take health concerns to a professional. Ask: Could I live like this for five more years?"]},
+a30:{
+7:["Committed partnership, business partners, clients, contracts and honest conflict. Bonds may be made, renegotiated or ended.","Resentment from unspoken terms, losing yourself to keep the peace, or facing that a bond is unequal.","Put agreements into plain words. Look at actions over promises. If someone frightens or controls you, reach out for confidential help. Ask: What are the real terms of this relationship?"],
+8:["Shared finances, mortgage or other debt, taxes, intimacy, trust, loss and inner overhaul.","Money secrets, power struggles, obligations that outlast the relationship, or grief.","See every account and signature tied to your name. Get qualified help with debt, taxes or legal papers. Ask: Where am I exposed, and whom do I trust with that?"],
+9:["Returning to school, teaching, publishing, long travel, faith or a new life philosophy.","Using a big plan to escape a daily problem, or a belief system that stops welcoming questions.","Price out the dream and set a first date to act. Ask: What would make the next stretch of life mean something?"],
+10:["A career turning point: promotion, change of field, leadership or public visibility.","More responsibility without more support, a ceiling you can no longer ignore, or success that costs your health or home life.","Name the role you want next and the proof it requires. Negotiate resources along with the title. Ask: Is this ladder going where I want to be?"],
+11:["Community, allies, professional networks, friendships and the future you are planning for.","Adult loneliness, drifting friendships, or group politics.","Reach out first. Spend your limited social energy on mutual people. Ask: Who would I call on a bad night, and who could call me?"],
+12:["The end of a 12-year chapter: exhaustion, private reckoning, therapy, spiritual practice and release.","Burnout, hiding how bad things are, or habits you use to avoid feeling.","Cut one obligation. Get support from a professional if you are not coping. Schedule real rest. Ask: What is finished even though I keep feeding it?"],
+1:["A new cycle at 36: self-definition, health, appearance and starting over where needed.","Identity restlessness, a health wake-up call, or friction when people prefer the old you.","Set one personal goal that does not depend on your roles. Get checkups. Ask: If I introduced myself without my job or family, what would I say?"],
+2:["Earnings, savings, pricing, possessions and self-respect.","Income that does not match the load, lifestyle creep, or tying worth to your paycheck.","Review your numbers and what leaks. Update your resume or rates. Ask: Where am I accepting less than the work is worth?"],
+3:["Communication, writing, learning tools, paperwork, siblings, neighbors and daily travel.","Mental overload, family group-chat conflict, or avoiding a hard talk.","Get what is in your head into one trusted list. Say the thing plainly. Ask: Which conversation would change the most?"],
+4:["Home, parenting or family choices, aging parents, moves and your emotional base.","Caring for everyone with nothing left, home repairs or housing pressure, or old family patterns in your own home.","Decide what your household stops doing. Ask for specific help. Ask: Does my home restore me or only use me?"]},
+a40:{
+5:["Creative revival, pleasure, romance, children or the child in you, and work with your name on it.","Feeling flat or invisible, reaching for excitement in ways that blow up trust, or friction with kids growing up.","Restart one thing you loved before life got crowded. Be honest with anyone your choices affect. Ask: When did I stop playing, and why?"],
+6:["Health, workload, routines, caregiving, coworkers and systems at home and work.","Your body stops accepting old habits. Being the one who does everything, with a bill that comes due.","Book the checkups and follow up on symptoms. Delegate or delete one recurring task. Ask: What is my daily life costing my body?"],
+7:["Marriage or long partnership, business partners, clients, separations, new commitments and open disagreements.","Long-ignored resentment surfacing, living as roommates, or conflict you can no longer smooth over.","Say what changed for you and ask what changed for them. Consider counseling or legal advice when the stakes call for it. Ask: Would I choose these terms today?"],
+8:["Shared money, debt, estates, insurance, trust, loss and midlife transformation.","The death or serious illness of someone close, financial entanglement, or facing your own mortality.","Check beneficiaries, insurance and key documents. Let someone help you grieve. Ask: What has to be faced so I can stop spending energy avoiding it?"],
+9:["Going back to school, teaching what you know, publishing, travel and rebuilding your beliefs.","Losing faith in something that used to hold you, or feeling it is too late.","Take one concrete step: enroll, outline, submit or plan the trip. Ask: What do I believe now that I have lived this much?"],
+10:["Peak responsibility, authority, career change and what your name stands for.","Being capable and trapped, public setbacks, or realizing the goal you reached no longer fits.","Decide whether to rise, redirect or build your own thing. Check what your plan needs in money and time. Ask: What work do I want to be known for from here?"],
+11:["Friends, communities, collaborators and your hopes for the second half of life.","Outgrowing groups, social fatigue, or noticing you have contacts and few friends.","Invest in two or three real connections. Lead or join something that matters to you. Ask: What future am I helping to create?"],
+12:["Closing a cycle: retreat, healing, grief, spiritual depth and private patterns.","Depletion, insomnia, isolation, escapism or old pain resurfacing.","Make space before your body forces it. Get professional help for what is not lifting. Ask: What am I still doing out of guilt?"],
+1:["A new cycle at 48: identity, body, presence and permission to change.","Grieving a former self, health changes, or pushback from people who depend on you staying the same.","Choose how you want to live this next 12 years and make one change people can see. Ask: What do I want, now that I am allowed to ask?"],
+2:["Income, retirement saving, assets, earning from your skills and self-worth.","Retirement math that scares you, supporting others past your means, or feeling underpaid for your experience.","Total up what you have and owe. Talk with a qualified financial professional if you need a plan. Price your experience. Ask: What does enough look like in real numbers?"]},
+a50:{
+3:["Learning something new, writing, teaching, siblings, local life and important conversations.","Feeling behind on technology, old sibling conflict, or decisions about family that require blunt talk.","Be a beginner on purpose. Put important agreements in writing. Ask: What story do I keep telling that needs an update?"],
+4:["Home, downsizing or moving, aging or dying parents, adult children and family legacy.","Caregiving strain, family property fights, an emptier or newly crowded house, and grief.","Talk about care plans and documents before a crisis. Share the load by name and task. Ask: What do I want home to be for this stage?"],
+5:["Creative work, pleasure, dating or renewed romance, grandchildren and doing things for the love of them.","Believing joy has an age limit, or risky spending and trust given too fast.","Schedule delight like it counts. Take your time with new people, especially when money comes up. Ask: What have I postponed that I can start now?"],
+6:["Health maintenance, workload, daily routine, strength, caregiving and pets.","New diagnoses or aches, an unsustainable job pace, or caring for others while skipping your own care.","Keep screenings current and discuss changes with your doctor. Redesign the day around energy. Ask: What will future me need me to start?"],
+7:["Long partnerships, late-life separations or new unions, advisors, clients and contracts.","Facing the distance between two people, a partner's health, or conflict over how to spend the coming years.","Compare your pictures of the next decade honestly. Get independent advice before signing joint commitments. Ask: Are we planning the same life?"],
+8:["Retirement accounts, debt, estate plans, insurance, loss, intimacy and release.","Bereavement, inheritance conflict, scams, or discovering your paperwork is not ready.","Update your will, directives and beneficiaries with qualified help. Verify before sending money. Ask: What would my people face if something happened tomorrow?"],
+9:["Study, travel, spiritual depth, authorship and sharing what experience has taught you.","Rigidity, regret about roads not taken, or putting travel and study off again.","Pick one horizon and put it on the calendar. Stay open to being taught. Ask: What question is still alive in me?"],
+10:["Legacy at work, senior roles, reinvention, mentoring and retirement timing.","Age bias, being passed over, a forced change, or not knowing who you are without the title.","Document what you know and refresh your network. Sketch a plan B. Ask: What do I want my work to leave behind?"],
+11:["Friendship, community roles, causes and who surrounds you as life changes.","Losing friends to moves, conflict or death, and the effort of making new ones.","Join something that meets regularly. Cross age groups. Ask: Where am I known?"],
+12:["Rest, closure, reflection, grief, spiritual practice and letting an era end.","Heavy loneliness, fatigue, regret or self-medicating.","Clear obligations and keep one steady human connection. Talk to a doctor or counselor about lasting changes in mood, sleep or energy. Ask: What can I forgive or release without pretending it was fine?"]},
+a60:{
+1:["A new cycle at 60: identity after old roles, health, mobility and a fresh start.","Being treated as old, a body that sets new limits, or not recognizing life without former duties.","Choose a goal for your body and one for your spirit. Ask: Who do I get to be now?"],
+2:["Retirement income, savings, possessions and your sense of worth when pay changes.","Fixed income pressure, helping family beyond what you can afford, or feeling less valued without a paycheck.","Review income against real expenses, with a qualified professional if needed. Decide your lending limit before anyone asks. Ask: What protects my independence?"],
+3:["Memories, writing, learning, siblings, neighbors, local travel and keeping your mind active.","Unfinished sibling history, miscommunication, or changes in hearing, memory or driving that are easy to deny.","Record your stories. Get changes in hearing, vision or memory checked early. Ask: What needs saying while we can say it?"],
+4:["Where you will age, moving, family roles, caregiving and roots.","Letting go of a house, family disagreement about your choices, or loneliness at home.","Walk through your home asking what will still work in 10 years. Tell family your wishes. Ask: Where will I be safe and still feel like myself?"],
+5:["Art, play, romance, grandchildren or other young people, and pleasure without needing approval.","Giving all your joy away to others, or trusting a charming stranger who soon needs money.","Make something for yourself. Be very wary when new affection comes with money requests. Ask: What is fun now, for me?"],
+6:["Health routines, managing conditions, strength, balance, volunteering, work and pets.","Appointments taking over, medicine mix-ups, or losing structure after leaving a job.","Keep one current medication list and review it with your doctor or pharmacist. Build movement and purpose into the week. Ask: What routine keeps me capable?"],
+7:["Partnership in later life, companionship, trusted advisors and agreements.","Becoming caregiver or cared-for, loss of a partner, or pressure to sign something quickly.","Talk about care and money plainly. Take documents to someone independent before signing. Ask: What do we owe each other, and what outside help do we need?"],
+8:["Estate planning, shared assets, inheritance, mortality, grief and spiritual transformation.","Accumulated losses, family tension over money, or financial exploitation.","Put your wishes in legal form and review who has access to accounts. Ask: What do I want settled so my people are not left guessing?"],
+9:["Travel, study, faith, teaching, publishing and perspective.","Travel limits, disillusionment, or becoming certain that the world was only right the old way.","Plan travel around your real health and budget, or study from home. Share wisdom when invited. Ask: What has life changed my mind about?"],
+10:["Retirement, a second career, leadership, recognition and legacy.","Loss of status, aimless days, or work you feel unable to leave for money or identity reasons.","Define what a useful week looks like. Mentor or build the encore project. Ask: What contribution still has my name on it?"]},
+a70:{
+1:["Selfhood, body and presence at this stage. A new cycle can begin at 72, 84 and beyond.","Health changes and other people deciding things for you.","State your preferences clearly and write them down. Ask: What must stay mine to decide?"],
+2:["Income, belongings, what to keep or give, and your worth.","Rising costs, scams, or pressure to hand over money or property.","Pause before any urgent request and verify it with someone you trust. Ask: What do I need to stay secure?"],
+3:["Stories, letters, calls, learning, siblings, neighbors and getting around.","Shrinking transportation, hearing strain, or losing people who shared your memories.","Set regular call days and record your stories. Line up rides before you need them. Ask: Who needs to hear from me?"],
+4:["Home, family, ancestry, living arrangements and belonging.","A home that is getting harder to manage, or a move made under pressure.","Discuss options early while you can lead the decision. Ask: What makes a place home for me?"],
+5:["Delight, art, games, affection and time with younger people.","Boredom, being talked down to, or affection used to get money.","Protect your favorite pleasures and try one new one. Treat money requests from new companions with great caution. Ask: What still makes me laugh?"],
+6:["Daily care, health management, movement, helpers and pets.","Dependence, falls, medication confusion or hiding symptoms to keep control.","Report changes to your care team and accept help that protects independence. Ask: Which small support would let me do more?"],
+7:["Partners, companions, caregivers and the people who may speak for you.","Loss, caregiver strain, or someone isolating you or controlling access to others.","Choose decision-makers carefully, with legal advice. Keep more than one trusted contact. Tell someone safe if you feel pressured or afraid. Ask: Who respects my voice?"],
+8:["Legacy documents, shared resources, mortality, grief and surrender.","Repeated loss, family conflict over what comes later, or fear that goes unspoken.","Confirm that your documents match your current wishes. Say what you want said. Ask: What would bring me peace to have settled?"],
+9:["Faith, philosophy, learning, memoir and journeys of body or mind.","Doubt, regret, or a narrower world.","Join a class or discussion, read widely, or write your life lessons. Ask: What is the meaning I want to hand on?"],
+10:["Your reputation, life's work, elder role and what you are remembered for.","Feeling dismissed or unfinished.","Teach one person something only you can teach it that way. Ask: What do I want carried forward?"],
+11:["Friends, community, belonging and hopes for people who come after you.","Isolation and an aging circle.","Accept invitations you can manage and befriend across generations. Ask: Where can I give and receive company?"],
+12:["Rest, prayer or reflection, release, solitude and inner life.","Loneliness, fear, grief or confusion. New confusion or a sudden change needs prompt medical attention.","Make quiet nourishing and stay connected to someone daily if you can. Ask: What am I ready to set down?"]}
+};
+
+const PARENT_NOTE={
+2:"Talk about money without shame. Watch for online requests for money, gift cards or account details.",
+3:"Stay curious about their online conversations. Calm questions get more honest answers than surprise lectures.",
+4:"Give age-appropriate privacy with clear expectations. Own your part in conflicts and keep adult burdens with adults.",
+5:"Praise their effort and originality. Talk about online safety and risk before an exciting chance appears.",
+6:"Watch the total load. Lasting changes in sleep, eating, mood or energy deserve a talk with a doctor or counselor."};
+
+/* what the year ruler brings: [adult, youth] */
+const RULER={
+Sun:["The Sun leads the year: visibility, vitality, confidence and choosing what deserves center stage. The hard side is ego bruises or burning out while trying to be seen.","The Sun leads your year: confidence, energy and letting your real self show. The hard part can be wanting attention or feeling hurt when you don't get it."],
+Moon:["The Moon leads the year: needs, moods, home, care and changing rhythms. The hard side is reacting from old feelings. Watch the Moon's sign changes for the mood of different weeks.","The Moon leads your year: feelings, comfort, home and habits. Feelings may change quickly. Naming them and telling someone safe can help."],
+Mercury:["Mercury leads the year: messages, learning, paperwork, trade, travel and decisions. The hard side is overthinking and scattered attention. Pay attention to Mercury retrograde periods.","Mercury leads your year: learning, talking, asking questions and figuring things out. The hard part can be a busy mind or mix-ups. Slow down and check what you heard."],
+Venus:["Venus leads the year: relationships, agreement, pleasure, beauty, money and values. The hard side is people-pleasing, overspending or ignoring a problem to keep things pleasant.","Venus leads your year: friendship, kindness, art and what you enjoy. The hard part can be trying too hard to be liked. Real friends respect your no."],
+Mars:["Mars leads the year: action, courage, competition, conflict, cutting away and physical energy. The hard side is haste, anger, accidents from rushing and fights that cost more than they win.","Mars leads your year: energy, courage and trying hard things. The hard part can be anger or rushing. Move your body, pause before reacting and ask for help with conflicts."],
+Jupiter:["Jupiter leads the year: growth, opportunity, learning, belief and support. The hard side is overpromising, overspending and assuming it will all work out. Check where natal and moving Jupiter sit.","Jupiter leads your year: growing, exploring and learning. The hard part can be taking on too much. Pick what matters most."],
+Saturn:["Saturn leads the year: work, limits, maturity, time and consequences. The hard side is delay, heaviness and pressure. What you build patiently tends to be the point of this year.","Saturn leads your year: practice, patience, rules and responsibility. Things may feel harder or slower. Small steps count, and asking for help is allowed."]};
+/* ---------- extra points: Chiron and lunar nodes ---------- */
+const J2000=2451545;
+/* Chiron starting positions from NASA JPL Horizons (Sun centered, equatorial J2000, AU and AU per day) */
+const CHIRON_EPOCHS=[
+[2422324.5,18.67025180103277,1.659275842564366,1.687982962318937,-2.980401474938732e-4,2.967739804152703e-3,9.128881745576694e-4],
+[2429629.5,-3.307696673201593,10.03862494484166,2.944012592537079,-4.532441501806064e-3,-3.175653849895393e-3,-1.278621057447962e-3],
+[2436934.5,13.67887536845391,-8.709998284300646,-1.878805089985773,3.030560084249811e-3,2.172851702846972e-3,8.688362551752307e-4],
+[2444239.5,12.60923342273589,10.76696577272292,4.159029511851374,-3.100004380637982e-3,1.793095507832234e-3,3.683837999212748e-4],
+[2451544.5,-3.532082800158515,-8.673587566473985,-2.935491687582515,4.970678433214026e-3,-3.627773228369622e-3,-8.262541284877823e-4],
+[2458849.5,18.74979015362379,0.9060856546860300,1.445166327813159,-5.188250854659226e-5,2.988627503816386e-3,9.318734045501728e-4],
+[2466154.5,-1.878330141750106,10.99286849360305,3.325776671634062,-4.676386182360859e-3,-2.507129249365376e-3,-1.075315594353350e-3],
+[2473459.5,12.62354727650398,-9.393282860393686,-2.158836809284740,3.324110773316888e-3,1.964270100771349e-3,8.216053434901922e-4]];
+const chironCache=new Map();
+const ttTime=jd=>A.AstroTime.FromTerrestrialTime(jd-J2000);
+function stepSim(state,jd0,jd1){
+ const t0=ttTime(jd0);
+ const sim=new A.GravitySimulator(A.Body.Sun,t0,[new A.StateVector(state[0],state[1],state[2],state[3],state[4],state[5],t0)]);
+ const n=Math.max(1,Math.ceil(Math.abs(jd1-jd0)/5));
+ let s;
+ for(let i=1;i<=n;i++) s=sim.Update(ttTime(jd0+(jd1-jd0)*i/n))[0];
+ return [s.x,s.y,s.z,s.vx,s.vy,s.vz];
 }
-const card=(title,body)=>`<section class="card"><h2>${title}</h2>${body}</section>`;
+function chironLon(d){
+ const time=A.MakeTime(d), jd=time.tt+J2000;
+ let e=CHIRON_EPOCHS[0];
+ for(const x of CHIRON_EPOCHS) if(Math.abs(x[0]-jd)<Math.abs(e[0]-jd)) e=x;
+ const dir=jd>=e[0]?1:-1, steps=Math.floor(Math.abs(jd-e[0])/40);
+ let key=e[0]+":0", state=e.slice(1), at=e[0], k=steps;
+ while(k>0&&!chironCache.has(e[0]+":"+dir*k)) k--;
+ if(k>0){state=chironCache.get(e[0]+":"+dir*k);at=e[0]+dir*40*k}
+ for(let i=k+1;i<=steps;i++){state=stepSim(state,at,e[0]+dir*40*i);at=e[0]+dir*40*i;chironCache.set(e[0]+":"+dir*i,state)}
+ if(Math.abs(jd-at)>1e-6) state=stepSim(state,at,jd);
+ const earth=A.HelioVector(A.Body.Earth,time);
+ return A.Ecliptic(new A.Vector(state[0]-earth.x,state[1]-earth.y,state[2]-earth.z,time)).elon;
+}
+const chironOK=d=>d.getUTCFullYear()>=1900&&d.getUTCFullYear()<=2075;
+const norm=x=>((x%360)+360)%360;
+function nodeLon(d,type){
+ const time=A.MakeTime(d);
+ if(type==="mean"){const T=time.tt/36525;return norm(125.0445479-1934.1362891*T+0.0020754*T*T+T*T*T/467441-T*T*T*T/60616000)}
+ const m=A.GeoMoonState(time), rot=A.Rotation_EQJ_ECT(time);
+ const r=A.RotateVector(rot,new A.Vector(m.x,m.y,m.z,time)), v=A.RotateVector(rot,new A.Vector(m.vx,m.vy,m.vz,time));
+ const hx=r.y*v.z-r.z*v.y, hy=r.z*v.x-r.x*v.z;
+ return norm(Math.atan2(hx,-hy)*180/Math.PI);
+}
+function angles(d,lat,lng){
+ const time=A.MakeTime(d), rad=Math.PI/180;
+ const ramc=norm(A.SiderealTime(time)*15+lng)*rad, eps=A.e_tilt(time).tobl*rad;
+ const asc=norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(lat*rad)*Math.sin(eps)))/rad);
+ const mc=norm(Math.atan2(Math.sin(ramc),Math.cos(ramc)*Math.cos(eps))/rad);
+ return {asc,mc};
+}
+const POINTS={
+Chiron:["⚷","a tender spot, healing and hard-won wisdom","healing and old tender spots"],
+"North Node":["☊","growth you are reaching toward","growth and direction"],
+"South Node":["☋","what is familiar and ready to be used wisely or released","old familiar patterns"]};
+const info=n=>P[n]||POINTS[n];
+const YOUTH={
+Sun:"who you are, your energy and what makes you feel proud",Moon:"feelings, comfort, habits and memories",Mercury:"thinking, talking and learning",
+Venus:"friendship, kindness, art and what you enjoy",Mars:"energy, anger, courage and trying things",Jupiter:"growing, exploring and hope",
+Saturn:"rules, practice, patience and responsibility",Uranus:"change, surprises and being your own person",Neptune:"imagination, dreams and compassion",
+Pluto:"big changes, strong feelings and inner strength",Chiron:"tender feelings and what you learn from them","North Node":"ways you are growing","South Node":"things that already feel familiar"};
+const YOUTH_SIGN=["courage, starting things, being direct","being steady, comfort, taking your time","curiosity, words, learning","feelings, memory, home, caring","creativity, warmth, being seen","details, being helpful, practicing","fairness, getting along, beauty","deep feelings, honesty, focus","adventure, big ideas, freedom","effort, patience, goals","friends, new ideas, being different","imagination, kindness, dreams"];
+const TRAD_RULER=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const MODERN={7:"Pluto",10:"Uranus",11:"Neptune"};
+const ORD=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
+const esc=s=>String(s).split("").map(c=>"<>\"'&".indexOf(c)>=0?String.fromCharCode(38)+"#"+c.charCodeAt(0)+";":c).join("");
+const G=g=>g+"︎";
+
+/* ---------- collapsible sections ---------- */
+const openState={picker:true,moon:true,"birth-form":true,"birth-summary":true,"prof-now":true};
+function sec(id,title,body){
+ return `<details class="sec" id="${id}"${openState[id]?" open":""}><summary><h2>${title}</h2></summary><div class="secbody">${body}</div></details>`;
+}
+document.addEventListener("toggle",e=>{if(e.target.matches&&e.target.matches("details.sec,details.keep"))openState[e.target.id]=e.target.open},true);
+function openAndShow(id){
+ const el=$(id); if(!el)return;
+ el.open=true; openState[id]=true;
+ el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- chart wheel ---------- */
+function polar(r,a){const t=a*Math.PI/180;return [(360+r*Math.cos(t)).toFixed(1),(360-r*Math.sin(t)).toFixed(1)]}
+function spread(list,gap){
+ const items=list.map(p=>({...p,at:p.l})).sort((a,b)=>a.at-b.at);
+ for(let pass=0;pass<300;pass++){
+  let moved=false;
+  for(let i=0;i<items.length;i++){
+   const a=items[i],b=items[(i+1)%items.length], d=norm(b.at-a.at);
+   if(items.length>1&&(d<gap-0.05||d>359)){const push=(gap-(d>359?d-360:d))/2;a.at=norm(a.at-push);b.at=norm(b.at+push);moved=true}
+  }
+  if(!moved)break;
+ }
+ return items;
+}
+function wheelSVG(points,opt){
+ const hasH=opt.asc!=null, start=hasH?Math.floor(opt.asc/30)*30:0;
+ const A2=l=>180+norm(l-start);
+ const line=(r1,r2,a,c,w)=>{const p=polar(r1,a),q=polar(r2,a);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}"/>`};
+ const text=(r,a,s,size,color,extra)=>{const p=polar(r,a);return `<text x="${p[0]}" y="${p[1]}" font-size="${size}" fill="${color}" text-anchor="middle" dominant-baseline="central"${extra||""}>${s}</text>`};
+ let s=`<svg class="wheel" viewBox="0 0 720 720" role="img" aria-label="${esc(opt.label)}">`;
+ s+=`<circle cx="360" cy="360" r="350" fill="#150a25" stroke="#e8d3a8" stroke-width="2"/>`;
+ [296,168].forEach(r=>s+=`<circle cx="360" cy="360" r="${r}" fill="none" stroke="#8b6aa9" stroke-width="1.5"/>`);
+ for(let i=0;i<12;i++){
+  const a=A2(i*30);
+  s+=line(296,350,a,"#8b6aa9",1.5)+line(168,296,a,"#432c66",1.5)+text(323,a+15,G(SIGNS[i][1]),34,"#e8d3a8");
+ }
+ if(hasH){
+  for(let h=0;h<12;h++) s+=text(188,180+h*30+15,h+1,23,"#b8accb");
+  const asc=A2(opt.asc), mc=A2(opt.mc);
+  s+=line(168,296,asc,"#faf7ff",4)+text(143,asc,"AC",23,"#faf7ff");
+  s+=line(168,296,mc,"#c9a877",3)+text(143,mc,"MC",23,"#c9a877");
+ }
+ /* aspect lines */
+ const colors={Conjunction:"#faf7ff",Sextile:"#7fb8c9",Square:"#e29a9a",Trine:"#8fcf9f",Opposition:"#e2b07a"};
+ (opt.aspects||[]).forEach(x=>{
+  const a=points.find(p=>p.n===x.a), b=points.find(p=>p.n===x.b);
+  if(!a||!b||x.asp[0]==="Conjunction")return;
+  const p=polar(hasH?122:165,A2(a.l)), q=polar(hasH?122:165,A2(b.l));
+  s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${colors[x.asp[0]]}" stroke-width="1.5" opacity=".75"/>`;
+ });
+ (opt.aspects||[]).length&&points.filter(p=>!p.node).forEach(p=>{const c=polar(hasH?122:165,A2(p.l));s+=`<circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="#b99ad8"/>`});
+ spread(points,11.5).forEach(p=>{
+  const real=A2(p.l), shown=A2(p.at), a=polar(296,real), b=polar(280,shown);
+  s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#b99ad8" stroke-width="1"/>`;
+  s+=`<g><title>${p.n} ${SIGNS[signOf(p.l)][0]} ${pos(p.l)}</title>${text(260,shown,G(info(p.n)[0]),34,"#faf7ff")}${text(220,shown,Math.floor(p.l%30)+"°"+(p.retro?"℞":""),19,"#cfc3e0")}</g>`;
+ });
+ return s+"</svg>";
+}
+const wheelKey=points=>`<p class="soft key">${points.map(p=>`<span>${G(info(p.n)[0])} ${p.n}</span>`).join("")}</p>
+<p class="soft key"><span style="color:#8fcf9f">━ Trine</span><span style="color:#7fb8c9">━ Sextile</span><span style="color:#e29a9a">━ Square</span><span style="color:#e2b07a">━ Opposition</span></p>`;
+
+function skyPoints(d,nodeType){
+ const pts=names.map(n=>{const l=lon(n,d);return {n,l,retro:["Sun","Moon"].includes(n)?false:speed(n,d)<0}});
+ if(chironOK(d)){const l=chironLon(d), r=diff(chironLon(new Date(+d+DAY)),chironLon(new Date(+d-DAY)))<0;pts.push({n:"Chiron",l,retro:r})}
+ const node=nodeLon(d,nodeType);
+ pts.push({n:"North Node",l:node,node:true},{n:"South Node",l:norm(node+180),node:true});
+ return pts;
+}
+/* Chiron joins the aspect list with a tighter 3 degree orb */
+function chartAspects(d,pts){
+ const out=aspects(d), c=pts.find(p=>p.n==="Chiron");
+ if(c){
+  const later=new Date(+d+DAY/24), cl=chironLon(later);
+  names.forEach(n=>{
+   const sep=Math.abs(diff(lon(n,d),c.l)), sep2=Math.abs(diff(lon(n,later),cl));
+   for(const asp of ASPECTS){const orb=Math.abs(sep-asp[2]);if(orb<=3)out.push({a:n,b:"Chiron",asp,orb,applying:Math.abs(sep2-asp[2])<orb})}
+  });
+ }
+ return out.sort((x,y)=>x.orb-y.orb);
+}
+function aspectHTML(x,opt){
+ const [name,sym,angle,,mean,verb]=x.asp, youth=opt&&opt.youth, natal=opt&&opt.natal;
+ const word=n=>youth?YOUTH[n]:info(n)[2];
+ const meaning=youth&&name==="Opposition"?"Two sides pulling different ways. It asks for balance.":mean;
+ return `<div class="item"><b>${info(x.a)[0]} ${x.a} ${sym} ${name} ${info(x.b)[0]} ${x.b}</b>
+ <div>In plain words: ${verb} ${word(x.a)} on one side and ${word(x.b)} on the other.</div>
+ <div class="soft">${name} = about ${angle}°. ${meaning}<br>Orb ${x.orb.toFixed(1)}°${natal?"":", "+(x.applying?"applying (building)":"separating (fading)")}.</div></div>`;
+}
+const posLine=(p,extra)=>`<div class="pos">${info(p.n)[0]} <b>${p.n}</b> · ${SIGNS[signOf(p.l)][1]} ${SIGNS[signOf(p.l)][0]} ${pos(p.l)}${p.node?"":" · "+(p.retro?"℞ Retrograde":"Direct")}${extra||""}</div>`;
+
+/* ---------- the sky ---------- */
 function render(d){
- const rows=names.map(n=>{const l=lon(n,d);return {n,l,s:SIGNS[signOf(l)],retro:["Sun","Moon"].includes(n)?false:speed(n,d)<0}});
- const moon=rows[1], ph=phase(d), asp=aspects(d);
+ const type=$("nodetype").value;
+ const pts=skyPoints(d,type), rows=pts.filter(p=>!p.node);
+ const moon=pts[1], ms=SIGNS[signOf(moon.l)], ph=phase(d), asp=chartAspects(d,pts);
  const ingress=nextChange(d,t=>signOf(lon("Moon",t)),DAY/12,4*DAY);
  const nextSign=SIGNS[(signOf(moon.l)+1)%12][0];
- let h=`<h2>${fmt(d)}, ${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"})}</h2>`;
- h+=card("The mood: Moon in "+moon.s[0],
-  `<p>${moon.s[1]} The Moon (${P.Moon[1]}) is moving through ${moon.s[0]}, so feelings are colored by <b>${moon.s[4]}</b>.</p>
+ let h=`<h3 class="when">${fmt(d)}, ${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"})}</h3>`;
+ h+=sec("moon","The mood: Moon in "+ms[0],
+  `<p>${ms[1]} The Moon (${P.Moon[1]}) is moving through ${ms[0]}, so feelings are colored by <b>${ms[4]}</b>.</p>
   <p><b>${ph.name}</b>, about ${ph.lit}% lit. ${ph.mean}</p>
   ${ingress?`<p class="soft">The Moon enters ${nextSign} around ${fmtT(ingress)}.</p>`:""}`);
-  h+=card("Where everything is",'<div class="positions">'+rows.map(r=>`<div class="pos">${P[r.n][0]} <b>${r.n}</b> · ${r.s[1]} ${r.s[0]} ${pos(r.l)} · ${r.retro?"℞ Retrograde":"Direct"}</div>`).join("")+'</div>');
+ h+=sec("sky-wheel","Sky chart wheel",`<p class="soft">Aries starts at the left and the signs run counterclockwise. A sky chart for a date has no houses.</p>`+wheelSVG(pts,{aspects:asp.filter(x=>x.a!=="Moon"&&x.b!=="Moon"),label:"Chart wheel of the sky"})+wheelKey(pts));
+ h+=sec("sky-positions","Where everything is",'<div class="positions">'+pts.map(p=>posLine(p)).join("")+"</div>");
  const retro=rows.filter(r=>r.retro);
- h+=card("In retrograde ℞", retro.length?retro.map(r=>{
-  const end=nextChange(d,t=>speed(r.n,t)<0,DAY,220*DAY);
-  return `<div class="item"><b>${P[r.n][0]} ${r.n} in ${r.s[0]}</b><div>${P[r.n][3]}</div><div class="soft">${end?"Turns direct around "+fmt(end)+".":""}</div></div>`}).join(""):"<p>No planets on this list are retrograde.</p>");
- const tight=asp.filter(x=>![x.a,x.b].includes("Moon")), moonAsp=asp.filter(x=>x.a==="Moon"||x.b==="Moon");
- h+=card("Planet aspects",`<p class="soft">Closest to exact first. Slow planet aspects can last weeks to years.</p>`+(tight.map(aspectHTML).join("")||"<p>None within orb.</p>"));
- h+=card("Moon aspects",`<p class="soft">These move fast, often within hours. Change the time to watch them shift.</p>`+(moonAsp.map(aspectHTML).join("")||"<p>None within orb at this time.</p>"));
- h+=card("Learn: planets in today's signs",rows.map(r=>`<details><summary>${r.n} in ${r.s[0]}</summary><p><b>${r.n}</b> is about ${P[r.n][1]}. <b>${r.s[0]}</b> is about ${r.s[4]}. Together, ${P[r.n][2]} express through the style of ${r.s[0]}.</p><p class="soft">${r.s[2]} element, ${r.s[3]} modality.</p></details>`).join(""));
- h+=`<section class="card" id="dictionary"><h2>Astrology dictionary</h2>`+TERMS.map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("")+
-  ASPECTS.map(a=>`<details><summary>${a[1]} ${a[0]} (${a[2]}°)</summary><p>${a[4]}</p></details>`).join("")+"</section>";
- h+=`<p class="soft">Uses the tropical (Western) zodiac. Chiron, the lunar nodes, rising sign and houses are not included in this test version.</p>`;
+ h+=sec("sky-retro",`In retrograde ℞ (${retro.length})`, retro.length?retro.map(r=>{
+  const isC=r.n==="Chiron";
+  const going=isC?t=>diff(chironLon(new Date(+t+DAY)),chironLon(new Date(+t-DAY)))<0:t=>speed(r.n,t)<0;
+  const end=(isC&&!chironOK(new Date(+d+220*DAY)))?null:nextChange(d,going,DAY,220*DAY);
+  const meaning=isC?"Old tender spots come up for another look. Go gently and notice what you have already learned.":P[r.n][3];
+  return `<div class="item"><b>${info(r.n)[0]} ${r.n} in ${SIGNS[signOf(r.l)][0]}</b><div>${meaning}</div><div class="soft">${end?"Turns direct around "+fmt(end)+".":""}</div></div>`}).join(""):"<p>No planets on this list are retrograde.</p>");
+ const tight=asp.filter(x=>x.a!=="Moon"&&x.b!=="Moon"), moonAsp=asp.filter(x=>x.a==="Moon"||x.b==="Moon");
+ h+=sec("sky-aspects",`Planet aspects (${tight.length})`,`<p class="soft">Closest to exact first. Slow planet aspects can last weeks to years.</p>`+(tight.map(x=>aspectHTML(x)).join("")||"<p>None within orb.</p>"));
+ h+=sec("sky-moon-aspects",`Moon aspects (${moonAsp.length})`,`<p class="soft">These move fast, often within hours. Change the time to watch them shift.</p>`+(moonAsp.map(x=>aspectHTML(x)).join("")||"<p>None within orb at this time.</p>"));
+ h+=sec("sky-learn","Learn: planets in these signs",rows.map(r=>{const s=SIGNS[signOf(r.l)];return `<details><summary>${r.n} in ${s[0]}</summary><p><b>${r.n}</b> is about ${info(r.n)[1]}. <b>${s[0]}</b> is about ${s[4]}. Together, ${info(r.n)[2]} express through the style of ${s[0]}.</p><p class="soft">${s[2]} element, ${s[3]} modality.</p></details>`}).join(""));
+ if(!chironOK(d)) h+=`<p class="soft">Chiron is only shown for the years 1900 through 2075.</p>`;
  $("out").innerHTML=h;
 }
 const pad=n=>String(n).padStart(2,"0");
+let skyDate=null;
 function setInputs(d){$("date").value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$("time").value=`${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function fromInputs(){
  if(!$("date").value){$("out").textContent="Please pick a date.";return}
- const d=new Date($("date").value+"T"+($("time").value||"12:00"));
- render(d);
+ skyDate=new Date($("date").value+"T"+($("time").value||"12:00"));
+ render(skyDate);
 }
+
+/* ---------- time zones ---------- */
+function zoneOffset(ms,tz){ /* minutes ahead of UTC at that instant */
+ const f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",era:"short",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"});
+ const v={};f.formatToParts(new Date(ms)).forEach(p=>v[p.type]=p.value);
+ const wall=Date.UTC(+v.year,v.month-1,+v.day,(+v.hour)%24,+v.minute,+v.second);
+ return (wall-Math.floor(ms/1000)*1000)/60000;
+}
+function resolveLocal(wallMs,tz){
+ const offs=[...new Set([-36,-12,0,12,36].map(h=>zoneOffset(wallMs+h*36e5,tz)))];
+ const good=offs.filter(o=>Math.abs(zoneOffset(wallMs-o*60000,tz)-o)<0.01).sort((a,b)=>b-a);
+ if(good.length) return {offset:good[0],twice:good.length>1,other:good[1]};
+ return {offset:Math.min(...offs),skipped:true};
+}
+function standardOffset(year,tz){return Math.min(zoneOffset(Date.UTC(year,0,15),tz),zoneOffset(Date.UTC(year,6,15),tz))}
+function fmtOffset(m){const s=m<0?"−":"+", a=Math.abs(m), sec2=Math.round((a%1)*60);return "UTC"+s+Math.floor(a/60)+":"+pad(Math.floor(a%60))+(sec2?":"+pad(sec2):"")}
+
+/* ---------- birth form ---------- */
+let place=null, places=[], chart=null;
+async function findPlace(){
+ const raw=$("bplace").value.trim(), msg=$("placemsg");
+ if(!raw){msg.textContent="Type a city name first.";return}
+ const parts=raw.split(",").map(x=>x.trim()).filter(Boolean);
+ msg.textContent="Searching..."; $("placepick").hidden=true; place=null;
+ try{
+  const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=20"+String.fromCharCode(38)+"language=en"+String.fromCharCode(38)+"format=json"+String.fromCharCode(38)+"name="+encodeURIComponent(parts[0]));
+  if(!r.ok) throw new Error(r.status);
+  places=((await r.json()).results||[]).filter(p=>p.timezone);
+  const states={al:"alabama",ak:"alaska",az:"arizona",ar:"arkansas",ca:"california",co:"colorado",ct:"connecticut",de:"delaware",fl:"florida",ga:"georgia",hi:"hawaii",id:"idaho",il:"illinois",in:"indiana",ia:"iowa",ks:"kansas",ky:"kentucky",la:"louisiana",me:"maine",md:"maryland",ma:"massachusetts",mi:"michigan",mn:"minnesota",ms:"mississippi",mo:"missouri",mt:"montana",ne:"nebraska",nv:"nevada",nh:"new hampshire",nj:"new jersey",nm:"new mexico",ny:"new york",nc:"north carolina",nd:"north dakota",oh:"ohio",ok:"oklahoma",or:"oregon",pa:"pennsylvania",ri:"rhode island",sc:"south carolina",sd:"south dakota",tn:"tennessee",tx:"texas",ut:"utah",vt:"vermont",va:"virginia",wa:"washington",wv:"west virginia",wi:"wisconsin",wy:"wyoming",dc:"district of columbia"};
+  const wants=parts.slice(1).map(x=>x.toLowerCase());
+  if(wants.length){
+   const score=p=>{const hay=[p.admin1,p.country,p.country_code].join("|").toLowerCase().split("|");return wants.filter(w=>hay.includes(w)||hay.includes(states[w])).length};
+   places.sort((a,b)=>score(b)-score(a));
+  }
+  places=places.slice(0,10);
+  if(!places.length){msg.textContent="No match. Try only the city name, a nearby larger town, or enter the location by hand below.";return}
+  $("placepick").innerHTML=places.map((p,i)=>`<option value="${i}">${esc([p.name,p.admin2,p.admin1,p.country].filter(Boolean).join(", "))}</option>`).join("");
+  $("placepick").hidden=false; place=places[0];
+  msg.textContent="Check that the right place is selected.";
+ }catch(e){msg.textContent="The place search did not work. Open \"Enter location by hand\" below."}
+}
+function readPlace(){
+ if($("manualplace").checked){
+  if($("lat").value.trim()===""||$("lng").value.trim()==="") return {error:"Enter both latitude and longitude."};
+  const lat=+$("lat").value, lng=+$("lng").value;
+  if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180) return {error:"Latitude must be between -90 and 90, and longitude between -180 and 180."};
+  return {latitude:lat,longitude:lng,timezone:$("tz").value,name:`${lat}, ${lng}`};
+ }
+ if(!place) return {error:"Find your birth place and select it, or enter the location by hand. If you do not know the birth time, check that box."};
+ return {latitude:place.latitude,longitude:place.longitude,timezone:place.timezone,name:[place.name,place.admin1,place.country].filter(Boolean).join(", ")};
+}
+function ageOn(b,t){ /* b and t are {y,m,d} */
+ let bm=b.m, bd=b.d;
+ const leap=y=>(y%4===0&&y%100!==0)||y%400===0;
+ if(bm===2&&bd===29&&!leap(t.y)){bm=3;bd=1}
+ return t.y-b.y-((t.m<bm||(t.m===bm&&t.d<bd))?1:0);
+}
+function birthdayIn(b,year){return new Date(year,b.m-1,b.d,12)}
+function buildChart(){
+ const err=$("birtherr"); err.textContent="";
+ const fail=m=>{err.textContent=m};
+ const bd=$("bdate").value; if(!bd) return fail("Enter a birth date.");
+ const [y,m,d]=bd.split("-").map(Number), birth={y,m,d};
+ const now=new Date(), today={y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()};
+ const age=ageOn(birth,today);
+ if(y<1900||age<0) return fail("Enter a birth date from 1900 up to today.");
+ const noTime=$("notime").checked;
+ if(!noTime&&!$("btime").value) return fail("Enter the birth time, or check \"I don't know the birth time.\"");
+ const [hh,mm]=noTime?[12,0]:$("btime").value.split(":").map(Number);
+ const wall=Date.UTC(y,m-1,d,hh,mm);
+ const mode=$("tzmode").value;
+ let loc=readPlace();
+ if(loc.error){
+  if(!noTime) return fail(loc.error);
+  loc=null;
+ }
+ const notes=[]; let offset;
+ if(mode==="custom"&&!noTime){
+  if($("custom").value.trim()===""||!isFinite(+$("custom").value)||Math.abs(+$("custom").value)>14) return fail("Enter the UTC offset in hours, such as -5 or -6.");
+  offset=+$("custom").value*60; notes.push("You set the UTC offset yourself.");
+ }else if(loc){
+  const r=resolveLocal(wall,loc.timezone), std=standardOffset(y,loc.timezone);
+  if(mode==="standard"){offset=std;notes.push("You chose standard time.")}
+  else if(mode==="daylight"){offset=std+60;notes.push("You chose daylight saving time.")}
+  else{
+   offset=r.offset;
+   notes.push(offset>std?"The time zone records show daylight saving time (or another clock advance) in effect.":"The time zone records show no daylight saving time in effect.");
+   if(r.skipped) notes.push("WARNING: this clock time was skipped when clocks moved forward. Check the birth time.");
+   if(r.twice) notes.push(`WARNING: this clock time happened twice when clocks moved back. The first one is used (${fmtOffset(offset)}). For the second, enter your own offset: ${r.other/60}.`);
+   if(y<1970) notes.push("Time records before 1970 can be incomplete, especially for smaller towns. Compare with the birth record or another trusted chart.");
+  }
+ }else offset=-new Date(y,m-1,d,12).getTimezoneOffset();
+ const utc=new Date(wall-offset*60000);
+ const pts=skyPoints(utc,$("nodetype").value);
+ const hasHouses=!noTime&&!!loc;
+ const ang=hasHouses?angles(utc,loc.latitude,loc.longitude):null;
+ chart={birth,age,noTime,loc,offset,notes,utc,pts,ang,youth:age<18,wall,
+  houseOf:l=>ang?((signOf(l)-signOf(ang.asc)+12)%12)+1:null};
+ openState["birth-summary"]=true; openState["prof-now"]=true;
+ renderNatal(); renderProf(age);
+ openAndShow("birth-summary");
+}
+function renderNatal(){
+ const c=chart, youth=c.youth;
+ const signText=i=>youth?YOUTH_SIGN[i]:SIGNS[i][4];
+ const planetText=n=>youth?YOUTH[n]:info(n)[2];
+ const houses=youth?HOUSE_YOUTH:HOUSE_ADULT;
+ const get=n=>c.pts.find(p=>p.n===n);
+ const sn=l=>SIGNS[signOf(l)];
+ const big=(label,l,about)=>`<div class="item"><b>${label}: ${sn(l)[1]} ${sn(l)[0]} ${pos(l)}</b><div>${about}</div></div>`;
+ let summary="";
+ summary+=big("☉ Sun",get("Sun").l,`${youth?"Who you are":"Your core self"} shines through ${signText(signOf(get("Sun").l))}.`);
+ let moonWarn="";
+ if(c.noTime){
+  const a=signOf(lon("Moon",new Date(+c.utc-DAY/2))), b=signOf(lon("Moon",new Date(+c.utc+DAY/2-60000)));
+  if(a!==b) moonWarn=` The Moon changed from ${SIGNS[a][0]} to ${SIGNS[b][0]} that day, so the Moon sign needs a birth time.`;
+ }
+ summary+=big("☽ Moon",get("Moon").l,`${youth?"Feelings and comfort":"Your emotional needs"} move through ${signText(signOf(get("Moon").l))}.${moonWarn}`);
+ const warnings=[];
+ if(c.ang){
+  summary+=big("↑ Rising",c.ang.asc,`${youth?"How you meet the world":"How you meet the world and begin things"}: ${signText(signOf(c.ang.asc))}.`);
+  summary+=big("MC Midheaven",c.ang.mc,`${youth?"Your goals":"Career and public direction"}: ${signText(signOf(c.ang.mc))}. It falls in your ${ORD(c.houseOf(c.ang.mc))} house.`);
+  const near=x=>Math.min(x%30,30-x%30);
+  if(near(c.ang.asc)<3) warnings.push(`Your rising degree is ${near(c.ang.asc).toFixed(1)}° from a sign edge. A few minutes or a different time rule can change it.`);
+  if(Math.abs(c.loc.latitude)>66) warnings.push("Rising signs behave unusually this close to the poles. Double check with another source.");
+  const alt=[-60,60].map(shift=>{const a=angles(new Date(+c.utc+shift*60000),c.loc.latitude,c.loc.longitude).asc;return `${shift<0?"One hour earlier":"One hour later"}: ${sn(a)[0]} ${pos(a)}`});
+  warnings.push("Rising sign check. "+alt.join(". ")+".");
+ }
+ if(!c.noTime){
+  [["Sun",get("Sun").l],["Moon",get("Moon").l]].forEach(([n,l])=>{if(Math.min(l%30,30-l%30)<0.6)warnings.push(`The ${n} is very close to a sign edge, so check the birth time.`)});
+ }
+ const timeBox=c.noTime
+  ?`<p class="math">No birth time: positions use noon. Rising sign, houses and Midheaven are left out. The Moon can be off by several degrees.</p>`
+  :`<p class="math"><b>Time used:</b> ${fmtOffset(c.offset)}${c.loc?" for "+esc(c.loc.name)+($("tzmode").value==="custom"?"":" ("+esc(c.loc.timezone)+")"):""}<br>Universal Time: ${c.utc.toLocaleString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}<br>${c.notes.join("<br>")}</p>`;
+ let h=sec("birth-summary","Your big three and time check",(youth?`<p class="soft">This birth date is under 18, so the chart and profections use age-appropriate wording.</p>`:"")+summary+timeBox+warnings.map(w=>`<p class="soft">${w}</p>`).join(""));
+ const planetAsp=chartAspects(c.utc,c.pts).filter(x=>!c.noTime||(x.a!=="Moon"&&x.b!=="Moon"));
+ h+=sec("birth-wheel","Birth chart wheel",`<p class="soft">${c.ang?"Your rising sign's house is on the left. Houses and signs run counterclockwise. AC is your rising degree and MC is your Midheaven.":"Without a birth time and place there are no houses, so Aries starts at the left."}</p>`
+  +wheelSVG(c.pts,{asc:c.ang?c.ang.asc:null,mc:c.ang?c.ang.mc:null,aspects:planetAsp,label:"Birth chart wheel"})+wheelKey(c.pts));
+ h+=sec("birth-positions","Birth positions"+(c.ang?" and houses":""),'<div class="positions">'+c.pts.map(p=>posLine(p,c.ang?` · ${ORD(c.houseOf(p.l))} house`:"")).join("")+"</div>");
+ h+=sec("birth-meaning","What your placements mean",c.pts.map(p=>{
+  const i=signOf(p.l), hs=c.houseOf(p.l);
+  return `<details><summary>${p.n} in ${SIGNS[i][0]}${hs?", "+ORD(hs)+" house":""}</summary>
+  <p><b>What:</b> ${planetText(p.n)}.<br><b>How:</b> ${signText(i)}.${hs?`<br><b>Where:</b> ${houses[hs-1][1]}.`:""}</p></details>`}).join(""));
+ if(c.ang) h+=sec("birth-houses","Your 12 houses",houses.map((x,k)=>{
+  const s=(signOf(c.ang.asc)+k)%12, inside=c.pts.filter(p=>c.houseOf(p.l)===k+1);
+  return `<details><summary>${ORD(k+1)} house: ${x[0]} <span>${SIGNS[s][1]} ${SIGNS[s][0]}</span></summary><p>This house covers ${x[1]}.</p><p>${SIGNS[s][0]} brings ${signText(s)}. Its ruler is ${TRAD_RULER[s]}.</p><p class="soft">${inside.length?"Here at birth: "+inside.map(p=>p.n).join(", ")+".":"No planets here at birth. The house is still active through its ruler."}</p></details>`}).join(""));
+ h+=sec("birth-aspects",`Birth chart aspects (${planetAsp.length})`,(c.noTime?`<p class="soft">Moon aspects are left out without a birth time.</p>`:"")+(planetAsp.map(x=>aspectHTML(x,{youth,natal:true})).join("")||"<p>None within orb.</p>"));
+ $("natal").innerHTML=h;
+}
+
+/* ---------- annual profections ---------- */
+function profWheel(age,youth){
+ const houses=youth?HOUSE_YOUTH:HOUSE_ADULT, cur=age%12, cycle=age-cur;
+ const sector=(r1,r2,a1,a2,fill)=>{const p=polar(r2,a1),q=polar(r2,a2),u=polar(r1,a2),v=polar(r1,a1);return `<path d="M${p} A${r2} ${r2} 0 0 0 ${q} L${u} A${r1} ${r1} 0 0 1 ${v} Z" fill="${fill}" stroke="#8b6aa9" stroke-width="1.5"/>`};
+ const text=(r,a,s,size,color,weight)=>{const p=polar(r,a);return `<text x="${p[0]}" y="${p[1]}" font-size="${size}" fill="${color}" font-weight="${weight||400}" text-anchor="middle" dominant-baseline="central">${s}</text>`};
+ let s=`<svg class="wheel" viewBox="0 0 720 720" role="img" aria-label="Annual profection wheel. Age ${age} is the ${ORD(cur+1)} house.">`;
+ for(let h=0;h<12;h++){
+  const a=180+h*30, on=h===cur, ink=on?"#12071f":"#faf7ff", ink2=on?"#12071f":"#cfc3e0";
+  s+=sector(175,350,a,a+30,on?"#e8d3a8":(h%2?"#1d0f31":"#2a1846"));
+  const mid=a+15;
+  s+=text(326,mid,h+1,36,on?"#12071f":"#e8d3a8",700);
+  const label=houses[h][0].split(" ");
+  const c=polar(256,mid);
+  const lines=houses[h][0]==="Work and health"?["Work and","health"]:label.length>1&&houses[h][0].length>10?[label[0],label.slice(1).join(" ")]:[houses[h][0]];
+  lines.forEach((t,i)=>s+=`<text x="${c[0]}" y="${+c[1]+(i-(lines.length-1)/2)*23}" font-size="21" fill="${ink}" text-anchor="middle" dominant-baseline="central">${t}</text>`);
+  s+=text(194,mid,(youth&&cycle+h>17)?"":cycle+h,23,ink2,on?700:400);
+ }
+ s+=`<circle cx="360" cy="360" r="175" fill="#150a25" stroke="#e8d3a8" stroke-width="2"/>`;
+ s+=`<text x="360" y="320" font-size="30" fill="#cfc3e0" text-anchor="middle">Age</text><text x="360" y="390" font-size="70" fill="#e8d3a8" text-anchor="middle">${age}</text><text x="360" y="440" font-size="30" fill="#faf7ff" text-anchor="middle">${ORD(cur+1)} house</text>`;
+ return s+"</svg>";
+}
+function renderProf(viewAge){
+ const c=chart; if(!c)return;
+ const youth=c.youth, houses=youth?HOUSE_YOUTH:HOUSE_ADULT;
+ const maxAge=youth?17:Math.max(100,c.age);
+ const age=Math.min(Math.max(0,viewAge),maxAge);
+ const h0=age%12, house=h0+1, stage=stageOf(age), st=STAGES[stage], t=TEXT[stage][house];
+ const from=birthdayIn(c.birth,c.birth.y+age), to=birthdayIn(c.birth,c.birth.y+age+1);
+ const options=Array.from({length:maxAge+1},(_,a)=>`<option value="${a}"${a===age?" selected":""}>Age ${a}${a===c.age?" (now)":""}</option>`).join("");
+ let now=`<label>Look at another year <select id="profage">${options}</select></label>
+ <p><b>Age ${age}: your ${ORD(house)} house year, ${houses[h0][0]}.</b><br>This year runs from ${fmt(from)} to ${fmt(to)}.</p>`;
+ if(c.ang){
+  const sign=(signOf(c.ang.asc)+h0)%12, ruler=TRAD_RULER[sign], natal=c.pts.find(p=>p.n===ruler);
+  const inside=c.pts.filter(p=>c.houseOf(p.l)===house);
+  const nowSky=lon(ruler,new Date());
+  now+=`<p class="math">Year sign: <b>${SIGNS[sign][1]} ${SIGNS[sign][0]}</b><br>Year ruler: <b>${P[ruler][0]} ${ruler}</b>${MODERN[sign]?` (some modern astrologers also read ${MODERN[sign]})`:""}</p>`;
+  now+=`<p>${RULER[ruler][youth?1:0]}</p>`;
+  now+=`<p><b>In your birth chart,</b> ${ruler} is in ${SIGNS[signOf(natal.l)][0]} in your ${ORD(c.houseOf(natal.l))} house. That ties this year to ${houses[c.houseOf(natal.l)-1][1]}.</p>`;
+  now+=`<p><b>In the sky today,</b> ${ruler} is in ${SIGNS[signOf(nowSky)][0]}, moving through your ${ORD(c.houseOf(nowSky))} house (${houses[c.houseOf(nowSky)-1][0]}).</p>`;
+  now+=`<p><b>Birth planets in your year house:</b> ${inside.length?inside.map(p=>`${p.n} (${youth?YOUTH[p.n]:info(p.n)[2]})`).join("; ")+". Read these as extra themes for the year.":"none. Follow the year ruler."}</p>`;
+ }else now+=`<p class="math">Your house year only needs your birth date. To see your year sign, year ruler and the birth planets involved, add your birth time and place above.</p>`;
+ now+=`<h3>${st.label}</h3>${st.note?`<p class="soft">${st.note}</p>`:""}
+ <div class="item"><b>What this year may touch</b><div>${t[0]}</div></div>
+ <div class="item"><b>The hard side</b><div>${t[1]}</div></div>
+ <div class="item"><b>${stage==="u10"?"What you can do and ask":"What to do and ask"}</b><div>${t[2]}</div></div>
+ ${stage==="teen"?`<div class="item"><b>For a parent or trusted adult</b><div>${PARENT_NOTE[house]}</div></div>`:""}`;
+ let out=sec("prof-now",age===c.age?"Your profection year now":"Profection year at age "+age,now);
+ out+=sec("prof-wheel","Profection wheel",`<p class="soft">The gold slice is the year you are viewing. The small numbers are the ages in this 12-year round.</p>`+profWheel(age,youth));
+ out+=sec("prof-chart","Reference chart: ages and houses",houses.map((x,k)=>{
+  const ages=[]; for(let a=k;a<=(youth?17:95);a+=12) ages.push(a===c.age?`<b>${a} (now)</b>`:a);
+  const sign=c.ang?SIGNS[(signOf(c.ang.asc)+k)%12]:null;
+  return `<div class="item${k===h0?" current":""}"><b>${ORD(k+1)} house: ${x[0]}</b>${sign?` · ${sign[1]} ${sign[0]} · ruled by ${TRAD_RULER[SIGNS.indexOf(sign)]}`:""}<div class="soft">${x[1]}</div><div>Ages: ${ages.join(", ")}</div></div>`}).join(""));
+ $("prof").innerHTML=out;
+ $("profage").onchange=e=>{openState["prof-now"]=true;renderProf(+e.target.value);$("profage").focus({preventScroll:true})};
+}
+
+/* ---------- start up ---------- */
+$("dictbody").innerHTML=TERMS.map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("")+ASPECTS.map(a=>`<details><summary>${a[1]} ${a[0]} (${a[2]}°)</summary><p>${a[4]}</p></details>`).join("");
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const t=b.getAttribute("data-jump");openAndShow(t==="prof-help"&&$("prof-now")?"prof-now":t)});
+const setAll=v=>document.querySelectorAll("main details.sec").forEach(d=>{d.open=v;openState[d.id]=v});
+$("openall").onclick=()=>setAll(true);
+$("closeall").onclick=()=>setAll(false);
+const zones=Intl.supportedValuesOf?Intl.supportedValuesOf("timeZone"):["America/New_York","America/Chicago","America/Denver","America/Phoenix","America/Los_Angeles","America/Anchorage","Pacific/Honolulu","Europe/London","Europe/Paris","UTC"];
+$("tz").innerHTML=zones.map(z=>`<option${z==="America/Chicago"?" selected":""}>${z}</option>`).join("");
+$("findplace").onclick=findPlace;
+$("bplace").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();findPlace()}};
+$("bplace").oninput=()=>{place=null;$("placepick").hidden=true;$("placemsg").textContent=""};
+$("placepick").onchange=e=>{place=places[+e.target.value]};
+$("manualplace").onchange=e=>{$("manualfields").hidden=!e.target.checked};
+$("tzmode").onchange=e=>{$("customwrap").hidden=e.target.value!=="custom"};
+$("notime").onchange=e=>{$("btime").disabled=e.target.checked};
+$("birthgo").onclick=()=>{try{buildChart()}catch(e){$("birtherr").textContent="Something went wrong while making the chart: "+e.message}};
+$("nodetype").onchange=()=>{if(skyDate)render(skyDate);if(chart){chart.pts=skyPoints(chart.utc,$("nodetype").value);renderNatal();renderProf($("profage")?+$("profage").value:chart.age)}};
 $("go").onclick=fromInputs;
-$("now").onclick=()=>{const d=new Date();setInputs(d);render(d)};
-if(A){$("now").onclick()}else{$("go").disabled=true;$("now").disabled=true}
+$("now").onclick=()=>{skyDate=new Date();setInputs(skyDate);render(skyDate)};
+if(A){$("now").onclick()}else{$("go").disabled=true;$("now").disabled=true;$("birthgo").disabled=true}
 </script>
 </body>
 </html>
