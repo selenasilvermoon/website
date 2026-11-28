@@ -1,1 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Today | Selena Silvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#1c0f2f}
+.ssm{background:#1c0f2f;color:#cfc6de;font:20px/1.75 Raleway,Arial,sans-serif;text-align:center}
+.ssm *{box-sizing:border-box}
+.ssm h1,.ssm h2,.ssm h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#faf7ff;line-height:1.2;margin:0 0 20px}
+.ssm h1{font-size:clamp(46px,8vw,86px)}
+.ssm h2{font-size:clamp(40px,6vw,58px)}
+.ssm h3{font-size:36px}
+.ssm p{margin:0 0 20px}
+.ssm a{color:inherit;text-decoration:none}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #e8d3a8;outline-offset:3px}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.ssm header{position:sticky;top:0;z-index:5;background:#1b0d2e;border-bottom:1px solid #3d2860}
+.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.ssm .logo{font:30px "Cormorant Garamond",Georgia,serif;color:#e8d3a8;display:inline-block;text-align:left}
+.ssm header details{position:relative}
+.ssm header summary{list-style:none;cursor:pointer;font-size:34px;line-height:1;padding:6px 8px}
+.ssm header summary::-webkit-details-marker{display:none}
+.ssm header nav{position:absolute;right:0;top:56px;width:220px;background:#251540;border:1px solid #523a7a;border-radius:16px;padding:8px 0;text-align:left}
+.ssm header nav a{display:block;padding:10px 22px}
+.ssm section{padding:80px 0;scroll-margin-top:80px}
+.ssm .hero{padding:100px 0 120px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%) 0 0/170px 190px,radial-gradient(1px 1px at 70% 60%,#d9ccff 50%,transparent 51%) 0 0/110px 130px,radial-gradient(ellipse at 15% 100%,#4a3a68 0,transparent 45%),radial-gradient(ellipse at 85% 92%,#3d3060 0,transparent 40%),linear-gradient(#2b2a4d,#32365c 40%,#1c0f2f)}
+.ssm .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:15px;color:#b99ad8}
+.ssm .gold{color:#c9a877}
+.ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+.ssm .btn{display:inline-block;border:1px solid #8b6aa9;border-radius:50px;padding:16px 42px;color:#faf7ff;margin:14px 6px 0}
+.ssm .solid{background:#8d6ca9;color:#12071f}
+.ssm .moons{display:flex;justify-content:center;gap:14%;padding:34px 0}
+.ssm .moons i{width:34px;height:34px;border-radius:50%;background:#8d6ca9}
+.ssm .moons i:nth-child(1){background:#3d2954}
+.ssm .moons i:nth-child(2){background:linear-gradient(90deg,transparent 50%,#62477d 50%)}
+.ssm .moons i:nth-child(4){background:linear-gradient(90deg,#62477d 50%,transparent 50%)}
+.ssm .sub{font:italic 27px/1.6 "Cormorant Garamond",Georgia,serif;color:#b8accb}
+.ssm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px;text-align:left}
+.ssm .card{border:1px solid #432c66;border-radius:30px;padding:40px 30px;background:#1d0f31}
+.ssm .card:hover{border-color:#8b6aa9;background:#241439}
+.ssm .icon{font-size:48px;color:#8d6ca9;margin-bottom:18px;line-height:1}
+.ssm .welcome{background:linear-gradient(#1c0f2f,#2c1b4d,#1c0f2f)}
+.ssm .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;text-align:left}
+.ssm .photo{aspect-ratio:3/4;border:2px dashed #7a5c9c;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#0e0818,#2a1d3a)}
+.ssm .circle{background:linear-gradient(#241532,#2d1b38)}
+.ssm .stack .btn{display:block;max-width:520px;margin:18px auto 0}
+.ssm footer{border-top:1px solid #3d2860;text-align:left;padding-bottom:30px}
+.ssm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px}
+.ssm footer a,.ssm footer span.link{display:block;padding:4px 0}
+.ssm .copy{text-align:center;border-top:1px solid #35234f;margin-top:40px;padding-top:26px;font-size:16px;color:#9d8fb4}
+.ssm .pagehero{padding:50px 0 44px}
+.ssm .pagehero h1{font-size:clamp(46px,7vw,72px)}
+.ssm .app{max-width:1100px;margin:0 auto;padding:12px 12px 40px;text-align:left}
+.ssm .app h2{font-size:36px;margin:0 0 14px}
+.ssm .app h3{font-size:30px;margin:18px 0 8px}
+.ssm .app .card,.ssm .app section.card{border:1px solid #432c66;border-radius:22px;padding:22px 16px;margin:16px 0;background:#1d0f31;scroll-margin-top:90px}
+.ssm .app .card:hover{border-color:#432c66;background:#1d0f31}
+.ssm .app input,.ssm .app select,.ssm .app button{font:inherit;max-width:100%;padding:9px 14px;border-radius:12px;border:1px solid #8b6aa9;background:#faf7ff;color:#1c0f2f}
+.ssm .app button{background:#8d6ca9;color:#12071f;border-radius:50px;padding:10px 24px;cursor:pointer}
+.ssm .app details{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app summary{cursor:pointer;color:#faf7ff}
+.ssm .app summary span{color:#e8d3a8}
+.ssm .app .soft{color:#b8accb}
+.ssm .app b{color:#e8d3a8}
+.ssm .app .item{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app .item:first-of-type{border-top:0}
+.ssm .app .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ssm .app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ssm .app .grid label{display:block}
+.ssm .app .grid input{width:100%}
+.ssm .app .grid>*{min-width:0}
+.ssm .app .math{background:#150a25;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.ssm .app .y{display:inline-block;margin:6px 14px 10px 0}
+.ssm .app .positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:28px}
+.ssm .app .pos{border-top:1px solid #432c66;padding:9px 0}
+.ssm .app #out{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<div class="ssm" id="home">
+<header><div class="wrap">
+<a class="logo" href="../#home">&#9790; Selena Silvermoon</a>
+<details><summary aria-label="Menu">&#9776;</summary><nav>
+<a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a>
+</nav></details>
+</div></header>
+<div class="hero pagehero"><div class="wrap">
+<p class="eyebrow">Astrology</p>
+<h1>Sky Today</h1>
+<p class="narrow">Pick a date to see what the sky is doing and learn the language as you go.</p>
+</div></div>
+<main class="app">
+<p><a class="btn" href="#dictionary">New to these terms? See the dictionary &darr;</a></p>
+<div class="card controls">
+<label>Date <input type="date" id="date"></label>
+<label>Time <input type="time" id="time"></label>
+<button id="go">Show this sky</button>
+<button id="now">Right now</button>
+</div>
+<div id="out" aria-live="polite">The sky has not loaded. If this message stays here, the app code is not running.</div>
+</main>
+<div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
+<footer><div class="wrap">
+<div class="cols">
+<div><p class="logo">&#9790; Selena Silvermoon</p><p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology.</p></div>
+<div><p class="eyebrow">Explore</p><a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a></div>
+<div><p class="eyebrow">Connect</p><span class="link">Instagram</span><span class="link">Facebook</span><span class="link">YouTube</span></div>
+</div>
+<p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+if(!window.Astronomy){document.getElementById("out").textContent="The planet calculation library did not load. Check your connection and refresh the page.";}
+const A=window.Astronomy;
+const SIGNS=[
+["Aries","♈","Fire","Cardinal","courage, beginnings, direct action"],
+["Taurus","♉","Earth","Fixed","steadiness, the body, comfort, values"],
+["Gemini","♊","Air","Mutable","curiosity, words, learning, many options"],
+["Cancer","♋","Water","Cardinal","feelings, memory, home, protection"],
+["Leo","♌","Fire","Fixed","creativity, heart, play, being seen"],
+["Virgo","♍","Earth","Mutable","details, usefulness, health, refining"],
+["Libra","♎","Air","Cardinal","relationship, balance, fairness, beauty"],
+["Scorpio","♏","Water","Fixed","depth, truth, intensity, release"],
+["Sagittarius","♐","Fire","Mutable","meaning, freedom, belief, exploration"],
+["Capricorn","♑","Earth","Cardinal","structure, responsibility, long goals"],
+["Aquarius","♒","Air","Fixed","community, originality, the future"],
+["Pisces","♓","Water","Mutable","intuition, compassion, dreams, surrender"]];
+/* name: [symbol, what it rules, short theme, retrograde meaning] */
+const P={
+Sun:["☉","identity, vitality, purpose","your sense of self",""],
+Moon:["☽","emotions, needs, habits, memory","your feelings and habits",""],
+Mercury:["☿","thinking, talking, tech, travel","your mind and messages","Review, reread and rethink. Check messages, plans and tech twice."],
+Venus:["♀","love, values, money, beauty","love and what you value","Reconsider relationships, spending, taste and self-worth."],
+Mars:["♂","drive, anger, courage, action","your drive and temper","Energy turns inward. Rework your approach before pushing."],
+Jupiter:["♃","growth, luck, belief, wisdom","growth and belief","Growth happens inwardly. Revisit what you believe and where you are overextended."],
+Saturn:["♄","limits, discipline, time, responsibility","structure and responsibility","Review commitments, boundaries and the rules you hold yourself to."],
+Uranus:["♅","change, surprise, freedom, awakening","change and freedom","Change brews internally before it shows outside."],
+Neptune:["♆","dreams, intuition, spirit, illusion","dreams and intuition","The fog can thin. Look honestly at ideals and wishful thinking."],
+Pluto:["♇","power, endings, rebirth, the hidden","power and transformation","Deep inner clearing. Notice control, fear and what is ready to end."]};
+const ASPECTS=[
+["Conjunction","☌",0,8,"Two planets together. Their energies blend and amplify each other.","A blend of"],
+["Sextile","⚹",60,4,"A friendly opening. It helps most when you act on it.","An opening between"],
+["Square","□",90,6,"Friction and tension that push you to do something.","Friction between"],
+["Trine","△",120,6,"Easy flow. Support and natural talent, easy to take for granted.","Easy flow between"],
+["Opposition","☍",180,8,"Two sides facing off. It asks for awareness and balance, and often shows up through other people.","A tug-of-war between"]];
+const TERMS=[
+["Transit","Where the planets are moving in the sky now."],
+["Natal chart","The map of the sky at your birth. This page shows the sky itself, not your chart."],
+["Sign","One of 12 sections of 30° each. It describes the style a planet is expressing."],
+["Degree","A planet's position within a sign, from 0° to 29°."],
+["Aspect","A meaningful angle between two planets."],
+["Orb","How far an aspect is from exact. A smaller orb is read as stronger."],
+["Applying","The aspect is getting closer to exact, so it is read as building."],
+["Separating","The aspect has moved past exact, so it is read as fading."],
+["Retrograde (℞)","A planet appears to move backward as seen from Earth. Its themes are read as turning inward or up for review."],
+["Station","The point where a planet appears to pause and change direction."],
+["Ingress","A planet entering a new sign."],
+["Element","Fire is spark, Earth is practical, Air is mental, Water is emotional."],
+["Modality","Cardinal signs start things, Fixed signs sustain them, Mutable signs adapt."],
+["Waxing and waning","A waxing Moon is growing (build). A waning Moon is shrinking (release)."]];
+const names=Object.keys(P), DAY=864e5, $=id=>document.getElementById(id);
+const lon=(b,d)=>A.Ecliptic(A.GeoVector(b,d,true)).elon;
+const diff=(a,b)=>((a-b+540)%360)-180;
+const speed=(b,d)=>diff(lon(b,new Date(+d+DAY/4)),lon(b,new Date(+d-DAY/4)))*2;
+const signOf=l=>Math.floor(l/30)%12;
+function pos(l){let m=Math.floor((l%30)*60);return Math.floor(m/60)+"° "+String(m%60).padStart(2,"0")+"′"}
+const fmt=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+const fmtT=d=>d.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+/* Search forward until test(date) changes, then narrow it down */
+function nextChange(d,test,step,max){
+ const start=test(d);
+ for(let t=+d+step;t<=+d+max;t+=step){
+  if(test(new Date(t))!==start){
+   let lo=t-step,hi=t;
+   while(hi-lo>6e4){const mid=(lo+hi)/2; test(new Date(mid))===start?lo=mid:hi=mid}
+   return new Date(hi);
+  }
+ }
+ return null;
+}
+function phase(d){
+ const a=A.MoonPhase(d);
+ const list=["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];
+ const mean=["Beginnings. Set intentions.","Take first small steps.","Meet obstacles and decide.","Adjust and refine.","Culmination, clarity, big feelings.","Share and absorb what you learned.","Let go of what is not working.","Rest, clear and prepare."];
+ const i=Math.floor(((a+22.5)%360)/45);
+ return {name:list[i],mean:mean[i],lit:Math.round((1-Math.cos(a*Math.PI/180))*50)};
+}
+function aspects(d){
+ const out=[], later=new Date(+d+DAY/24);
+ const L={},N={};
+ names.forEach(n=>{L[n]=lon(n,d);N[n]=lon(n,later)});
+ for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
+  const a=names[i],b=names[j];
+  const sep=Math.abs(diff(L[a],L[b])), sep2=Math.abs(diff(N[a],N[b]));
+  for(const asp of ASPECTS){
+   const orb=Math.abs(sep-asp[2]);
+   if(orb<=asp[3]) out.push({a,b,asp,orb,applying:Math.abs(sep2-asp[2])<orb});
+  }
+ }
+ return out.sort((x,y)=>x.orb-y.orb);
+}
+function aspectHTML(x){
+ const [name,sym,angle,,mean,verb]=x.asp;
+ return `<div class="item"><b>${P[x.a][0]} ${x.a} ${sym} ${name} ${P[x.b][0]} ${x.b}</b>
+ <div>In plain words: ${verb} ${P[x.a][2]} on one side and ${P[x.b][2]} on the other.</div>
+ <div class="soft">${name} = about ${angle}°. ${mean}<br>Orb ${x.orb.toFixed(1)}°, ${x.applying?"applying (building)":"separating (fading)"}.</div></div>`;
+}
+const card=(title,body)=>`<section class="card"><h2>${title}</h2>${body}</section>`;
+function render(d){
+ const rows=names.map(n=>{const l=lon(n,d);return {n,l,s:SIGNS[signOf(l)],retro:["Sun","Moon"].includes(n)?false:speed(n,d)<0}});
+ const moon=rows[1], ph=phase(d), asp=aspects(d);
+ const ingress=nextChange(d,t=>signOf(lon("Moon",t)),DAY/12,4*DAY);
+ const nextSign=SIGNS[(signOf(moon.l)+1)%12][0];
+ let h=`<h2>${fmt(d)}, ${d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"})}</h2>`;
+ h+=card("The mood: Moon in "+moon.s[0],
+  `<p>${moon.s[1]} The Moon (${P.Moon[1]}) is moving through ${moon.s[0]}, so feelings are colored by <b>${moon.s[4]}</b>.</p>
+  <p><b>${ph.name}</b>, about ${ph.lit}% lit. ${ph.mean}</p>
+  ${ingress?`<p class="soft">The Moon enters ${nextSign} around ${fmtT(ingress)}.</p>`:""}`);
+  h+=card("Where everything is",'<div class="positions">'+rows.map(r=>`<div class="pos">${P[r.n][0]} <b>${r.n}</b> · ${r.s[1]} ${r.s[0]} ${pos(r.l)} · ${r.retro?"℞ Retrograde":"Direct"}</div>`).join("")+'</div>');
+ const retro=rows.filter(r=>r.retro);
+ h+=card("In retrograde ℞", retro.length?retro.map(r=>{
+  const end=nextChange(d,t=>speed(r.n,t)<0,DAY,220*DAY);
+  return `<div class="item"><b>${P[r.n][0]} ${r.n} in ${r.s[0]}</b><div>${P[r.n][3]}</div><div class="soft">${end?"Turns direct around "+fmt(end)+".":""}</div></div>`}).join(""):"<p>No planets on this list are retrograde.</p>");
+ const tight=asp.filter(x=>![x.a,x.b].includes("Moon")), moonAsp=asp.filter(x=>x.a==="Moon"||x.b==="Moon");
+ h+=card("Planet aspects",`<p class="soft">Closest to exact first. Slow planet aspects can last weeks to years.</p>`+(tight.map(aspectHTML).join("")||"<p>None within orb.</p>"));
+ h+=card("Moon aspects",`<p class="soft">These move fast, often within hours. Change the time to watch them shift.</p>`+(moonAsp.map(aspectHTML).join("")||"<p>None within orb at this time.</p>"));
+ h+=card("Learn: planets in today's signs",rows.map(r=>`<details><summary>${r.n} in ${r.s[0]}</summary><p><b>${r.n}</b> is about ${P[r.n][1]}. <b>${r.s[0]}</b> is about ${r.s[4]}. Together, ${P[r.n][2]} express through the style of ${r.s[0]}.</p><p class="soft">${r.s[2]} element, ${r.s[3]} modality.</p></details>`).join(""));
+ h+=`<section class="card" id="dictionary"><h2>Astrology dictionary</h2>`+TERMS.map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("")+
+  ASPECTS.map(a=>`<details><summary>${a[1]} ${a[0]} (${a[2]}°)</summary><p>${a[4]}</p></details>`).join("")+"</section>";
+ h+=`<p class="soft">Uses the tropical (Western) zodiac. Chiron, the lunar nodes, rising sign and houses are not included in this test version.</p>`;
+ $("out").innerHTML=h;
+}
+const pad=n=>String(n).padStart(2,"0");
+function setInputs(d){$("date").value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$("time").value=`${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function fromInputs(){
+ if(!$("date").value){$("out").textContent="Please pick a date.";return}
+ const d=new Date($("date").value+"T"+($("time").value||"12:00"));
+ render(d);
+}
+$("go").onclick=fromInputs;
+$("now").onclick=()=>{const d=new Date();setInputs(d);render(d)};
+if(A){$("now").onclick()}else{$("go").disabled=true;$("now").disabled=true}
+</script>
+</body>
+</html>
