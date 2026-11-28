@@ -1,1 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Personal App Collection | Selena Silvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#1c0f2f}
+.ssm{background:#1c0f2f;color:#cfc6de;font:20px/1.75 Raleway,Arial,sans-serif;text-align:center}
+.ssm *{box-sizing:border-box}
+.ssm h1,.ssm h2,.ssm h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#faf7ff;line-height:1.2;margin:0 0 20px}
+.ssm h1{font-size:clamp(46px,8vw,86px)}
+.ssm h2{font-size:clamp(40px,6vw,58px)}
+.ssm h3{font-size:36px}
+.ssm p{margin:0 0 20px}
+.ssm a{color:inherit;text-decoration:none}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #e8d3a8;outline-offset:3px}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.ssm header{position:sticky;top:0;z-index:5;background:#1b0d2e;border-bottom:1px solid #3d2860}
+.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.ssm .logo{font:30px "Cormorant Garamond",Georgia,serif;color:#e8d3a8;display:inline-block;text-align:left}
+.ssm header details{position:relative}
+.ssm header summary{list-style:none;cursor:pointer;font-size:34px;line-height:1;padding:6px 8px}
+.ssm header summary::-webkit-details-marker{display:none}
+.ssm header nav{position:absolute;right:0;top:56px;width:220px;background:#251540;border:1px solid #523a7a;border-radius:16px;padding:8px 0;text-align:left}
+.ssm header nav a{display:block;padding:10px 22px}
+.ssm section{padding:80px 0;scroll-margin-top:80px}
+.ssm .hero{padding:100px 0 120px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%) 0 0/170px 190px,radial-gradient(1px 1px at 70% 60%,#d9ccff 50%,transparent 51%) 0 0/110px 130px,radial-gradient(ellipse at 15% 100%,#4a3a68 0,transparent 45%),radial-gradient(ellipse at 85% 92%,#3d3060 0,transparent 40%),linear-gradient(#2b2a4d,#32365c 40%,#1c0f2f)}
+.ssm .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:15px;color:#b99ad8}
+.ssm .gold{color:#c9a877}
+.ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+.ssm .btn{display:inline-block;border:1px solid #8b6aa9;border-radius:50px;padding:16px 42px;color:#faf7ff;margin:14px 6px 0}
+.ssm .solid{background:#8d6ca9;color:#12071f}
+.ssm .moons{display:flex;justify-content:center;gap:14%;padding:34px 0}
+.ssm .moons i{width:34px;height:34px;border-radius:50%;background:#8d6ca9}
+.ssm .moons i:nth-child(1){background:#3d2954}
+.ssm .moons i:nth-child(2){background:linear-gradient(90deg,transparent 50%,#62477d 50%)}
+.ssm .moons i:nth-child(4){background:linear-gradient(90deg,#62477d 50%,transparent 50%)}
+.ssm .sub{font:italic 27px/1.6 "Cormorant Garamond",Georgia,serif;color:#b8accb}
+.ssm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px;text-align:left}
+.ssm .card{border:1px solid #432c66;border-radius:30px;padding:40px 30px;background:#1d0f31}
+.ssm .card:hover{border-color:#8b6aa9;background:#241439}
+.ssm .icon{font-size:48px;color:#8d6ca9;margin-bottom:18px;line-height:1}
+.ssm .welcome{background:linear-gradient(#1c0f2f,#2c1b4d,#1c0f2f)}
+.ssm .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;text-align:left}
+.ssm .photo{aspect-ratio:3/4;border:2px dashed #7a5c9c;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#0e0818,#2a1d3a)}
+.ssm .circle{background:linear-gradient(#241532,#2d1b38)}
+.ssm .stack .btn{display:block;max-width:520px;margin:18px auto 0}
+.ssm footer{border-top:1px solid #3d2860;text-align:left;padding-bottom:30px}
+.ssm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px}
+.ssm footer a,.ssm footer span.link{display:block;padding:4px 0}
+.ssm .copy{text-align:center;border-top:1px solid #35234f;margin-top:40px;padding-top:26px;font-size:16px;color:#9d8fb4}
+.ssm .pagehero{padding:50px 0 44px}
+.ssm .pagehero h1{font-size:clamp(46px,7vw,72px)}
+.ssm .app{max-width:1100px;margin:0 auto;padding:12px 12px 40px;text-align:left}
+.ssm .app h2{font-size:36px;margin:0 0 14px}
+.ssm .app h3{font-size:30px;margin:18px 0 8px}
+.ssm .app .card,.ssm .app section.card{border:1px solid #432c66;border-radius:22px;padding:22px 16px;margin:16px 0;background:#1d0f31;scroll-margin-top:90px}
+.ssm .app .card:hover{border-color:#432c66;background:#1d0f31}
+.ssm .app input,.ssm .app select,.ssm .app button{font:inherit;max-width:100%;padding:9px 14px;border-radius:12px;border:1px solid #8b6aa9;background:#faf7ff;color:#1c0f2f}
+.ssm .app button{background:#8d6ca9;color:#12071f;border-radius:50px;padding:10px 24px;cursor:pointer}
+.ssm .app details{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app summary{cursor:pointer;color:#faf7ff}
+.ssm .app summary span{color:#e8d3a8}
+.ssm .app .soft{color:#b8accb}
+.ssm .app b{color:#e8d3a8}
+.ssm .app .item{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app .item:first-of-type{border-top:0}
+.ssm .app .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ssm .app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ssm .app .grid label{display:block}
+.ssm .app .grid input{width:100%}
+.ssm .app .grid>*{min-width:0}
+.ssm .app .math{background:#150a25;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.ssm .app .y{display:inline-block;margin:6px 14px 10px 0}
+.ssm .app .positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:28px}
+.ssm .app .pos{border-top:1px solid #432c66;padding:9px 0}
+.ssm .app #out{overflow-wrap:break-word}
+.ssm .app .hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:22px;margin:30px 0;text-align:center}
+.ssm .app .hubcard{display:flex;flex-direction:column;align-items:center;border:1px solid #432c66;border-radius:22px;padding:30px 22px;background:#1d0f31}
+.ssm .app .hubcard .eyebrow{margin:0 0 10px}
+.ssm .app .hubcard h2{margin:0 0 14px;line-height:1.2}
+.ssm .app .hubdesc{font-size:21px;margin:0 0 24px}
+.ssm .app a.hubbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;width:100%;max-width:320px;min-height:64px;padding:12px 18px;border-radius:50px;background:#8d6ca9;color:#12071f;font-size:20px;font-weight:600;text-decoration:none}
+.ssm .app a.hubbtn:hover{background:#a784c3}
+@media (max-width:700px){.ssm .app .hub{grid-template-columns:1fr;grid-auto-rows:auto}}
+</style>
+</head>
+<body>
+<div class="ssm" id="home">
+<header><div class="wrap">
+<a class="logo" href="../#home">&#9790; Selena Silvermoon</a>
+<details><summary aria-label="Menu">&#9776;</summary><nav>
+<a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a>
+</nav></details>
+</div></header>
+<div class="hero pagehero"><div class="wrap">
+<p class="eyebrow">App Collection</p>
+<h1>My Personal App Collection</h1>
+<p class="narrow">Tools for reflection, curiosity and play. Pick one and open it.</p>
+</div></div>
+<main class="app">
+<div class="hub">
+<article class="hubcard">
+<p class="eyebrow">Tarot</p>
+<h2>Draw Some Inspiration</h2>
+<p class="hubdesc">Draw a few cards, or enter the ones you pulled, and use their questions and sentence starters to look at your own story.</p>
+<a class="hubbtn" href="../tarot/">Open Tarot App</a>
+</article>
+<article class="hubcard">
+<p class="eyebrow">Astrology</p>
+<h2>Sky Today</h2>
+<p class="hubdesc">See what the sky is doing on any date, make a birth chart, and find the theme of your year with annual profections.</p>
+<a class="hubbtn" href="../astrology/">Open Astrology App</a>
+</article>
+<article class="hubcard">
+<p class="eyebrow">Numerology</p>
+<h2>My Numbers</h2>
+<p class="hubdesc">Explore the numbers in your birth date and name, including your personal year and life cycles, with the math shown.</p>
+<a class="hubbtn" href="../numerology/">Open Numerology App</a>
+</article>
+<article class="hubcard">
+<p class="eyebrow">Deconstruction</p>
+<h2>Deconstruction Journey</h2>
+<p class="hubdesc">A game-style checklist for looking at the rules you absorbed and choosing what to keep, toss or stay curious about.</p>
+<a class="hubbtn" href="https://techknowflow.com/deconstruction-journey/">Open Deconstruction App</a>
+</article>
+</div>
+</main>
+<div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
+<footer><div class="wrap">
+<div class="cols">
+<div><p class="logo">&#9790; Selena Silvermoon</p><p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology.</p></div>
+<div><p class="eyebrow">Explore</p><a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a></div>
+<div><p class="eyebrow">Connect</p><span class="link">Instagram</span><span class="link">Facebook</span><span class="link">YouTube</span></div>
+</div>
+<p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</div></footer>
+</div>
+
+</body>
+</html>
