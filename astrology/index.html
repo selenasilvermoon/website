@@ -109,8 +109,21 @@ body{margin:0;background:#1c0f2f}
 .ssm .app .zone .grouphead h2{font-size:46px;color:#e8d3a8;margin:0 0 8px;line-height:1.15}
 .ssm .app .zone .soft{color:#d6cce6}
 .ssm .app .controls{justify-content:center}
+.ssm .app .tapnote{text-align:center;font-size:1.15rem;font-weight:700;color:#e8d3a8;margin:14px 0 8px}
+.ssm .app .wheelwrap{position:relative}
+.ssm .app .wheel .tap{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.ssm .app .wheel .spot{fill:transparent;stroke:transparent;stroke-width:3}
+.ssm .app .wheel .tap:hover .spot,.ssm .app .wheel .tap:focus-visible .spot{stroke:#8b6aa9}
+.ssm .app .wheel .tap.on .spot{stroke:#e8d3a8}
+.ssm .app .wheeltip{position:absolute;z-index:5;box-sizing:border-box;width:min(330px,100%);background:#2a1b45;border:2px solid #e8d3a8;border-radius:16px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.6);text-align:left;color:#faf7ff}
+.ssm .app .wheeltip h3{margin:0 40px 8px 0;font-size:1.35rem;color:#e8d3a8}
+.ssm .app .wheeltip p{margin:5px 0;font-size:1.05rem;line-height:1.45}
+.ssm .app .wheeltip .tipclose{position:absolute;top:6px;right:8px;width:40px;height:40px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#faf7ff;font-size:1.7rem;line-height:1;cursor:pointer}
+.ssm .app .wheeltip.sheet{position:fixed;left:10px;right:10px;width:auto;max-height:46vh;overflow:auto;z-index:1000}
+.ssm .app .wheeltip.attop{top:10px}
+.ssm .app .wheeltip.atbottom{bottom:10px}
 .ssm .triplemoon{padding:34px 12px}
-.ssm .triplemoon svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.ssm .triplemoon svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto}
 </style>
 </head>
 <body>
@@ -141,6 +154,7 @@ body{margin:0;background:#1c0f2f}
 <div class="zone z-chart">
 <div class="grouphead"><h2>Your Birth Chart</h2></div>
 <details class="sec" id="birth-form" open><summary><h2>My birth chart: enter details</h2></summary><div class="secbody">
+<p class="tapnote">Enter your details once. This whole page will use them.</p>
 <div class="grid">
 <label>Birth date <input type="date" id="bdate" min="1900-01-01"></label>
 <label>Birth time <input type="time" id="btime"></label>
@@ -177,8 +191,14 @@ body{margin:0;background:#1c0f2f}
 <details class="sec" id="prof-help"><summary><h2>How profections work</h2></summary><div class="secbody">
 <p>Each year of your life activates one house. Age 0 is the 1st house, age 1 is the 2nd, and after the 12th house it starts over. The change happens on your birthday.</p>
 <p>The sign on that house is your year sign, and the planet that rules it is your year ruler. Everyone the same age shares the house number. The sign, year ruler and birth planets depend on your own chart.</p>
-<p><button type="button" data-jump="birth-form">Enter my birth date</button></p>
-<p class="soft">A birth date is enough for your house year. Add the time and place for your year sign and year ruler.</p>
+<div id="profask">
+<p><button type="button" data-jump="birth-form">Enter my birth details</button></p>
+<p class="soft">Enter them once and the whole page uses them. A birth date is enough for your house year. Add the time and place for your year sign and year ruler.</p>
+</div>
+<div id="profusing" hidden>
+<p class="soft">This is using the birth details you already entered.</p>
+<p><button type="button" data-jump="birth-form">Change my birth details</button></p>
+</div>
 </div></details>
 <div id="prof" aria-live="polite"></div>
 
@@ -210,17 +230,7 @@ body{margin:0;background:#1c0f2f}
 <p class="soft center">Uses the tropical (Western) zodiac and traditional sign rulers. Choose Placidus or Whole Sign houses. Planet positions come from Astronomy Engine. Chiron is calculated from NASA JPL starting positions.</p>
 
 </main>
-<div class="triplemoon"><svg viewBox="0 0 354 190" role="img" aria-label="Triple moon">
-<defs>
-<radialGradient id="tmface" gradientUnits="userSpaceOnUse" cx="160" cy="72" r="190"><stop offset="0" stop-color="#f1f1ee"/><stop offset=".45" stop-color="#cfd0d1"/><stop offset="1" stop-color="#8b8e97"/></radialGradient>
-<clipPath id="tmclip"><circle cx="177" cy="95" r="68"/><path d="M34 30C80 40 104 66 104 95C104 124 80 150 34 160C62 138 74 118 74 95C74 72 62 52 34 30Z"/><path d="M320 30C274 40 250 66 250 95C250 124 274 150 320 160C292 138 280 118 280 95C280 72 292 52 320 30Z"/></clipPath>
-<filter id="tmsoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
-</defs>
-<rect width="354" height="190" rx="16" fill="#0b1228"/>
-<circle cx="117" cy="34" r="0.5" fill="#fff" opacity="0.29"/><circle cx="189" cy="72" r="0.5" fill="#fff" opacity="0.80"/><circle cx="81" cy="23" r="1.1" fill="#fff" opacity="0.29"/><circle cx="39" cy="82" r="0.5" fill="#fff" opacity="0.82"/><circle cx="221" cy="109" r="0.5" fill="#fff" opacity="0.60"/><circle cx="142" cy="178" r="0.5" fill="#fff" opacity="0.58"/><circle cx="53" cy="81" r="0.5" fill="#fff" opacity="0.59"/><circle cx="197" cy="127" r="0.5" fill="#fff" opacity="0.60"/><circle cx="224" cy="73" r="0.5" fill="#fff" opacity="0.59"/><circle cx="217" cy="94" r="1.1" fill="#fff" opacity="0.72"/><circle cx="165" cy="169" r="0.8" fill="#fff" opacity="0.43"/><circle cx="277" cy="130" r="0.6" fill="#fff" opacity="0.30"/><circle cx="109" cy="94" r="0.8" fill="#fff" opacity="0.69"/><circle cx="105" cy="179" r="0.5" fill="#fff" opacity="0.56"/><circle cx="64" cy="68" r="1.1" fill="#fff" opacity="0.50"/><circle cx="333" cy="22" r="0.8" fill="#fff" opacity="0.45"/><circle cx="126" cy="94" r="1.1" fill="#fff" opacity="0.29"/><circle cx="40" cy="55" r="0.5" fill="#fff" opacity="0.29"/><circle cx="245" cy="121" r="1.1" fill="#fff" opacity="0.42"/><circle cx="138" cy="124" r="0.5" fill="#fff" opacity="0.81"/><circle cx="128" cy="114" r="1.1" fill="#fff" opacity="0.29"/><circle cx="268" cy="31" r="0.6" fill="#fff" opacity="0.49"/><circle cx="318" cy="94" r="0.6" fill="#fff" opacity="0.52"/><circle cx="194" cy="162" r="1.1" fill="#fff" opacity="0.77"/><circle cx="102" cy="80" r="0.8" fill="#fff" opacity="0.66"/><circle cx="137" cy="48" r="0.5" fill="#fff" opacity="0.36"/><circle cx="86" cy="49" r="1.1" fill="#fff" opacity="0.75"/><circle cx="70" cy="57" r="0.6" fill="#fff" opacity="0.50"/><circle cx="133" cy="107" r="0.6" fill="#fff" opacity="0.66"/><circle cx="182" cy="115" r="0.5" fill="#fff" opacity="0.52"/><circle cx="302" cy="174" r="1.1" fill="#fff" opacity="0.49"/><circle cx="141" cy="92" r="1.1" fill="#fff" opacity="0.29"/><circle cx="31" cy="44" r="0.6" fill="#fff" opacity="0.32"/><circle cx="211" cy="26" r="0.6" fill="#fff" opacity="0.57"/><circle cx="329" cy="115" r="0.5" fill="#fff" opacity="0.77"/><circle cx="216" cy="34" r="0.8" fill="#fff" opacity="0.82"/><circle cx="212" cy="91" r="0.5" fill="#fff" opacity="0.76"/><circle cx="344" cy="89" r="1.1" fill="#fff" opacity="0.44"/><circle cx="57" cy="138" r="0.8" fill="#fff" opacity="0.54"/><circle cx="242" cy="98" r="0.6" fill="#fff" opacity="0.82"/><circle cx="187" cy="34" r="0.5" fill="#fff" opacity="0.70"/><circle cx="109" cy="120" r="0.5" fill="#fff" opacity="0.67"/><circle cx="96" cy="72" r="0.6" fill="#fff" opacity="0.46"/><circle cx="83" cy="102" r="0.8" fill="#fff" opacity="0.63"/><circle cx="215" cy="145" r="0.6" fill="#fff" opacity="0.73"/><circle cx="285" cy="137" r="0.6" fill="#fff" opacity="0.37"/><circle cx="175" cy="135" r="0.5" fill="#fff" opacity="0.72"/><circle cx="168" cy="42" r="0.8" fill="#fff" opacity="0.52"/><circle cx="325" cy="180" r="0.8" fill="#fff" opacity="0.30"/><circle cx="43" cy="90" r="0.8" fill="#fff" opacity="0.37"/><circle cx="219" cy="165" r="0.5" fill="#fff" opacity="0.54"/><circle cx="229" cy="147" r="0.5" fill="#fff" opacity="0.75"/><circle cx="49" cy="76" r="0.6" fill="#fff" opacity="0.54"/><circle cx="68" cy="145" r="0.8" fill="#fff" opacity="0.30"/><circle cx="328" cy="134" r="1.1" fill="#fff" opacity="0.49"/><circle cx="328" cy="134" r="0.6" fill="#fff" opacity="0.85"/><circle cx="17" cy="111" r="1.1" fill="#fff" opacity="0.73"/><circle cx="57" cy="152" r="1.1" fill="#fff" opacity="0.64"/><circle cx="126" cy="103" r="0.6" fill="#fff" opacity="0.26"/><circle cx="278" cy="134" r="0.5" fill="#fff" opacity="0.57"/><circle cx="324" cy="83" r="0.6" fill="#fff" opacity="0.75"/><circle cx="79" cy="52" r="0.8" fill="#fff" opacity="0.55"/><circle cx="266" cy="65" r="1.1" fill="#fff" opacity="0.75"/><circle cx="29" cy="137" r="1.1" fill="#fff" opacity="0.65"/><circle cx="283" cy="98" r="0.6" fill="#fff" opacity="0.57"/><circle cx="185" cy="11" r="1.1" fill="#fff" opacity="0.72"/><circle cx="214" cy="143" r="0.6" fill="#fff" opacity="0.35"/><circle cx="168" cy="134" r="0.5" fill="#fff" opacity="0.45"/><circle cx="183" cy="105" r="0.5" fill="#fff" opacity="0.78"/><circle cx="27" cy="41" r="0.5" fill="#fff" opacity="0.71"/>
-<g fill="url(#tmface)"><circle cx="177" cy="95" r="68"/><path d="M34 30C80 40 104 66 104 95C104 124 80 150 34 160C62 138 74 118 74 95C74 72 62 52 34 30Z"/><path d="M320 30C274 40 250 66 250 95C250 124 274 150 320 160C292 138 280 118 280 95C280 72 292 52 320 30Z"/></g>
-<g clip-path="url(#tmclip)"><g fill="#6e717b" opacity=".6" filter="url(#tmsoft)"><ellipse cx="157" cy="70" rx="22" ry="15" transform="rotate(-20 157 70)"/><ellipse cx="188" cy="58" rx="15" ry="10" transform="rotate(15 188 58)"/><ellipse cx="170" cy="100" rx="17" ry="22" transform="rotate(25 170 100)"/><ellipse cx="147" cy="112" rx="10" ry="14" transform="rotate(0 147 112)"/><ellipse cx="200" cy="90" rx="12" ry="9" transform="rotate(30 200 90)"/><ellipse cx="188" cy="125" rx="18" ry="9" transform="rotate(-15 188 125)"/><ellipse cx="214" cy="72" rx="7" ry="9" transform="rotate(0 214 72)"/><ellipse cx="66" cy="75" rx="10" ry="18" transform="rotate(-30 66 75)"/><ellipse cx="88" cy="112" rx="9" ry="15" transform="rotate(20 88 112)"/><ellipse cx="274" cy="70" rx="11" ry="16" transform="rotate(30 274 70)"/><ellipse cx="262" cy="108" rx="8" ry="17" transform="rotate(-10 262 108)"/><ellipse cx="290" cy="136" rx="12" ry="6" transform="rotate(35 290 136)"/></g><circle cx="177.9" cy="102.4" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="177.6" cy="102.1" r="0.4" fill="#fff" opacity=".4"/><circle cx="170.2" cy="108.5" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="169.3" cy="107.7" r="1.3" fill="#fff" opacity=".4"/><circle cx="189.7" cy="58.9" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="189.3" cy="58.5" r="0.7" fill="#fff" opacity=".4"/><circle cx="171.3" cy="99.0" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="170.7" cy="98.4" r="0.9" fill="#fff" opacity=".4"/><circle cx="177.9" cy="64.7" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="177.1" cy="63.9" r="1.3" fill="#fff" opacity=".4"/><circle cx="222.2" cy="148.1" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="221.7" cy="147.6" r="0.7" fill="#fff" opacity=".4"/><circle cx="227.7" cy="142.1" r="1" fill="#6f7178" opacity=".35"/><circle cx="227.4" cy="141.8" r="0.6" fill="#fff" opacity=".4"/><circle cx="217.8" cy="51.5" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="217.5" cy="51.2" r="0.4" fill="#fff" opacity=".4"/><circle cx="164.1" cy="72.9" r="1" fill="#6f7178" opacity=".35"/><circle cx="163.7" cy="72.6" r="0.6" fill="#fff" opacity=".4"/><circle cx="168.4" cy="60.5" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="167.9" cy="60.1" r="0.7" fill="#fff" opacity=".4"/><circle cx="211.1" cy="142.6" r="1" fill="#6f7178" opacity=".35"/><circle cx="210.7" cy="142.3" r="0.6" fill="#fff" opacity=".4"/><circle cx="229.7" cy="112.2" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="229.3" cy="111.8" r="0.7" fill="#fff" opacity=".4"/><circle cx="134.2" cy="140.9" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="133.6" cy="140.3" r="0.9" fill="#fff" opacity=".4"/><circle cx="143.4" cy="149.3" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="142.8" cy="148.7" r="0.9" fill="#fff" opacity=".4"/><circle cx="223.2" cy="54.5" r="1" fill="#6f7178" opacity=".35"/><circle cx="222.8" cy="54.2" r="0.6" fill="#fff" opacity=".4"/><circle cx="136.4" cy="86.8" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="135.5" cy="85.9" r="1.3" fill="#fff" opacity=".4"/><circle cx="165.5" cy="85.6" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="165.0" cy="85.1" r="0.7" fill="#fff" opacity=".4"/><circle cx="155.2" cy="121.7" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="154.9" cy="121.4" r="0.4" fill="#fff" opacity=".4"/><circle cx="157.6" cy="90.0" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="157.3" cy="89.8" r="0.4" fill="#fff" opacity=".4"/><circle cx="163.1" cy="97.1" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="162.7" cy="96.6" r="0.7" fill="#fff" opacity=".4"/><circle cx="178.5" cy="42.7" r="1" fill="#6f7178" opacity=".35"/><circle cx="178.1" cy="42.4" r="0.6" fill="#fff" opacity=".4"/><circle cx="233.6" cy="47.6" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="233.1" cy="47.1" r="0.7" fill="#fff" opacity=".4"/><circle cx="149.6" cy="143.7" r="1" fill="#6f7178" opacity=".35"/><circle cx="149.3" cy="143.4" r="0.6" fill="#fff" opacity=".4"/><circle cx="149.5" cy="50.5" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="148.9" cy="50.0" r="0.9" fill="#fff" opacity=".4"/><circle cx="219.0" cy="116.1" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="218.5" cy="115.7" r="0.7" fill="#fff" opacity=".4"/><circle cx="165.7" cy="99.4" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="164.9" cy="98.6" r="1.3" fill="#fff" opacity=".4"/><circle cx="185.5" cy="119.1" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="185.2" cy="118.8" r="0.4" fill="#fff" opacity=".4"/><circle cx="150.5" cy="131.0" r="1" fill="#6f7178" opacity=".35"/><circle cx="150.1" cy="130.6" r="0.6" fill="#fff" opacity=".4"/><circle cx="168.0" cy="43.7" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="167.8" cy="43.4" r="0.4" fill="#fff" opacity=".4"/><circle cx="193.1" cy="131.2" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="192.9" cy="130.9" r="0.4" fill="#fff" opacity=".4"/><circle cx="190.0" cy="61.7" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="189.5" cy="61.2" r="0.7" fill="#fff" opacity=".4"/><circle cx="220.5" cy="89.5" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="220.1" cy="89.0" r="0.7" fill="#fff" opacity=".4"/><circle cx="236.3" cy="85.1" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="235.9" cy="84.7" r="0.7" fill="#fff" opacity=".4"/><circle cx="191.6" cy="40.2" r="1" fill="#6f7178" opacity=".35"/><circle cx="191.3" cy="39.8" r="0.6" fill="#fff" opacity=".4"/><circle cx="229.6" cy="151.3" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="229.1" cy="150.9" r="0.7" fill="#fff" opacity=".4"/><circle cx="123.0" cy="59.2" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="122.6" cy="58.8" r="0.7" fill="#fff" opacity=".4"/><circle cx="192.4" cy="98.7" r="1" fill="#6f7178" opacity=".35"/><circle cx="192.1" cy="98.4" r="0.6" fill="#fff" opacity=".4"/><circle cx="151.8" cy="95.0" r="1" fill="#6f7178" opacity=".35"/><circle cx="151.4" cy="94.7" r="0.6" fill="#fff" opacity=".4"/><circle cx="149.5" cy="131.4" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="149.0" cy="131.0" r="0.7" fill="#fff" opacity=".4"/><circle cx="121.4" cy="37.2" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="120.6" cy="36.4" r="1.3" fill="#fff" opacity=".4"/><circle cx="183.1" cy="57.7" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="182.5" cy="57.1" r="0.9" fill="#fff" opacity=".4"/><circle cx="146.5" cy="88.6" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="145.9" cy="88.1" r="0.9" fill="#fff" opacity=".4"/><circle cx="195.8" cy="100.5" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="195.2" cy="99.9" r="0.9" fill="#fff" opacity=".4"/><circle cx="233.4" cy="71.9" r="1" fill="#6f7178" opacity=".35"/><circle cx="233.1" cy="71.6" r="0.6" fill="#fff" opacity=".4"/><circle cx="234.9" cy="76.1" r="1" fill="#6f7178" opacity=".35"/><circle cx="234.5" cy="75.8" r="0.6" fill="#fff" opacity=".4"/><circle cx="165.6" cy="76.7" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="165.3" cy="76.4" r="0.4" fill="#fff" opacity=".4"/><circle cx="217.4" cy="36.7" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="217.0" cy="36.3" r="0.7" fill="#fff" opacity=".4"/><circle cx="168.7" cy="41.6" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="168.1" cy="41.1" r="0.9" fill="#fff" opacity=".4"/><circle cx="221.5" cy="115.5" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="221.0" cy="115.0" r="0.7" fill="#fff" opacity=".4"/><circle cx="188.9" cy="118.1" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="188.6" cy="117.8" r="0.4" fill="#fff" opacity=".4"/><circle cx="172.1" cy="53.9" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="171.5" cy="53.3" r="0.9" fill="#fff" opacity=".4"/><circle cx="117.4" cy="78.7" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="117.0" cy="78.2" r="0.7" fill="#fff" opacity=".4"/><circle cx="233.7" cy="100.6" r="1" fill="#6f7178" opacity=".35"/><circle cx="233.4" cy="100.3" r="0.6" fill="#fff" opacity=".4"/><circle cx="121.1" cy="140.9" r="1" fill="#6f7178" opacity=".35"/><circle cx="120.8" cy="140.5" r="0.6" fill="#fff" opacity=".4"/><circle cx="159.8" cy="35.1" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="159.2" cy="34.5" r="0.9" fill="#fff" opacity=".4"/><circle cx="127.1" cy="68.5" r="1" fill="#6f7178" opacity=".35"/><circle cx="126.7" cy="68.1" r="0.6" fill="#fff" opacity=".4"/><circle cx="146.8" cy="128.1" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="146.5" cy="127.9" r="0.4" fill="#fff" opacity=".4"/><circle cx="148.7" cy="45.8" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="148.1" cy="45.2" r="0.9" fill="#fff" opacity=".4"/><circle cx="187.4" cy="82.3" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="187.0" cy="81.8" r="0.7" fill="#fff" opacity=".4"/><circle cx="153.5" cy="62.9" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="152.7" cy="62.1" r="1.3" fill="#fff" opacity=".4"/><circle cx="102.3" cy="130.3" r="1" fill="#6f7178" opacity=".35"/><circle cx="102.0" cy="130.0" r="0.6" fill="#fff" opacity=".4"/><circle cx="90.3" cy="116.6" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="89.5" cy="115.8" r="1.3" fill="#fff" opacity=".4"/><circle cx="79.6" cy="77.6" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="79.0" cy="77.0" r="0.9" fill="#fff" opacity=".4"/><circle cx="70.0" cy="117.4" r="1" fill="#6f7178" opacity=".35"/><circle cx="69.6" cy="117.1" r="0.6" fill="#fff" opacity=".4"/><circle cx="65.8" cy="128.5" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="64.9" cy="127.7" r="1.3" fill="#fff" opacity=".4"/><circle cx="89.1" cy="118.4" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="88.3" cy="117.5" r="1.3" fill="#fff" opacity=".4"/><circle cx="69.6" cy="97.4" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="68.7" cy="96.5" r="1.3" fill="#fff" opacity=".4"/><circle cx="86.7" cy="126.3" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="86.5" cy="126.0" r="0.4" fill="#fff" opacity=".4"/><circle cx="97.1" cy="103.4" r="1" fill="#6f7178" opacity=".35"/><circle cx="96.7" cy="103.1" r="0.6" fill="#fff" opacity=".4"/><circle cx="67.4" cy="49.2" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="66.9" cy="48.7" r="0.7" fill="#fff" opacity=".4"/><circle cx="102.4" cy="82.7" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="101.8" cy="82.1" r="0.9" fill="#fff" opacity=".4"/><circle cx="86.3" cy="107.8" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="85.5" cy="106.9" r="1.3" fill="#fff" opacity=".4"/><circle cx="91.2" cy="93.9" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="90.9" cy="93.6" r="0.4" fill="#fff" opacity=".4"/><circle cx="82.3" cy="52.0" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="81.4" cy="51.2" r="1.3" fill="#fff" opacity=".4"/><circle cx="99.9" cy="54.2" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="99.1" cy="53.4" r="1.3" fill="#fff" opacity=".4"/><circle cx="66.6" cy="118.7" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="66.2" cy="118.2" r="0.7" fill="#fff" opacity=".4"/><circle cx="96.4" cy="129.6" r="1" fill="#6f7178" opacity=".35"/><circle cx="96.0" cy="129.3" r="0.6" fill="#fff" opacity=".4"/><circle cx="93.2" cy="65.5" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="92.6" cy="64.9" r="0.9" fill="#fff" opacity=".4"/><circle cx="83.8" cy="83.3" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="83.2" cy="82.7" r="0.9" fill="#fff" opacity=".4"/><circle cx="100.4" cy="73.7" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="100.1" cy="73.5" r="0.4" fill="#fff" opacity=".4"/><circle cx="88.7" cy="109.3" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="88.4" cy="109.0" r="0.4" fill="#fff" opacity=".4"/><circle cx="88.0" cy="78.2" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="87.5" cy="77.7" r="0.7" fill="#fff" opacity=".4"/><circle cx="274.8" cy="58.3" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="274.3" cy="57.7" r="0.9" fill="#fff" opacity=".4"/><circle cx="252.4" cy="71.9" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="252.1" cy="71.6" r="0.4" fill="#fff" opacity=".4"/><circle cx="277.7" cy="112.6" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="277.2" cy="112.1" r="0.7" fill="#fff" opacity=".4"/><circle cx="278.4" cy="73.6" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="277.8" cy="73.0" r="0.9" fill="#fff" opacity=".4"/><circle cx="268.7" cy="56.9" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="267.8" cy="56.0" r="1.3" fill="#fff" opacity=".4"/><circle cx="258.0" cy="142.8" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="257.4" cy="142.2" r="0.9" fill="#fff" opacity=".4"/><circle cx="250.7" cy="90.9" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="249.9" cy="90.1" r="1.3" fill="#fff" opacity=".4"/><circle cx="288.7" cy="89.9" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="288.3" cy="89.5" r="0.7" fill="#fff" opacity=".4"/><circle cx="265.5" cy="136.7" r="1" fill="#6f7178" opacity=".35"/><circle cx="265.1" cy="136.3" r="0.6" fill="#fff" opacity=".4"/><circle cx="253.0" cy="54.0" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="252.1" cy="53.2" r="1.3" fill="#fff" opacity=".4"/><circle cx="260.5" cy="81.0" r="2.4" fill="#6f7178" opacity=".35"/><circle cx="259.6" cy="80.1" r="1.3" fill="#fff" opacity=".4"/><circle cx="282.8" cy="95.9" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="282.5" cy="95.6" r="0.4" fill="#fff" opacity=".4"/><circle cx="278.1" cy="68.1" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="277.5" cy="67.5" r="0.9" fill="#fff" opacity=".4"/><circle cx="265.8" cy="60.9" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="265.2" cy="60.3" r="0.9" fill="#fff" opacity=".4"/><circle cx="277.3" cy="85.5" r="1" fill="#6f7178" opacity=".35"/><circle cx="276.9" cy="85.2" r="0.6" fill="#fff" opacity=".4"/><circle cx="266.6" cy="82.6" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="266.4" cy="82.3" r="0.4" fill="#fff" opacity=".4"/><circle cx="283.6" cy="45.2" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="283.2" cy="44.7" r="0.7" fill="#fff" opacity=".4"/><circle cx="283.6" cy="57.0" r="1" fill="#6f7178" opacity=".35"/><circle cx="283.2" cy="56.7" r="0.6" fill="#fff" opacity=".4"/><circle cx="278.5" cy="135.2" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="278.1" cy="134.7" r="0.7" fill="#fff" opacity=".4"/><circle cx="260.1" cy="51.5" r="1.7" fill="#6f7178" opacity=".35"/><circle cx="259.5" cy="50.9" r="0.9" fill="#fff" opacity=".4"/><circle cx="290.0" cy="103.9" r="1.3" fill="#6f7178" opacity=".35"/><circle cx="289.5" cy="103.5" r="0.7" fill="#fff" opacity=".4"/><circle cx="287.0" cy="120.6" r="0.8" fill="#6f7178" opacity=".35"/><circle cx="286.7" cy="120.3" r="0.4" fill="#fff" opacity=".4"/></g>
-</svg></div>
+<div class="triplemoon" aria-hidden="true"><svg viewBox="0 0 150 50" fill="#8d6ca9"><path d="M17 3C39 3 49 14 49 25C49 36 39 47 17 47C29 40 34 33 34 25C34 17 29 10 17 3Z"/><circle cx="75" cy="25" r="21"/><path d="M133 3C111 3 101 14 101 25C101 36 111 47 133 47C121 40 116 33 116 25C116 17 121 10 133 3Z"/></svg></div>
 
 <footer><div class="wrap">
 <div class="cols">
@@ -630,26 +640,30 @@ function spread(list,gap){
  }
  return items;
 }
+const wheelData={};
 function wheelSVG(points,opt){
+ wheelData[opt.id]={points,opt};
+ const hit=(kind,key,label,spots,inner)=>`<g class="tap" tabindex="0" role="button" aria-label="${esc(label)}" data-wheel="${opt.id}" data-kind="${kind}" data-key="${key}">${spots.map(c=>{const p=polar(c[0],c[1]);return `<circle class="spot" cx="${p[0]}" cy="${p[1]}" r="${c[2]}"/>`}).join("")}${inner}</g>`;
  const hasH=opt.asc!=null, cusps=opt.cusps, start=hasH?cusps[0]:0;
  const A2=l=>180+norm(l-start);
  const line=(r1,r2,a,c,w)=>{const p=polar(r1,a),q=polar(r2,a);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}"/>`};
  const text=(r,a,s,size,color,extra)=>{const p=polar(r,a);return `<text x="${p[0]}" y="${p[1]}" font-size="${size}" fill="${color}" text-anchor="middle" dominant-baseline="central"${extra||""}>${s}</text>`};
- let s=`<svg class="wheel" viewBox="0 0 720 720" role="img" aria-label="${esc(opt.label)}">`;
+ let s=`<svg class="wheel" viewBox="0 0 720 720" role="group" aria-label="${esc(opt.label)}">`;
  s+=`<circle cx="360" cy="360" r="350" fill="#150a25" stroke="#e8d3a8" stroke-width="2"/>`;
  [296,168].forEach(r=>s+=`<circle cx="360" cy="360" r="${r}" fill="none" stroke="#8b6aa9" stroke-width="1.5"/>`);
  for(let i=0;i<12;i++){
   const a=A2(i*30);
-  s+=line(296,350,a,"#8b6aa9",1.5)+(hasH?"":line(168,296,a,"#432c66",1.5))+text(323,a+15,G(SIGNS[i][1]),34,"#e8d3a8");
+  s+=line(296,350,a,"#8b6aa9",1.5)+(hasH?"":line(168,296,a,"#432c66",1.5))+hit("sign",i,SIGNS[i][0],[[323,a+15,26]],text(323,a+15,G(SIGNS[i][1]),34,"#e8d3a8"));
  }
  if(hasH){
   for(let h=0;h<12;h++){
    const size=norm(cusps[(h+1)%12]-cusps[h]);
-   s+=line(168,296,A2(cusps[h]),"#5d4488",1.5)+text(188,A2(norm(cusps[h]+size/2)),h+1,23,"#b8accb");
+   const mid=A2(norm(cusps[h]+size/2));
+   s+=line(168,296,A2(cusps[h]),"#5d4488",1.5)+hit("house",h,"House "+(h+1),[[188,mid,18]],text(188,mid,h+1,23,"#b8accb"));
   }
   const asc=A2(opt.asc), mc=A2(opt.mc);
-  s+=line(168,296,asc,"#faf7ff",4)+text(143,asc,"AC",23,"#faf7ff");
-  s+=line(168,296,mc,"#c9a877",3)+text(143,mc,"MC",23,"#c9a877");
+  s+=line(168,296,asc,"#faf7ff",4)+hit("angle","asc","Rising sign",[[143,asc,23]],text(143,asc,"AC",23,"#faf7ff"));
+  s+=line(168,296,mc,"#c9a877",3)+hit("angle","mc","Midheaven",[[143,mc,23]],text(143,mc,"MC",23,"#c9a877"));
  }
  /* aspect lines */
  const colors={Conjunction:"#faf7ff",Sextile:"#7fb8c9",Square:"#e29a9a",Trine:"#8fcf9f",Opposition:"#e2b07a"};
@@ -663,10 +677,74 @@ function wheelSVG(points,opt){
  spread(points,11.5).forEach(p=>{
   const real=A2(p.l), shown=A2(p.at), a=polar(296,real), b=polar(280,shown);
   s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#b99ad8" stroke-width="1"/>`;
-  s+=`<g><title>${p.n} ${SIGNS[signOf(p.l)][0]} ${pos(p.l)}</title>${text(260,shown,G(info(p.n)[0]),34,"#faf7ff",' stroke="#150a25" stroke-width="7" paint-order="stroke"')}${text(220,shown,Math.floor(p.l%30)+"°"+(p.retro?"℞":""),19,"#cfc3e0",' stroke="#150a25" stroke-width="6" paint-order="stroke"')}</g>`;
+  s+=hit("point",p.n,p.n,[[260,shown,22],[220,shown,20]],text(260,shown,G(info(p.n)[0]),34,"#faf7ff",' stroke="#150a25" stroke-width="7" paint-order="stroke"')+text(220,shown,Math.floor(p.l%30)+"°"+(p.retro?"℞":""),19,"#cfc3e0",' stroke="#150a25" stroke-width="6" paint-order="stroke"'));
  });
- return s+"</svg>";
+ const note=opt.id==="birth"?"Tap on each placement in your chart for more.":"Tap on each placement in the chart for more.";
+ return `<p class="tapnote">${note}</p><div class="wheelwrap">`+s+"</svg></div>";
 }
+
+/* ---------- tap for details ---------- */
+function tipContent(wheel,kind,key){
+ const {points,opt}=wheelData[wheel], isBirth=wheel==="birth";
+ const mine=chart&&chart.ang?chart:null, youth=!!(chart&&chart.youth);
+ const houses=youth?HOUSE_YOUTH:HOUSE_ADULT;
+ const signText=i=>youth?YOUTH_SIGN[i]:SIGNS[i][4];
+ const place=l=>`${SIGNS[signOf(l)][1]} ${SIGNS[signOf(l)][0]} ${pos(l)}`;
+ const houseLine=n=>`${ORD(n)} house: ${houses[n-1][0]}`;
+ const here=list=>list.length?"Here: "+list.map(p=>p.n).join(", ")+".":"No planets or points here in this chart.";
+ if(kind==="point"){
+  const p=points.find(x=>x.n===key), lines=[place(p.l)];
+  if(isBirth&&opt.cusps&&opt.asc!=null) lines.push(houseLine(chart.houseOf(p.l)));
+  else if(!isBirth&&mine) lines.push("Moving through your "+houseLine(mine.houseOf(p.l)));
+  if(!p.node) lines.push(p.retro?"℞ Retrograde":"Direct");
+  return {title:`${G(info(p.n)[0])} ${p.n}`,lines,about:`About ${youth?YOUTH[p.n]:info(p.n)[1]}.`};
+ }
+ if(kind==="angle"){
+  const l=opt[key], rising=key==="asc";
+  return {title:rising?"AC: Rising sign":"MC: Midheaven",lines:[place(l),houseLine(rising?1:chart.houseOf(l))],
+   about:rising?"How you meet the world and begin things.":youth?"Your goals.":"Career and public direction."};
+ }
+ if(kind==="sign"){
+  const i=+key, s=SIGNS[i];
+  return {title:`${G(s[1])} ${s[0]}`,lines:[`${s[2]} element, ${s[3]} modality`,here(points.filter(p=>signOf(p.l)===i))],about:`About ${signText(i)}.`};
+ }
+ const k=+key, cusp=opt.cusps[k], sg=signOf(cusp);
+ return {title:houseLine(k+1),lines:[chart.sys==="placidus"?"Starts at "+place(cusp):`${SIGNS[sg][1]} ${SIGNS[sg][0]}`,here(points.filter(p=>chart.houseOf(p.l)===k+1))],about:`This house covers ${houses[k][1]}.`};
+}
+function closeTip(){
+ document.querySelectorAll(".wheeltip").forEach(x=>x.remove());
+ document.querySelectorAll(".wheel .tap.on").forEach(x=>x.classList.remove("on"));
+}
+function showTip(g){
+ const was=g.classList.contains("on"); closeTip(); if(was)return;
+ const c=tipContent(g.dataset.wheel,g.dataset.kind,g.dataset.key);
+ const wrap=g.closest(".wheelwrap"), tip=document.createElement("div");
+ tip.className="wheeltip"; tip.setAttribute("role","status");
+ tip.innerHTML=`<button type="button" class="tipclose" aria-label="Close">×</button><h3>${c.title}</h3>${c.lines.map(x=>`<p><b>${x}</b></p>`).join("")}<p>${c.about}</p>`;
+ g.classList.add("on"); wrap.appendChild(tip);
+ const w=wrap.getBoundingClientRect(), r=g.querySelector(".spot").getBoundingClientRect();
+ if(window.innerWidth<700){ /* phones: a panel at the edge of the screen away from the tapped spot */
+  tip.classList.add("sheet");
+  tip.classList.add(r.top+r.height/2>window.innerHeight/2?"attop":"atbottom");
+  return;
+ }
+ const x=r.left+r.width/2-w.left, y=r.top-w.top;
+ tip.style.left=Math.max(0,Math.min(x-tip.offsetWidth/2,w.width-tip.offsetWidth))+"px";
+ /* below the tapped spot in the top half, above it in the bottom half, never on top of it */
+ tip.style.top=(y<w.height/2?y+r.height+10:y-tip.offsetHeight-10)+"px";
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest&&e.target.closest(".wheel .tap");
+ if(g){showTip(g);return}
+ if(e.target.closest&&e.target.closest(".wheeltip")&&!e.target.closest(".tipclose"))return;
+ closeTip();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeTip();
+ const g=e.target.closest&&e.target.closest(".wheel .tap");
+ if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showTip(g)}
+});
+window.addEventListener("resize",closeTip);
 const wheelKey=points=>`<p class="soft key">${points.map(p=>`<span>${G(info(p.n)[0])} ${p.n}</span>`).join("")}</p>
 <p class="soft key"><span style="color:#8fcf9f">━ Trine</span><span style="color:#7fb8c9">━ Sextile</span><span style="color:#e29a9a">━ Square</span><span style="color:#e2b07a">━ Opposition</span></p>`;
 
@@ -716,24 +794,27 @@ function render(d){
  const ingress=nextChange(d,t=>signOf(lon("Moon",t)),DAY/12,4*DAY);
  const nextSign=SIGNS[(signOf(moon.l)+1)%12][0];
  skyHeading(d);
+ const mine=chart&&chart.ang?chart:null, youth=!!(chart&&chart.youth);
+ const signText=i=>youth?YOUTH_SIGN[i]:SIGNS[i][4];
+ const myHouse=l=>mine?` · your ${ORD(mine.houseOf(l))} house`:"";
  let h="";
  h+=sec("moon","The mood: Moon in "+ms[0],
-  `<p>${ms[1]} The Moon (${P.Moon[1]}) is moving through ${ms[0]}, so feelings are colored by <b>${ms[4]}</b>.</p>
+  `<p>${ms[1]} The Moon (${youth?YOUTH.Moon:P.Moon[1]}) is moving through ${ms[0]}, so feelings are colored by <b>${signText(signOf(moon.l))}</b>.</p>
   <p><b>${ph.name}</b>, about ${ph.lit}% lit. ${ph.mean}</p>
   ${ingress?`<p class="soft">The Moon enters ${nextSign} around ${fmtT(ingress)}.</p>`:""}`);
- h+=sec("sky-wheel","Sky chart wheel",`<p class="soft">Aries starts at the left and the signs run counterclockwise. A sky chart for a date has no houses.</p>`+wheelSVG(pts,{aspects:asp.filter(x=>x.a!=="Moon"&&x.b!=="Moon"),label:"Chart wheel of the sky"})+wheelKey(pts));
- h+=sec("sky-positions","Where everything is",'<div class="positions">'+pts.map(p=>posLine(p)).join("")+"</div>");
+ h+=sec("sky-wheel","Sky chart wheel",`<p class="soft">Aries starts at the left and the signs run counterclockwise. A sky chart for a date has no houses.</p>`+wheelSVG(pts,{id:"sky",aspects:asp.filter(x=>x.a!=="Moon"&&x.b!=="Moon"),label:"Chart wheel of the sky"})+wheelKey(pts));
+ h+=sec("sky-positions","Where everything is",(mine?`<p class="soft">"Your house" shows where each one falls in your birth chart.</p>`:"")+'<div class="positions">'+pts.map(p=>posLine(p,myHouse(p.l))).join("")+"</div>");
  const retro=rows.filter(r=>r.retro);
  h+=sec("sky-retro",`In retrograde ℞ (${retro.length})`, retro.length?retro.map(r=>{
   const isC=r.n==="Chiron";
   const going=isC?t=>diff(chironLon(new Date(+t+DAY)),chironLon(new Date(+t-DAY)))<0:t=>speed(r.n,t)<0;
   const end=(isC&&!chironOK(new Date(+d+220*DAY)))?null:nextChange(d,going,DAY,220*DAY);
-  const meaning=isC?"Old tender spots come up for another look. Go gently and notice what you have already learned.":P[r.n][3];
+  const meaning=youth?`A time to slow down and take another look at ${YOUTH[r.n]}.`:isC?"Old tender spots come up for another look. Go gently and notice what you have already learned.":P[r.n][3];
   return `<div class="item"><b>${info(r.n)[0]} ${r.n} in ${SIGNS[signOf(r.l)][0]}</b><div>${meaning}</div><div class="soft">${end?"Turns direct around "+fmt(end)+".":""}</div></div>`}).join(""):"<p>No planets on this list are retrograde.</p>");
  const tight=asp.filter(x=>x.a!=="Moon"&&x.b!=="Moon"), moonAsp=asp.filter(x=>x.a==="Moon"||x.b==="Moon");
- h+=sec("sky-aspects",`Planet aspects (${tight.length})`,`<p class="soft">Closest to exact first. Slow planet aspects can last weeks to years.</p>`+(tight.map(x=>aspectHTML(x)).join("")||"<p>None within orb.</p>"));
- h+=sec("sky-moon-aspects",`Moon aspects (${moonAsp.length})`,`<p class="soft">These move fast, often within hours. Change the time to watch them shift.</p>`+(moonAsp.map(x=>aspectHTML(x)).join("")||"<p>None within orb at this time.</p>"));
- h+=sec("sky-learn","Learn: planets in these signs",rows.map(r=>{const s=SIGNS[signOf(r.l)];return `<details><summary>${r.n} in ${s[0]}</summary><p><b>${r.n}</b> is about ${info(r.n)[1]}. <b>${s[0]}</b> is about ${s[4]}. Together, ${info(r.n)[2]} express through the style of ${s[0]}.</p><p class="soft">${s[2]} element, ${s[3]} modality.</p></details>`}).join(""));
+ h+=sec("sky-aspects",`Planet aspects (${tight.length})`,`<p class="soft">Closest to exact first. Slow planet aspects can last weeks to years.</p>`+(tight.map(x=>aspectHTML(x,{youth})).join("")||"<p>None within orb.</p>"));
+ h+=sec("sky-moon-aspects",`Moon aspects (${moonAsp.length})`,`<p class="soft">These move fast, often within hours. Change the time to watch them shift.</p>`+(moonAsp.map(x=>aspectHTML(x,{youth})).join("")||"<p>None within orb at this time.</p>"));
+ h+=sec("sky-learn","Learn: planets in these signs",rows.map(r=>{const s=SIGNS[signOf(r.l)];return `<details><summary>${r.n} in ${s[0]}</summary><p><b>${r.n}</b> is about ${youth?YOUTH[r.n]:info(r.n)[1]}. <b>${s[0]}</b> is about ${signText(signOf(r.l))}. Together, ${youth?YOUTH[r.n]:info(r.n)[2]} express through the style of ${s[0]}.</p><p class="soft">${s[2]} element, ${s[3]} modality.</p></details>`}).join(""));
  if(!chironOK(d)) h+=`<p class="soft">Chiron is only shown for the years 1900 through 2075.</p>`;
  $("out").innerHTML=h;
 }
@@ -846,6 +927,7 @@ function buildChart(){
  setHouses(chart);
  openState["birth-summary"]=true; openState["prof-now"]=true;
  renderNatal(); renderProf(age);
+ render(skyDate||new Date()); /* the sky uses the same birth details */
  openAndShow("birth-summary");
 }
 function renderNatal(){
@@ -888,7 +970,7 @@ function renderNatal(){
  let h=sec("birth-summary","Your big three and time check",(youth?`<p class="soft">This birth date is under 18, so the chart and profections use age-appropriate wording.</p>`:"")+summary+timeBox+warnings.map(w=>`<p class="soft">${w}</p>`).join(""));
  const planetAsp=chartAspects(c.utc,c.pts).filter(x=>!c.noTime||(x.a!=="Moon"&&x.b!=="Moon"));
  h+=sec("birth-wheel","Birth chart wheel",`<p class="soft">${c.ang?SYSNAME[c.sys]+" houses. Your 1st house starts on the left. Houses and signs run counterclockwise. AC is your rising degree and MC is your Midheaven.":"Without a birth time and place there are no houses, so Aries starts at the left."}</p>`
-  +wheelSVG(c.pts,{asc:c.ang?c.ang.asc:null,mc:c.ang?c.ang.mc:null,cusps:c.cusps,aspects:planetAsp,label:"Birth chart wheel"})+wheelKey(c.pts));
+  +wheelSVG(c.pts,{id:"birth",asc:c.ang?c.ang.asc:null,mc:c.ang?c.ang.mc:null,cusps:c.cusps,aspects:planetAsp,label:"Birth chart wheel"})+wheelKey(c.pts));
  h+=sec("birth-positions","Birth positions"+(c.ang?" and houses":""),'<div class="positions">'+c.pts.map(p=>posLine(p,c.ang?` · ${ORD(c.houseOf(p.l))} house`:"")).join("")+"</div>");
  h+=sec("birth-meaning","What your placements mean",c.pts.map(p=>{
   const i=signOf(p.l), hs=c.houseOf(p.l);
@@ -956,6 +1038,7 @@ function renderProf(viewAge){
   const sign=c.ang?SIGNS[(signOf(c.ang.asc)+k)%12]:null;
   return `<div class="item${k===h0?" current":""}"><b>${ORD(k+1)} house: ${x[0]}</b>${sign?` · ${sign[1]} ${sign[0]} · ruled by ${TRAD_RULER[SIGNS.indexOf(sign)]}`:""}<div class="soft">${x[1]}</div><div>Ages: ${ages.join(", ")}</div></div>`}).join(""));
  $("prof").innerHTML=out;
+ $("profask").hidden=true; $("profusing").hidden=false;
  $("profage").onchange=e=>{openState["prof-now"]=true;renderProf(+e.target.value);$("profage").focus({preventScroll:true})};
 }
 
