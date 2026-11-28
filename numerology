@@ -1,1 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Numbers | Selena Silvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#1c0f2f}
+.ssm{background:#1c0f2f;color:#cfc6de;font:20px/1.75 Raleway,Arial,sans-serif;text-align:center}
+.ssm *{box-sizing:border-box}
+.ssm h1,.ssm h2,.ssm h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#faf7ff;line-height:1.2;margin:0 0 20px}
+.ssm h1{font-size:clamp(46px,8vw,86px)}
+.ssm h2{font-size:clamp(40px,6vw,58px)}
+.ssm h3{font-size:36px}
+.ssm p{margin:0 0 20px}
+.ssm a{color:inherit;text-decoration:none}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #e8d3a8;outline-offset:3px}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.ssm header{position:sticky;top:0;z-index:5;background:#1b0d2e;border-bottom:1px solid #3d2860}
+.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.ssm .logo{font:30px "Cormorant Garamond",Georgia,serif;color:#e8d3a8;display:inline-block;text-align:left}
+.ssm header details{position:relative}
+.ssm header summary{list-style:none;cursor:pointer;font-size:34px;line-height:1;padding:6px 8px}
+.ssm header summary::-webkit-details-marker{display:none}
+.ssm header nav{position:absolute;right:0;top:56px;width:220px;background:#251540;border:1px solid #523a7a;border-radius:16px;padding:8px 0;text-align:left}
+.ssm header nav a{display:block;padding:10px 22px}
+.ssm section{padding:80px 0;scroll-margin-top:80px}
+.ssm .hero{padding:100px 0 120px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%) 0 0/170px 190px,radial-gradient(1px 1px at 70% 60%,#d9ccff 50%,transparent 51%) 0 0/110px 130px,radial-gradient(ellipse at 15% 100%,#4a3a68 0,transparent 45%),radial-gradient(ellipse at 85% 92%,#3d3060 0,transparent 40%),linear-gradient(#2b2a4d,#32365c 40%,#1c0f2f)}
+.ssm .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:15px;color:#b99ad8}
+.ssm .gold{color:#c9a877}
+.ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+.ssm .btn{display:inline-block;border:1px solid #8b6aa9;border-radius:50px;padding:16px 42px;color:#faf7ff;margin:14px 6px 0}
+.ssm .solid{background:#8d6ca9;color:#12071f}
+.ssm .moons{display:flex;justify-content:center;gap:14%;padding:34px 0}
+.ssm .moons i{width:34px;height:34px;border-radius:50%;background:#8d6ca9}
+.ssm .moons i:nth-child(1){background:#3d2954}
+.ssm .moons i:nth-child(2){background:linear-gradient(90deg,transparent 50%,#62477d 50%)}
+.ssm .moons i:nth-child(4){background:linear-gradient(90deg,#62477d 50%,transparent 50%)}
+.ssm .sub{font:italic 27px/1.6 "Cormorant Garamond",Georgia,serif;color:#b8accb}
+.ssm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px;text-align:left}
+.ssm .card{border:1px solid #432c66;border-radius:30px;padding:40px 30px;background:#1d0f31}
+.ssm .card:hover{border-color:#8b6aa9;background:#241439}
+.ssm .icon{font-size:48px;color:#8d6ca9;margin-bottom:18px;line-height:1}
+.ssm .welcome{background:linear-gradient(#1c0f2f,#2c1b4d,#1c0f2f)}
+.ssm .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;text-align:left}
+.ssm .photo{aspect-ratio:3/4;border:2px dashed #7a5c9c;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#0e0818,#2a1d3a)}
+.ssm .circle{background:linear-gradient(#241532,#2d1b38)}
+.ssm .stack .btn{display:block;max-width:520px;margin:18px auto 0}
+.ssm footer{border-top:1px solid #3d2860;text-align:left;padding-bottom:30px}
+.ssm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px}
+.ssm footer a,.ssm footer span.link{display:block;padding:4px 0}
+.ssm .copy{text-align:center;border-top:1px solid #35234f;margin-top:40px;padding-top:26px;font-size:16px;color:#9d8fb4}
+.ssm .pagehero{padding:50px 0 44px}
+.ssm .pagehero h1{font-size:clamp(46px,7vw,72px)}
+.ssm .app{max-width:1100px;margin:0 auto;padding:12px 12px 40px;text-align:left}
+.ssm .app h2{font-size:36px;margin:0 0 14px}
+.ssm .app h3{font-size:30px;margin:18px 0 8px}
+.ssm .app .card,.ssm .app section.card{border:1px solid #432c66;border-radius:22px;padding:22px 16px;margin:16px 0;background:#1d0f31;scroll-margin-top:90px}
+.ssm .app .card:hover{border-color:#432c66;background:#1d0f31}
+.ssm .app input,.ssm .app select,.ssm .app button{font:inherit;max-width:100%;padding:9px 14px;border-radius:12px;border:1px solid #8b6aa9;background:#faf7ff;color:#1c0f2f}
+.ssm .app button{background:#8d6ca9;color:#12071f;border-radius:50px;padding:10px 24px;cursor:pointer}
+.ssm .app details{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app summary{cursor:pointer;color:#faf7ff}
+.ssm .app summary span{color:#e8d3a8}
+.ssm .app .soft{color:#b8accb}
+.ssm .app b{color:#e8d3a8}
+.ssm .app .item{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app .item:first-of-type{border-top:0}
+.ssm .app .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ssm .app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ssm .app .grid label{display:block}
+.ssm .app .grid input{width:100%}
+.ssm .app .grid>*{min-width:0}
+.ssm .app .math{background:#150a25;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.ssm .app .y{display:inline-block;margin:6px 14px 10px 0}
+.ssm .app .positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:28px}
+.ssm .app .pos{border-top:1px solid #432c66;padding:9px 0}
+.ssm .app #out{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<div class="ssm" id="home">
+<header><div class="wrap">
+<a class="logo" href="../#home">&#9790; Selena Silvermoon</a>
+<details><summary aria-label="Menu">&#9776;</summary><nav>
+<a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a>
+</nav></details>
+</div></header>
+<div class="hero pagehero"><div class="wrap">
+<p class="eyebrow">Numerology</p>
+<h1>My Numbers</h1>
+<p class="narrow">Enter a birth date for date numbers and cycles. Add the full birth name for name numbers. Nothing you type is saved or sent anywhere by this app.</p>
+</div></div>
+<main class="app">
+<div class="card">
+<div class="grid">
+<label>First name at birth<input id="first" autocomplete="off"></label>
+<label>Middle name(s) at birth<input id="middle" autocomplete="off"></label>
+<label>Last name at birth<input id="last" autocomplete="off"></label>
+<label>Birth date<input type="date" id="birth"></label>
+<label>Show cycles for this date<input type="date" id="view"></label>
+<label>Birth time (optional, for Saturn return)<input type="time" id="btime"></label>
+</div>
+<p class="soft">Leave out suffixes like Jr. or III. Enter the birth time as your device's time zone would read it.</p>
+<div id="ys"></div>
+<button id="go">Show my numbers</button>
+<button id="today">Set cycle date to today</button>
+</div>
+<div id="out" aria-live="polite">Your numbers will appear here. If the button does nothing, the app code is not running.</div>
+</main>
+<div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
+<footer><div class="wrap">
+<div class="cols">
+<div><p class="logo">&#9790; Selena Silvermoon</p><p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology.</p></div>
+<div><p class="eyebrow">Explore</p><a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a></div>
+<div><p class="eyebrow">Connect</p><span class="link">Instagram</span><span class="link">Facebook</span><span class="link">YouTube</span></div>
+</div>
+<p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+/* number: [title, essence, gifts, challenges, reflection question, as a time cycle] */
+const N={
+1:["The Initiator","Independence, will and beginnings. This number learns to trust its own direction and act without waiting for permission.","Leadership, originality, courage, self-reliance.","Impatience, control, isolation, or doubting yourself and holding back.","Where am I waiting for approval that I do not need?","Start. Plant seeds, make decisions and take the first step."],
+2:["The Partner","Connection, sensitivity and patience. This number works through cooperation and notices what others miss.","Intuition, diplomacy, listening, support.","People pleasing, oversensitivity, avoiding conflict, indecision.","Where am I keeping the peace at my own expense?","Slow down. Nurture what you started, partner up and let things develop."],
+3:["The Creator","Expression, joy and imagination. This number needs to make, speak and share.","Creativity, communication, humor, optimism.","Scattered energy, self-criticism, avoiding depth, unfinished projects.","What wants to be expressed through me?","Create and connect. Share your voice and make room for play."],
+4:["The Builder","Structure, effort and stability. This number turns ideas into things that last.","Discipline, loyalty, practicality, follow-through.","Rigidity, overwork, worry, resisting change.","What foundation is worth my steady effort?","Build. Organize, do the work and strengthen your foundations."],
+5:["The Explorer","Freedom, change and experience. This number learns by living and adapting.","Adaptability, curiosity, versatility, boldness.","Restlessness, excess, inconsistency, fear of being tied down.","What kind of freedom do I truly want?","Expect movement. Try something new and stay flexible."],
+6:["The Nurturer","Responsibility, love and harmony. This number cares for home, people and beauty.","Compassion, healing, devotion, artistic eye.","Over-giving, perfectionism, meddling, carrying what is not yours.","What responsibility is mine, and what can I set down?","Tend home, relationships, care and healing. Commitments ask for attention."],
+7:["The Seeker","Inquiry, reflection and inner truth. This number wants to understand what is underneath.","Analysis, intuition, wisdom, depth.","Withdrawal, overthinking, distrust, feeling separate.","What am I learning when I get quiet?","Reflect. Study, rest and listen inward before pushing outward."],
+8:["The Powerhouse","Power, achievement and material mastery. This number learns how to use influence well.","Vision, management, resilience, good judgment.","Overwork, control, tying worth to results, fear around power or money.","How do I want to use my power?","Act on goals. Focus on authority, resources and results."],
+9:["The Humanitarian","Compassion, completion and wisdom. This number sees the wide view and gives back.","Empathy, generosity, artistry, perspective.","Holding on, resentment, martyring yourself, difficulty with endings.","What is complete and ready to be released?","Finish and release. Clear space before the next cycle."],
+11:["The Illuminator (master number, root 2)","Heightened intuition and inspiration. It carries the sensitivity of 2 at a higher intensity.","Insight, vision, inspiration, spiritual awareness.","Nervous energy, self-doubt, overwhelm, high expectations of yourself.","What insight am I ready to trust and ground?","Intuition is turned up. Notice insights, and ground yourself often."],
+22:["The Master Builder (master number, root 4)","The vision of 11 joined with the practicality of 4. It can build large things that serve many.","Big-picture planning, leadership, practical vision.","Pressure, fear of your own potential, overcontrol, burnout.","What big vision needs one practical step?","A time to give a large vision real structure."],
+33:["The Master Teacher (master number, root 6)","Compassion in service. It carries the care of 6 at a wider reach.","Healing presence, teaching, selfless love, creative service.","Self-sacrifice, heavy responsibility, perfectionism.","How can I serve without abandoning myself?","Care and teaching are emphasized. Keep your own cup in view."]};
+const LESSON={1:"initiative and confidence",2:"patience and cooperation",3:"self-expression and joy",4:"consistency and practical effort",5:"adaptability and healthy risk",6:"responsibility and commitment",7:"reflection, study and trust in inner knowing",8:"managing power, money and goals",9:"compassion and the wider view"};
+const CHAL={0:"The challenge of choice. No single lesson dominates, so any of them may show up. You are asked to choose consciously.",1:"Standing up for yourself without dominating or giving way.",2:"Handling sensitivity, patience and cooperation without losing yourself.",3:"Expressing yourself without self-doubt or scattering your energy.",4:"Building discipline without becoming rigid or avoiding the work.",5:"Using freedom wisely without fearing change or chasing it.",6:"Carrying responsibility without perfectionism or control.",7:"Trusting and opening up without retreating into your head.",8:"Having a balanced relationship with power, money and success."};
+const DEBT={13:["13/4","Work and focus. The lesson is steady effort instead of shortcuts or giving up."],14:["14/5","Freedom and moderation. The lesson is self-direction and balance with change and excess."],16:["16/7","Ego and rebuilding. The lesson is humility and truth when old structures fall."],19:["19/1","Power and independence. The lesson is standing on your own while still accepting help and considering others."]};
+const MASTER=[11,22,33];
+const digits=s=>String(s).split("").map(Number);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+/* reduce a total, keeping masters unless single is true */
+function red(total,single){
+ const chain=[total]; let n=total;
+ while(n>9){ if(!single){ if(MASTER.includes(n)) break } n=sum(digits(n)); chain.push(n) }
+ return {n,chain};
+}
+const label=n=>MASTER.includes(n)?n+"/"+sum(digits(n)):String(n);
+function calc(parts,single){
+ const t=sum(parts), r=red(t,single);
+ r.math=(parts.length>1?parts.join(" + ")+" = ":"")+r.chain.join(" → ")+(MASTER.includes(r.n)?" (master number, written "+label(r.n)+")":"");
+ return r;
+}
+const oneDigit=n=>red(n,true).n;
+const val=c=>(c.charCodeAt(0)-65)%9+1;
+const clean=s=>s.normalize("NFD").toUpperCase().replace(/[^A-Z ]/g,"").replace(/\s+/g," ").trim();
+const letters=s=>s.replace(/ /g,"").split("");
+const yChoice={};
+function autoVowelY(word,i){ return !["A","E","I","O","U"].some(v=>[word[i-1],word[i+1]].includes(v)) }
+function tagged(){
+ const out=[];
+ ["first","middle","last"].forEach(part=>clean($(part).value).split(" ").forEach((word,w)=>word.split("").forEach((c,i)=>{
+  let vowel="AEIOU".includes(c); const key=[part,w,i,word].join("-");
+  if(c==="Y"){ const auto=autoVowelY(word,i); vowel=yChoice[key]===undefined?auto:yChoice[key] }
+  out.push({c,v:val(c),vowel,part,key,word,i});
+ })));
+ return out;
+}
+function drawY(){
+ const ys=tagged().filter(x=>x.c==="Y");
+ $("ys").innerHTML=ys.length?"<p><b>Check each Y.</b> The app makes a first guess from spelling only. Go by sound: Y is a vowel when it sounds like one or is the only vowel in its syllable. It is a consonant when it makes a \"yuh\" sound or pairs with another vowel without adding its own sound.</p>"+ys.map(x=>`<label class="y">Y number ${x.i+1} in ${x.word}: <select data-k="${x.key}"><option value="v"${x.vowel?" selected":""}>Vowel</option><option value="c"${x.vowel?"":" selected"}>Consonant</option></select></label>`).join(""):"";
+ $("ys").querySelectorAll("select").forEach(s=>s.onchange=()=>{yChoice[s.dataset.k]=s.value==="v";$("out").textContent="Y changed. Press Show my numbers to update."});
+}
+function meaning(n,mode){
+ const m=N[n]; if(!m) return "";
+ if(mode==="time") return `<p><b>${m[0]}.</b> ${m[5]}</p><p><b>Watch for:</b> ${m[3]}</p><p><b>Reflect:</b> ${m[4]}</p>`;
+ return `<p><b>${m[0]}.</b> ${m[1]}</p><p><b>Strengths:</b> ${m[2]}</p><p><b>Challenges:</b> ${m[3]}</p><p><b>Reflect:</b> ${m[4]}</p>`;
+}
+const box=(title,shown,body)=>`<details><summary>${title}: <span>${shown}</span></summary>${body}</details>`;
+function item(title,role,r,mode,note){
+ return box(title,label(r.n)+(N[r.n]?" · "+N[r.n][0].split(" (")[0]:""),`<p class="soft">${role}</p><p class="math">${r.math}</p>${meaning(r.n,mode)}${note||""}`);
+}
+const card=(t,b)=>`<section class="card"><h2>${t}</h2>${b}</section>`;
+const parse=s=>{const p=s.split("-").map(Number);return {y:p[0],m:p[1],d:p[2]}};
+const nice=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+
+function saturn(b){
+ if(!window.Astronomy) return card("Saturn return (astrology)","<p>The planet library did not load. Check your connection and refresh. Your numerology results still work.</p>");
+ const A=window.Astronomy, DAY=864e5;
+ const lon=t=>A.Ecliptic(A.GeoVector("Saturn",new Date(t),true)).elon;
+ const born=new Date(b.y,b.m-1,b.d); const tm=($("btime").value||"12:00").split(":").map(Number); born.setFullYear(b.y); born.setHours(tm[0],tm[1]);
+ const natal=lon(+born), gap=t=>((lon(t)-natal+540)%360)-180;
+ const signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+ const names=["First","Second","Third"];
+ const about=["Often read as stepping into real adulthood: testing the structures, work and relationships you have built, and keeping what is truly yours.","Often read as a turn toward elderhood: reviewing responsibilities, legacy and how you want to spend your time.","Often read as a time of harvest, wisdom and making peace with your life's structure."];
+ let h=`<p>Saturn return is astrology, not numerology. It happens when Saturn comes back to where it was when you were born, about every 29.5 years. Your birth Saturn is in <b>${signs[Math.floor(natal/30)]}</b> at about ${Math.floor(natal%30)}° (tropical zodiac). Saturn can cross that point once or three times because of retrograde.</p>`;
+ [1,2,3].forEach(k=>{
+  const mid=+born+k*29.46*365.25*DAY, hits=[];
+  let prev=gap(mid-600*DAY);
+  for(let t=mid-599*DAY;t<=mid+600*DAY;t+=DAY){const g=gap(t); if(prev<0!==g<0){ if(Math.abs(g-prev)<5) hits.push(new Date(t)) } prev=g}
+  h+=box(names[k-1]+" Saturn return",hits.length?hits.map(nice).join(" · "):"not found",`<p>${about[k-1]}</p><p><b>Reflect:</b> What is built to last, and what have I outgrown?</p><p class="soft">Dates are exact passes, accurate to about a day or so. The themes are often felt for months before and after.</p>`);
+ });
+ return card("Saturn return (astrology)",h);
+}
+
+function render(){
+ if(!$("birth").value){$("out").textContent="Please enter a birth date.";return}
+ if(!$("view").value){$("out").textContent="Please choose a date for your cycles.";return}
+ if($("view").value<$("birth").value){$("out").textContent="The cycle date needs to be on or after the birth date.";return}
+ drawY();
+ const b=parse($("birth").value), v=parse($("view").value);
+ const md=[...digits(b.m),...digits(b.d)], by=digits(b.y), all=[...md,...by];
+ const lp=calc(all), att=calc(md);
+ const bday=MASTER.includes(b.d)?{n:b.d,chain:[b.d],math:"Born on day "+label(b.d)}:calc(digits(b.d));
+ const debtNote=r=>{const f=r.chain.find(x=>DEBT[x]);return f?`<p><b>Karmic debt ${DEBT[f][0]}:</b> ${DEBT[f][1]}</p>`:""};
+ const debts=[]; const track=(name,chain)=>{const f=chain.find(x=>DEBT[x]); if(f) debts.push([name,f])};
+ track("Life path",lp.chain); track("Birthday",[b.d]);
+ /* timing */
+ const yd=digits(v.y), md2=digits(v.m), dd=digits(v.d);
+ const py=calc([...md,...yd]), pm=calc([...md,...yd,...md2]), pd=calc([...md,...yd,...md2,...dd]);
+ const uy=calc(yd), um=calc([...md2,...yd]), ud=calc([...md2,...dd,...yd]);
+ let age=v.y-b.y; if(v.m<b.m) age--; else if(v.m===b.m){ if(v.d<b.d) age-- }
+ let h=card(`At a glance for ${nice(new Date(v.y,v.m-1,v.d))}`,`<p>Life path <b>${label(lp.n)}</b> · Personal year <b>${label(py.n)}</b> · Personal month <b>${label(pm.n)}</b> · Personal day <b>${label(pd.n)}</b></p><p>${N[py.n][5]}</p><p class="soft">Tap any line below to see the math and meaning. Master numbers 11, 22 and 33 are kept.</p>`);
+ h+=card("Your timing",
+  item("Personal year "+v.y,"Your theme from January 1 through December 31.",py,"time")+
+  item("Personal month","Your theme for this calendar month. Built from every digit of your birth month, birth day, the year and the month.",pm,"time")+
+  item("Personal day","Your theme for this day. It adds the digits of the day.",pd,"time")+
+  `<h3>Universal energy (shared by everyone)</h3>`+
+  item("Universal year","The background theme of the year.",uy,"time")+item("Universal month","The background theme of the month.",um,"time")+item("Universal day","The background theme of the day.",ud,"time"));
+ h+=card("From your birth date",
+  item("Life path","Your main road and the lessons that run through your life.",lp,"core",debtNote(lp))+
+  item("Birthday number","A particular gift you bring.",bday,"core",DEBT[b.d]?`<p><b>Karmic debt ${DEBT[b.d][0]}:</b> ${DEBT[b.d][1]}</p>`:"")+
+  item("Attitude","How you tend to meet new situations. Uses your birth month and day.",att,"core"));
+ /* name */
+ const L=tagged();
+ const has=p=>L.some(x=>x.part===p);
+ const complete=has("first")?has("last"):false;
+ let expr=null;
+ if(complete){
+  const show=a=>a.map(x=>x.c+"="+x.v).join(", ");
+  const nameNum=(set,single)=>{ if(!set.length) return null; const r=calc(set.map(x=>x.v),single); r.math=show(set)+"<br>"+r.math; return r };
+  const vow=L.filter(x=>x.vowel), con=L.filter(x=>!x.vowel);
+  expr=nameNum(L); const soul=nameNum(vow), pers=nameNum(con);
+  const core=[["Expression (destiny)","Your natural abilities and what you are here to develop.",expr],["Soul urge (heart's desire)","What you want deep down.",soul],["Personality","What others tend to notice first.",pers]];
+  let c=core.map(x=>{ if(!x[2]) return ""; track(x[0],x[2].chain); return item(x[0],x[1],x[2],"core",debtNote(x[2])) }).join("");
+  const mat=calc([lp.n,expr.n]);
+  c+=item("Maturity","What grows stronger later in life. Life path plus expression.",mat,"core");
+  const first=L.filter(x=>x.part==="first");
+  const rt=calc([...first.map(x=>x.v),...digits(b.d)]); rt.math="First name letters, then birth day digits<br>"+rt.math;
+  c+=item("Rational thought","How you tend to think through problems.",rt,"core");
+  const initials=L.filter((x,i)=>i===0?true:[L[i-1].part,L[i-1].word].join()!==[x.part,x.word].join()||x.i===0);
+  const bal=calc(initials.map(x=>x.v),true); bal.math="Initials: "+show(initials)+"<br>"+bal.math;
+  c+=item("Balance","A resource for steadying yourself in hard times. Uses your initials.",bal,"core");
+  const count={}; for(let i=1;i<=9;i++) count[i]=L.filter(x=>x.v===i).length;
+  const max=Math.max(...Object.values(count)), missing=Object.keys(count).filter(k=>count[k]===0);
+  const passion=Object.keys(count).filter(k=>count[k]===max);
+  c+=box("Hidden passion",passion.join(", "),`<p class="soft">The number that repeats most in your name (${max} times). It shows a strong drive or talent.</p>`+passion.map(k=>`<h3>${k}</h3>`+meaning(+k,"core")).join(""));
+  c+=box("Karmic lessons",missing.join(", ")||"none missing",`<p class="soft">Numbers missing from your name. They point to qualities to practice.</p>`+(missing.map(k=>`<p><b>${k}:</b> Practice ${LESSON[k]}.</p>`).join("")||"<p>All nine numbers appear in your name.</p>"));
+  const sub=9-missing.length;
+  c+=box("Subconscious self",String(sub),`<p class="soft">How ready you tend to feel when something unexpected happens.</p><p class="math">9 numbers − ${missing.length} missing = ${sub}</p><p>You have ${sub} of the 9 number qualities readily available. A higher count is read as more built-in ways to respond. Lower counts invite practice and preparation. The scale usually runs from 3 to 8, and 9 is possible with longer names.</p>`);
+  const letter=(t,role,x)=>x?box(t,x.c+" ("+x.v+")",`<p class="soft">${role}</p>`+meaning(x.v,"core")):"";
+  const firstWord=first.filter(x=>x.word===first[0].word);
+  c+=letter("Cornerstone","First letter of your first name: how you approach life.",first[0])+letter("Capstone","Last letter of your first name: how you finish things.",firstWord[firstWord.length-1])+letter("First vowel","First vowel of your first name: your instinctive inner response.",first.find(x=>x.vowel));
+  const bridge=(t,a,z)=>{const x=oneDigit(a),y=oneDigit(z),g=Math.abs(x-y);return box(t,String(g),`<p class="math">${x} and ${y}: the difference is ${g}</p><p>${g?"To close this gap, practice "+LESSON[g]+".":"These two already share a root. Let them support each other."}</p>`)};
+  c+=bridge("Bridge: life path and expression",lp.n,expr.n);
+  if(soul){ if(pers) c+=bridge("Bridge: soul urge and personality",soul.n,pers.n) }
+  h+=card("From your birth name",c);
+ } else h+=card("From your birth name","<p>Enter at least a first and last name at birth to see name numbers and letter transits.</p>");
+ h+=card("Karmic debt",`<p>Checked in the totals for life path, birthday${complete?", expression, soul urge and personality":""}. Because this app adds every digit or letter individually, other calculation methods can give different results.</p>`+(debts.length?debts.map(x=>`<p><b>${x[0]}: ${DEBT[x[1]][0]}.</b> ${DEBT[x[1]][1]}</p>`).join(""):"<p>No 13, 14, 16 or 19 found in these totals.</p>"));
+ /* long cycles */
+ const m=digits(b.m), d=digits(b.d);
+ const rm=oneDigit(sum(m)), rd=oneDigit(sum(d)), ry=oneDigit(sum(by));
+ const end1=36-oneDigit(lp.n);
+ const spans=[[0,end1],[end1,end1+9],[end1+9,end1+18],[end1+18,999]];
+ const when=s=>s[1]===999?`age ${s[0]} onward`:`age ${s[0]} until age ${s[1]}`;
+ const now=s=>age>=s[0]?(age<s[1]?" · YOU ARE HERE":""):"";
+ const pins=[calc([...m,...d]),calc([...d,...by])]; pins.push(calc([pins[0].n,pins[1].n])); pins.push(calc([...m,...by]));
+ h+=card("Pinnacles",`<p class="soft">Four long chapters showing opportunities and themes. The first ends at 36 minus your life path's single digit. The next two last 9 years each.</p>`+pins.map((r,i)=>item(`Pinnacle ${i+1}, ${when(spans[i])}${now(spans[i])}`,"The main opportunity and theme of this chapter.",r,"core")).join(""));
+ const c1=Math.abs(rm-rd), c2=Math.abs(rd-ry);
+ const ch=[[c1,`${rm} and ${rd} (month and day)`],[c2,`${rd} and ${ry} (day and year)`],[Math.abs(c1-c2),`${c1} and ${c2} (challenges 1 and 2)`],[Math.abs(rm-ry),`${rm} and ${ry} (month and year)`]];
+ h+=card("Challenges",`<p class="soft">The growth edges that travel with each pinnacle. Each part is reduced to one digit, then subtracted. The third is often called the main challenge.</p>`+ch.map((x,i)=>box(`Challenge ${i+1}, ${when(spans[i])}${now(spans[i])}`,String(x[0]),`<p class="math">Difference between ${x[1]} = ${x[0]}</p><p>${CHAL[x[0]]}</p>`)).join(""));
+ /* period cycles change in the personal year 1 nearest ages 28 and 56 */
+ const turn=target=>{for(let off=0;off<9;off++){for(const y of [b.y+target-off,b.y+target+off]){if(oneDigit(sum([...md,...digits(y)]))===1) return y}}};
+ const t1=turn(28),t2=turn(56);
+ const per=[["Formative cycle",`birth until about ${t1}`,MASTER.includes(b.m)?{n:b.m,chain:[b.m],math:"Birth month "+b.m}:calc(m),v.y<t1],["Productive cycle",`about ${t1} to ${t2}`,MASTER.includes(b.d)?{n:b.d,chain:[b.d],math:"Birth day "+b.d}:calc(d),v.y>=t1?v.y<t2:false],["Harvest cycle",`about ${t2} onward`,calc(by),v.y>=t2]];
+ h+=card("Period cycles",`<p class="soft">Three broad life seasons from your birth month, day and year. This app times each change to the personal year 1 nearest age 28 and age 56. Other systems time them differently.</p>`+per.map(x=>item(`${x[0]}, ${x[1]}${x[3]?" · YOU ARE HERE":""}`,"The background lesson and environment of this season.",x[2],"core")).join(""));
+ if(complete){
+  const tr=[["Physical transit (first name): body and daily events","first"],["Mental transit (middle name): mind and decisions","middle"],["Spiritual transit (last name): inner life","last"]].filter(x=>has(x[1])).map(x=>{
+   const a=L.filter(z=>z.part===x[1]); let left=age%sum(a.map(z=>z.v)), i=0;
+   while(left>=a[i].v){left-=a[i].v;i++}
+   return {t:x[0],z:a[i],yr:left+1};
+  });
+  const ess=calc(tr.map(x=>x.z.v));
+  h+=card("Letter transits and essence",`<p class="soft">Each letter of your name takes a turn for as many years as its number, then the next letter takes over. This uses your age on the chosen date (${age}), so it changes on your birthday.${has("middle")?"":" With no middle name, this app uses two transits."}</p>`+tr.map(x=>box(x.t,`${x.z.c} (${x.z.v}), year ${x.yr} of ${x.z.v}`,meaning(x.z.v,"time"))).join("")+item("Essence","The overall flavor of this age: your transit letters added together.",ess,"time"));
+ }
+ h+=saturn(b);
+ $("out").innerHTML=h;
+}
+const pad=n=>String(n).padStart(2,"0");
+function setToday(){const t=new Date();$("view").value=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`}
+["first","middle","last"].forEach(id=>$(id).oninput=drawY);
+$("go").onclick=render;
+$("today").onclick=()=>{setToday(); if($("birth").value){render()}};
+setToday();
+})();
+</script>
+</body>
+</html>
