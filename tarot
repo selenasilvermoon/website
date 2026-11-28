@@ -1,1 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw Some Inspiration | Selena Silvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#1c0f2f}
+.ssm{background:#1c0f2f;color:#cfc6de;font:20px/1.75 Raleway,Arial,sans-serif;text-align:center}
+.ssm *{box-sizing:border-box}
+.ssm h1,.ssm h2,.ssm h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#faf7ff;line-height:1.2;margin:0 0 20px}
+.ssm h1{font-size:clamp(46px,8vw,86px)}
+.ssm h2{font-size:clamp(40px,6vw,58px)}
+.ssm h3{font-size:36px}
+.ssm p{margin:0 0 20px}
+.ssm a{color:inherit;text-decoration:none}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #e8d3a8;outline-offset:3px}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.ssm header{position:sticky;top:0;z-index:5;background:#1b0d2e;border-bottom:1px solid #3d2860}
+.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.ssm .logo{font:30px "Cormorant Garamond",Georgia,serif;color:#e8d3a8;display:inline-block;text-align:left}
+.ssm header details{position:relative}
+.ssm header summary{list-style:none;cursor:pointer;font-size:34px;line-height:1;padding:6px 8px}
+.ssm header summary::-webkit-details-marker{display:none}
+.ssm header nav{position:absolute;right:0;top:56px;width:220px;background:#251540;border:1px solid #523a7a;border-radius:16px;padding:8px 0;text-align:left}
+.ssm header nav a{display:block;padding:10px 22px}
+.ssm section{padding:80px 0;scroll-margin-top:80px}
+.ssm .hero{padding:100px 0 120px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%) 0 0/170px 190px,radial-gradient(1px 1px at 70% 60%,#d9ccff 50%,transparent 51%) 0 0/110px 130px,radial-gradient(ellipse at 15% 100%,#4a3a68 0,transparent 45%),radial-gradient(ellipse at 85% 92%,#3d3060 0,transparent 40%),linear-gradient(#2b2a4d,#32365c 40%,#1c0f2f)}
+.ssm .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:15px;color:#b99ad8}
+.ssm .gold{color:#c9a877}
+.ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+.ssm .btn{display:inline-block;border:1px solid #8b6aa9;border-radius:50px;padding:16px 42px;color:#faf7ff;margin:14px 6px 0}
+.ssm .solid{background:#8d6ca9;color:#12071f}
+.ssm .moons{display:flex;justify-content:center;gap:14%;padding:34px 0}
+.ssm .moons i{width:34px;height:34px;border-radius:50%;background:#8d6ca9}
+.ssm .moons i:nth-child(1){background:#3d2954}
+.ssm .moons i:nth-child(2){background:linear-gradient(90deg,transparent 50%,#62477d 50%)}
+.ssm .moons i:nth-child(4){background:linear-gradient(90deg,#62477d 50%,transparent 50%)}
+.ssm .sub{font:italic 27px/1.6 "Cormorant Garamond",Georgia,serif;color:#b8accb}
+.ssm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px;text-align:left}
+.ssm .card{border:1px solid #432c66;border-radius:30px;padding:40px 30px;background:#1d0f31}
+.ssm .card:hover{border-color:#8b6aa9;background:#241439}
+.ssm .icon{font-size:48px;color:#8d6ca9;margin-bottom:18px;line-height:1}
+.ssm .welcome{background:linear-gradient(#1c0f2f,#2c1b4d,#1c0f2f)}
+.ssm .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;text-align:left}
+.ssm .photo{aspect-ratio:3/4;border:2px dashed #7a5c9c;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#0e0818,#2a1d3a)}
+.ssm .circle{background:linear-gradient(#241532,#2d1b38)}
+.ssm .stack .btn{display:block;max-width:520px;margin:18px auto 0}
+.ssm footer{border-top:1px solid #3d2860;text-align:left;padding-bottom:30px}
+.ssm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px}
+.ssm footer a,.ssm footer span.link{display:block;padding:4px 0}
+.ssm .copy{text-align:center;border-top:1px solid #35234f;margin-top:40px;padding-top:26px;font-size:16px;color:#9d8fb4}
+</style>
+</head>
+<body>
+<div class="ssm" id="home">
+<header><div class="wrap">
+<a class="logo" href="../#home">&#9790; Selena Silvermoon</a>
+<details><summary aria-label="Menu">&#9776;</summary><nav>
+<a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a>
+</nav></details>
+</div></header>
+<div class="hero pagehero"><div class="wrap">
+<p class="eyebrow">Tarot</p>
+<h1>Draw Some Inspiration</h1>
+<p class="narrow">Feeling stuck in the story of your life? Draw a few cards and let them hand you the questions. You are the author. The cards are just prompts.</p>
+</div></div>
+<main class="app">
+<style>
+.tr-app{--bg:#1c1530;--panel:#2a2046;--panel2:#3a2e60;--text:#f5f0ff;--muted:#d0c7ea;--gold:#ecd48f;--accent:#8a68d6;--danger:#ffb4b4;max-width:1000px;margin:0 auto;padding:30px 24px 36px;background:var(--bg);color:var(--text);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:19px;line-height:1.6;box-sizing:border-box}
+.tr-app *{box-sizing:border-box}
+.tr-app [hidden]{display:none!important}
+.tr-app h2.tr-title{font-family:Georgia,"Times New Roman",serif;color:var(--gold);font-size:2.2rem;margin:0 0 6px;text-align:center;line-height:1.2}
+.tr-app .tr-sub{text-align:center;color:var(--muted);margin:0 auto 20px;max-width:720px}
+.tr-app .tr-preview{text-align:center;color:var(--muted);font-size:.85rem;font-style:italic;margin:0 0 16px}
+.tr-app .tr-tabs{display:flex;gap:10px;margin-bottom:18px}
+.tr-app .tr-tab{flex:1;padding:14px 10px;border:2px solid var(--panel2);background:var(--panel);color:var(--text);border-radius:12px;font-size:1.05rem;cursor:pointer}
+.tr-app .tr-tab[aria-pressed="true"]{border-color:var(--gold);background:var(--panel2);color:var(--gold);font-weight:600}
+.tr-app label{display:block;margin:14px 0 6px;color:var(--muted);font-size:1rem}
+.tr-app select,.tr-app input[type="text"],.tr-app textarea{width:100%;padding:13px;border-radius:12px;border:2px solid var(--panel2);background:#fff;color:#1c1530;font-size:1.05rem;font-family:inherit}
+.tr-app textarea{min-height:84px;resize:vertical}
+.tr-app .tr-manualrow{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:12px}
+.tr-app .tr-rowlabel{color:var(--gold);font-weight:600}
+.tr-app .tr-check{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--text)}
+.tr-app .tr-check input{width:22px;height:22px}
+.tr-app button.tr-btn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:1.15rem;font-weight:600;cursor:pointer}
+.tr-app button.tr-btn:hover,.tr-app button.tr-btn:focus{background:#9d7fe6}
+.tr-app button.tr-btn.tr-ghost{background:transparent;border:2px solid var(--accent);color:var(--text)}
+.tr-app button.tr-small{width:auto;display:inline-block;margin-top:12px;padding:12px 20px;font-size:1.05rem}
+.tr-app .tr-error{color:var(--danger);margin-top:12px;min-height:1.2em}
+.tr-app .tr-ritual{text-align:center;padding:30px 8px}
+.tr-app .tr-ritual p{font-family:Georgia,serif;font-size:1.4rem;margin:8px 0}
+.tr-app .tr-count{font-size:5rem;color:var(--gold);font-family:Georgia,serif;margin:16px 0;line-height:1}
+.tr-app .tr-pausehead{font-family:Georgia,serif;color:var(--gold);font-size:1.6rem;text-align:center;margin:0 0 6px}
+.tr-app .tr-pausetext{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 18px}
+.tr-app .tr-pausegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tr-app .tr-pausecard{background:var(--panel);border-radius:14px;padding:14px;text-align:center}
+.tr-app .tr-pausecard .tr-face{max-width:170px;margin:8px auto}
+.tr-app .tr-pos{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.tr-app .tr-face{width:100%;aspect-ratio:300/527;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#4b3a86,#241a42);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.tr-app .tr-face img{width:100%;height:100%;object-fit:cover;display:block}
+.tr-app .tr-rev img{transform:rotate(180deg)}
+.tr-app .tr-facetext{padding:10px;text-align:center}
+.tr-app .tr-suit{display:block;color:var(--gold);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.tr-app .tr-cname{display:block;font-family:Georgia,serif;font-size:1.25rem}
+.tr-app .tr-badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:var(--gold);color:#1c1530;font-size:.8rem;font-family:-apple-system,Arial,sans-serif;vertical-align:middle}
+.tr-app .tr-chapter{display:grid;grid-template-columns:190px 1fr;gap:22px;background:var(--panel);border-radius:16px;padding:20px;margin-top:18px;animation:trfade .6s ease both}
+@keyframes trfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tr-app .tr-chapter h3{font-family:Georgia,serif;font-size:1.5rem;margin:4px 0 8px}
+.tr-app .tr-line{margin:0 0 10px;font-size:1.1rem}
+.tr-app .tr-themes{color:var(--gold);font-size:.95rem;margin:0 0 10px}
+.tr-app .tr-lookhead{color:var(--gold);font-weight:600;margin:12px 0 4px}
+.tr-app .tr-chapter ul,.tr-app .tr-section ul{margin:0 0 10px 22px;padding:0}
+.tr-app .tr-chapter li,.tr-app .tr-section li{margin-bottom:5px}
+.tr-app .tr-first{background:var(--panel2);border-radius:10px;padding:10px 12px;margin:10px 0;font-style:italic}
+.tr-app .tr-stem{font-weight:600;margin:12px 0 6px}
+.tr-app .tr-draft{color:var(--muted);font-size:.85rem;font-style:italic;margin-top:8px}
+.tr-app .tr-section{background:var(--panel);border-radius:16px;padding:20px;margin-top:18px}
+.tr-app .tr-section h3{font-family:Georgia,serif;color:var(--gold);margin:0 0 10px;font-size:1.5rem}
+.tr-app .tr-section p{margin:0 0 12px}
+.tr-app .tr-note{color:var(--muted);font-size:.95rem;font-style:italic}
+.tr-app .tr-disclaimer{color:var(--muted);font-size:.85rem;text-align:center;margin:22px 0 0}
+.tr-app .tr-clarrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.tr-app .tr-grow{flex:1;min-width:220px}
+.tr-app .tr-clarresult{border-top:1px solid var(--panel2);margin-top:14px;padding-top:12px}
+.tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
+@media (max-width:640px){.tr-app{padding:22px 14px 28px;font-size:18px}.tr-app .tr-chapter{grid-template-columns:1fr}.tr-app .tr-chapter .tr-face{max-width:160px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.tr-app .tr-chapter{animation:none}}
 
+/* ---------- Selena Silvermoon colors, readable at 80% zoom ---------- */
+.ssm .tr-app{--bg:transparent;--panel:#1d0f31;--panel2:#432c66;--text:#faf7ff;--muted:#cfc3e0;--gold:#e8d3a8;--accent:#8d6ca9;text-align:left;font-family:Raleway,Arial,sans-serif;font-size:21px;padding:28px 16px 36px;border-radius:0}
+.ssm .tr-app .tr-cname,.ssm .tr-app .tr-chapter h3,.ssm .tr-app .tr-section h3,.ssm .tr-app .tr-pausehead,.ssm .tr-app .tr-ritual p,.ssm .tr-app .tr-count{font-family:"Cormorant Garamond",Georgia,serif}
+.ssm .tr-app .tr-cname{font-size:1.4rem}
+.ssm .tr-app .tr-chapter h3,.ssm .tr-app .tr-section h3{font-size:1.9rem}
+.ssm .tr-app .tr-pausehead{font-size:2rem}
+.ssm .tr-app .tr-tab{font-family:inherit;border-color:#432c66}
+.ssm .tr-app .tr-tab[aria-pressed="true"]{border-color:#e8d3a8}
+.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea{background:#faf7ff;color:#1c0f2f;border-color:#8b6aa9}
+.ssm .tr-app button.tr-btn{font-family:inherit;color:#12071f;border-radius:50px}
+.ssm .tr-app button.tr-btn:hover,.ssm .tr-app button.tr-btn:focus{background:#a784c3}
+.ssm .tr-app button.tr-btn.tr-ghost{background:transparent;color:#faf7ff}
+.ssm .tr-app button.tr-btn.tr-ghost:hover,.ssm .tr-app button.tr-btn.tr-ghost:focus{background:#432c66}
+.ssm .tr-app .tr-face{background:linear-gradient(160deg,#432c66,#150a25)}
+.ssm .tr-app .tr-badge{color:#12071f}
+.ssm .tr-app .tr-pausecard,.ssm .tr-app .tr-chapter,.ssm .tr-app .tr-section,.ssm .tr-app .tr-manualrow{border:1px solid #432c66}
+.ssm .tr-app #tr-pause,.ssm .tr-app #tr-result{scroll-margin-top:90px}
+.ssm .tr-app label{font-size:1em}
+.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea,.ssm .tr-app .tr-tab,.ssm .tr-app button.tr-btn,.ssm .tr-app .tr-line{font-size:1em}
+.ssm .tr-app .tr-themes,.ssm .tr-app .tr-note{font-size:.9em}
+.ssm .tr-app .tr-preview,.ssm .tr-app .tr-draft,.ssm .tr-app .tr-disclaimer,.ssm .tr-app .tr-suit,.ssm .tr-app .tr-pos{font-size:.82em}
+@media (max-width:640px){.ssm .tr-app{padding:20px 12px 28px;font-size:19px}.ssm .tr-app .tr-chapter,.ssm .tr-app .tr-section{padding:18px 14px}}
+</style>
+<div class="tr-app" id="tr-app-root">
+  <p class="tr-preview" id="tr-preview" hidden></p>
+
+  <div id="tr-setup">
+    <div class="tr-tabs">
+      <button type="button" class="tr-tab" id="tr-tab-draw" aria-pressed="true">Draw for me</button>
+      <button type="button" class="tr-tab" id="tr-tab-manual" aria-pressed="false">I pulled these</button>
+    </div>
+
+    <label for="tr-spread">How many cards?</label>
+    <select id="tr-spread">
+      <option value="one">One card: a quick nudge</option>
+      <option value="chap" selected>Three chapters: last, this, next</option>
+      <option value="beats">Story beats: the scene, the tension, the turning point</option>
+    </select>
+
+    <label for="tr-topic">Which part of your story?</label>
+    <select id="tr-topic">
+      <option value="general">Everything</option>
+      <option value="love">Love and relationships</option>
+      <option value="work">Work and purpose</option>
+      <option value="money">Money and security</option>
+      <option value="self">My inner world</option>
+    </select>
+
+    <label for="tr-question">What are you stuck on? (optional, stays on your device)</label>
+    <input type="text" id="tr-question" maxlength="200" placeholder="Where do I go from here?">
+
+    <div id="tr-manual" hidden></div>
+
+    <button type="button" class="tr-btn" id="tr-go">Draw some inspiration</button>
+    <div class="tr-error" id="tr-error" role="alert"></div>
+  </div>
+
+  <div id="tr-ritual" class="tr-ritual" hidden>
+    <p>Close your eyes.</p>
+    <p>Picture the part of your story you're stuck on.</p>
+    <p>Take a deep breath.</p>
+    <div class="tr-count" id="tr-count" aria-live="polite">5</div>
+    <button type="button" class="tr-btn tr-ghost tr-small" id="tr-skip">Skip</button>
+  </div>
+
+  <div id="tr-pause" hidden></div>
+  <div id="tr-result" hidden></div>
+
+  <p class="tr-disclaimer">For reflection and storytelling, not fortune telling. Not medical, legal, or financial advice.</p>
+</div>
+</main>
+<div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><p class="logo">&#9790; Selena Silvermoon</p><p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology.</p></div>
+<div><p class="eyebrow">Explore</p><a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a></div>
+<div><p class="eyebrow">Connect</p><span class="link">Instagram</span><span class="link">Facebook</span><span class="link">YouTube</span></div>
+</div>
+<p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</div></footer>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("tr-app-root");
+  if (!root) { return; }
+
+  /* ---------- SETTINGS YOU CAN CHANGE ---------- */
+  var IMAGE_BASE = "";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
+  var IMAGE_EXT = ".jpg";       /* File extension of your card images. */
+  var REVERSED_CHANCE = 0.4;    /* Chance a drawn card is reversed. 0.5 is an even split. */
+  var COUNTDOWN_SECONDS = 5;
+  var PREVIEW_ONLY_WRITTEN_CARDS = true;  /* true: Draw for me only picks cards that have full writing, so you can test the real format. Set to false to draw from all 78. */
+  /* Image file names expected: m00 to m21 (Major Arcana), then w01 to w14 (Wands), c01 to c14 (Cups), s01 to s14 (Swords), p01 to p14 (Pentacles). 01 is the Ace, 11 Page, 12 Knight, 13 Queen, 14 King. */
+
+/* ---------- CARD DATA ---------- */
+  /* Each entry: upright keywords, reversed keywords, short description, upright energy, reversed energy. Energy scale: -2 heavy, -1 stuck or strained, 0 neutral, 1 moving, 2 light. */
+  var MAJOR_NAMES = ["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+  var MAJORS = [
+    ["new beginnings, trust, leap of faith, spontaneity","recklessness, hesitation, naivety, fear of the leap","A fresh start at the edge of something unknown. You are invited to move before you feel fully ready.",1,-1],
+    ["willpower, skill, resourcefulness, action","manipulation, untapped potential, scattered energy, illusion","You have the tools you need. The question is whether you will use them on purpose.",2,-1],
+    ["intuition, mystery, inner knowing, stillness","ignored intuition, secrets, disconnection, surface noise","Answers are available beneath the noise. Listen before you act.",0,-1],
+    ["abundance, nurture, creativity, receiving","smothering, creative block, self-neglect, dependence","Growth through care, comfort, and creation. What you tend will flourish.",2,-1],
+    ["structure, authority, stability, boundaries","rigidity, control, domination, lack of discipline","Order and clear boundaries create safety. Watch for control that crosses into rigidity.",1,-1],
+    ["tradition, guidance, shared beliefs, learning","rebellion, outgrowing rules, unconventional paths, dogma","Established systems and teachers have something to offer. Ask whether the rules still fit you.",0,0],
+    ["union, alignment, values, choice","disharmony, misalignment, avoidance of choice, imbalance","A meaningful choice or connection that asks you to act in line with your values.",2,-1],
+    ["determination, drive, control, victory","lack of direction, aggression, scattered effort, stalled momentum","Forward movement through focus. Hold opposing forces together and steer.",2,-1],
+    ["courage, patience, compassion, inner strength","self-doubt, depleted energy, raw emotion, insecurity","Quiet strength that tames fear with gentleness, not force.",2,-1],
+    ["solitude, introspection, guidance, searching","isolation, withdrawal, loneliness, refusing reflection","A time to turn inward and find your own light.",0,-1],
+    ["change, cycles, luck, turning point","resistance to change, bad timing, setbacks, repeating patterns","Things are turning. Some of what rises and falls is not in your control.",1,-1],
+    ["fairness, truth, accountability, cause and effect","unfairness, avoiding accountability, dishonesty, bias","Honest accounting. Actions have consequences and the truth settles.",0,-1],
+    ["pause, surrender, new perspective, letting go","stalling, resistance, needless sacrifice, indecision","A suspension that shifts how you see. Stop pushing and look differently.",0,-1],
+    ["endings, transformation, release, transition","resisting change, clinging, stagnation, fear of endings","Something is ending so something else can begin. Rarely literal.",-1,-2],
+    ["balance, moderation, patience, blending","imbalance, excess, impatience, discord","Slow, steady integration. Find the middle path.",1,-1],
+    ["attachment, shadow, temptation, restriction","release, breaking free, reclaiming power, awareness","Where you feel bound, often by your own habits or beliefs. The chains are looser than they look.",-2,1],
+    ["upheaval, sudden change, revelation, collapse","averting disaster, fear of change, delayed upheaval, aftermath","What was built on shaky ground comes down. Painful and clearing.",-2,-1],
+    ["hope, healing, renewal, calm trust","discouragement, disconnection, lost faith, impatience","Quiet recovery after hardship. Hope returns slowly and steadily.",2,-1],
+    ["illusion, intuition, uncertainty, the subconscious","clearing confusion, release of fear, truth surfacing, anxiety","Things are not as clear as they seem. Move carefully and trust what you feel.",-1,0],
+    ["joy, success, vitality, clarity","dimmed joy, delayed success, temporary clouds, overexposure","Warmth, clarity, and things going well.",2,0],
+    ["reckoning, awakening, calling, forgiveness","self-doubt, avoiding the call, harsh self-judgment, regret","A moment of clear seeing and a call to rise into who you are becoming.",1,-1],
+    ["completion, integration, achievement, wholeness","unfinished business, delays, lack of closure, shortcuts","A cycle completes. Take in what you have done.",2,-1]
+  ];
+  var RANKS = ["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+  var MINORS = {
+    Wands: [
+      ["inspiration, new spark, potential, drive","delays, lack of direction, creative block, fizzling out","A spark of motivation or a new venture waiting for you to act.",2,-1],
+      ["planning, decisions, future vision, discovery","fear of the unknown, poor planning, playing it safe, indecision","You are at a threshold, weighing what comes next.",1,-1],
+      ["expansion, foresight, progress, waiting for results","delays, frustration, obstacles, lack of foresight","Your plans are in motion. Look ahead while they develop.",1,-1],
+      ["celebration, stability, homecoming, community","instability, tension at home, delayed celebration, feeling unwelcome","A milestone worth marking with the people close to you.",2,-1],
+      ["conflict, competition, friction, disagreement","avoiding conflict, resolution, inner tension, truce","Clashing ideas and egos. Messy, but not necessarily harmful.",-1,0],
+      ["victory, recognition, confidence, progress","fall from grace, lack of recognition, ego, self-doubt","A win, publicly acknowledged. Confidence is earned.",2,-1],
+      ["defense, perseverance, standing your ground, challenge","overwhelm, giving up, exhaustion, yielding","You hold a position others are pressing on. Stay steady.",0,-1],
+      ["speed, movement, momentum, quick action","delays, scattered energy, slowing down, frustration","Things move fast. Messages, travel, and decisions arrive quickly.",2,-1],
+      ["resilience, persistence, last stand, boundaries","exhaustion, defensiveness, burnout, paranoia","Bruised but still standing. One more push may be all it takes.",0,-2],
+      ["burden, overwork, responsibility, stress","releasing burdens, delegating, burnout, collapse under load","You are carrying too much, often by choice.",-2,0],
+      ["curiosity, enthusiasm, new ideas, exploration","hesitation, lack of direction, immaturity, procrastination","A curious beginner energy, ready to try something new.",1,-1],
+      ["energy, passion, adventure, impulsiveness","recklessness, burnout, scattered focus, delays","Fast, fiery action. Great drive, little patience.",1,-1],
+      ["confidence, warmth, independence, charisma","insecurity, jealousy, demandingness, self-doubt","Magnetic and self-assured. Leads by being fully herself.",2,-1],
+      ["leadership, vision, boldness, honor","domineering, impulsiveness, ruthlessness, unchecked ego","A natural leader who turns vision into action.",2,-1]
+    ],
+    Cups: [
+      ["new feelings, love, compassion, openness","emotional block, emptiness, repressed feelings, self-love needed","An opening of the heart. Something emotional wants to flow.",2,-1],
+      ["partnership, mutual attraction, connection, harmony","imbalance, disconnection, broken communication, tension","Two sides meeting with respect and shared feeling.",2,-1],
+      ["friendship, celebration, community, joy","overindulgence, gossip, isolation, third-party issues","Joy shared with people who support you.",2,-1],
+      ["apathy, contemplation, reevaluation, missed offers","awakening, new openness, ending apathy, noticing offers","Withdrawn, bored, or turned inward while something is offered. Look up.",-1,1],
+      ["loss, grief, regret, focus on what is gone","acceptance, moving on, finding peace, forgiveness","Mourning what spilled while overlooking what remains.",-2,1],
+      ["nostalgia, childhood memories, kindness, reunion","stuck in the past, unrealistic memories, leaving home, moving on","A gentle return to something familiar and sweet.",1,-1],
+      ["choices, fantasy, illusion, wishful thinking","clarity, decision, sobering up, a reality check","Many tempting options, not all real. Sort wish from plan.",-1,1],
+      ["walking away, disillusionment, seeking more, leaving behind","fear of leaving, staying put, drifting, avoidance","You leave something that no longer feeds you, even if it looks fine.",0,-1],
+      ["contentment, satisfaction, wish fulfilled, gratitude","dissatisfaction, smugness, materialism, hollow success","Something you wanted has arrived. Enjoy it.",2,-1],
+      ["harmony, family, emotional fulfillment, belonging","broken bonds, family conflict, disconnection, unrealistic ideals","A deep sense of emotional home and shared happiness.",2,-1],
+      ["creativity, sensitivity, intuitive messages, openness","emotional immaturity, creative block, oversensitivity, escapism","A gentle message or invitation arriving from the heart.",1,-1],
+      ["romance, charm, imagination, following the heart","moodiness, unrealistic expectations, disappointment, jealousy","An idealist who leads with feeling.",1,-1],
+      ["compassion, emotional security, intuition, calm","emotional overwhelm, martyrdom, codependence, insecurity","Deep empathy held with steady boundaries.",2,-1],
+      ["emotional balance, diplomacy, wisdom, composure","emotional manipulation, volatility, coldness, suppression","Feels deeply and still stays steady.",2,-1]
+    ],
+    Swords: [
+      ["clarity, truth, breakthrough, a new idea","confusion, clouded judgment, harsh words, mental fog","A clear cut through confusion. The truth lands.",1,-1],
+      ["stalemate, difficult choice, avoidance, blocked emotion","indecision, information overload, release of tension, truth emerging","A choice you are avoiding by keeping your guard up.",-1,0],
+      ["heartbreak, grief, painful truth, release","recovery, forgiveness, holding on to pain, moving through","A real wound. The pain is valid and shapes what comes next.",-2,-1],
+      ["rest, recovery, retreat, restoration","burnout, restlessness, returning too soon, stagnation","A needed pause. Rest is part of the work.",0,-1],
+      ["conflict, hollow victory, defeat, tension","reconciliation, making amends, moving on, lingering resentment","A win that costs more than it gives. Pick your battles.",-2,0],
+      ["transition, moving on, calmer waters, a healing journey","stuck in transition, baggage, resistance, unfinished business","Slowly leaving rough waters for something calmer.",1,-1],
+      ["strategy, secrecy, deception, going it alone","coming clean, conscience, being caught, rethinking your approach","Acting on your own, quietly. Ask whether it is clever or avoidant.",-1,0],
+      ["restriction, feeling trapped, self-imposed limits, helplessness","freedom, release, seeing options, a new perspective","Bound by beliefs more than by actual walls.",-2,1],
+      ["anxiety, worry, sleepless nights, guilt","relief, hope returning, facing fears, reaching out","Fear that grows loudest at night. The worry is bigger than the facts.",-2,0],
+      ["endings, rock bottom, betrayal, exhaustion","recovery, survival, slow rising, refusing to let go","The low point. It is painful and also final, which means the only direction left is up.",-2,0],
+      ["curiosity, mental energy, new ideas, truth seeking","gossip, hasty words, scattered thinking, deception","A sharp, curious mind eager to learn and speak.",1,-1],
+      ["ambition, fast thinking, directness, drive","impulsiveness, harshness, burnout, tactlessness","Charges toward a goal with words and ideas.",1,-1],
+      ["clarity, independence, honesty, perception","bitterness, coldness, harsh criticism, guardedness","Clear-eyed and honest. Cuts through nonsense.",1,-1],
+      ["authority, intellect, truth, ethical clarity","misuse of power, cruelty, manipulation, rigid thinking","Rules by reason and fairness.",1,-1]
+    ],
+    Pentacles: [
+      ["opportunity, prosperity, a new venture, abundance","a missed chance, poor planning, scarcity mindset, delays","A tangible new beginning with real potential.",2,-1],
+      ["balance, adaptability, juggling, priorities","overwhelm, disorganization, dropping the ball, imbalance","Keeping several things in motion. Stay flexible.",0,-1],
+      ["teamwork, craftsmanship, collaboration, skill","lack of teamwork, poor quality, misalignment, disinterest","Good work built with others who know their part.",1,-1],
+      ["security, saving, control, possessiveness","generosity, release, greed, financial insecurity","Holding tight to what you have. Safe, but possibly too tight.",-1,0],
+      ["hardship, isolation, worry, feeling left out","recovery, help arriving, rejoining, improvement","Cold and lacking, with help closer than it appears.",-2,1],
+      ["generosity, giving and receiving, fairness, charity","strings attached, debt, one-sided giving, imbalance","A fair flow of giving and receiving.",1,-1],
+      ["patience, a long-term view, assessment, investment","impatience, lack of reward, wasted effort, poor returns","Pause to look at what your effort has grown.",0,-1],
+      ["diligence, skill building, focus, mastery","perfectionism, lack of motivation, shortcuts, burnout","Steady work that sharpens your craft.",1,-1],
+      ["self-sufficiency, comfort, luxury, independence","overdependence, financial setbacks, overspending, insecurity","Comfort earned through your own effort.",2,-1],
+      ["legacy, family wealth, long-term security, stability","financial strain, family disputes, instability, short-term thinking","Lasting security shared across generations.",2,-1],
+      ["study, ambition, practicality, new skills","lack of focus, procrastination, unrealistic plans, missed goals","A student of the practical world, ready to learn.",1,-1],
+      ["reliability, hard work, routine, persistence","stagnation, boredom, perfectionism, laziness","Slow and steady, gets there in the end.",1,-1],
+      ["nurturing, practicality, comfort, resourcefulness","self-neglect, overwork, jealousy, insecurity","Turns care into tangible comfort and security.",2,-1],
+      ["abundance, stability, leadership, security","greed, stubbornness, materialism, financial recklessness","Stable and generous, built on steady effort.",2,-1]
+    ]
+  };
+  var SUITS = [["Wands","w"],["Cups","c"],["Swords","s"],["Pentacles","p"]];
+  var SUIT_THEME = {
+    Wands: "action, drive, and passion",
+    Cups: "feelings and relationships",
+    Swords: "thoughts, communication, and conflict",
+    Pentacles: "work, money, and practical matters"
+  };
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function mk(id, name, suit, d) {
+    return { id: id, name: name, suit: suit, up: d[0].split(", "), rev: d[1].split(", "), desc: d[2], eu: d[3], er: d[4] };
+  }
+  var DECK = [];
+  var i, j;
+  for (i = 0; i < MAJORS.length; i++) { DECK.push(mk("m" + pad(i), MAJOR_NAMES[i], "Major Arcana", MAJORS[i])); }
+  for (i = 0; i < SUITS.length; i++) {
+    for (j = 0; j < MINORS[SUITS[i][0]].length; j++) {
+      DECK.push(mk(SUITS[i][1] + pad(j + 1), RANKS[j] + " of " + SUITS[i][0], SUITS[i][0], MINORS[SUITS[i][0]][j]));
+    }
+  }
+
+
+  /* ---------- FULL WRITING (the new format) ---------- */
+  /* Each card: up and rev. Each has line (what the card is about), looks (examples that stay open), and stem (a sentence to finish). */
+  var STORY = {
+    m00: {
+      up: { line: "A blank page and a first step. Something new is starting, and you don't have to have it figured out yet.",
+        looks: ["a new job, move, or project you keep thinking about", "saying yes to something before you feel ready", "starting over somewhere after a long stretch of staying put"],
+        stem: "If I trusted myself to take the first step, the first thing I would do is..." },
+      rev: { line: "Same fresh start, but the energy is wobbling. It can show up as hesitation at the edge, or as jumping in without looking.",
+        looks: ["circling a new beginning for months without starting it", "rushing into something to escape how a pause feels", "wanting a clean slate while also being afraid of one"],
+        stem: "The part of this new start I keep putting off or rushing past is..." }
+    },
+    m01: {
+      up: { line: "You already hold more of what you need than you think. This card is about putting your skills and focus to work on purpose.",
+        looks: ["a skill or idea you could put to work this week", "realizing you have everything you need to start", "a moment where your focus finally lines up with your goal"],
+        stem: "One thing I know how to do that I haven't fully used yet is..." },
+      rev: { line: "Same talent and capability, but the energy is scattered, held back, or pointed somewhere that doesn't serve you.",
+        looks: ["too many projects open and none of them moving", "knowing you're capable but not letting yourself show it", "using charm or skill to dodge a harder conversation"],
+        stem: "Where my energy is going in too many directions right now is..." }
+    },
+    m09: {
+      up: { line: "A chapter for stepping back and listening to yourself. The answers may be in the quiet, not in the crowd.",
+        looks: ["needing time alone to think something through", "pulling back from noise, advice, or opinions", "a mentor moment, either receiving one or giving one"],
+        stem: "If I got fully quiet for an hour, the thing I would finally hear myself say is..." },
+      rev: { line: "Same need for inner time, but the energy is shifting. It can slide from healthy solitude into hiding, or start to open back up toward people.",
+        looks: ["alone time that has started to feel more like hiding", "ignoring the quiet voice because the noise is easier", "feeling ready to come out of a quiet season and not sure how"],
+        stem: "The difference between being alone and hiding, in my life right now, looks like..." }
+    },
+    m13: {
+      up: { line: "A chapter is closing. In tarot this card rarely means a literal ending. It means something finishing so something else can begin.",
+        looks: ["a job, role, or relationship dynamic that has run its course", "an old version of yourself you've outgrown", "a habit or belief that stopped working a while ago"],
+        stem: "What is finished in my story, even if I haven't said it out loud yet, is..." },
+      rev: { line: "Same ending, but the energy is stuck or slow. It often shows up as holding on past the time, or being partway through a change.",
+        looks: ["staying in something long after you knew it was over", "being in the awkward middle, no longer the old you and not yet the new one", "fear of what comes after the ending"],
+        stem: "What I'm holding on to because I don't know what comes next is..." }
+    },
+    m16: {
+      up: { line: "Something built on shaky ground is coming down, or already has. It's rough, and it also clears space for something truer.",
+        looks: ["a sudden change you didn't ask for", "a truth that came out and changed how you see a situation", "the moment a plan, belief, or relationship stopped holding up"],
+        stem: "What fell apart that, if I'm honest, was already shaky is..." },
+      rev: { line: "Same upheaval, but the energy is shifting. It can be the slow version, where you feel it coming and keep bracing, or the aftermath where you sort through what's left.",
+        looks: ["sensing something is about to break and trying to hold it together", "avoiding a change you already know needs to happen", "standing in the rubble after a big shift, not sure what to rebuild"],
+        stem: "The thing I keep bracing for, or avoiding changing, is..." }
+    },
+    m17: {
+      up: { line: "A quiet, steady kind of hope after a hard stretch. You get to breathe and trust that things can heal.",
+        looks: ["a calm moment after a difficult season", "feeling a little like yourself again", "small signs that things are getting better, even if slowly"],
+        stem: "A small thing that has given me hope lately, even if I almost missed it, is..." },
+      rev: { line: "Same hope, but the energy is dim or shifting. It can feel like running low on faith, or like hope is flickering back and you don't quite trust it yet.",
+        looks: ["feeling too tired to hope for anything big", "wanting things to improve and not letting yourself expect it", "a spark of hope you're afraid to say out loud"],
+        stem: "What I want to hope for but am afraid to is..." }
+    },
+    m18: {
+      up: { line: "Things aren't fully clear right now. Feelings, dreams, and gut signals are loud, and the facts are fuzzy.",
+        looks: ["a gut feeling you can't explain yet", "worry that shows up at night more than in daylight", "a situation where you can't tell what's real and what's your fear"],
+        stem: "The feeling I can't quite explain right now is..." },
+      rev: { line: "Same fog, but the energy is shifting. Things may be starting to clear, or a fear you've been avoiding is coming to the surface.",
+        looks: ["a confusing situation starting to make more sense", "finally naming a worry you've been pushing away", "noticing which fears were louder than the facts"],
+        stem: "Something that's getting clearer, even if I don't like what it shows, is..." }
+    },
+    m19: {
+      up: { line: "Warmth, clarity, and permission to enjoy something good. Things are lighter here.",
+        looks: ["a win, big or small, worth actually celebrating", "feeling clear about what you want", "time with people or things that make you feel alive"],
+        stem: "What's going well in my story that I haven't let myself enjoy yet is..." },
+      rev: { line: "Same warmth, but the energy is dimmer or delayed. It often shows up as a good thing you can't fully feel, or joy arriving a little later than you hoped.",
+        looks: ["something good happening and feeling flat about it", "putting off enjoying something until it's perfect", "being tired enough that even good things feel like effort"],
+        stem: "What would help me actually feel the good thing that's already here is..." }
+    },
+    s03: {
+      up: { line: "A hurt with a sharp edge. Often a hard truth, a loss, or a disappointment that cut deeper than you expected.",
+        looks: ["a relationship ending, shifting, or letting you down", "a conversation that changed how you see someone", "grief or disappointment you haven't had room to feel"],
+        stem: "The part of that hurt I never got to say out loud is..." },
+      rev: { line: "Same hurt, but it's moving. The pain may be starting to ease and heal, or it may be going underground where you can't feel it as clearly.",
+        looks: ["finally being able to talk about something that hurt", "forgiving someone, or yourself, or starting to", "noticing you've gone numb to something you used to feel strongly about"],
+        stem: "The hurt is changing. What I notice shifting in me is..." }
+    },
+    s08: {
+      up: { line: "Feeling trapped, though the ropes are looser than they look. This card is about the walls you believe are there more than the ones that actually are.",
+        looks: ["feeling like you have no options when there might be a few", "a thought loop that keeps you from moving", "waiting for permission you could give yourself"],
+        stem: "What I believe I can't do, but have never actually tested, is..." },
+      rev: { line: "Same stuck feeling, but the energy is shifting. The loosening can feel like relief, or like the first uncomfortable step out of a story you've told yourself for a long time.",
+        looks: ["noticing an option you hadn't seen before", "questioning a belief that has kept you small", "taking a first small step and feeling shaky about it"],
+        stem: "The first small step out of feeling stuck could be..." }
+    },
+    c04: {
+      up: { line: "A pause with your arms crossed. You may be bored, numb, or turned inward while something is being offered.",
+        looks: ["feeling flat about things that used to excite you", "turning down or ignoring an offer, invitation, or opportunity", "needing time to figure out what you actually want"],
+        stem: "What's being offered to me right now that I haven't really looked at is..." },
+      rev: { line: "Same pause, but the energy is shifting. The numbness is lifting and you're starting to notice what's been in front of you.",
+        looks: ["a flicker of interest after a flat stretch", "realizing you've been saying no out of habit", "feeling ready to say yes to something again"],
+        stem: "The thing I'm starting to notice or care about again is..." }
+    },
+    c10: {
+      up: { line: "A feeling of emotional home. Connection, belonging, and the sense that the people and things you love are enough.",
+        looks: ["a moment of feeling deeply content with your people", "a picture of what you want your home life to feel like", "gratitude for something you used to take for granted"],
+        stem: "What enough looks like in my story right now is..." },
+      rev: { line: "Same longing for belonging, but the energy is shifting. It can show up as a gap between the picture you imagined and what's real, or as a quiet rebuilding of connection.",
+        looks: ["a family or friend situation that doesn't match the ideal", "missing a closeness that used to be there", "slowly repairing a relationship that matters"],
+        stem: "The picture of home I'm holding that doesn't match real life is..." }
+    }
+  };
+  var WRITTEN_COUNT = Object.keys(STORY).length;
+
+  var SPREADS = {
+    one: { positions: [
+      { name: "Your card", low: "your card", note: "A quick nudge for the page you're on." }
+    ] },
+    chap: { positions: [
+      { name: "Last chapter", low: "the last chapter", note: "What came before this." },
+      { name: "This chapter", low: "this chapter", note: "Where the story is right now." },
+      { name: "Next chapter", low: "the next chapter", note: "What you get to write next." }
+    ] },
+    beats: { positions: [
+      { name: "The scene", low: "the scene", note: "What's going on." },
+      { name: "The tension", low: "the tension", note: "What's making it hard." },
+      { name: "The turning point", low: "the turning point", note: "What could shift things." }
+    ] }
+  };
+  var TOPICS = {
+    general: "",
+    love: "love and relationships",
+    work: "work and purpose",
+    money: "money and security",
+    self: "your inner world"
+  };
+
+  /* ---------- HELPERS ---------- */
+  function rnd() {
+    if (window.crypto ? window.crypto.getRandomValues : false) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] / 4294967296;
+    }
+    return Math.random();
+  }
+  function esc(s) {
+    return String(s).split("").map(function (ch) {
+      var code = ch.charCodeAt(0);
+      if (code === 38 || code === 60 || code === 62 || code === 34 || code === 39) { return String.fromCharCode(38) + "#" + code + ";"; }
+      return ch;
+    }).join("");
+  }
+  function $(id) { return document.getElementById(id); }
+  function kw(item) { return item.rev ? item.card.rev : item.card.up; }
+  function en(item) { return item.rev ? item.card.er : item.card.eu; }
+  function lead(item) { return kw(item)[0]; }
+  function label(item) { return item.card.name + (item.rev ? " (reversed)" : ""); }
+  function drawCards(n, used) {
+    var pool = DECK.filter(function (c) { return !used[c.id]; });
+    if (PREVIEW_ONLY_WRITTEN_CARDS) {
+      var written = pool.filter(function (c) { return STORY[c.id]; });
+      if (written.length >= n) { pool = written; }
+    }
+    var out = [];
+    while (out.length < n ? pool.length > 0 : false) {
+      var k = Math.floor(rnd() * pool.length);
+      var card = pool.splice(k, 1)[0];
+      out.push({ card: card, rev: rnd() < REVERSED_CHANCE });
+    }
+    return out;
+  }
+
+  /* Returns the writing for a card in its orientation. Cards without full writing get a draft built from their keywords. */
+  function contentFor(item) {
+    var c = item.card;
+    var s = STORY[c.id];
+    var side = item.rev ? "rev" : "up";
+    if (s) {
+      return { line: s[side].line, looks: s[side].looks, stem: s[side].stem, draft: false };
+    }
+    var k = kw(item);
+    if (!item.rev) {
+      return { line: c.desc, looks: [], stem: "Where " + k[0] + " shows up in my story right now is...", draft: true };
+    }
+    return { line: c.desc + " Reversed, the same theme is shifting, and it may show up as " + k[0] + " or " + k[1] + ".", looks: [], stem: "Where I notice " + k[0] + " in my story right now is...", draft: true };
+  }
+
+  /* ---------- HOW THE CHAPTERS CONNECT (as questions) ---------- */
+  function transitionQ(a, b, pa, pb) {
+    var d = en(b) - en(a);
+    var base = "From " + pa + " to " + pb + ", the story moves from " + lead(a) + " to " + lead(b) + ". ";
+    if (d >= 2) { return base + "That's a lift. What helped it get lighter?"; }
+    if (d === 1) { return base + "Something eases a little. What do you think shifted?"; }
+    if (d <= -2) { return base + "That's a drop in energy. What happens in between that makes it harder?"; }
+    if (d === -1) { return base + "There's a little more strain here. Where do you feel it?"; }
+    return base + "The tone stays about the same. Is this a pattern that keeps repeating?";
+  }
+
+  function buildConnect(spreadKey, items, topic, question) {
+    var out = [];
+    var pos = SPREADS[spreadKey].positions;
+    if (question) { out.push("You came in with this question: " + esc(question) + " Keep it in mind as you read."); }
+    if (TOPICS[topic]) { out.push("You are looking at " + TOPICS[topic] + " in your story. Let that be the lens."); }
+    if (items.length === 1) {
+      out.push("One card is a small nudge, not the whole story. What page are you on right now, and does this card fit it, or push against it?");
+      return out;
+    }
+    var a = items[0], b = items[1], c = items[2];
+    var trend = en(c) - en(a);
+    var avg = (en(a) + en(b) + en(c)) / 3;
+    if (trend >= 2) { out.push("Your story seems to be moving from something heavier toward something lighter. What do you think changed along the way, or what still needs to?"); }
+    else if (trend <= -2) { out.push("Your story seems to be moving toward something heavier. Is there a part you can change before it gets there?"); }
+    else if (avg >= 1) { out.push("This set leans hopeful. Does that match how it feels, or does some part of you disagree?"); }
+    else if (avg <= -1) { out.push("This set leans heavy, and that is okay to look at. What would make the next page a little softer?"); }
+    else { out.push("This set is mixed. Which card pulled you in the most, and which one did you skip past?"); }
+
+    out.push(esc(transitionQ(a, b, pos[0].low, pos[1].low)));
+    out.push(esc(transitionQ(b, c, pos[1].low, pos[2].low)));
+    out.push("The middle card, " + esc(label(b)) + ", is where the story turns. What is one thing about it you could look at differently?");
+
+    var majors = items.filter(function (it) { return it.card.suit === "Major Arcana"; });
+    if (majors.length >= 2) {
+      out.push("More than one big-theme card (Major Arcana) showed up. That points to bigger life themes than the day to day. Does this feel like a big-picture season?");
+    }
+    var counts = {};
+    items.forEach(function (it) {
+      if (it.card.suit !== "Major Arcana") { counts[it.card.suit] = (counts[it.card.suit] || 0) + 1; }
+    });
+    Object.keys(counts).forEach(function (s) {
+      if (counts[s] >= 2) { out.push("Several " + s + " cards showed up, which puts the spotlight on " + SUIT_THEME[s] + ". Is that where your attention has been?"); }
+    });
+    var revs = items.filter(function (it) { return it.rev; });
+    if (revs.length > 0) {
+      out.push((revs.length === 1 ? "1 of these cards is reversed. That means its theme is" : revs.length + " of these cards are reversed. That means those themes are") + " shifting, slowing, or turning inward. Where in your story is something in motion right now?");
+    }
+    return out;
+  }
+
+  /* ---------- RENDERING ---------- */
+  function imgUrl(card) { return IMAGE_BASE ? IMAGE_BASE + card.id + IMAGE_EXT : ""; }
+
+  function faceHtml(item) {
+    var c = item.card;
+    var url = imgUrl(c);
+    var textFace = "<span class='tr-facetext'><span class='tr-suit'>" + esc(c.suit) + "</span><span class='tr-cname'>" + esc(c.name) + "</span></span>";
+    var inner = url ? "<img src='" + esc(url) + "' alt='" + esc(c.name + (item.rev ? ", reversed" : "")) + "'>" : textFace;
+    return "<div class='tr-face" + (item.rev ? " tr-rev" : "") + "' data-fallback='" + esc(textFace) + "'>" + inner + "</div>";
+  }
+
+  function wireImages(container) {
+    var faces = container.querySelectorAll(".tr-face");
+    Array.prototype.forEach.call(faces, function (f) {
+      var img = f.querySelector("img");
+      if (img) {
+        img.addEventListener("error", function () {
+          f.innerHTML = f.getAttribute("data-fallback");
+          f.className = "tr-face";
+        });
+      }
+    });
+  }
+
+  var state = null;
+
+  function hideAll() {
+    $("tr-setup").hidden = true;
+    $("tr-ritual").hidden = true;
+    $("tr-pause").hidden = true;
+    $("tr-result").hidden = true;
+  }
+
+  /* Step 1: show the cards with no explanation, and ask for the first thing that comes to mind. */
+  function showPause(spreadKey, items, topic, question) {
+    var used = {};
+    items.forEach(function (it) { used[it.card.id] = true; });
+    state = { spreadKey: spreadKey, items: items, used: used, topic: topic, question: question, first: [], stems: [] };
+    var spread = SPREADS[spreadKey];
+    var html = "<h3 class='tr-pausehead'>Before you read anything</h3>";
+    html += "<p class='tr-pausetext'>Look at each card. What is the first thing that comes to mind? Don't think about it. Just notice it, and type it if you like. Your first reaction is a good place to start.</p>";
+    html += "<div class='tr-pausegrid'>";
+    items.forEach(function (it, idx) {
+      html += "<div class='tr-pausecard'><div class='tr-pos'>" + esc(spread.positions[idx].name) + "</div>" + faceHtml(it) +
+        "<div class='tr-cname'>" + esc(it.card.name) + (it.rev ? " <span class='tr-badge'>Reversed</span>" : "") + "</div>" +
+        "<label for='tr-first" + idx + "'>First thing that came to mind</label><input type='text' id='tr-first" + idx + "' maxlength='160'></div>";
+    });
+    html += "</div><button type='button' class='tr-btn' id='tr-reveal'>Show me what this could mean</button>";
+    var box = $("tr-pause");
+    box.innerHTML = html;
+    hideAll();
+    box.hidden = false;
+    wireImages(box);
+    $("tr-reveal").addEventListener("click", showReading);
+    if (box.scrollIntoView) { box.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+
+  /* Step 2: the full reading, written as questions and sentence starters. */
+  function showReading() {
+    var spread = SPREADS[state.spreadKey];
+    var items = state.items;
+    state.first = items.map(function (it, idx) { return $("tr-first" + idx).value.trim(); });
+    state.stems = [];
+
+    var html = "";
+    items.forEach(function (it, idx) {
+      var ct = contentFor(it);
+      state.stems.push(ct.stem);
+      html += "<div class='tr-chapter'><div>" + faceHtml(it) + "</div><div>";
+      html += "<div class='tr-pos'>" + esc(spread.positions[idx].name) + "</div>";
+      html += "<h3>" + esc(it.card.name) + (it.rev ? " <span class='tr-badge'>Reversed</span>" : "") + "</h3>";
+      html += "<p class='tr-themes'>Themes: " + esc(kw(it).join(", ")) + "</p>";
+      html += "<p class='tr-line'>" + esc(ct.line) + "</p>";
+      if (ct.looks.length) {
+        html += "<div class='tr-lookhead'>In your story, this might look like:</div><ul>";
+        ct.looks.forEach(function (l) { html += "<li>" + esc(l) + "</li>"; });
+        html += "</ul><p class='tr-note'>If none of these fit, that tells you something too. Notice what did come up.</p>";
+      }
+      if (state.first[idx]) { html += "<div class='tr-first'>Your first thought: " + esc(state.first[idx]) + "</div>"; }
+      html += "<div class='tr-stem'>Finish the sentence:</div><p>" + esc(ct.stem) + "</p>";
+      html += "<textarea id='tr-ans" + idx + "' placeholder='Write whatever comes, even if it is messy.'></textarea>";
+      if (ct.draft) { html += "<p class='tr-draft'>Draft text. The full writing for this card is still coming.</p>"; }
+      html += "</div></div>";
+    });
+
+    html += "<div class='tr-section'><h3>How the chapters might connect</h3>";
+    html += "<p class='tr-note'>These are questions, not answers. You are the author, so change anything that does not fit.</p>";
+    buildConnect(state.spreadKey, items, state.topic, state.question).forEach(function (p) { html += "<p>" + p + "</p>"; });
+    html += "</div>";
+
+    html += "<div class='tr-section'><h3>Write your next line</h3>";
+    html += "<p>If you are the author, what is one line you want to write on the next page?</p>";
+    html += "<textarea id='tr-next' placeholder='Start with: Next, I will...'></textarea>";
+    html += "<button type='button' class='tr-btn tr-small' id='tr-copy'>Copy my story</button><div class='tr-copied' id='tr-copied'></div>";
+    html += "<p class='tr-note'>Nothing here is saved. Copy it somewhere you want to keep it. Go at your own pace, and if this brings up more than you can hold alone, reach out to someone you trust or a professional.</p></div>";
+
+    html += "<div class='tr-section'><h3>Did something not fit?</h3>";
+    html += "<p>Draw one more card as a nudge. Pick the card you want a different angle on.</p>";
+    html += "<div class='tr-clarrow'><div class='tr-grow'><label for='tr-clarsel'>Which card?</label><select id='tr-clarsel'>";
+    items.forEach(function (it, idx) { html += "<option value='" + idx + "'>" + esc(spread.positions[idx].name + ": " + it.card.name) + "</option>"; });
+    html += "</select></div><button type='button' class='tr-btn tr-small' id='tr-clarbtn'>Draw one more card</button></div>";
+    html += "<div id='tr-clarout'></div></div>";
+
+    html += "<button type='button' class='tr-btn tr-ghost' id='tr-again'>Start over</button>";
+
+    var out = $("tr-result");
+    out.innerHTML = html;
+    hideAll();
+    out.hidden = false;
+    wireImages(out);
+    $("tr-clarbtn").addEventListener("click", clarify);
+    $("tr-copy").addEventListener("click", copyStory);
+    $("tr-again").addEventListener("click", reset);
+    if (out.scrollIntoView) { out.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+
+  function clarify() {
+    if (!state) { return; }
+    var idx = parseInt($("tr-clarsel").value, 10);
+    var target = state.items[idx];
+    var extra = drawCards(1, state.used);
+    if (!extra.length) { return; }
+    var cl = extra[0];
+    state.used[cl.card.id] = true;
+    var ct = contentFor(cl);
+    var html = "<div class='tr-clarresult'><div class='tr-lookhead'>A nudge for " + esc(target.card.name) + ": " + esc(label(cl)) + "</div>" +
+      "<p>" + esc(ct.line) + "</p>" +
+      "<p>Ask yourself: how does this change the way I read " + esc(target.card.name) + "?</p>" +
+      "<p class='tr-stem'>" + esc(ct.stem) + "</p></div>";
+    $("tr-clarout").insertAdjacentHTML("beforeend", html);
+  }
+
+  function copyStory() {
+    if (!state) { return; }
+    var NL = String.fromCharCode(10);
+    var spread = SPREADS[state.spreadKey];
+    var lines = ["My story, " + new Date().toLocaleDateString()];
+    if (state.question) { lines.push("What I was stuck on: " + state.question); }
+    lines.push("");
+    state.items.forEach(function (it, idx) {
+      lines.push(spread.positions[idx].name + ": " + label(it));
+      if (state.first[idx]) { lines.push("First thing that came to mind: " + state.first[idx]); }
+      lines.push(state.stems[idx] + " " + $("tr-ans" + idx).value.trim());
+      lines.push("");
+    });
+    lines.push("My next line: " + $("tr-next").value.trim());
+    var text = lines.join(NL);
+    function done() { $("tr-copied").textContent = "Copied. Paste it somewhere you want to keep it."; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { $("tr-copied").textContent = "Could not copy automatically. Select your answers and copy them by hand."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard ? navigator.clipboard.writeText : false) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- SETUP, MODES, RITUAL ---------- */
+  var mode = "draw";
+  var timer = null;
+
+  if (PREVIEW_ONLY_WRITTEN_CARDS) {
+    $("tr-preview").textContent = "Test version: " + WRITTEN_COUNT + " cards have their full writing so far. Cards marked with a star in the list are the finished ones. The rest show draft text.";
+    $("tr-preview").hidden = false;
+  }
+
+  function renderManual() {
+    var positions = SPREADS[$("tr-spread").value].positions;
+    var html = "";
+    function opt(c) { return "<option value='" + c.id + "'>" + esc(c.name) + (STORY[c.id] ? " *" : "") + "</option>"; }
+    positions.forEach(function (p, idx) {
+      html += "<div class='tr-manualrow'><div class='tr-rowlabel'>" + esc(p.name) + "</div>" +
+        "<label for='tr-card" + idx + "'>Card</label><select id='tr-card" + idx + "'><option value=''>Choose a card</option>";
+      html += "<optgroup label='Major Arcana'>";
+      DECK.forEach(function (c) { if (c.suit === "Major Arcana") { html += opt(c); } });
+      html += "</optgroup>";
+      SUITS.forEach(function (s) {
+        html += "<optgroup label='" + s[0] + "'>";
+        DECK.forEach(function (c) { if (c.suit === s[0]) { html += opt(c); } });
+        html += "</optgroup>";
+      });
+      html += "</select><label class='tr-check'><input type='checkbox' id='tr-rev" + idx + "'> Reversed</label></div>";
+    });
+    $("tr-manual").innerHTML = html;
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("tr-tab-draw").setAttribute("aria-pressed", m === "draw" ? "true" : "false");
+    $("tr-tab-manual").setAttribute("aria-pressed", m === "manual" ? "true" : "false");
+    $("tr-manual").hidden = m !== "manual";
+    $("tr-go").textContent = m === "draw" ? "Draw some inspiration" : "Show my cards";
+    $("tr-error").textContent = "";
+    if (m === "manual") { renderManual(); }
+  }
+
+  function readManual(spreadKey) {
+    var positions = SPREADS[spreadKey].positions;
+    var items = [];
+    var seen = {};
+    for (var idx = 0; idx < positions.length; idx++) {
+      var id = $("tr-card" + idx).value;
+      if (!id) { $("tr-error").textContent = "Choose a card for every spot."; return null; }
+      if (seen[id]) { $("tr-error").textContent = "Each card can only appear once."; return null; }
+      seen[id] = true;
+      var card = DECK.filter(function (c) { return c.id === id; })[0];
+      items.push({ card: card, rev: $("tr-rev" + idx).checked });
+    }
+    return items;
+  }
+
+  function finishDraw(spreadKey, topic, question) {
+    if (timer) { clearInterval(timer); timer = null; }
+    showPause(spreadKey, drawCards(SPREADS[spreadKey].positions.length, {}), topic, question);
+  }
+
+  function startRitual(spreadKey, topic, question) {
+    hideAll();
+    $("tr-ritual").hidden = false;
+    var left = COUNTDOWN_SECONDS;
+    $("tr-count").textContent = left;
+    timer = setInterval(function () {
+      left -= 1;
+      if (left <= 0) { finishDraw(spreadKey, topic, question); }
+      else { $("tr-count").textContent = left; }
+    }, 1000);
+    $("tr-skip").onclick = function () { finishDraw(spreadKey, topic, question); };
+  }
+
+  function reset() {
+    if (timer) { clearInterval(timer); timer = null; }
+    state = null;
+    $("tr-result").innerHTML = "";
+    $("tr-pause").innerHTML = "";
+    hideAll();
+    $("tr-setup").hidden = false;
+    $("tr-error").textContent = "";
+    if (mode === "manual") { renderManual(); }
+  }
+
+  $("tr-tab-draw").addEventListener("click", function () { setMode("draw"); });
+  $("tr-tab-manual").addEventListener("click", function () { setMode("manual"); });
+  $("tr-spread").addEventListener("change", function () { if (mode === "manual") { renderManual(); } });
+  $("tr-go").addEventListener("click", function () {
+    var spreadKey = $("tr-spread").value;
+    var topic = $("tr-topic").value;
+    var question = $("tr-question").value.trim();
+    $("tr-error").textContent = "";
+    if (mode === "draw") {
+      startRitual(spreadKey, topic, question);
+    } else {
+      var items = readManual(spreadKey);
+      if (items) { showPause(spreadKey, items, topic, question); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
