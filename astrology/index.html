@@ -122,6 +122,22 @@ body{margin:0;background:#1c0f2f}
 .ssm .app .wheeltip.sheet{position:fixed;left:10px;right:10px;width:auto;max-height:46vh;overflow:auto;z-index:1000}
 .ssm .app .wheeltip.attop{top:10px}
 .ssm .app .wheeltip.atbottom{bottom:10px}
+.ssm .app .wheel .slice .edge{fill:transparent;stroke:transparent;stroke-width:5;stroke-linejoin:round}
+.ssm .app .wheel .slice:hover .edge,.ssm .app .wheel .slice:focus-visible .edge{stroke:#b99ad8}
+.ssm .app .wheel .slice.on .edge{stroke:#fff}
+.ssm .app .wheeltip .more{font-weight:400}
+.ssm .app .wheeltip h4{margin:14px 0 4px;font-size:1.15rem;color:#e8d3a8}
+.ssm .app .wheeltip.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 20px));max-height:84vh;overflow:auto;z-index:1000;box-shadow:0 0 0 100vmax rgba(5,2,12,.6)}
+.ssm .app .wheeltip .agebtn{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%;box-sizing:border-box;margin:7px 0;padding:11px 14px;border:1px solid #8b6aa9;border-radius:12px;background:#1d0f31;color:#faf7ff;font:inherit;font-size:1rem;text-align:left;cursor:pointer}
+.ssm .app .wheeltip .agebtn span{flex:1 1 220px}
+.ssm .app .wheeltip .agebtn em{font-style:normal;color:#e8d3a8}
+.ssm .app .wheeltip .agebtn.isnow{border:2px solid #e8d3a8;background:#432c66}
+.ssm .app .wheeltip.modal .tipclose,.ssm .app .wheeltip.sheet .tipclose{position:sticky;top:0;float:right;margin:-8px -10px 0 8px;background:#432c66;z-index:2}
+.ssm .app .wheeltip.modal h3,.ssm .app .wheeltip.sheet h3{margin-right:0}
+.ssm .midbg{background:#ded3ee}
+.ssm .triplemoon svg{fill:#5f3f85}
+.ssm .midbg .app>.bar.small button{color:#2a1846;border-color:#5f3f85}
+.ssm .midbg .app>p.soft{color:#3b2757}
 .ssm .triplemoon{padding:34px 12px}
 .ssm .triplemoon svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto}
 </style>
@@ -139,7 +155,7 @@ body{margin:0;background:#1c0f2f}
 <h1>Sky Today</h1>
 <p class="narrow">Explore your birth chart, find the theme of your year and see today's sky.</p>
 </div></div>
-<main class="app">
+<div class="midbg"><main class="app">
 <div class="bar">
 <button type="button" data-jump="birth-form">My Birth Chart</button>
 <button type="button" data-jump="prof-help">Profections</button>
@@ -230,7 +246,7 @@ body{margin:0;background:#1c0f2f}
 <p class="soft center">Uses the tropical (Western) zodiac and traditional sign rulers. Choose Placidus or Whole Sign houses. Planet positions come from Astronomy Engine. Chiron is calculated from NASA JPL starting positions.</p>
 
 </main>
-<div class="triplemoon" aria-hidden="true"><svg viewBox="0 0 150 50" fill="#8d6ca9"><path d="M17 3C39 3 49 14 49 25C49 36 39 47 17 47C29 40 34 33 34 25C34 17 29 10 17 3Z"/><circle cx="75" cy="25" r="21"/><path d="M133 3C111 3 101 14 101 25C101 36 111 47 133 47C121 40 116 33 116 25C116 17 121 10 133 3Z"/></svg></div>
+<div class="triplemoon" aria-hidden="true"><svg viewBox="0 0 150 50" fill="#8d6ca9"><path d="M17 3C39 3 49 14 49 25C49 36 39 47 17 47C29 40 34 33 34 25C34 17 29 10 17 3Z"/><circle cx="75" cy="25" r="21"/><path d="M133 3C111 3 101 14 101 25C101 36 111 47 133 47C121 40 116 33 116 25C116 17 121 10 133 3Z"/></svg></div></div>
 
 <footer><div class="wrap">
 <div class="cols">
@@ -493,6 +509,58 @@ Venus:["Venus leads the year: relationships, agreement, pleasure, beauty, money 
 Mars:["Mars leads the year: action, courage, competition, conflict, cutting away and physical energy. The hard side is haste, anger, accidents from rushing and fights that cost more than they win.","Mars leads your year: energy, courage and trying hard things. The hard part can be anger or rushing. Move your body, pause before reacting and ask for help with conflicts."],
 Jupiter:["Jupiter leads the year: growth, opportunity, learning, belief and support. The hard side is overpromising, overspending and assuming it will all work out. Check where natal and moving Jupiter sit.","Jupiter leads your year: growing, exploring and learning. The hard part can be taking on too much. Pick what matters most."],
 Saturn:["Saturn leads the year: work, limits, maturity, time and consequences. The hard side is delay, heaviness and pressure. What you build patiently tends to be the point of this year.","Saturn leads your year: practice, patience, rules and responsibility. Things may feel harder or slower. Small steps count, and asking for help is allowed."]};
+
+/* fuller house descriptions: [in everyday life, questions to ask] */
+const MORE_ADULT=[
+["This is the house of you: how you look, feel and move through the world. In everyday life it can show up as a change in your appearance or style, more attention on your body and energy, a new way of introducing yourself, or starting something with your own name on it.",
+ "Who am I becoming? What do I want to start? What does my body need from me?"],
+["This house is about what you have and what you rely on. Think paychecks and other income, bills, savings, big purchases, the things you own and the skills you can earn from. It also covers self-worth, including what you believe your time and work are worth.",
+ "Where is my money going? What am I good at that has value? Do I feel secure, and what would help?"],
+["This is the house of daily thinking and daily movement. It covers how you talk, write, text and learn: classes, practice, paperwork, phone calls and hard conversations. It also covers your near surroundings: brothers and sisters, neighbors, your commute, quick drives around town, the car or other ways you get around, and the small trips that fill a week, such as the store, the post office, appointments and short visits.",
+ "What am I learning? What needs to be said or written down? How is my everyday routine of getting around and keeping in touch working?"],
+["This house is your base. It can show up as moving, repairs, rearranging or real estate, changes in who lives with you, matters with parents or the people who raised you, family history, and your need for privacy and rest. It is also the inner sense of belonging that you stand on.",
+ "Do I feel at home where I live? What does my family need, and what do I need? What am I still carrying from where I came from?"],
+["This house is about what makes you feel alive. Art, music, games, hobbies, celebrations, taking creative risks and sharing what you make all belong here. It is also read for romance and for children, whether that means your own, ones in your care, or the child in you who wants to play.",
+ "What do I enjoy when nobody is grading it? What do I want to make? Where has fun gone missing?"],
+["This house holds the work of keeping life running. It covers job tasks and schedules, chores, errands you repeat, sleep, food and movement habits, appointments, helping others in practical ways, and caring for pets. It asks whether your routine supports you or wears you down.",
+ "What does a normal day cost me? Which habit would help most? What needs fixing, delegating or dropping? For health concerns, see a qualified professional."],
+["This house is about one-to-one bonds between equals. It covers committed partners, business partners, close collaborators, client relationships, contracts and agreements, and also open disagreements with a specific person. It can bring attention to what is fair, what each side gives, and what needs to be renegotiated or ended. A year here does not mean you have to say yes to anyone.",
+ "Is this fair to both of us? Can I say no safely? What have we actually agreed to?"],
+["This house covers what is shared, owed or hard to face. It can show up as debt, loans, taxes, insurance, inheritance or money you share with someone. It also covers trust, privacy, grief, endings and the kind of inner change that leaves you different from before. Close physical and emotional intimacy is read here too.",
+ "What do I owe and what is owed to me? Who has earned my trust? What am I ready to be honest about? Get qualified help for legal, money or mental health matters."],
+["This house widens your world. It covers college and advanced study, teaching, publishing, long trips, contact with other cultures, legal matters, and your beliefs or spiritual path. It can be a time of questioning what you were taught and looking for something that makes sense to you now.",
+ "What do I believe, and why? What do I want to study or teach? Where do I need a bigger view?"],
+["This is the house of your public life and direction. It can show up as a new job or role, more responsibility, recognition, a change of path, building a business, or questions about what you want to be known for. Bosses and other authority figures can matter here.",
+ "What am I building? What do I want my name attached to? Does my work match who I am now?"],
+["This house is about the wider circle: friends, groups, clubs, teams, online communities, professional networks and the people who support your goals. It also holds your hopes for the future. You may join, leave, lead or find that some friendships have changed.",
+ "Where do I belong? Who shows up for me, and who do I show up for? What future am I hoping for?"],
+["This house is the quiet before a new round. It covers rest, time alone, dreams, spiritual practice, healing, work done behind the scenes and finishing what is ready to be finished. Old worries or habits that hide from view may ask for attention. It is a good place to slow down before the 1st house starts again.",
+ "What am I ready to release? Where do I need real rest? What have I been avoiding looking at? If things feel heavy, reach out to someone qualified or trusted."]];
+const MORE_YOUTH=[
+["This house is about being you. It can be about how you like to look, how your body is growing, trying something new or learning to speak up for yourself.",
+ "What do I like about being me? What do I want to try?"],
+["This house is about things you have and things you can do. It can be about taking care of your belongings, saving up, building a skill and learning that you matter even without stuff.",
+ "What am I good at? What do I want to take care of or save for?"],
+["This house is about learning and everyday life. It can be about talking, reading, writing, asking questions and school basics. It also covers brothers, sisters, cousins, neighbors and the places you go often, like school, the library or the store.",
+ "What am I curious about? What do I need help saying? How do I get along with the people I see a lot?"],
+["This house is about home and feeling safe. It can be about family, your room, a move, changes at home, family stories and the people who care for you.",
+ "What helps me feel safe? Is there something at home I want to talk about with a trusted adult?"],
+["This house is about creativity and fun. It can be about drawing, music, games, sports, pretending, making things and sharing what you enjoy.",
+ "What is fun for me? What do I want to make?"],
+["This house is about daily habits. It can be about sleep, schoolwork, chores, taking care of your body and helping with pets.",
+ "Which part of my day goes well? Which part needs help?"],
+["This house is about getting along fairly. It can be about friendship, teamwork, taking turns, keeping promises and working out disagreements. You are always allowed to say no and to ask a trusted adult for help.",
+ "Is this fair? Do I feel safe and respected? Who can I talk to?"],
+["This house is about big changes and strong feelings. It can be about trust, sharing, losing someone or something and learning to ask for help. You never have to keep a secret that makes you feel unsafe.",
+ "What am I feeling? Which trusted adult can I tell?"],
+["This house is about exploring. It can be about big questions, new places, other cultures, favorite subjects and what you believe.",
+ "What do I want to find out? What new thing would I like to learn about?"],
+["This house is about goals. It can be about practicing, finishing things, taking on a responsibility and feeling proud of your effort. Doing your best does not mean being perfect.",
+ "What am I working toward? Who can help me with it?"],
+["This house is about groups. It can be about friend groups, clubs, teams, online safety and hopes for what comes next.",
+ "Where can I be myself? Who is kind to me?"],
+["This house is about quiet time. It can be about rest, time alone, imagination, worries and things coming to an end. Worries get lighter with help.",
+ "What helps me rest? Who can I tell when something worries me?"]];
 /* ---------- extra points: Chiron and lunar nodes ---------- */
 const J2000=2451545;
 /* Chiron starting positions from NASA JPL Horizons (Sun centered, equatorial J2000, AU and AU per day) */
@@ -684,7 +752,21 @@ function wheelSVG(points,opt){
 }
 
 /* ---------- tap for details ---------- */
+function houseMore(k,youth){
+ const m=(youth?MORE_YOUTH:MORE_ADULT)[k];
+ return `<p class="more">${m[0]}</p><p class="more"><b>Ask yourself:</b> ${m[1]}</p>`;
+}
+function profTip(k){
+ const c=chart, youth=c.youth, h=(youth?HOUSE_YOUTH:HOUSE_ADULT)[k], max=youth?17:Math.max(100,c.age);
+ const sg=c.ang?(signOf(c.ang.asc)+k)%12:null;
+ const ages=[]; for(let a=k;a<=max;a+=12) ages.push(a);
+ const list=ages.map(a=>`<button type="button" class="agebtn${a===c.age?" isnow":""}" data-profage="${a}"><b>Age ${a}</b> <span>${fmt(birthdayIn(c.birth,c.birth.y+a))} to ${fmt(birthdayIn(c.birth,c.birth.y+a+1))}</span> <em>${a===c.age?"Now":a<c.age?"Past":a===c.age+1?"Next":"Ahead"}</em></button>`).join("");
+ return {title:`${ORD(k+1)} house: ${h[0]}`,lines:sg===null?[]:[`${G(SIGNS[sg][1])} ${SIGNS[sg][0]} · ruled by ${TRAD_RULER[sg]}`],
+  about:`This house covers ${h[1]}.`,
+  extra:houseMore(k,youth)+(sg===null?`<p class="soft">Add your birth time and place to see the sign and ruler.</p>`:"")+`<h4>Your ages and years in this house</h4><p class="soft">Each one runs from birthday to birthday. Tap an age to read that year.</p>`+list};
+}
 function tipContent(wheel,kind,key){
+ if(kind==="prof") return profTip(+key);
  const {points,opt}=wheelData[wheel], isBirth=wheel==="birth";
  const mine=chart&&chart.ang?chart:null, youth=!!(chart&&chart.youth);
  const houses=youth?HOUSE_YOUTH:HOUSE_ADULT;
@@ -709,7 +791,7 @@ function tipContent(wheel,kind,key){
   return {title:`${G(s[1])} ${s[0]}`,lines:[`${s[2]} element, ${s[3]} modality`,here(points.filter(p=>signOf(p.l)===i))],about:`About ${signText(i)}.`};
  }
  const k=+key, cusp=opt.cusps[k], sg=signOf(cusp);
- return {title:houseLine(k+1),lines:[chart.sys==="placidus"?"Starts at "+place(cusp):`${SIGNS[sg][1]} ${SIGNS[sg][0]}`,here(points.filter(p=>chart.houseOf(p.l)===k+1))],about:`This house covers ${houses[k][1]}.`};
+ return {title:houseLine(k+1),lines:[chart.sys==="placidus"?"Starts at "+place(cusp):`${SIGNS[sg][1]} ${SIGNS[sg][0]}`,here(points.filter(p=>chart.houseOf(p.l)===k+1))],about:`This house covers ${houses[k][1]}.`,extra:houseMore(k,youth)};
 }
 function closeTip(){
  document.querySelectorAll(".wheeltip").forEach(x=>x.remove());
@@ -720,8 +802,12 @@ function showTip(g){
  const c=tipContent(g.dataset.wheel,g.dataset.kind,g.dataset.key);
  const wrap=g.closest(".wheelwrap"), tip=document.createElement("div");
  tip.className="wheeltip"; tip.setAttribute("role","status");
- tip.innerHTML=`<button type="button" class="tipclose" aria-label="Close">×</button><h3>${c.title}</h3>${c.lines.map(x=>`<p><b>${x}</b></p>`).join("")}<p>${c.about}</p>`;
- g.classList.add("on"); wrap.appendChild(tip);
+ tip.innerHTML=`<button type="button" class="tipclose" aria-label="Close">×</button><h3>${c.title}</h3>${c.lines.map(x=>`<p><b>${x}</b></p>`).join("")}<p>${c.about}</p>${c.extra||""}`;
+ g.classList.add("on");
+ if(g.dataset.wheel==="prof"){ /* longer panel, centered on the screen */
+  tip.classList.add("modal"); g.closest("details").appendChild(tip); tip.querySelector(".tipclose").focus({preventScroll:true}); return;
+ }
+ wrap.appendChild(tip);
  const w=wrap.getBoundingClientRect(), r=g.querySelector(".spot").getBoundingClientRect();
  if(window.innerWidth<700){ /* phones: a panel at the edge of the screen away from the tapped spot */
   tip.classList.add("sheet");
@@ -736,6 +822,8 @@ function showTip(g){
 document.addEventListener("click",e=>{
  const g=e.target.closest&&e.target.closest(".wheel .tap");
  if(g){showTip(g);return}
+ const pick=e.target.closest&&e.target.closest("[data-profage]");
+ if(pick){closeTip();openState["prof-now"]=true;renderProf(+pick.getAttribute("data-profage"));openAndShow("prof-now");return}
  if(e.target.closest&&e.target.closest(".wheeltip")&&!e.target.closest(".tipclose"))return;
  closeTip();
 });
@@ -979,7 +1067,7 @@ function renderNatal(){
  if(c.ang) h+=sec("birth-houses","Your 12 houses",`<p class="soft">${SYSNAME[c.sys]} houses.</p>`+houses.map((x,k)=>{
   const cusp=c.cusps[k], sg=signOf(cusp), inside=c.pts.filter(p=>c.houseOf(p.l)===k+1);
   const starts=c.sys==="placidus"?`Starts at ${SIGNS[sg][1]} ${SIGNS[sg][0]} ${pos(cusp)}`:`${SIGNS[sg][1]} ${SIGNS[sg][0]}`;
-  return `<details><summary>${ORD(k+1)} house: ${x[0]} <span>${starts}</span></summary><p>This house covers ${x[1]}.</p><p>${SIGNS[sg][0]} brings ${signText(sg)}. Its ruler is ${TRAD_RULER[sg]}.</p><p class="soft">${inside.length?"Here at birth: "+inside.map(p=>p.n).join(", ")+".":"No planets here at birth. The house is still active through its ruler."}</p></details>`}).join(""));
+  return `<details><summary>${ORD(k+1)} house: ${x[0]} <span>${starts}</span></summary><p>This house covers ${x[1]}.</p>${houseMore(k,youth)}<p>${SIGNS[sg][0]} brings ${signText(sg)}. Its ruler is ${TRAD_RULER[sg]}.</p><p class="soft">${inside.length?"Here at birth: "+inside.map(p=>p.n).join(", ")+".":"No planets here at birth. The house is still active through its ruler."}</p></details>`}).join(""));
  h+=sec("birth-aspects",`Birth chart aspects (${planetAsp.length})`,(c.noTime?`<p class="soft">Moon aspects are left out without a birth time.</p>`:"")+(planetAsp.map(x=>aspectHTML(x,{youth,natal:true})).join("")||"<p>None within orb.</p>"));
  $("natal").innerHTML=h;
 }
@@ -989,8 +1077,9 @@ function profWheel(age,youth){
  const houses=youth?HOUSE_YOUTH:HOUSE_ADULT, cur=age%12, cycle=age-cur;
  const sector=(r1,r2,a1,a2,fill)=>{const p=polar(r2,a1),q=polar(r2,a2),u=polar(r1,a2),v=polar(r1,a1);return `<path d="M${p} A${r2} ${r2} 0 0 0 ${q} L${u} A${r1} ${r1} 0 0 1 ${v} Z" fill="${fill}" stroke="#8b6aa9" stroke-width="1.5"/>`};
  const text=(r,a,s,size,color,weight)=>{const p=polar(r,a);return `<text x="${p[0]}" y="${p[1]}" font-size="${size}" fill="${color}" font-weight="${weight||400}" text-anchor="middle" dominant-baseline="central">${s}</text>`};
- let s=`<svg class="wheel" viewBox="0 0 720 720" role="img" aria-label="Annual profection wheel. Age ${age} is the ${ORD(cur+1)} house.">`;
+ let s=`<svg class="wheel" viewBox="0 0 720 720" role="group" aria-label="Annual profection wheel. Age ${age} is the ${ORD(cur+1)} house.">`;
  for(let h=0;h<12;h++){
+  s+=`<g class="tap slice" tabindex="0" role="button" aria-label="${ORD(h+1)} house: ${houses[h][0]}" data-wheel="prof" data-kind="prof" data-key="${h}">`;
   const a=180+h*30, on=h===cur, ink=on?"#12071f":"#faf7ff", ink2=on?"#12071f":"#cfc3e0";
   s+=sector(175,350,a,a+30,on?"#e8d3a8":(h%2?"#1d0f31":"#2a1846"));
   const mid=a+15;
@@ -1000,6 +1089,7 @@ function profWheel(age,youth){
   const lines=houses[h][0]==="Work and health"?["Work and","health"]:label.length>1&&houses[h][0].length>10?[label[0],label.slice(1).join(" ")]:[houses[h][0]];
   lines.forEach((t,i)=>s+=`<text x="${c[0]}" y="${+c[1]+(i-(lines.length-1)/2)*23}" font-size="21" fill="${ink}" text-anchor="middle" dominant-baseline="central">${t}</text>`);
   s+=text(194,mid,(youth&&cycle+h>17)?"":cycle+h,23,ink2,on?700:400);
+  s+=`<path class="edge spot" d="M${polar(347,a+1)} A347 347 0 0 0 ${polar(347,a+29)} L${polar(178,a+28)} A178 178 0 0 1 ${polar(178,a+2)} Z"/></g>`;
  }
  s+=`<circle cx="360" cy="360" r="175" fill="#150a25" stroke="#e8d3a8" stroke-width="2"/>`;
  s+=`<text x="360" y="320" font-size="30" fill="#cfc3e0" text-anchor="middle">Age</text><text x="360" y="390" font-size="70" fill="#e8d3a8" text-anchor="middle">${age}</text><text x="360" y="440" font-size="30" fill="#faf7ff" text-anchor="middle">${ORD(cur+1)} house</text>`;
@@ -1032,11 +1122,11 @@ function renderProf(viewAge){
  <div class="item"><b>${stage==="u10"?"What you can do and ask":"What to do and ask"}</b><div>${t[2]}</div></div>
  ${stage==="teen"?`<div class="item"><b>For a parent or trusted adult</b><div>${PARENT_NOTE[house]}</div></div>`:""}`;
  let out=sec("prof-now",age===c.age?"Your profection year now":"Profection year at age "+age,now);
- out+=sec("prof-wheel","Profection wheel",`<p class="soft">The gold slice is the year you are viewing. The small numbers are the ages in this 12-year round.</p>`+profWheel(age,youth));
+ out+=sec("prof-wheel","Profection wheel",`<p class="soft">The gold slice is the year you are viewing. The small numbers are the ages in this 12-year round.</p>`+`<p class="tapnote">Tap on any slice of the wheel to see what that house means, your ages and the years.</p>`+profWheel(age,youth));
  out+=sec("prof-chart","Reference chart: ages and houses",houses.map((x,k)=>{
   const ages=[]; for(let a=k;a<=(youth?17:95);a+=12) ages.push(a===c.age?`<b>${a} (now)</b>`:a);
   const sign=c.ang?SIGNS[(signOf(c.ang.asc)+k)%12]:null;
-  return `<div class="item${k===h0?" current":""}"><b>${ORD(k+1)} house: ${x[0]}</b>${sign?` · ${sign[1]} ${sign[0]} · ruled by ${TRAD_RULER[SIGNS.indexOf(sign)]}`:""}<div class="soft">${x[1]}</div><div>Ages: ${ages.join(", ")}</div></div>`}).join(""));
+  return `<div class="item${k===h0?" current":""}"><b>${ORD(k+1)} house: ${x[0]}</b>${sign?` · ${sign[1]} ${sign[0]} · ruled by ${TRAD_RULER[SIGNS.indexOf(sign)]}`:""}<div class="soft">${x[1]}</div>${houseMore(k,youth)}<div>Ages: ${ages.join(", ")}</div></div>`}).join(""));
  $("prof").innerHTML=out;
  $("profask").hidden=true; $("profusing").hidden=false;
  $("profage").onchange=e=>{openState["prof-now"]=true;renderProf(+e.target.value);$("profage").focus({preventScroll:true})};
