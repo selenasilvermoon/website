@@ -133,6 +133,10 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-clarresult{border-top:1px solid var(--purple);margin-top:14px;padding-top:12px}
 .ssm .tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
 /*CREDIT*/
+.ssm .tr-app .tr-clarbody{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-top:10px}
+.ssm .tr-app .tr-clarbody h4{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;font-size:20px;margin:2px 0 6px;color:#f3efff}
+.ssm .tr-app .tr-clarbody .tr-face{max-width:130px}
+@media (max-width:640px){.ssm .tr-app .tr-clarbody{grid-template-columns:1fr}.ssm .tr-app .tr-clarbody .tr-face{margin:0 auto}}
 .ssm .tr-app .tr-pausecard input[type="text"]{max-width:300px;display:block;margin:0 auto}
 .ssm .tr-app .tr-pausecard label{color:#f3efff;margin:12px 0 6px;font-size:17px}
 .ssm .tr-app .tr-pausecard .tr-cname{color:#f3efff}
@@ -193,7 +197,7 @@ body{margin:0;background:#09191f}
   </div>
 
   <div id="tr-ritual" class="tr-ritual" hidden>
-    <img class="tr-back" src="Cards/CardBacks.jpg" alt="" onerror="this.style.display='none'">
+    <img class="tr-back" src="/Cards/CardBacks.jpg" alt="" onerror="this.style.display='none'">
     <p>Close your eyes.</p>
     <p>Picture the part of your story you're stuck on.</p>
     <p>Take a deep breath.</p>
@@ -230,7 +234,7 @@ body{margin:0;background:#09191f}
   if (!root) { return; }
 
   /* ---------- SETTINGS YOU CAN CHANGE ---------- */
-  var IMAGE_BASE = "Cards/";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
+  var IMAGE_BASE = "/Cards/";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
   var IMAGE_EXT = ".jpg";       /* File extension of your card images. */
   var REVERSED_CHANCE = 0.4;    /* Chance a drawn card is reversed. 0.5 is an even split. */
   var COUNTDOWN_SECONDS = 5;
@@ -1162,7 +1166,7 @@ body{margin:0;background:#09191f}
   function showPause(spreadKey, items, topic, question) {
     var used = {};
     items.forEach(function (it) { used[it.card.id] = true; });
-    state = { spreadKey: spreadKey, items: items, used: used, topic: topic, question: question, first: [], stems: [] };
+    state = { spreadKey: spreadKey, items: items, used: used, topic: topic, question: question, first: [], stems: [], clar: [] };
     var spread = SPREADS[spreadKey];
     var html = "<h3 class='tr-pausehead'>Before you read anything</h3>";
     html += "<p class='tr-pausetext'>Look at each card. What is the first thing that comes to mind? Don't think about it. Just notice it, and type it if you like. Your first reaction is a good place to start.</p>";
@@ -1222,11 +1226,17 @@ body{margin:0;background:#09191f}
     html += "<p class='tr-note'>Nothing here is saved. Copy it somewhere you want to keep it. Go at your own pace, and if this brings up more than you can hold alone, reach out to someone you trust or a professional.</p></div>";
 
     html += "<div class='tr-section'><h3>Did something not fit?</h3>";
-    html += "<p>Draw one more card as a nudge. Pick the card you want a different angle on.</p>";
-    html += "<div class='tr-clarrow'><div class='tr-grow'><label for='tr-clarsel'>Which card?</label><select id='tr-clarsel'>";
+    html += "<p>Draw up to three more cards as nudges. Pick the card you want a different angle on each time.</p>";
+    html += "<div class='tr-clarrow' id='tr-clarrowbox'><div class='tr-grow'><label for='tr-clarsel'>Which card?</label><select id='tr-clarsel'>";
     items.forEach(function (it, idx) { html += "<option value='" + idx + "'>" + esc(spread.positions[idx].name + ": " + it.card.name) + "</option>"; });
-    html += "</select></div><button type='button' class='tr-btn tr-small' id='tr-clarbtn'>Draw one more card</button></div>";
+    html += "</select></div><button type='button' class='tr-btn tr-small' id='tr-clarbtn'>Draw a clarifying card</button></div>";
+    html += "<p class='tr-note' id='tr-clarcount'>You have 3 clarifying cards available.</p>";
     html += "<div id='tr-clarout'></div></div>";
+
+    html += "<div class='tr-section'><h3>Keep your story</h3>";
+    html += "<p>Save it as a PDF to keep or print. Your answers stay on your device.</p>";
+    html += "<button type='button' class='tr-btn tr-small' id='tr-pdf'>Save as PDF</button>";
+    html += "<p class='tr-note'>A print window will open. Choose Save as PDF as the printer, or print it on paper.</p></div>";
 
     html += "<button type='button' class='tr-btn tr-ghost' id='tr-again'>Start over</button>";
 
@@ -1237,12 +1247,15 @@ body{margin:0;background:#09191f}
     wireImages(out);
     $("tr-clarbtn").addEventListener("click", clarify);
     $("tr-copy").addEventListener("click", copyStory);
+    $("tr-pdf").addEventListener("click", savePdf);
     $("tr-again").addEventListener("click", reset);
     if (out.scrollIntoView) { out.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
 
+  var MAX_CLAR = 3;
   function clarify() {
     if (!state) { return; }
+    if (state.clar.length >= MAX_CLAR) { return; }
     var idx = parseInt($("tr-clarsel").value, 10);
     var target = state.items[idx];
     var extra = drawCards(1, state.used);
@@ -1250,11 +1263,132 @@ body{margin:0;background:#09191f}
     var cl = extra[0];
     state.used[cl.card.id] = true;
     var ct = contentFor(cl);
-    var html = "<div class='tr-clarresult'><div class='tr-lookhead'>A nudge for " + esc(target.card.name) + ": " + esc(label(cl)) + "</div>" +
-      "<p>" + esc(ct.line) + "</p>" +
-      "<p>Ask yourself: how does this change the way I read " + esc(target.card.name) + "?</p>" +
-      "<p class='tr-stem'>" + esc(ct.stem) + "</p></div>";
+    var n = state.clar.length + 1;
+    state.clar.push({ target: idx, item: cl, stem: ct.stem, line: ct.line });
+    var html = "<div class='tr-clarresult'><div class='tr-lookhead'>Clarifying card " + n + " of " + MAX_CLAR + ": a nudge for " + esc(target.card.name) + "</div>";
+    html += "<div class='tr-clarbody'><div>" + faceHtml(cl) + "</div><div>";
+    html += "<h4>" + esc(cl.card.name) + (cl.rev ? " <span class='tr-badge'>Reversed</span>" : "") + "</h4>";
+    html += "<p>" + esc(ct.line) + "</p>";
+    html += "<p>Ask yourself: how does this change the way I read " + esc(target.card.name) + "?</p>";
+    html += "<p class='tr-stem'>" + esc(ct.stem) + "</p>";
+    html += "<textarea id='tr-clarans" + (n - 1) + "' placeholder='Write whatever comes, even if it is messy.'></textarea>";
+    html += "</div></div></div>";
     $("tr-clarout").insertAdjacentHTML("beforeend", html);
+    wireImages($("tr-clarout"));
+    var left = MAX_CLAR - state.clar.length;
+    if (left > 0) {
+      $("tr-clarcount").textContent = "You have " + left + " clarifying card" + (left === 1 ? "" : "s") + " left.";
+    } else {
+      $("tr-clarrowbox").hidden = true;
+      $("tr-clarcount").textContent = "That is your three. What are you noticing now? Take it into your next line above.";
+    }
+  }
+
+  /* ---------- PDF (uses the browser print window, no files are sent anywhere) ---------- */
+  var SPREAD_LABELS = { one: "One card", chap: "Three chapters: last, this, next", beats: "Story beats: the scene, the tension, the turning point" };
+  function nlToBr(s) { return esc(s).split(String.fromCharCode(10)).join("<br>"); }
+  function ensurePrintArea() {
+    var el = document.getElementById("tr-print");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "tr-print";
+      document.body.appendChild(el);
+      var st = document.createElement("style");
+      st.textContent = PRINT_CSS;
+      document.head.appendChild(st);
+    }
+    return el;
+  }
+  var PRINT_CSS = [
+    "#tr-print{display:none}",
+    "@media print{",
+    "@page{size:Letter;margin:0.55in}",
+    "html,body{background:#fff!important}",
+    "body *{visibility:hidden}",
+    "body>.ssm{display:none!important}",
+    "#tr-print,#tr-print *{visibility:visible}",
+    "#tr-print{display:block;position:static;color:#2a2046;font:500 12px/1.55 Raleway,Arial,sans-serif;background:#fff}",
+    "}",
+    "#tr-print .pr-head{text-align:center;border-bottom:2px solid #594a78;padding-bottom:10px;margin-bottom:12px}",
+    "#tr-print .pr-brand{font-family:'Cinzel Decorative',Georgia,serif;color:#594a78;font-size:13px}",
+    "#tr-print h1{font-family:'Cinzel Decorative',Georgia,serif;font-weight:400;font-size:28px;margin:4px 0;color:#2a2046}",
+    "#tr-print .pr-sub{color:#594a78;font-size:12px}",
+    "#tr-print .pr-q{text-align:center;margin:0 0 12px}",
+    "#tr-print .pr-cols{display:flex;gap:12px;margin-bottom:6px}",
+    "#tr-print .pr-col{flex:1;border:1px solid #594a78;padding:10px;text-align:center;break-inside:avoid}",
+    "#tr-print .pr-pos{color:#594a78;text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:600}",
+    "#tr-print .tr-face{width:100px;aspect-ratio:300/527;margin:6px auto;border:1px solid #b79b4d;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px}",
+    "#tr-print .tr-face img{width:100%;height:100%;display:block}",
+    "#tr-print .tr-rev img{transform:rotate(180deg)}",
+    "#tr-print .tr-facetext{padding:6px;text-align:center}",
+    "#tr-print .tr-suit{display:block;font-size:9px;text-transform:uppercase}",
+    "#tr-print .tr-cname{display:block;font-size:11px}",
+    "#tr-print .pr-name{font-family:'Cinzel Decorative',Georgia,serif;font-size:13px}",
+    "#tr-print .pr-tag{display:inline-block;border:1px solid #594a78;font-size:9px;padding:0 6px;margin-left:4px}",
+    "#tr-print .pr-gut{margin-top:6px;text-align:left;font-size:11px;border-top:1px solid #cfc6e0;padding-top:5px}",
+    "#tr-print .pr-chap{border-left:4px solid #594a78;padding:4px 0 4px 12px;margin-top:12px;break-inside:avoid}",
+    "#tr-print .pr-chap h2,#tr-print .pr-sec h2{font-family:'Cinzel Decorative',Georgia,serif;font-weight:400;font-size:15px;margin:0 0 4px;color:#40345b}",
+    "#tr-print ul{margin:3px 0 6px 18px;padding:0}",
+    "#tr-print .pr-stem{font-weight:600;margin-top:4px}",
+    "#tr-print .pr-ans{border:1px solid #594a78;min-height:46px;padding:6px 9px;margin-top:4px}",
+    "#tr-print .pr-sec{margin-top:12px;border-top:1px solid #594a78;padding-top:8px;break-inside:avoid}",
+    "#tr-print .pr-clar{display:flex;gap:12px;margin-top:8px;break-inside:avoid}",
+    "#tr-print .pr-clar .tr-face{width:70px;margin:0}",
+    "#tr-print .pr-foot{margin-top:16px;border-top:2px solid #594a78;padding-top:8px;text-align:center;font-size:10px;color:#594a78;break-inside:avoid}"
+  ].join("");
+
+  function printFace(item, srcFace) {
+    var inner = srcFace ? srcFace.innerHTML : "";
+    return "<div class='tr-face" + (item.rev ? " tr-rev" : "") + "'>" + inner + "</div>";
+  }
+  function savePdf() {
+    if (!state) { return; }
+    var spread = SPREADS[state.spreadKey];
+    var area = ensurePrintArea();
+    var chapFaces = $("tr-result").querySelectorAll(".tr-chapter .tr-face");
+    var clarFaces = $("tr-result").querySelectorAll(".tr-clarresult .tr-face");
+    var h = "<div class='pr-head'><div class='pr-brand'>Selena Silvermoon</div><h1>Draw Some Inspiration</h1><div class='pr-sub'>" +
+      esc(SPREAD_LABELS[state.spreadKey] || "") + " | " + esc(new Date().toLocaleDateString()) + "</div></div>";
+    if (state.question) { h += "<p class='pr-q'><b>What I was stuck on:</b> " + esc(state.question) + "</p>"; }
+    h += "<div class='pr-cols'>";
+    state.items.forEach(function (it, idx) {
+      h += "<div class='pr-col'><div class='pr-pos'>" + esc(spread.positions[idx].name) + "</div>" + printFace(it, chapFaces[idx]) +
+        "<div class='pr-name'>" + esc(it.card.name) + (it.rev ? "<span class='pr-tag'>Reversed</span>" : "") + "</div>";
+      if (state.first[idx]) { h += "<div class='pr-gut'><b>First thing that came to mind</b><br>" + nlToBr(state.first[idx]) + "</div>"; }
+      h += "</div>";
+    });
+    h += "</div>";
+    state.items.forEach(function (it, idx) {
+      var ct = contentFor(it);
+      var ans = $("tr-ans" + idx) ? $("tr-ans" + idx).value.trim() : "";
+      h += "<div class='pr-chap'><h2>" + esc(spread.positions[idx].name) + ": " + esc(it.card.name) + (it.rev ? " (reversed)" : "") + "</h2><p>" + esc(ct.line) + "</p>";
+      if (ct.looks.length) {
+        h += "<div><b>In your story, this might look like:</b></div><ul>";
+        ct.looks.forEach(function (l) { h += "<li>" + esc(l) + "</li>"; });
+        h += "</ul>";
+      }
+      h += "<div class='pr-stem'>" + esc(ct.stem) + "</div><div class='pr-ans'>" + nlToBr(ans) + "</div></div>";
+    });
+    h += "<div class='pr-sec'><h2>How the chapters might connect</h2>";
+    buildConnect(state.spreadKey, state.items, state.topic, state.question).forEach(function (p) { h += "<p>" + p + "</p>"; });
+    h += "</div>";
+    var nx = $("tr-next") ? $("tr-next").value.trim() : "";
+    h += "<div class='pr-sec'><h2>My next line</h2><div class='pr-ans'>" + nlToBr(nx) + "</div></div>";
+    if (state.clar.length) {
+      h += "<div class='pr-sec'><h2>Clarifying cards</h2>";
+      state.clar.forEach(function (c, i) {
+        var ca = $("tr-clarans" + i) ? $("tr-clarans" + i).value.trim() : "";
+        h += "<div class='pr-clar'>" + printFace(c.item, clarFaces[i]) + "<div><div><b>Clarifying card " + (i + 1) + "</b> (a nudge for " + esc(state.items[c.target].card.name) + "): " +
+          esc(c.item.card.name) + (c.item.rev ? " (reversed)" : "") + "</div><p>" + esc(c.line) + "</p><div class='pr-stem'>" + esc(c.stem) + "</div><div class='pr-ans'>" + nlToBr(ca) + "</div></div></div>";
+      });
+      h += "</div>";
+    }
+    h += "<div class='pr-foot'>For reflection and storytelling, not fortune telling. Card art: the original 1909 Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (public domain). Made at selenasilvermoon.com/tarot</div>";
+    area.innerHTML = h;
+    var oldTitle = document.title;
+    document.title = "My Draw Some Inspiration story";
+    if (window.print) { window.print(); }
+    document.title = oldTitle;
   }
 
   function copyStory() {
@@ -1271,6 +1405,11 @@ body{margin:0;background:#09191f}
       lines.push("");
     });
     lines.push("My next line: " + $("tr-next").value.trim());
+    state.clar.forEach(function (c, i) {
+      lines.push("");
+      lines.push("Clarifying card " + (i + 1) + " (for " + state.items[c.target].card.name + "): " + label(c.item));
+      lines.push(c.stem + " " + ($("tr-clarans" + i) ? $("tr-clarans" + i).value.trim() : ""));
+    });
     var text = lines.join(NL);
     function done() { $("tr-copied").textContent = "Copied. Paste it somewhere you want to keep it."; }
     function fallback() {
