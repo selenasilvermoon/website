@@ -55,14 +55,19 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 .moonhead{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.4rem}
 .calyear{text-align:center;color:var(--gold);font-size:1.7rem;margin:1.3rem 0 .6rem}
 #v-holidays.panel{max-width:72rem}
-@media (min-width:700px){#results,#myfavs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:.9rem;align-items:start}#results>details.cat[open],#myfavs>details.cat[open]{grid-column:1/-1}#myfavs>p{grid-column:1/-1}#spellcards>.spellcat{flex:0 0 calc(50% - .4rem)}}
-#spellcards{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:.6rem}
-#spellcards[hidden]{display:none}
+@media (min-width:700px){#results,#myfavs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:.9rem;align-items:start}#results>details.cat[open],#myfavs>details.cat[open]{grid-column:1/-1}#myfavs>p{grid-column:1/-1}.catgrid>.spellcat{flex:0 0 calc(50% - .4rem)}}
+.catgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:.6rem}
+.catgrid[hidden]{display:none}
 .seek{display:block;text-align:center;margin:.2rem 0 .6rem}
 .seek.big{font-family:Figtree,sans-serif;font-size:1.3rem;font-weight:700;margin-top:1.1rem}
 .views{justify-content:center}
 .spellcat{flex:0 0 100%;box-sizing:border-box;min-width:0;text-align:center;border:1px solid var(--line);border-radius:18px;padding:.8rem 1rem;background:rgba(20,22,56,.85)}
 .spellcat label{display:block;margin:0 0 .5rem;font-family:Figtree,sans-serif;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.catnote{font-size:.85rem;color:var(--soft);margin:0 0 .6rem}
+.savedspell{border:1px solid var(--line);border-radius:18px;padding:.8rem 1rem;margin-bottom:.8rem;background:rgba(14,16,44,.93)}
+.savedspell>summary{cursor:pointer}
+.savedspell .evn{font-family:Figtree,sans-serif;font-weight:700;color:var(--gold)}
+.savedspell .evd{display:block;font-size:.85rem;margin-left:1.1rem}
 .spellcat select{width:100%;text-align:center;text-align-last:center}
 .views button[aria-pressed=true]{background:var(--gold);color:#1b1640}
 .corrgroup h4{margin:.9rem 0 .2rem;font-family:Figtree,sans-serif;color:var(--gold)}
@@ -116,9 +121,10 @@ label{display:block;margin:.9rem 0 .3rem}
 footer{text-align:center;color:var(--soft);font-size:.8rem;margin-top:2.5rem}
 b,strong{font-weight:700}
 ul,ol{padding-left:1.6rem}li{padding-left:.2rem;margin-bottom:.3rem}
-#menu{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1.2rem}
-#menu button{font-size:.9rem}
-#menu button[aria-current="page"]{background:linear-gradient(135deg,#f1e2b0,#cdb4f0);color:#1a1440;border-color:transparent;font-weight:700}
+#menu,#menu2{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1.2rem}
+#menu2{margin:2rem 0 .5rem}
+#menu button,#menu2 button{font-size:.9rem}
+#menu button[aria-current="page"],#menu2 button[aria-current="page"]{background:linear-gradient(135deg,#f1e2b0,#cdb4f0);color:#1a1440;border-color:transparent;font-weight:700}
 .intent{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;margin-top:.8rem;background:rgba(10,10,35,.45)}
 .intent summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:1.05rem}
 .intent .body p{border-top:1px solid var(--line);padding-top:.5rem;margin:.5rem 0 0}
@@ -174,13 +180,14 @@ a.btn{display:inline-block;text-decoration:none}
 <h2>Spellcraft</h2>
 <div class="keepnote" id="draftbanner" hidden><b>You have an unfinished spell.</b><div class="row"><button class="primary" id="resume">Continue</button><button id="dropdraft">Clear draft</button></div></div>
 <div class="card" id="writer">
+<p class="seek" id="pathlabel">Choose your path</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="pathlabel"><button type="button" id="pathtype" aria-pressed="true">By type of magic</button><button type="button" id="patharea" aria-pressed="false">By area of life</button></div>
 <p class="seek" id="viewlabel">Choose your view</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="viewlabel"><button type="button" id="viewcards" aria-pressed="true">Cards</button><button type="button" id="viewlist" aria-pressed="false">Simple list</button></div>
-<p id="cardsask" class="seek big" hidden>What do you seek?</p><div id="spellcards" hidden></div>
-<label for="pick" id="picklabel" class="seek big">What do you seek?</label><select id="pick"><option value="">Choose one</option></select>
+<p id="cardsask" class="seek big" hidden>What do you seek?</p><div id="spellcards" class="catgrid" hidden></div><div id="areacards" class="catgrid" hidden></div>
+<label for="pick" id="picklabel" class="seek big">What do you seek?</label><select id="pickarea" aria-labelledby="picklabel" hidden></select><select id="pick"><option value="">Choose one</option></select>
 <div id="about-spell" aria-live="polite"></div>
 <div id="fields" hidden>
 <h3 style="margin-top:1.2rem">Write your spell</h3>
-<p>This is a beginner starting point. Add your own intention, flair and practices.</p>
+<p>This is a beginner starting point. Add your own intention, words and practices.</p>
 <label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Leave blank to get an example in your spell">
 <label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
 <div id="pickbox"></div>
@@ -193,7 +200,7 @@ a.btn{display:inline-block;text-decoration:none}
 <div class="card" id="spellbox" hidden style="margin-top:1rem">
 <div id="spell"></div>
 <div id="spellcard"></div>
-<label for="flair">My own flair, words and practices</label><textarea id="flair" rows="4" maxlength="500"></textarea>
+<label for="flair">My notes, words, and practices</label><textarea id="flair" rows="4" maxlength="500"></textarea>
 <div class="keepnote" id="keepnote" aria-live="polite"></div>
 <div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button><button id="cleardraft">Clear draft</button></div>
 <p id="spellstatus" aria-live="polite"></p>
@@ -227,14 +234,15 @@ a.btn{display:inline-block;text-decoration:none}
 <li>Never leave a flame unattended. A battery candle works fine.</li>
 <li>Spells do not replace medical, mental health, legal, financial or emergency help.</li>
 </ul>
-<h2>Hexing</h2>
-<p>A hex is meant to cause misfortune. The hex here is limited to bad luck, failed schemes and consequences, done only with your intention, candle, altar and correspondences. The writer blocks wording it recognizes as crossing those limits, but no word filter catches everything.</p>
+<h2>Justice Work</h2>
+<p>Justice Work here is limited to someone's own actions catching up with them, done only with your intention, candle, altar and correspondences. The writer blocks wording it recognizes as crossing those limits, but no word filter catches everything.</p>
 <h2>About these entries</h2>
 <p>This grimoire brings together older folk customs and newer practices. The spells were written for this grimoire, some inspired by older traditions. Entries have not all been checked against original sources yet.</p>
 <p>This is a personal grimoire. Traditions disagree, and these are the associations chosen for it. Closed practices and Indigenous practices are not included.</p>
 </div></section>
 </main>
 <dialog id="pop" aria-labelledby="poptitle"></dialog>
+<nav id="menu2" aria-label="Sections, bottom of page"></nav>
 <footer><p><button id="aboutbtn">Safety and Sources</button></p>The Silvermoon Grimoire by Selena Silvermoon. Nothing you type is sent anywhere.</footer>
 </div>
 <script>
@@ -463,12 +471,29 @@ Hex Breaking|Protection and Reversal|Clearing a hex, curse or run of ill will th
 Freezer Spell|Stillness|Symbolically cooling and stilling gossip or harmful behavior.|I need gossip or harmful behavior to stop|protection,peace
 Justice|Justice and Consequences|Calling for truth, fairness and fitting consequences.|I want a fair outcome|protection,courage,wisdom
 Karmic Return|Justice and Consequences|Asking that people meet the natural results of their choices, yours included. Karma is a concept from Indian religions. Here it is used loosely to mean consequences.|I want actions to meet their consequences|wisdom,cleansing
+Justice Work|Justice and Consequences|For when someone has done wrong and you want their own deeds to catch up with them. Some practitioners might call this kind of working a hex. Here, we frame it as justice work.|I want someone's own deeds to catch up with them|protection,courage
 Shadow Work|Inner Work|Honest reflection on the parts of yourself you hide or avoid. The idea of the shadow comes from Jungian psychology.|I want to understand my own patterns|wisdom,healing,growth
 Open the Way|Clearing the Path|Inviting new opportunities and a clear way forward.|I want new opportunities|growth,prosperity
 Break Through|Clearing the Path|Working through a stubborn obstacle.|I am stuck behind an obstacle|courage,growth
 Saining|Blessing and Cleansing|Inspired by Scottish saining. Saining is a Scots word for blessing, protecting or consecrating, and rites usually used water and smoke. At Highland Hogmanay, juniper smoke was used to bless the household and livestock. Many surviving saining prayers and charms are Christian. The steps and words here were written for this grimoire.|I want to bless and protect my space|protection,cleansing
 Evil Eye Protection and Removal|Protection and Reversal|A spell for guarding against envy and clearing the feeling of an envious eye. It never casts the evil eye and cannot tell you whether anyone has. The water and silver colored object are inspired by a Highland account of a bowl of water with a sixpence.|I want protection from envy or the evil eye|protection,cleansing
-Hex|Hexing|Wishing misfortune on someone who has done wrong: bad luck, schemes falling apart, or their own actions catching up with them. The word hex came into English from Pennsylvania German.|I want to hex someone who has done wrong|protection,courage
+Gossip to Gold|Transmutation|Turning talk about you into abundance: every time your name is in their mouth, you ask for something good to come to you.|I want talk about me to turn into abundance|prosperity,protection
+Envy to Gold|Transmutation|Turning someone's envy into fuel for your own success.|I want envy to feed my success|prosperity,protection
+Fear to Courage|Transmutation|Transforming a fear into the nerve to move.|I want to turn fear into courage|courage
+Anger to Power|Transmutation|Transforming anger into focused personal power.|I want to turn my anger into power|courage,cleansing
+Rejection to Redirection|Transmutation|Transforming the sting of a no into a new direction.|I want rejection to point me somewhere better|growth,healing
+Magnetic Presence|Glamour Magic|Glamour to draw positive attention to you.|I want to draw positive attention|creativity,courage
+Cloak of Confidence|Glamour Magic|Glamour for carrying yourself boldly.|I want to carry myself boldly|courage
+Silver Tongue|Glamour Magic|Glamour for speaking with charm and clarity.|I want to speak with charm and clarity|wisdom,creativity
+See Me Clearly|Glamour Magic|Glamour for having your true worth noticed.|I want my true worth to be noticed|courage,growth
+Veil of Quiet|Glamour Magic|Glamour for drawing less attention to yourself.|I want to draw less attention|protection,peace
+What Goes Out Returns|Enchant Your Items|A money return working: bless what goes out and ask for money to find its way back to you.|I want what I spend to find its way back|prosperity
+Enchant a Work or School Item|Enchant Your Items|Enchanting a pen, laptop, work bag or planner to support your work.|I want to enchant something I use for work or school|wisdom,growth
+Enchant a Home Item|Enchant Your Items|Enchanting your keys, doormat or broom to look after your home.|I want to enchant something for my home|protection,peace
+Enchant a Presence Item|Enchant Your Items|Enchanting jewelry, a mirror, clothing, perfume or makeup you already use.|I want to enchant something I wear or use to feel confident|courage,creativity
+Enchant a Love Keepsake|Enchant Your Items|Enchanting a ring or keepsake for self-love or welcoming love, without targeting anyone.|I want to enchant a keepsake for love|love
+Enchant a Travel Item|Enchant Your Items|Enchanting a keychain, bag or car keys with protection for your travels.|I want to enchant something for protection when I travel|protection
+Enchant a Creative Tool|Enchant Your Items|Enchanting a journal, paintbrush or instrument for inspiration.|I want to enchant a creative tool|creativity
 `;
 var KINDS=KRAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:"st",t:"M",group:p[1],d:p[2],need:p[3],i:p[4]?p[4].split(","):[]};});
 CATS.st="Spell Types";CATS.wa="Magical Waters";CATS.fk="Folklore";
@@ -482,7 +507,7 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 /* storage */
 var KEY="silvermoon_grimoire_v1", store={favs:[],spells:[]};
 function clean(o){return {favs:(Array.isArray(o.favs)?o.favs:[]).filter(function(x){return typeof x==="string";}),spells:(Array.isArray(o.spells)?o.spells:[]).filter(function(s){return s&&typeof s.title==="string"&&Array.isArray(s.supplies)&&Array.isArray(s.steps)&&Array.isArray(s.safety);})};}
-try{var raw=localStorage.getItem(KEY);if(raw)store=clean(JSON.parse(raw));}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw)store=clean(JSON.parse(raw));store.favs=store.favs.map(function(n){return n==="Hex"?"Justice Work":n;});}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));return true;}catch(e){return false;}}
 
 /* shared list pieces */
@@ -559,7 +584,7 @@ function popup(o){
 }
 var AZ=["he","tr","cr","sc","an","de"];
 var ORDER=["mo","ti","se","el","co","nu","as","he","tr","cr","sc","an","ri","fo","wa","fk","de","su","sy","ho","st"];
-var HEXNOTE="A hex is meant to cause misfortune. Here it stays with you, your intention, your candle, your altar and your correspondences. It never wishes death, illness or injury, never targets a child, and never involves contacting someone, touching their things, leaving anything on their property, putting anything in their food or drink or on their body, breaking the law, or harming anyone, including you.";
+var HEXNOTE="Justice work here stays with you, your intention, your candle, your altar and your correspondences. It never wishes death, illness or injury, never targets a child, and never involves contacting someone, touching their things, leaving anything on their property, putting anything in their food or drink or on their body, breaking the law, or harming anyone, including you.";
 var WATERNOTE="These are history notes only. Magical uses for these waters have not been established here, they are not used in any spell, and none is offered as a replacement for another. Alcohol based colognes, including Florida Water, are flammable, so keep them away from candles and flame. Do not make washes or body products from these notes. Moon water is in the Moon card.";
 var MAYDEW="Washing your face in May dew is a long-standing Scottish custom, and it is also recorded in Ireland, where it was done for luck. If you try it, use dew only from clean, unsprayed grass or plants away from roads and pet areas, and keep it out of your eyes and mouth.";
 function mayNote(box,it){if(it.n!=="Beltane")return;box.appendChild(el("h3","A note on May dew"));box.appendChild(el("p",MAYDEW));}
@@ -612,7 +637,7 @@ function moonExtras(){
  out.push(c.d);
  return out;
 }
-var BLURB={mo:"Phases, moon water, moon goddesses",wa:"History of well known waters",fk:"Old beliefs and what they meant",st:"Every spell type, including hexing"};
+var BLURB={mo:"Phases, moon water, moon goddesses",wa:"History of well known waters",fk:"Old beliefs and what they meant",st:"Every kind of spell"};
 function cards(box,list,state){
  box.textContent="";var made=[];
  ORDER.forEach(function(cat){
@@ -628,7 +653,7 @@ function cards(box,list,state){
   if(cat==="wa")b.appendChild(el("p",WATERNOTE,"notice"));
   if(cat==="mo"&&m.length){b.appendChild(el("h3","The phases: meanings and uses"));b.appendChild(el("p","Writers differ on phase meanings.","meta"));}
   if(cat==="st"){var gs=[];m.forEach(function(o){if(gs.indexOf(o.group)<0)gs.push(o.group);});
-   gs.forEach(function(g){var x=drop(g,state.exact||state.q||gs.length===1);if(g==="Hexing")x.b.appendChild(el("p",HEXNOTE,"notice"));m.filter(function(o){return o.group===g;}).forEach(function(o){x.b.appendChild(item(o,state.exact));});b.appendChild(x.d);});}
+   gs.forEach(function(g){var x=drop(g,state.exact||state.q||gs.length===1);if(g==="Justice and Consequences")x.b.appendChild(el("p",HEXNOTE,"notice"));m.filter(function(o){return o.group===g;}).forEach(function(o){x.b.appendChild(item(o,state.exact));});b.appendChild(x.d);});}
   else m.forEach(function(o){b.appendChild(item(o,state.exact));});
   extras.forEach(function(x){b.appendChild(x);});
   box.appendChild(d);made.push(d);
@@ -675,7 +700,7 @@ function render(){
 }
 $("q").oninput=function(){exact=null;render();};
 $("any").onchange=function(){exact=null;render();};
-function openEntry(name){var o=ALL.filter(function(x){return x.n===name;})[0];if(!o)return false;types.clear();intents.clear();$("q").value="";exact=o;display("corr");render();return true;}
+function openEntry(name){if(name==="Hex")name="Justice Work";var o=ALL.filter(function(x){return x.n===name;})[0];if(!o)return false;types.clear();intents.clear();$("q").value="";exact=o;display("corr");render();return true;}
 
 function nextCard(name){var i=-1;TAROT.forEach(function(c,x){if(c.n===name)i=x;});return i<0?null:TAROT[(i+1)%TAROT.length];}
 function nextBlock(name){var c=nextCard(name);if(!c)return null;var d=el("details",undefined,"multi");d.appendChild(el("summary","Look at the next card: "+c.n));var b=el("div",undefined,"body");
@@ -686,7 +711,7 @@ var VIEWS=[["craft","Spellcraft"],["corr","Correspondences"],["holidays","Wheel 
 function display(v){
  spots[view]=window.scrollY;view=v;
  ["craft","corr","holidays","tarot","saved","about"].forEach(function(n){$("v-"+n).hidden=n!==v;});
- Array.prototype.forEach.call($("menu").children,function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ Array.prototype.forEach.call(document.querySelectorAll("#menu button,#menu2 button"),function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
  document.body.classList.toggle("inner",v!=="craft");
  if(v==="saved")renderSaved();
 }
@@ -694,7 +719,8 @@ function show(v){if(v===view)return;display(v);try{history.pushState({v:v},"","#
 window.addEventListener("popstate",function(){if($("pop").open)$("pop").close();route();window.scrollTo(0,spots[view]||0);});
 function route(){var h=location.hash.slice(1);if(h.indexOf("entry=")===0){var n="";try{n=decodeURIComponent(h.slice(6));}catch(e){}if(openEntry(n))return;}
  display(["corr","holidays","tarot","saved","about"].indexOf(h)>-1?h:"craft");}
-VIEWS.forEach(function(a){var b=btn(a[1],function(){show(a[0]);});b.dataset.view=a[0];$("menu").appendChild(b);});
+VIEWS.forEach(function(a){var b=btn(a[1],function(){show(a[0]);});b.dataset.view=a[0];$("menu").appendChild(b);
+ var c=btn(a[1],function(){show(a[0]);$("v-"+a[0]).scrollIntoView();});c.dataset.view=a[0];$("menu2").appendChild(c);});
 $("aboutbtn").onclick=function(){show("about");window.scrollTo(0,0);};
 window.addEventListener("storage",function(e){if(e.key===KEY&&e.newValue){try{store=clean(JSON.parse(e.newValue));if(view==="saved")renderSaved();}catch(x){}}});
 
@@ -764,9 +790,9 @@ var NEW={
 "Shatter Illusions":S("Saturday or Monday","waning or full moon","white or black","rosemary","paper, a pen and a bowl of water",
  "Let the illusion break. Let me see what is real./What was disguised now loses its mask./I am willing to see clearly, even when it surprises me.",
  "Write the illusion on the paper. Touch the water so the surface ripples, watch it settle, then tear the paper apart.","Never break glass or mirrors for this."),
-"Truth Revealed":S("Sunday","full or waxing moon","white or gold","bay leaf","a folded paper and a pen",
+"Truth Revealed":S("Sunday","full or waxing moon","white or gold","bay leaf","paper and a pen",
  "Let the truth come into the light./What is hidden, be seen. What is false, fall away./May the facts surface clearly and in good time.",
- "Write the question or situation inside the folded paper. Open it beside your candle or light as you ask for the truth to be shown.","A spell is not proof. Check facts before you act or accuse anyone."),
+ "Write the question or situation and turn the paper face down. At least 12 inches from any flame, turn it face up as you ask for the truth to be shown.","A spell is not proof. Check facts before you act or accuse anyone."),
 "Cord Cutting":S("Saturday","waning moon","white or black","rosemary","a length of yarn or string and scissors",
  "I release this tie and call my energy home./I wish no harm. I am letting go./What was tied is now loose. I am my own.",
  "Hold the yarn and name the attachment you are releasing. Cut it once, set the pieces apart, then throw them away.","Do not tie the yarn to your body. Use scissors carefully."),
@@ -830,10 +856,67 @@ NEW["Evil Eye Protection and Removal"]=S("Saturday or Tuesday","waning moon","wh
  "No envious eye holds me. I am clear and I am guarded./What envy sent my way loosens and falls away./My home, my work and my good things are kept safe from jealous eyes.",
  "Gently place the silver colored object in the water. Picture envy sliding off you. When you finish, take the object out, dry it and pour the water down the drain.",
  "This spell does not diagnose anything or show whether anyone has looked at you with ill will. Do not drink the water or put it on anyone. Sudden illness, especially in a baby or child, needs medical care.");
-NEW["Hex"]=S("Saturday or Tuesday","waning or dark moon","black","rosemary","paper and a pen",
- "Your schemes come apart before they can succeed./May your luck run thin for as long as you keep doing wrong./What you have done now catches up with you.",
- "Write what the person did, using only what you know. Fold the paper away from you and set it on your altar while you focus on the misfortune you are wishing. When you finish, tear it up and put it in your own trash.",
- "A hex is meant to cause misfortune. This one never wishes death, illness or injury and never targets a child. Keep it on your own altar. Do not contact the person, touch their things, leave anything on their property, put anything in their food or drink or on their body, break the law, or harm anyone, including yourself. If anyone is in danger, call 911.");
+NEW["Justice Work"]=S("Saturday or Tuesday","waning or dark moon","black","rosemary","paper, a pen and a trash bag",
+ "What you have done, you cannot flee. Your deeds will find you. So let it be./Truth follows where you go. You will meet what you have sown./I add nothing false. What you have done now catches up with you.",
+ "",
+ "Justice work never wishes death, illness or injury and never targets a child. Keep it on your own altar. Do not contact the person, touch their things, leave anything on their property, put anything in their food or drink or on their body, break the law, or harm anyone, including yourself. This does not replace reporting, documentation or legal help. If anyone is in danger, call 911.");
+var FOUR="The four color stages are inspired by alchemy. This ritual was written for this grimoire.";
+function T(day,moon,herb,item,words,act,stages,extra){var x=S(day,moon,"black, white, yellow and red",herb,item,words,act,FOUR+(extra?" "+extra:""));x.stages=stages;return x;}
+NEW["Gossip to Gold"]=T("Thursday or Sunday","waxing moon","basil or a bay leaf","a coin",
+ "Speak my name as you will. Each word turns to gold for me./Every time my name is in your mouth, abundance finds its way to me./Talk becomes treasure. What you say of me returns to me as plenty.",
+ "Hold the coin and say your own name once. Picture each word spoken about you landing as a coin.",
+ ["the talk about you that you are ready to change","Set aside any hurt. Say, “This talk has no hold on me.”","Say, “Every word now carries gold.”"],
+ "This is not a promise of money. If talk turns into threats or harassment, keep records and get help.");
+NEW["Envy to Gold"]=T("Thursday or Sunday","waxing moon","basil or a bay leaf","a coin",
+ "Your envy feeds my harvest. What you resent in me grows./Envy turns to gold at my altar, and my success rises./Each envious look becomes fuel for what I build.",
+ "Hold the coin and name something you have worked for.",
+ ["the envy you want to transform","Say, “Their envy cannot dim what is mine.”","Say, “It now feeds my success.”"],"This is not a promise of money or success.");
+NEW["Fear to Courage"]=T("Tuesday","waxing moon","thyme","something small you can carry",
+ "My fear takes a new shape. It stands up as courage./What shook me now moves me forward./I am the vessel, and fear leaves it as courage.",
+ "Hold your carry item and name one brave step you will take.",
+ ["your fear","Say, “I clear away what is not true.”","Say, “Courage wakes inside this fear.”"],"If fear is overwhelming your daily life, reach out to a mental health professional.");
+NEW["Anger to Power"]=T("Tuesday","waning moon","rosemary","a stone you can hold",
+ "My anger bows to my will. It becomes my power./The heat is mine to shape, and I shape it into strength./What burned in me now builds for me.",
+ "Hold the stone firmly, then loosen your grip. Name what you will use this power to do.",
+ ["what you are angry about","Say, “I release the urge to lash out.”","Say, “My strength rises, steady and clear.”"],"If you feel you might hurt yourself or someone else, stop, get help and call 911 if anyone is in danger.");
+NEW["Rejection to Redirection"]=T("Monday or Thursday","new or waxing moon","mint","a key",
+ "That door closed so my feet would turn. I walk toward what is mine./What turned me away now points the way./The no becomes my compass.",
+ "Hold the key and name one new direction you will try.",
+ ["the rejection you are transforming","Say, “This does not decide my worth.”","Say, “A new direction is waking.”"]);
+var ASUSUAL="Use makeup, perfume, jewelry and clothing only as you normally do. Add nothing to them.";
+NEW["Magnetic Presence"]=S("Friday or Sunday","waxing or full moon","gold or pink","rose petals or lavender","a piece of jewelry or another item you will wear",
+ "I shine, and what is good turns toward me./My presence is warm, bright and magnetic./Eyes that wish me well find me.",
+ "Hold your item and picture a warm glow settling into it. Put it on as you normally would.",ASUSUAL);
+NEW["Cloak of Confidence"]=S("Sunday or Tuesday","waxing moon","gold or red","thyme","a jacket, scarf or other clothing you will wear",
+ "I wrap myself in confidence. I wear it well./This cloak holds my courage close./I walk in as one who belongs.",
+ "With the candle well out of reach of the fabric, picture confidence woven into your clothing. Put it on after your candle is out.",ASUSUAL);
+NEW["Silver Tongue"]=S("Wednesday","waxing moon","silver or yellow","mint","a lip balm or lipstick you already use",
+ "My words flow clear, warm and true./I speak, and I am heard./Silver on my tongue, truth in my heart.",
+ "Hold the closed tube and name where you need your words. Apply it later as you normally would.",ASUSUAL);
+NEW["See Me Clearly"]=S("Sunday","full or waxing moon","white or gold","bay leaf","a mirror",
+ "Let my true worth be seen./I stand in my own light, clear and plain to see./What I truly am does not go unnoticed.",
+ "Look in the mirror and name your strengths out loud.",ASUSUAL);
+NEW["Veil of Quiet"]=S("Saturday or Monday","waning or dark moon","white or blue","lavender","a scarf or hood you already own",
+ "A soft veil falls. I move in quiet./Unneeded eyes pass over me./I keep my light close and my peace whole.",
+ "With the candle well out of reach of the fabric, picture a soft mist settling into it. Wear it after your candle is out.","This is symbolic. It does not make you invisible, so stay aware around traffic and in public places.");
+var KEEPUSING="Add no oils, herbs or other ingredients to the item. Keep it away from flame, and keep electronics away from water.";
+function E(day,moon,color,herb,item,words,job,extra){return S(day,moon,color,herb,item,words,"Hold your item, or rest your hand near it. Tell it its job: "+job+" Then picture your intention settling into it. Keep using it as you normally would.",KEEPUSING+(extra?" "+extra:""));}
+NEW["What Goes Out Returns"]=S("Thursday or Sunday","waxing moon","green or gold","basil or a bay leaf","your wallet, or a slip with a nickname such as “my household account”",
+ "As this money leaves my hands, may it find its way back to me./What I pay goes out with ease and returns to me./Out it flows, and back it comes.",
+ "Rest your hand near your wallet or slip. Picture money going out to meet your needs, then circling back to you. You can speak your words again whenever you pay a bill.",
+ "Never write down account numbers, card numbers or passwords. Do not mark or burn bills or money. Keep paying and budgeting as usual.");
+NEW["Enchant a Work or School Item"]=E("Wednesday","waxing moon","yellow or purple","bay leaf or rosemary","the work or school item you chose",
+ "May my mind be clear whenever I take you up./Good work flows when you are with me./I focus, I learn and I do this well.","“Help me focus and do good work.”");
+NEW["Enchant a Home Item"]=E("Sunday or Monday","waxing or full moon","white or blue","rosemary","your keys, doormat or broom",
+ "Guard this home and all who are welcome in it./Peace stays here. What means harm may not./May this home be safe and blessed.","“Help guard the peace of my home.”");
+NEW["Enchant a Presence Item"]=E("Friday or Sunday","waxing moon","gold or pink","rose petals or lavender","the jewelry, mirror, clothing, perfume or makeup you chose",
+ "When I use you, I remember who I am./You hold my confidence close./I wear my own power.","“Remind me of my confidence.”");
+NEW["Enchant a Love Keepsake"]=E("Friday","waxing moon","pink or red","rose petals or lavender","your ring or keepsake",
+ "I am worthy of love, and you will remind me./Honest, freely given love is welcome in my life./My heart stays open, and I stay true to myself.","“Remind me that I am worthy of love.”","This is for self-love or welcoming love. It targets no one.");
+NEW["Enchant a Travel Item"]=E("Tuesday or Saturday","waxing or full moon","black or white","rosemary","your keychain, bag or car keys",
+ "Go with me, and help keep my way safe./Guard my going out and my coming home./Protection travels with me.","“Carry my protection with me.”","Never hang anything where it blocks your view or gets in the way of driving.");
+NEW["Enchant a Creative Tool"]=E("Wednesday or Friday","waxing moon","orange or yellow","mint","your journal, paintbrush or instrument",
+ "Wake my ideas whenever I pick you up./Through you, my spark moves freely./We make, and what we make is ours.","“Help my ideas flow.”");
 Object.keys(NEW).forEach(function(k){SP[k]=NEW[k];});
 function kind(k){return KINDS.filter(function(x){return x.n===k;})[0];}
 function isThreshold(k){var x=kind(k);return !!x&&x.group==="At the Threshold";}
@@ -845,34 +928,63 @@ function describe(){
  box.appendChild(el("h2",x.n));box.firstChild.style.marginTop="1rem";box.appendChild(el("p",x.d));box.appendChild(corrBlock(x));
  showCarry();
 }
-var ICONS={"Truth and Clarity":"🔍","At the Threshold":"🚪","Release":"✂️","Protection and Reversal":"🛡️","Stillness":"❄️","Justice and Consequences":"⚖️","Inner Work":"🪞","Clearing the Path":"🗝️","Blessing and Cleansing":"🌿","Hexing":"🕯️","Everyday Intentions":"✨"};
-var VKEY="silvermoon_view_v2",cardView=true;
-try{cardView=localStorage.getItem(VKEY)!=="list";}catch(e){}
+var ICONS={"Truth and Clarity":"🔍","At the Threshold":"🚪","Release":"✂️","Protection and Reversal":"🛡️","Stillness":"❄️","Justice and Consequences":"⚖️","Inner Work":"🪞","Clearing the Path":"🗝️","Blessing and Cleansing":"🌿","Transmutation":"⚗️","Glamour Magic":"💫","Enchant Your Items":"🪄","Everyday Intentions":"✨"};
+var VKEY="silvermoon_view_v2",cardView=true,PKEY="silvermoon_path_v1",areaPath=false;
+try{cardView=localStorage.getItem(VKEY)!=="list";areaPath=localStorage.getItem(PKEY)==="area";}catch(e){}
+var AREAS=[
+["💰","Money and Finances",["prosperity","Gossip to Gold","Envy to Gold","What Goes Out Returns","Open the Way"]],
+["💼","Work and School",["Enchant a Work or School Item","Silver Tongue","See Me Clearly","Gossip to Gold","Envy to Gold","Open the Way","Break Through","Rejection to Redirection","Justice","courage","wisdom","growth"]],
+["🏡","Home and Family",["Enchant a Home Item","Saining","protection","cleansing","peace","Evil Eye Protection and Removal","Banishing"]],
+["❤️","Love and Self-Love",["love","Enchant a Love Keepsake","Cord Cutting","See Me Clearly","Inner Knowing","If It's Meant to Be","healing"]],
+["✨","Confidence and Presence",["courage","Magnetic Presence","Cloak of Confidence","Silver Tongue","See Me Clearly","Enchant a Presence Item","Fear to Courage","Anger to Power","Courage to Choose"]],
+["🛡️","Protection",["protection","Enchant a Travel Item","Veil of Quiet","Evil Eye Protection and Removal","Return to Sender","Mirror Box","Hex Breaking","Banishing","Freezer Spell","Saining","Justice Work"]],
+["🎨","Creativity",["creativity","Enchant a Creative Tool","Break Through","A New Chapter"]],
+["🌿","Healing and Peace",["healing","peace","Peace While I Wait","cleansing","Cord Cutting","Unbinding","Shadow Work","Fear to Courage","Anger to Power","Rejection to Redirection"]],
+["🔮","Truth and Choices",["wisdom","growth","Shatter Illusions","Truth Revealed","Ask for a Sign","Inner Knowing","If It's Meant to Be","Courage to Choose","A New Chapter","Justice","Karmic Return","Justice Work"]]];
+var ENCHANTAREA={"What Goes Out Returns":"Finances","Enchant a Work or School Item":"Work and School","Enchant a Home Item":"Home","Enchant a Presence Item":"Confidence","Enchant a Love Keepsake":"Love","Enchant a Travel Item":"Protection and Travel","Enchant a Creative Tool":"Creativity"};
+function spellText(k){return EVERY[k]?EVERY[k]+" ("+cap(k)+")":kind(k).need+" ("+k+")";}
+Array.prototype.forEach.call($("pick").options,function(o){if(ENCHANTAREA[o.value])o.textContent=ENCHANTAREA[o.value]+": "+o.value;});
+var CATNOTE={"Glamour Magic":"In Scots, glamour meant magic or enchantment, especially a spell affecting sight. Walter Scott popularized the word.","Transmutation":"Turn one thing into another through four color stages inspired by alchemy.","Enchant Your Items":"Grouped by area of life."};
+function option(text,value){var o=el("option",text);o.value=value;return o;}
+function catCard(host,id,title,items,note){
+ var c=el("div",undefined,"spellcat"),l=el("label",title),sel=el("select");sel.id=id;l.htmlFor=id;sel.appendChild(option("Choose one",""));
+ items.forEach(function(a){sel.appendChild(option(a[1],a[0]));});
+ sel.onchange=function(){if(holding()){sel.value="";return;}var v=sel.value;$("pick").value=v;describe();saveDraft();sel.value=v;if(v)$("about-spell").scrollIntoView();};
+ c.appendChild(l);if(note)c.appendChild(el("p",note,"catnote"));c.appendChild(sel);host.appendChild(c);}
 Array.prototype.forEach.call($("pick").querySelectorAll("optgroup"),function(g,n){
- var c=el("div",undefined,"spellcat"),l=el("label",(ICONS[g.label]||"✨")+" "+g.label),sel=el("select");sel.id="sc"+n;l.htmlFor=sel.id;
- var first=el("option","Choose one");first.value="";sel.appendChild(first);
- Array.prototype.forEach.call(g.children,function(o){var x=el("option",o.textContent);x.value=o.value;sel.appendChild(x);});
- sel.onchange=function(){if(holding()){sel.value="";return;}$("pick").value=sel.value;describe();saveDraft();if(sel.value)$("about-spell").scrollIntoView();};
- c.appendChild(l);c.appendChild(sel);$("spellcards").appendChild(c);});
-function syncCards(){var v=$("pick").value;Array.prototype.forEach.call($("spellcards").querySelectorAll("select"),function(sel){sel.value=Array.prototype.some.call(sel.options,function(o){return o.value===v;})?v:"";});}
-function setView(c){cardView=c;$("spellcards").hidden=$("cardsask").hidden=!c;$("pick").hidden=$("picklabel").hidden=c;$("viewcards").setAttribute("aria-pressed",String(c));$("viewlist").setAttribute("aria-pressed",String(!c));syncCards();}
-function chooseView(c){setView(c);try{localStorage.setItem(VKEY,c?"cards":"list");}catch(e){}}
-$("viewlist").onclick=function(){chooseView(false);};$("viewcards").onclick=function(){chooseView(true);};
-setView(cardView);
+ catCard($("spellcards"),"sc"+n,(ICONS[g.label]||"✨")+" "+g.label,Array.prototype.map.call(g.children,function(o){return [o.value,o.textContent];}),CATNOTE[g.label]);});
+$("pickarea").appendChild(option("Choose one",""));
+AREAS.forEach(function(a,n){var items=a[2].map(function(k){return [k,spellText(k)];});
+ catCard($("areacards"),"ac"+n,a[0]+" "+a[1],items);
+ var og=el("optgroup");og.label=a[1];items.forEach(function(x){og.appendChild(option(x[1],x[0]));});$("pickarea").appendChild(og);});
+$("pickarea").onchange=function(){if(holding()){this.value="";return;}var i=this.selectedIndex;$("pick").value=this.value;describe();saveDraft();this.selectedIndex=i;};
+/* keep every drop-down showing the chosen spell, and leave the one that was used alone */
+function syncCards(){var v=$("pick").value;Array.prototype.forEach.call(document.querySelectorAll("#spellcards select,#areacards select,#pickarea"),function(sel){
+ if(sel.value!==v)sel.value=Array.prototype.some.call(sel.options,function(o){return o.value===v;})?v:"";});}
+function setView(){
+ $("cardsask").hidden=!cardView;$("spellcards").hidden=!(cardView&&!areaPath);$("areacards").hidden=!(cardView&&areaPath);
+ $("picklabel").hidden=cardView;$("pick").hidden=cardView||areaPath;$("pickarea").hidden=cardView||!areaPath;
+ [["viewcards",cardView],["viewlist",!cardView],["pathtype",!areaPath],["patharea",areaPath]].forEach(function(a){$(a[0]).setAttribute("aria-pressed",String(a[1]));});syncCards();}
+function remember(key,val){try{localStorage.setItem(key,val);}catch(e){}}
+$("viewlist").onclick=function(){cardView=false;remember(VKEY,"list");setView();};$("viewcards").onclick=function(){cardView=true;remember(VKEY,"cards");setView();};
+$("pathtype").onclick=function(){areaPath=false;remember(PKEY,"type");setView();};$("patharea").onclick=function(){areaPath=true;remember(PKEY,"area");setView();};
+setView();
 function openSpell(k){show("craft");$("pick").value=k;describe();saveDraft();$("writer").scrollIntoView();}
 function showCarry(){var m=$("carrybox");m.textContent="";if(!carry){puller(m,function(c){carry=c;saveDraft();showCarry();});return;}m.appendChild(cardBox(carry));m.appendChild(btn("Leave this card off my spell",function(){carry=null;showCarry();saveDraft();},"link"));}
 var CRYSTAL={protection:"black tourmaline",love:"rose quartz",prosperity:"citrine or green aventurine",healing:"amethyst or clear quartz",peace:"amethyst",cleansing:"clear quartz",courage:"carnelian",wisdom:"amethyst",creativity:"carnelian or citrine",growth:"green aventurine","Banishing":"black tourmaline","Mirror Box":"black tourmaline","Return to Sender":"black tourmaline","Hex Breaking":"black tourmaline","Freezer Spell":"black tourmaline","Shadow Work":"amethyst","Open the Way":"citrine","Break Through":"carnelian"};
-CRYSTAL["Saining"]="clear quartz";CRYSTAL["Evil Eye Protection and Removal"]="black tourmaline";CRYSTAL["Hex"]="black tourmaline";
+CRYSTAL["Saining"]="clear quartz";CRYSTAL["Evil Eye Protection and Removal"]="black tourmaline";CRYSTAL["Justice Work"]="black tourmaline";
+[["Gossip to Gold","citrine or green aventurine"],["Envy to Gold","citrine or green aventurine"],["Fear to Courage","carnelian"],["Anger to Power","carnelian"],["Rejection to Redirection","green aventurine"],["Magnetic Presence","carnelian or citrine"],["Cloak of Confidence","carnelian"],["Silver Tongue","clear quartz"],["See Me Clearly","clear quartz"],["Veil of Quiet","amethyst"],["What Goes Out Returns","citrine or green aventurine"],["Enchant a Work or School Item","clear quartz"],["Enchant a Home Item","black tourmaline"],["Enchant a Presence Item","carnelian or citrine"],["Enchant a Love Keepsake","rose quartz"],["Enchant a Travel Item","black tourmaline"],["Enchant a Creative Tool","carnelian or citrine"]].forEach(function(a){CRYSTAL[a[0]]=a[1];});
 function crystalLine(k){var c=CRYSTAL[k]||"clear quartz";return cap(c)+", optional (substitute: "+(/clear quartz/.test(c)?"":"clear quartz or ")+"any plain stone that is meaningful to you)";}
 var STARTER={"protection": "I ask for protection around ______.", "love": "I welcome love that is ______.", "prosperity": "I welcome new opportunities for ______.", "healing": "I welcome comfort as I heal from ______.", "peace": "I welcome calm as I face ______.", "cleansing": "I release ______ from my space and my life.", "courage": "I ask for courage to ______.", "wisdom": "I ask for clarity about ______.", "creativity": "I welcome fresh ideas for ______.", "growth": "I welcome a new beginning with ______.", "Shatter Illusions": "I ask to see clearly what is real about ______.", "Truth Revealed": "I ask for the truth about ______ to come to light.", "Cord Cutting": "I release my attachment to ______.", "Unbinding": "I release the hold that ______ has had on me.", "Banishing": "I release ______ and send it out of my life.", "Mirror Box": "I ask for the harm in ______ to reflect back to its source, with nothing added.", "Return to Sender": "I release what was sent to me about ______ back to its source.", "Hex Breaking": "I release any ill will affecting my ______.", "Freezer Spell": "I ask for the harmful talk or behavior about ______ to stop.", "Justice": "I ask for truth and a fair outcome in ______.", "Karmic Return": "I release ______ to its natural consequences.", "Shadow Work": "I welcome honest insight into why I ______.", "Open the Way": "I welcome an open path toward ______.", "Break Through": "I ask for a way through ______."};
 var MORE={"If It's Meant to Be": "If ______ is meant to be, let it remain. If it is not, let it end naturally.", "Ask for a Sign": "I ask for guidance about ______.", "Inner Knowing": "I welcome the truth of how I feel about ______.", "Peace While I Wait": "I welcome calm while I wait to know about ______.", "Courage to Choose": "I ask for courage to choose ______.", "A New Chapter": "I welcome the chapter where I ______."};Object.keys(MORE).forEach(function(k){STARTER[k]=MORE[k];});
 CRYSTAL["If It's Meant to Be"]="clear quartz";CRYSTAL["Ask for a Sign"]="amethyst";CRYSTAL["Inner Knowing"]="amethyst";CRYSTAL["Peace While I Wait"]="amethyst";CRYSTAL["Courage to Choose"]="carnelian";CRYSTAL["A New Chapter"]="green aventurine";
-STARTER["Saining"]="I ask for blessing and protection over ______.";STARTER["Evil Eye Protection and Removal"]="I ask to be guarded from envy around ______.";STARTER["Hex"]="I ask that the schemes of ______ fall apart.";
+STARTER["Saining"]="I ask for blessing and protection over ______.";STARTER["Evil Eye Protection and Removal"]="I ask to be guarded from envy around ______.";STARTER["Justice Work"]="I ask that the actions of ______ catch up with them.";
+[["Gossip to Gold","Each time ______ speaks my name, let abundance come to me."],["Envy to Gold","Let any envy around ______ feed my success."],["Fear to Courage","I turn my fear of ______ into courage."],["Anger to Power","I turn my anger about ______ into power I can use well."],["Rejection to Redirection","Let the no from ______ point me toward what is mine."],["Magnetic Presence","I welcome positive attention as I ______."],["Cloak of Confidence","I walk with confidence into ______."],["Silver Tongue","I speak with charm and clarity about ______."],["See Me Clearly","Let my worth be seen in ______."],["Veil of Quiet","I ask to move quietly through ______."],["What Goes Out Returns","As I pay for ______, may money find its way back to me."],["Enchant a Work or School Item","I ask this item to help me with ______."],["Enchant a Home Item","I ask this item to help guard ______ in my home."],["Enchant a Presence Item","I ask this item to remind me that I am ______."],["Enchant a Love Keepsake","I welcome love that is ______."],["Enchant a Travel Item","I ask for protection as I travel to ______."],["Enchant a Creative Tool","I ask this tool to help me create ______."]].forEach(function(a){STARTER[a[0]]=a[1];});
 var CRISIS=/\b(suicid\w*|kill myself|end my life|want to die|self[- ]?harm|hurt myself)\b/i;
 var HARM=/\b((hurt|harm|kill|curse|hex|punish|destroy|control|force) (him|her|them|someone|somebody|my (boss|ex|coworker|neighbor|enemy|husband|wife|partner|boyfriend|girlfriend|mom|dad))|revenge|suffer|make \w+( \w+)? (love|want|obsess\w*|suffer|pay|leave|come back)|obsess(ed)? (with|over) me|break (them|him|her) up|(him|her|them) (to )?come back)\b/i;
 /* wishing death, illness or injury on someone else: blocked for every spell */
 var WISH=/\b(make|let|may|want|wish|hope)\b[^.!?]{0,40}\b(he|she|they|him|her|them|my (boss|ex|coworker|neighbor|enemy|husband|wife|partner|boyfriend|girlfriend|mom|dad))\b[^.!?]{0,25}\b(die|dies|dead|sick|ill|injured|hurt|suffers?|in pain|bleed|get cancer)\b/i;
-/* extra checks for the hex spell. No word filter catches everything. */
+/* extra checks for Justice Work. No word filter catches everything. */
 var HEXBLOCK=[
  [/\b(die|dies|died|dying|dead|death|kill\w*|murder\w*|sick\w*|ill|illness\w*|disease\w*|cancer\w*|injur\w*|hurt\w*|harm|harms|harmed|wound\w*|pain\w*|bleed\w*|blood|suffer\w*|accident\w*|crash\w*|stroke|heart attack|miscarr\w*|infertil\w*|blind\w*|paraly\w*|choke\w*|drown\w*|rot|rots|break\w* (his|her|their) \w+)\b/i,"wishes of death, illness, injury or suffering"],
  [/\b(child|children|kid|kids|baby|babies|toddler|infant|teen|teens|teenager|son|daughter|minor)\b/i,"anything aimed at or naming a child"],
@@ -881,27 +993,58 @@ var HEXBLOCK=[
  [/\b(control\w*|force\w*|obsess\w*|make (him|her|them) (love|want|leave|come back)|come back to me|break (them|him|her) up)\b/i,"controlling anyone's love or choices"]
 ];
 var current=null,variant=0;
+var RELEASE="Release your attachment to the outcome. Send your intention into the universe and let it go.";
+function ownTitle(k){var x=kind(k);return !!x&&["Transmutation","Glamour Magic","Enchant Your Items"].indexOf(x.group)>-1||k==="Justice Work";}
+function suppliesFor(k,s,flame){
+ var list=[];
+ if(s.stages){list.push(flame?"Four candles: black, white, yellow and red. Battery candles work well. You can also use one white candle for all four stages.":"Four battery-operated candles, or one for all four stages");
+  if(flame)list.push("A sturdy, fire-safe holder for each flame candle, set on fire-safe plates");}
+ else{list.push(flame?"A "+s.color+" candle (substitute: "+(/white/.test(s.color)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle");
+  if(flame)list.push("A sturdy, fire-safe candle holder and a fire-safe plate");}
+ list.push(cap(s.herb),"A small dish for your herb",cap(s.item),crystalLine(k));return list;
+}
+function stepsFor(k,s,flame,own){
+ var herb=/ or /.test(s.herb)?"your chosen herb":"the "+s.herb;
+ var clean="Cleanse your altar or sacred space in your own way. It is best to use a space that is physically clean and energetically cleansed with something like incense or sound, such as tuning forks or bells. Place your items there and take three slow breaths.";
+ if(k==="Justice Work")clean="Protect yourself first. Physically clean your space. Cleanse it and yourself in your own way, such as with sound, and set your protection. You can say, “I am guarded and protected as I work.”";
+ var set=!flame?"Set your battery-operated candle"+(s.stages?"s":"")+" on your altar. Sprinkle a little of "+herb+" around "+(s.stages?"them":"it")+", or keep it in a small dish. Keep it away from pets."
+  :(s.stages?"Set each candle in its own sturdy, fire-safe holder on a fire-safe plate.":"Set your candle in a sturdy, fire-safe holder on a fire-safe plate.")+" "+(s.herb==="bay leaf"?"Put 1 bay leaf":"Put a small amount of "+herb+(/bay leaf/.test(s.herb)?" (about 1 teaspoon, or 1 bay leaf)":" (about 1 teaspoon)"))+" in a small dish at least 12 inches from any flame. With "+(s.stages?"battery candles, you may sprinkle it around them.":"a battery candle, you may sprinkle it around the candle.")+" Keep it away from pets.";
+ var light=flame?"Safely light your candle or turn on your battery-operated candle.":"Turn on your battery-operated candle.";
+ var speak=own?"Say your intention out loud: “"+own+"”":"Speak your intention. Think about what you want this spell to do. Put it into one clear sentence and say it out loud. You can begin with “I welcome,” “I release” or “I ask for.” For example: “"+STARTER[k]+"”";
+ var out=flame?"safely put out your candle or turn it off":"turn off your light";
+ if(k==="Justice Work")return [clean,set,light,speak,
+  "Write what the person did, using only what you know. Place the paper face down, at least 12 inches from any flame. Focus on their actions catching up with them.",
+  "Say the words below three times.",
+  "Tear up the paper, seal it in the bag and put it in your own trash. Give thanks, then "+out+".",
+  "Close your work and cleanse yourself and your space again.",RELEASE];
+ if(s.stages){var on=function(c){return (flame?"Light or turn on the ":"Turn on the ")+c+" candle. ";};
+  return [clean,set,speak,s.act,
+  "Blackening. "+on("black")+"Name "+s.stages[0]+".",
+  "Whitening. "+on("white")+s.stages[1],
+  "Yellowing. "+on("yellow")+s.stages[2],
+  "Reddening. "+on("red")+"Seal the new form by saying the words below three times.",
+  "Give thanks, then "+(flame?"safely put out each candle or turn it off.":"turn off your candles."),RELEASE];}
+ return [clean,set,light,speak,s.act,"Say the words below three times. Give thanks, then "+out+".",RELEASE];
+}
 function compose(){
  var own=$("own").value.trim(),msg=$("msg");msg.textContent="";
  if(CRISIS.test(own)){msg.appendChild(el("p","It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.","notice"));return;}
  var k=(current&&compose.again)?current.key:$("pick").value;
- if(k==="Hex"){
+ if(k==="Hex")k="Justice Work";
+ if(k==="Justice Work"){
   var typed=own+" "+$("who").value,bad=HEXBLOCK.filter(function(h){return h[0].test(typed);})[0];
-  if(bad){msg.appendChild(el("p","This hex can't include "+bad[1]+". Try wording like: let their schemes fall apart, or let their actions catch up with them. If someone is in danger, call 911.","notice"));return;}
- }else if(HARM.test(own)||WISH.test(own)){msg.appendChild(el("p","This spell can't include wishes to harm or control another person. For justice work, try wording like: let the truth come out and let fair consequences follow. Hexing is its own choice in the spell list, with its own limits. If someone is in danger, call 911.","notice"));return;}
+  if(bad){msg.appendChild(el("p","Justice work here can't include "+bad[1]+". Try wording like: let their actions catch up with them. If someone is in danger, call 911.","notice"));return;}
+ }else if(HARM.test(own)||WISH.test(own)){msg.appendChild(el("p","This spell can't include wishes to harm or control another person. For fairness, try wording like: let the truth come out and let fair consequences follow. Justice Work is its own choice in the spell list, with its own limits. If someone is in danger, call 911.","notice"));return;}
  var s=SP[k],flame=!$("noflame").checked,who=$("who").value.trim();
  var safety=["Do not eat, drink or apply any ingredient. Check that plants are safe for your pets and household. If you use incense, check that it is safe for your pets and lungs."];
- if(flame)safety.push("Never leave a candle unattended. Keep it away from herbs, paper, cloth, children and pets.");
+ if(flame)safety.push("Never leave a candle unattended. Keep every flame at least 12 inches from anything that can burn, including herbs, paper, string and cloth. Keep candles away from children and pets.");
  if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
  if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
  if(s.extra)safety.push(s.extra);
- current={key:k,card:carry,picks:picks.map(pickLabel),title:(isThreshold(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||["Saining","Evil Eye Protection and Removal","Hex"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
+ current={key:k,card:carry,picks:picks.map(pickLabel),title:(isThreshold(k)||ownTitle(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||ownTitle(k)||["Saining","Evil Eye Protection and Removal","Justice Work"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
   timing:timingText(s,today()),
-  supplies:[flame?"A "+s.color+" candle (substitute: "+(/white/.test(s.color)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle",cap(s.herb),cap(s.item),crystalLine(k)],
-  steps:["Cleanse your altar or sacred space in your own way. It is best to use a space that is physically clean and energetically cleansed with something like incense or sound, such as tuning forks or bells. Place your items there and take three slow breaths.",
-   (flame?"Safely light your candle or turn on your battery-operated candle.":"Turn on your battery-operated candle.")+" Place "+(/ or /.test(s.herb)?"your herb":"the "+s.herb)+" beside it.",
-   own?"Say your intention out loud: \u201C"+own+"\u201D":"Speak your intention. Think about what you want this spell to do. Put it into one clear sentence and say it out loud. You can begin with \u201CI welcome,\u201D \u201CI release\u201D or \u201CI ask for.\u201D For example: \u201C"+STARTER[k]+"\u201D",
-   s.act,"Say the words below three times. Give thanks, then "+(flame?"safely put out your candle or turn it off.":"turn off your light.")],
+  supplies:suppliesFor(k,s,flame),
+  steps:stepsFor(k,s,flame,own),
   words:s.words[variant%s.words.length],safety:safety};
  drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();$("spellstatus").textContent="";
 }
@@ -916,7 +1059,7 @@ function drawSpell(box,s){
  [["For your altar or sacred space","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));if(a[1]==="ul")box.appendChild(el("p","Any energetically cleansed spot works."));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
  box.appendChild(el("h3","Words to say"));box.appendChild(el("p","“"+s.words+"”"));
  if(Array.isArray(s.picks)&&s.picks.length){box.appendChild(el("h3","Correspondences you chose"));var pl=el("ul");s.picks.forEach(function(x){pl.appendChild(el("li",x));});box.appendChild(pl);}
- box.appendChild(el("p","Make it yours: add your own intention, flair and practices.","moonline"));
+ box.appendChild(el("p","Make it yours: add your own intention, words and practices.","moonline"));
  box.appendChild(el("p",s.safety.join(" "),"notice"));
 }
 var DKEY="silvermoon_draft_v1",pending=null,draftFailed=false,unsaved=false;
@@ -934,7 +1077,7 @@ function saveDraft(){
 function removeDraft(){try{localStorage.removeItem(DKEY);}catch(e){}}
 function resetWriter(){picks=[];showPicks();current=null;carry=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
 function restoreDraft(d){
- $("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";carry=d.carry||null;showCarry();picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
+ if(d.pick==="Hex")d.pick="Justice Work";$("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";carry=d.carry||null;showCarry();picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
  current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;
  if(current){drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();}
  note();
@@ -976,7 +1119,7 @@ function layout(ctx,s,scale,top,draw){
  head("Words to say");text("“"+s.words+"”",30,"#2b2160",{center:true,italic:true});
  if(s.card){head("Clarifying card: "+s.card.n);text(s.card.d+" Ask yourself: "+s.card.ask,24,"#222222");}
  if(Array.isArray(s.picks)&&s.picks.length){head("Correspondences you chose");text(s.picks.join(", "),24,"#222222");}
- head("My own flair, words and practices");
+ head("My notes, words, and practices");
  if(s.flair&&s.flair.trim())text(s.flair.trim(),24,"#222222");
  else for(var i=0;i<3;i++){y+=44*scale;if(draw){ctx.strokeStyle="#b9b3cc";ctx.beginPath();ctx.moveTo(130,y);ctx.lineTo(1145,y);ctx.stroke();}}
  y+=18*scale;text(s.safety.join(" "),19,"#55505f",{italic:true});
@@ -1020,10 +1163,15 @@ function downloadPDF(s,done){
 }
 
 /* My Grimoire */
+var openSaved={};
 function renderSaved(){
  var a=$("myspells"),f=$("myfavs");a.textContent="";f.textContent="";
  if(!store.spells.length)a.appendChild(el("p","No saved spells yet."));
- store.spells.forEach(function(s,i){var c=el("article",undefined,"card");c.style.marginBottom="1rem";drawSpell(c,s);if(s.card)c.appendChild(cardBox(s.card));if(s.flair)c.appendChild(el("p","My flair: "+s.flair));var r=el("div",undefined,"row");r.appendChild(btn("Download PDF",function(){downloadPDF(s);}));r.appendChild(btn("Delete",function(){if(this.dataset.sure){store.spells.splice(i,1);persist();renderSaved();}else{this.dataset.sure="1";this.textContent="Tap again to delete";}}));c.appendChild(r);a.appendChild(c);});
+ store.spells.forEach(function(s,i){var c=el("details",undefined,"savedspell"),sm=el("summary");c.dataset.id=String(s.id);
+  sm.appendChild(el("span",s.title,"evn"));sm.appendChild(el("span",(s.id>1e11?"Saved "+nice(zday(new Date(s.id))):"Saved spell")+(s.who?" \u00B7 For "+s.who:""),"evd"));c.appendChild(sm);
+  var body=el("div",undefined,"body");drawSpell(body,s);if(s.card)body.appendChild(cardBox(s.card));if(s.flair)body.appendChild(el("p","My notes: "+s.flair));
+  var r=el("div",undefined,"row");r.appendChild(btn("Download PDF",function(){downloadPDF(s);}));r.appendChild(btn("Delete",function(){if(this.dataset.sure){store.spells.splice(i,1);persist();delete openSaved[s.id];renderSaved();}else{this.dataset.sure="1";this.textContent="Tap again to delete";}}));r.appendChild(btn("Minimize",function(){c.open=false;sm.focus();sm.scrollIntoView({block:"nearest"});}));
+  body.appendChild(r);c.appendChild(body);c.open=!!openSaved[s.id];c.addEventListener("toggle",function(){openSaved[s.id]=c.open;});a.appendChild(c);});
  var m=ALL.filter(function(o){return store.favs.indexOf(o.n)>-1;});
  if(!m.length){f.appendChild(el("p","Tap Save on any entry to keep it here."));return;}
  cards(f,m,{exact:false,q:"",intent:true,filtered:false});
