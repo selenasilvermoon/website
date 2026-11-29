@@ -132,6 +132,9 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-grow{flex:1;min-width:220px}
 .ssm .tr-app .tr-clarresult{border-top:1px solid var(--purple);margin-top:14px;padding-top:12px}
 .ssm .tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
+/*CREDIT*/
+.ssm .tr-app .tr-back{display:block;width:120px;height:auto;margin:0 auto 14px;border:2px solid var(--gold)}
+.ssm .tr-app .tr-credit{color:#5a4d78;font-size:14px;line-height:1.6;text-align:center;margin:12px auto 0;max-width:760px}
 @media (max-width:640px){.ssm .tr-app{padding:0 14px;font-size:18px}.ssm .tr-app .tr-chapter{grid-template-columns:1fr}.ssm .tr-app .tr-chapter .tr-face{max-width:160px;margin:0 auto}.ssm .tr-app .tr-tab{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.ssm .tr-app .tr-chapter{animation:none}}
 
@@ -187,6 +190,7 @@ body{margin:0;background:#09191f}
   </div>
 
   <div id="tr-ritual" class="tr-ritual" hidden>
+    <img class="tr-back" src="cards/back.jpg" alt="" onerror="this.style.display='none'">
     <p>Close your eyes.</p>
     <p>Picture the part of your story you're stuck on.</p>
     <p>Take a deep breath.</p>
@@ -198,6 +202,7 @@ body{margin:0;background:#09191f}
   <div id="tr-result" hidden></div>
 
   <p class="tr-disclaimer">For reflection and storytelling, not fortune telling. Not medical, legal, or financial advice.</p>
+  <p class="tr-credit">Card art: the original 1909 Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (public domain). Card back: the 1909 Roses and Lilies design, scanned by Saskia Jansen via Wikimedia Commons (public domain). Images cleaned and resized by LuciellaES (CC0).</p>
 </div>
 
 
@@ -222,11 +227,11 @@ body{margin:0;background:#09191f}
   if (!root) { return; }
 
   /* ---------- SETTINGS YOU CAN CHANGE ---------- */
-  var IMAGE_BASE = "";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
+  var IMAGE_BASE = "cards/";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
   var IMAGE_EXT = ".jpg";       /* File extension of your card images. */
   var REVERSED_CHANCE = 0.4;    /* Chance a drawn card is reversed. 0.5 is an even split. */
   var COUNTDOWN_SECONDS = 5;
-  var PREVIEW_ONLY_WRITTEN_CARDS = true;  /* true: Draw for me only picks cards that have full writing, so you can test the real format. Set to false to draw from all 78. */
+  var PREVIEW_ONLY_WRITTEN_CARDS = false;  /* true: Draw for me only picks cards that have full writing, so you can test the real format. Set to false to draw from all 78. */
   /* Image file names expected: m00 to m21 (Major Arcana), then w01 to w14 (Wands), c01 to c14 (Cups), s01 to s14 (Swords), p01 to p14 (Pentacles). 01 is the Ace, 11 Page, 12 Knight, 13 Queen, 14 King. */
 
 /* ---------- CARD DATA ---------- */
@@ -443,6 +448,534 @@ body{margin:0;background:#09191f}
       rev: { line: "Same longing for belonging, but the energy is shifting. It can show up as a gap between the picture you imagined and what's real, or as a quiet rebuilding of connection.",
         looks: ["a family or friend situation that doesn't match the ideal", "missing a closeness that used to be there", "slowly repairing a relationship that matters"],
         stem: "The picture of home I'm holding that doesn't match real life is..." }
+    },
+    m02: {
+      up: { line: "A chapter for listening to what you already know underneath the noise. Not everything needs to be explained or said out loud yet.",
+        looks: ["a gut feeling you can't fully explain", "a secret, or something you're keeping to yourself for now", "needing quiet to hear your own answer"],
+        stem: "Something I already know deep down, even though I haven't said it, is..." },
+      rev: { line: "Same inner knowing, but the signal is muddy. You may be talking yourself out of your gut, or keeping something buried, even from yourself.",
+        looks: ["talking yourself out of a feeling that keeps coming back", "too much noise from other people's opinions", "keeping something buried because looking at it feels like too much"],
+        stem: "The feeling I keep talking myself out of is..." }
+    },
+    m03: {
+      up: { line: "Nurturing, abundance, and creating. This chapter is about what grows when you give it care, including yourself.",
+        looks: ["a project, home, or relationship that is growing", "taking care of your body and your comfort on purpose", "creativity that feels like it is flowing"],
+        stem: "What I am nurturing right now, and what it needs from me, is..." },
+      rev: { line: "Same nurturing energy, but it's out of balance. You may be giving too much, smothering something, or forgetting to feed yourself.",
+        looks: ["pouring into everyone else and running on empty", "a creative project that has dried up", "finding it hard to receive care instead of giving it"],
+        stem: "Where I have been giving more than I get back is..." }
+    },
+    m04: {
+      up: { line: "Structure, boundaries, and taking charge of your own life. This chapter asks you to build something steady and stand behind it.",
+        looks: ["making a plan and sticking with it", "setting a boundary and holding it", "stepping into leadership or owning a decision"],
+        stem: "The structure or boundary my life needs more of right now is..." },
+      rev: { line: "Same need for structure, but it's tipping too far one way. It can look like rigid control, or like having no backbone at all.",
+        looks: ["controlling a situation because uncertainty feels unsafe", "someone else's rules running your life", "avoiding a decision that is yours to make"],
+        stem: "Where I am holding on too tightly, or not holding any line at all, is..." }
+    },
+    m05: {
+      up: { line: "Tradition, teaching, and the rules you were handed. This chapter asks which beliefs and guidance you are keeping on purpose.",
+        looks: ["learning from a teacher, class, or community", "family or cultural traditions that matter to you", "following a path because it feels right, not just expected"],
+        stem: "A belief or tradition I inherited and want to keep, because it still fits me, is..." },
+      rev: { line: "Same question about inherited rules, but the energy is pulling away. You may be outgrowing a belief or questioning what you were taught.",
+        looks: ["questioning a rule you never chose", "stepping away from a group or a way of doing things", "building your own way instead of following the script"],
+        stem: "A rule I was taught that I'm ready to question is..." }
+    },
+    m06: {
+      up: { line: "A choice that comes from your values, and a real connection. This chapter is about alignment, with another person and with yourself.",
+        looks: ["a relationship that feels honest and mutual", "a decision where your heart and your values need to match", "being fully yourself with someone"],
+        stem: "The choice in front of me that has to match what I actually value is..." },
+      rev: { line: "Same pull toward connection and choice, but something is out of alignment. A choice may be off-center, or a connection needs more honesty.",
+        looks: ["a relationship where you are shrinking to fit", "a decision that goes against your gut", "distance between what you say you want and what you do"],
+        stem: "Where my choices and my values are not lining up is..." }
+    },
+    m07: {
+      up: { line: "Drive, focus, and pulling opposing forces in the same direction. This chapter is about moving forward with determination.",
+        looks: ["pushing toward a goal with real momentum", "getting two competing parts of you on the same team", "taking control after a stretch of drifting"],
+        stem: "The direction I am willing to commit my full effort to is..." },
+      rev: { line: "Same drive, but the wheels are spinning or going too fast. Energy is scattered, or you are pushing hard without a clear direction.",
+        looks: ["working hard and not sure where it is going", "feeling pulled two ways and getting nowhere", "pushing so hard you've stopped checking the road"],
+        stem: "Where my effort is high but my direction is unclear is..." }
+    },
+    m08: {
+      up: { line: "Quiet, patient strength. This chapter is about courage that looks like compassion, with others and with yourself.",
+        looks: ["staying calm in a situation that would normally rattle you", "being gentle with a part of yourself you used to fight", "using patience instead of force"],
+        stem: "A place where gentle strength would work better than force is..." },
+      rev: { line: "Same inner strength, but confidence is shaky. You may be doubting yourself, or letting a fear or frustration run the show.",
+        looks: ["feeling like you don't have enough in you right now", "snapping at others when you are really stretched thin", "second-guessing a strength you have shown before"],
+        stem: "Where I have been doubting my own strength is..." }
+    },
+    m10: {
+      up: { line: "Cycles turning. This chapter is about change you can't fully control, and how you choose to meet it.",
+        looks: ["a sudden turn of luck, good or bad", "recognizing that a season of your life is shifting", "timing that finally lines up"],
+        stem: "The change I can feel turning in my life, and how I want to meet it, is..." },
+      rev: { line: "Same turning wheel, but the change feels like it's working against you. It can look like bad timing or a pattern repeating.",
+        looks: ["the same lesson showing up again", "feeling stuck while everything else moves", "resisting a change that is already underway"],
+        stem: "The pattern I keep ending up in, and what it might be showing me, is..." }
+    },
+    m11: {
+      up: { line: "Truth, fairness, and cause and effect. This chapter asks you to look at your choices honestly and make a clear decision.",
+        looks: ["a decision that needs facts, not feelings alone", "owning your part in how a situation unfolded", "a fair outcome finally arriving"],
+        stem: "The honest truth about my part in this situation is..." },
+      rev: { line: "Same call for honesty, but something is skewed. You may be dodging accountability, or feeling that things have not been fair.",
+        looks: ["blaming others to avoid looking at yourself", "being treated unfairly and not speaking up", "avoiding a decision because the truth is uncomfortable"],
+        stem: "The truth I have been avoiding looking at is..." }
+    },
+    m12: {
+      up: { line: "A pause, and a new angle. This chapter is about letting go of control long enough to see something differently.",
+        looks: ["a waiting period you can't rush", "a sacrifice that is worth it for the bigger picture", "seeing an old problem from a completely different side"],
+        stem: "If I stopped pushing for a moment, the new angle I might see is..." },
+      rev: { line: "Same pause, but it's dragging. You may be stalling, giving something up for nothing, or fighting a pause you actually need.",
+        looks: ["waiting for permission that is never coming", "giving something up and resenting it", "fighting a pause you actually need"],
+        stem: "Where I am stalling, or giving things up without a good reason, is..." }
+    },
+    m14: {
+      up: { line: "Balance and blending. This chapter is about patience, moderation, and finding the right mix.",
+        looks: ["finding a rhythm between work and rest", "blending two different parts of your life", "slow, steady progress that is working"],
+        stem: "The parts of my life that need a better balance are..." },
+      rev: { line: "Same search for balance, but the mix is off. You may be overdoing something, rushing a process, or swinging between extremes.",
+        looks: ["all-or-nothing swings", "rushing something that needs time", "ignoring one area of life while pouring into another"],
+        stem: "Where I swing between too much and too little is..." }
+    },
+    m15: {
+      up: { line: "Chains that are looser than they look. This chapter is about what you feel stuck to, and noticing that you may have a choice.",
+        looks: ["a habit, craving, or pattern that has a grip on you", "a relationship or job that feels hard to leave", "a belief that keeps you small"],
+        stem: "What I feel stuck to, even though I know it costs me, is..." },
+      rev: { line: "Same chains, but they are loosening. You may be noticing the hold, starting to break free, or fighting hard to deny it.",
+        looks: ["finally naming a habit or pattern out loud", "taking a first step away from something draining", "pretending something has no hold on you"],
+        stem: "The first small step I could take away from what is holding me is..." }
+    },
+    m20: {
+      up: { line: "A reckoning and a call. This chapter is about looking back honestly, forgiving, and answering something that is calling you forward.",
+        looks: ["a wake-up moment about where your life is headed", "forgiving yourself or someone else and moving on", "feeling called toward something new"],
+        stem: "The call I keep hearing, and have not fully answered, is..." },
+      rev: { line: "Same call, but doubt is loud. You may be harsh on yourself, or ignoring a wake-up call because of what it asks.",
+        looks: ["replaying old mistakes on a loop", "ignoring a nudge to change", "judging yourself harder than you would judge anyone else"],
+        stem: "The old mistake I'm still punishing myself for is..." }
+    },
+    m21: {
+      up: { line: "Completion. This chapter is about finishing something and feeling the whole arc of it before you turn the page.",
+        looks: ["finishing a big project, season, or goal", "feeling whole and at peace with how far you've come", "being ready for the next adventure"],
+        stem: "What I have completed that I haven't given myself credit for is..." },
+      rev: { line: "Same near-finish, but something is left undone. You may be close to the end and stuck, or afraid to close the chapter.",
+        looks: ["being ninety percent done and unable to finish", "avoiding the end because you don't know what comes after", "one last piece that keeps the chapter open"],
+        stem: "The last piece I need to close this chapter is..." }
+    },
+    w01: {
+      up: { line: "A spark. This chapter is about a burst of inspiration or energy, asking to be acted on.",
+        looks: ["a new idea that won't leave you alone", "sudden motivation after a flat stretch", "a project waiting for a first move"],
+        stem: "The spark I keep feeling, and what I could do with it today, is..." },
+      rev: { line: "Same spark, but it's flickering. The idea may be stalled, or the energy is there and the direction isn't.",
+        looks: ["a good idea that never leaves the planning stage", "starting strong and fizzling fast", "feeling uninspired and unsure how to restart"],
+        stem: "What is dimming my spark right now is..." }
+    },
+    w02: {
+      up: { line: "Planning and choosing a direction. You have some success, and now you're deciding what comes next.",
+        looks: ["weighing a bigger move beyond your comfort zone", "a plan with real potential in your hands", "standing at the edge of what you know, looking out"],
+        stem: "If I let myself think bigger, the next step beyond where I am is..." },
+      rev: { line: "Same crossroads, but the planning is stuck. Fear of the unknown or a lack of a clear plan is holding things in place.",
+        looks: ["knowing you want more and not committing", "playing small because the bigger plan feels risky", "a plan that keeps changing and never launches"],
+        stem: "What is keeping me inside my comfort zone is..." }
+    },
+    w03: {
+      up: { line: "Waiting for your efforts to arrive. You've set things in motion, and now you watch for what comes back.",
+        looks: ["a project out in the world, waiting for results", "looking ahead to growth or expansion", "trusting that earlier effort will pay off"],
+        stem: "What I have already set in motion, and am waiting to see, is..." },
+      rev: { line: "Same waiting, but it's frustrating. Delays, missed signals, or plans that need adjusting.",
+        looks: ["delays that test your patience", "results that aren't matching what you planned", "needing to rework a plan that is not landing"],
+        stem: "What I would change about my plan, if I admit it isn't working, is..." }
+    },
+    w04: {
+      up: { line: "A celebration and a sense of home. This chapter is about reaching a stable, joyful milestone.",
+        looks: ["a gathering or milestone worth marking", "a home or community that feels supportive", "finally relaxing after a lot of work"],
+        stem: "What I have built that is worth celebrating is..." },
+      rev: { line: "Same wish for stability, but it feels shaky. Tension at home, or a celebration that feels a little hollow.",
+        looks: ["tension in a place that is supposed to feel safe", "a milestone that doesn't feel as good as expected", "wanting to belong and not quite finding it"],
+        stem: "What would make me feel truly at home is..." }
+    },
+    w05: {
+      up: { line: "Friction and competing voices. This chapter is a scramble of opinions and egos, with everyone pushing.",
+        looks: ["a disagreement where everyone wants something different", "healthy competition that sharpens you", "a crowded, noisy situation at work or home"],
+        stem: "The conflict or competition I am in the middle of is..." },
+      rev: { line: "Same tension, but it may be settling, or going underground. Conflict is either resolving or being avoided.",
+        looks: ["a quiet standoff nobody is naming", "a fight finally winding down", "avoiding a necessary argument"],
+        stem: "The conversation I have been avoiding, and why, is..." }
+    },
+    w06: {
+      up: { line: "Recognition and a win. This chapter is about being seen for what you've done.",
+        looks: ["a success someone noticed", "finishing something and getting praise", "growing confidence from a hard-earned win"],
+        stem: "A win of mine I haven't let myself fully enjoy is..." },
+      rev: { line: "Same hope for recognition, but it's not landing. You may feel overlooked, or too reliant on other people's approval.",
+        looks: ["working hard and feeling unseen", "a win that feels hollow", "comparing yourself to someone else's success"],
+        stem: "Whose approval I am chasing, and what I would do if I stopped, is..." }
+    },
+    w07: {
+      up: { line: "Defending your ground. This chapter is about standing up for something you believe in, even when it's uphill.",
+        looks: ["holding your position under pressure", "defending a decision others question", "feeling outnumbered and standing firm anyway"],
+        stem: "What I am standing up for, even though it is tiring, is..." },
+      rev: { line: "Same defending, but you're worn out. You may be giving ground, or fighting battles that aren't yours.",
+        looks: ["feeling overwhelmed and ready to quit", "giving in to pressure you don't agree with", "fighting over something that doesn't matter much"],
+        stem: "A battle I could put down is..." }
+    },
+    w08: {
+      up: { line: "Fast movement. This chapter is about things speeding up, with messages, plans, and momentum arriving quickly.",
+        looks: ["a rush of news or opportunity", "a project picking up speed", "travel, messages, or events moving fast"],
+        stem: "What is moving quickly in my life right now, and how I want to meet it, is..." },
+      rev: { line: "Same speed, but it's snagged. Delays, crossed wires, or too much too fast.",
+        looks: ["plans hitting unexpected delays", "scattered energy and too many things at once", "a message that gets lost or misread"],
+        stem: "What I could slow down so it goes better is..." }
+    },
+    w09: {
+      up: { line: "Almost there, and weary. This chapter is about resilience when you're tired and nearly at the finish.",
+        looks: ["pushing through a final stretch", "guarding yourself after past hurts", "staying in the game even though you're worn out"],
+        stem: "What keeps me going when I'm this tired is..." },
+      rev: { line: "Same exhaustion, but it's tipping into burnout or stubbornness. You may be on guard when you could rest.",
+        looks: ["burnout and nothing left in the tank", "refusing help to prove you can do it alone", "expecting the worst because of old wounds"],
+        stem: "What I would do if I let myself rest and ask for help is..." }
+    },
+    w10: {
+      up: { line: "A heavy load. This chapter is about carrying too much, usually out of commitment, with the finish line in sight.",
+        looks: ["too many responsibilities piled on you", "taking on everything because no one else will", "a long project finally near its end"],
+        stem: "What I am carrying that I could set down or share is..." },
+      rev: { line: "Same burden, but it's shifting. You may be putting some of it down, or about to collapse under it.",
+        looks: ["finally delegating or saying no", "burning out under a load you never questioned", "dropping something and feeling relief"],
+        stem: "What I am ready to put down is..." }
+    },
+    w11: {
+      up: { line: "A curious beginner with a spark. This chapter is about trying something new with enthusiasm.",
+        looks: ["an exciting new interest or idea", "a message or news that gets you moving", "being a beginner again and enjoying it"],
+        stem: "The new thing I am curious about trying is..." },
+      rev: { line: "Same curiosity, but scattered. Enthusiasm may be fizzling, or you're hesitant to start.",
+        looks: ["starting many things and finishing none", "fear of being bad at something new", "big talk and no follow-through"],
+        stem: "What I keep starting and not finishing is..." }
+    },
+    w12: {
+      up: { line: "Bold, fast-moving energy. This chapter is about charging toward what excites you.",
+        looks: ["an adventure, trip, or big move", "passion for a project that has you fired up", "saying yes with your whole chest"],
+        stem: "What I would chase right now if I didn't hold back is..." },
+      rev: { line: "Same fire, but reckless or stalled. Impulsiveness, or a lot of talk without action.",
+        looks: ["rushing in and having to backtrack", "getting bored when the excitement fades", "burning hot and then burning out"],
+        stem: "Where I jump before I look is..." }
+    },
+    w13: {
+      up: { line: "Warm, confident, magnetic energy. This chapter is about owning who you are.",
+        looks: ["leading with confidence and warmth", "a role where you shine and inspire others", "being unapologetically yourself"],
+        stem: "Where I feel most confident and fully myself is..." },
+      rev: { line: "Same confidence, but it's shaky or sharp. You may be doubting yourself, or reacting out of jealousy or insecurity.",
+        looks: ["shrinking to avoid attention", "snapping when you feel threatened", "comparing yourself to others who shine"],
+        stem: "Where I dim my light so other people stay comfortable is..." }
+    },
+    w14: {
+      up: { line: "A visionary leader. This chapter is about big-picture thinking and inspiring others toward a goal.",
+        looks: ["leading a project or group with a clear vision", "turning a big idea into real action", "mentoring or motivating other people"],
+        stem: "The vision I would lead if I trusted myself is..." },
+      rev: { line: "Same leadership, but it's overbearing or unfocused. Big ideas may be running over other people, or going nowhere.",
+        looks: ["pushing your way and ignoring feedback", "big plans without follow-through", "a leader who takes up all the air"],
+        stem: "Where my drive steamrolls the people around me, or loses focus, is..." }
+    },
+    c01: {
+      up: { line: "An overflowing heart. This chapter is about a new emotional beginning, love, or a wave of feeling.",
+        looks: ["a new relationship or a deepened one", "a creative or spiritual opening", "an unexpected wave of gratitude"],
+        stem: "What my heart is open to right now is..." },
+      rev: { line: "Same emotional opening, but it's blocked or spilling. You may be holding feelings back, or feeling overwhelmed by them.",
+        looks: ["shutting down emotionally to stay safe", "feelings spilling out at the wrong time", "a gift of love you're not ready to receive"],
+        stem: "The feeling I have been holding back is..." }
+    },
+    c02: {
+      up: { line: "A meeting of two. This chapter is about mutual connection, partnership, and real give and take.",
+        looks: ["a relationship built on respect", "a new friendship or partnership clicking", "two sides finding common ground"],
+        stem: "What I want in a partnership, and what I offer, is..." },
+      rev: { line: "Same pull toward partnership, but it's out of balance. Miscommunication, one-sidedness, or a break.",
+        looks: ["one person giving more than the other", "a disagreement that isn't getting resolved", "distance growing between two people"],
+        stem: "Where a relationship in my life feels uneven is..." }
+    },
+    c03: {
+      up: { line: "Celebration with your people. This chapter is about friendship, community, and shared joy.",
+        looks: ["a reunion, party, or gathering", "friends who lift you up", "a win shared with others"],
+        stem: "The people who make me feel most like myself are..." },
+      rev: { line: "Same wish for connection, but it's strained. Gossip, overindulgence, or feeling left out.",
+        looks: ["feeling left out of the group", "too much partying and not enough substance", "friction among friends"],
+        stem: "Where I feel on the outside of a group I want to belong to is..." }
+    },
+    c05: {
+      up: { line: "Grief and what's been lost. This chapter is about looking at what's gone, while something still stands behind you.",
+        looks: ["mourning a loss or disappointment", "dwelling on what went wrong", "not yet noticing what remains"],
+        stem: "What I am grieving, and what I still have, is..." },
+      rev: { line: "Same grief, but it's starting to shift. You may be beginning to heal, or stuck replaying the loss.",
+        looks: ["finally turning toward what is left", "an old regret that won't release", "readiness to forgive and move on"],
+        stem: "What I am ready to let go of from this loss is..." }
+    },
+    c06: {
+      up: { line: "Memory and kindness. This chapter is about nostalgia, childhood, and simple gifts of the heart.",
+        looks: ["a memory from earlier in life that surfaces", "reconnecting with someone from your past", "a small kind gesture that means a lot"],
+        stem: "A memory that keeps following me around, and what it might be saying, is..." },
+      rev: { line: "Same pull to the past, but you may be stuck there. You could be living in what was, or ready to move on from it.",
+        looks: ["comparing today to a better yesterday", "an old relationship pulling you back", "moving past a childhood pattern"],
+        stem: "What from my past I keep holding up as better than now is..." }
+    },
+    c07: {
+      up: { line: "A lot of options and a lot of dreaming. This chapter is about imagination, and sorting wishes from reality.",
+        looks: ["too many choices in front of you", "daydreaming about a different life", "fantasies that need a closer look"],
+        stem: "Of all the options in my head, the one that is real is..." },
+      rev: { line: "Same pile of options, but clarity is arriving. You may be choosing at last, or lost in wishful thinking and avoiding a decision.",
+        looks: ["finally narrowing the field", "getting caught up in wishful thinking", "a choice that is overdue"],
+        stem: "The decision I keep putting off by dreaming instead is..." }
+    },
+    c08: {
+      up: { line: "Walking away. This chapter is about leaving something behind because it is no longer enough.",
+        looks: ["leaving a job or relationship that stopped fulfilling you", "searching for something deeper", "choosing to go, even when it is hard"],
+        stem: "What I am walking away from, and what I am looking for, is..." },
+      rev: { line: "Same urge to leave, but it's tangled. You may be avoiding the leaving, or running without knowing why.",
+        looks: ["staying out of fear, not love", "wandering without a direction", "going back and forth about leaving"],
+        stem: "What I am afraid will happen if I leave is..." }
+    },
+    c09: {
+      up: { line: "A wish granted. This chapter is about contentment and enjoying what you have earned.",
+        looks: ["a satisfying moment you worked for", "treating yourself and enjoying it", "feeling content with how things are"],
+        stem: "What I have right now that I would once have wished for is..." },
+      rev: { line: "Same wish for satisfaction, but it feels empty. You may be chasing more, or enjoying things without really feeling them.",
+        looks: ["getting what you wanted and still feeling flat", "indulging to cover a deeper need", "pride getting in the way of real satisfaction"],
+        stem: "What I am still looking for, even with everything I have, is..." }
+    },
+    c11: {
+      up: { line: "A tender message. This chapter is about a sweet, creative, or intuitive nudge.",
+        looks: ["a message or invitation that touches you", "a creative idea that arrives out of nowhere", "an open and curious heart"],
+        stem: "The soft, creative nudge I have been getting is..." },
+      rev: { line: "Same sensitivity, but it's bruised. You may be overly sensitive right now, or avoiding your feelings.",
+        looks: ["feeling hurt over something small", "avoiding an emotional conversation", "a creative idea that feels too fragile to share"],
+        stem: "What I am too sensitive to look at right now is..." }
+    },
+    c12: {
+      up: { line: "A romantic, idealistic energy. This chapter is about following the heart, with an offer or a sincere invitation.",
+        looks: ["a romantic gesture or invitation", "following a dream with sincerity", "an offer you want to consider carefully"],
+        stem: "What my heart is chasing, and whether it is true, is..." },
+      rev: { line: "Same romantic energy, but it's unrealistic or moody. Promises may not hold, or feelings are swinging.",
+        looks: ["big promises and little follow-through", "mood swings affecting your choices", "falling for an idea of someone, not the person"],
+        stem: "Where I am chasing an idea instead of what is real is..." }
+    },
+    c13: {
+      up: { line: "Deep emotional wisdom. This chapter is about compassion, intuition, and caring for others without losing yourself.",
+        looks: ["being a safe place for someone", "trusting your intuition about people", "creating from a feeling place"],
+        stem: "How I can care for others and stay steady myself is..." },
+      rev: { line: "Same emotional depth, but it's overwhelming or drained. You may be absorbing everyone's feelings, or shutting down to cope.",
+        looks: ["taking on everyone's problems", "emotional exhaustion", "closing off so you don't feel too much"],
+        stem: "Whose feelings I have been carrying that are not mine is..." }
+    },
+    c14: {
+      up: { line: "Calm and mature emotion. This chapter is about being steady in your feelings and kind in how you lead.",
+        looks: ["handling a hard conversation with grace", "staying calm while others are not", "balancing your heart with good judgment"],
+        stem: "A time I stayed calm and kind when it was hard, and what it showed me, is..." },
+      rev: { line: "Same emotional steadiness, but it's strained. You may be bottling feelings, or using silence or guilt to steer things.",
+        looks: ["holding it together on the outside while it falls apart inside", "using guilt or silence to control a situation", "a calm surface covering unspoken feelings"],
+        stem: "What I have been bottling up behind a calm face is..." }
+    },
+    s01: {
+      up: { line: "Clarity. This chapter is about a sharp, clear thought cutting through the confusion.",
+        looks: ["a moment of finally understanding", "speaking the plain truth", "a new idea with real power"],
+        stem: "The truth I finally see clearly, and what I will do with it, is..." },
+      rev: { line: "Same pull for clarity, but it's clouded. Confusion, harsh words, or a truth you're not ready to say.",
+        looks: ["foggy thinking and mixed signals", "words that cut harder than intended", "avoiding a truth because it will change things"],
+        stem: "What I am not ready to say plainly is..." }
+    },
+    s02: {
+      up: { line: "A stalemate. This chapter is about a hard choice, and shutting out information to avoid it.",
+        looks: ["a decision where both options feel hard", "keeping your guard up to avoid feeling", "a truce that needs a real answer"],
+        stem: "The decision I am avoiding by not looking closely at it is..." },
+      rev: { line: "Same stalemate, but it's cracking. The truth is coming out, or the confusion is growing.",
+        looks: ["finally taking the blindfold off", "anxiety about a choice getting louder", "making a decision under pressure"],
+        stem: "What I see now that I couldn't look at before is..." }
+    },
+    s04: {
+      up: { line: "Rest. This chapter is about pausing to recover before the next thing.",
+        looks: ["time off after a stressful stretch", "quiet meditation or recovery", "a needed break from mental overwork"],
+        stem: "What I need to rest from, and what that would look like, is..." },
+      rev: { line: "Same need for rest, but it's not happening. You may be restless, or going back to action too soon.",
+        looks: ["trying to rest while your mind won't stop", "burnout from refusing to pause", "getting back into action ready or not"],
+        stem: "What is keeping me from resting is..." }
+    },
+    s05: {
+      up: { line: "A win that costs something. This chapter is about conflict where the victory feels hollow.",
+        looks: ["winning an argument and losing something", "tension with no clear winner", "people walking away hurt"],
+        stem: "A fight I won, or lost, that I still think about is..." },
+      rev: { line: "Same conflict, but it's winding down or festering. You may be ready to make peace, or holding a grudge.",
+        looks: ["apologizing after a heated moment", "a grudge that won't die", "walking away from a pointless fight"],
+        stem: "What I am ready to make peace with is..." }
+    },
+    s06: {
+      up: { line: "Moving on gently. This chapter is about leaving rough waters for calmer ones, and carrying only what you must.",
+        looks: ["a transition to something better", "moving away from a hard chapter", "help from someone guiding you through"],
+        stem: "What I am leaving behind, and what I am bringing with me, is..." },
+      rev: { line: "Same transition, but it's slow or resisted. You may be stuck, or dragging the baggage along.",
+        looks: ["wanting to move forward and not being able to", "bringing old problems into a new place", "unresolved issues following you"],
+        stem: "What I keep carrying that I could leave behind is..." }
+    },
+    s07: {
+      up: { line: "Sneaky moves and going your own way. This chapter is about strategy, secrets, and getting away with something.",
+        looks: ["doing something quietly without telling anyone", "a plan that avoids a direct confrontation", "wondering if someone is not being fully honest"],
+        stem: "Where I have been sneaking around the honest route is..." },
+      rev: { line: "Same secrecy, but it's catching up. The truth may be coming out, or your conscience is weighing in.",
+        looks: ["a secret finally coming out", "coming clean about something", "feeling guilty for cutting a corner"],
+        stem: "What I need to come clean about, even if only to myself, is..." }
+    },
+    s09: {
+      up: { line: "Worry in the night. This chapter is about anxiety, overthinking, and fears that feel bigger in the dark.",
+        looks: ["lying awake replaying worries", "guilt or fear weighing on you", "stress with no clear way out"],
+        stem: "The worry that keeps me up, and what it is really about, is..." },
+      rev: { line: "Same worry, but it may be lifting, or going unspoken. You may be starting to reach out, or hiding how bad it feels.",
+        looks: ["finally telling someone how you feel", "fears loosening their grip", "hiding how much stress you are under"],
+        stem: "Who I could talk to about what is weighing on me is..." }
+    },
+    s10: {
+      up: { line: "A painful ending. This chapter is about hitting the bottom of something, with nowhere to go but up.",
+        looks: ["a situation that has fully fallen apart", "feeling betrayed or overwhelmed", "the end of a hard chapter"],
+        stem: "What has ended that I can finally stop fighting for is..." },
+      rev: { line: "Same ending, but it's lingering, or recovery is starting. You may be refusing to let it end, or beginning to rise.",
+        looks: ["slowly recovering after a hard blow", "clinging to something that is already over", "a new day after the worst one"],
+        stem: "What I am slowly starting to recover from is..." }
+    },
+    s11: {
+      up: { line: "Curious, sharp, and watchful. This chapter is about asking questions and seeking the truth.",
+        looks: ["learning something new with fresh eyes", "a message that needs a close read", "speaking up with a new idea"],
+        stem: "The question I most want an honest answer to is..." },
+      rev: { line: "Same sharp mind, but scattered or harsh. Gossip, a sharp tongue, or too much talk.",
+        looks: ["saying things before thinking", "gossip circulating", "using words to avoid feeling"],
+        stem: "Where my words get ahead of my honesty is..." }
+    },
+    s12: {
+      up: { line: "Fast and focused thinking. This chapter is about charging at a goal with sharp logic and blunt words.",
+        looks: ["moving quickly on a plan", "speaking directly without a filter", "dedicated, determined energy"],
+        stem: "The goal I am charging toward, and what I may be missing, is..." },
+      rev: { line: "Same speed, but reckless or scattered. Rushing, arguing, or acting without thinking.",
+        looks: ["rushing into a decision", "a quick temper", "big talk with nothing backing it up"],
+        stem: "Where I am rushing when I should listen is..." }
+    },
+    s13: {
+      up: { line: "Clear, honest, direct. This chapter is about wisdom from experience, and boundaries you state plainly.",
+        looks: ["telling it like it is, kindly", "drawing a firm boundary", "learning from a hard past"],
+        stem: "A boundary I could state clearly, with kindness, is..." },
+      rev: { line: "Same clarity, but it's turning cold or bitter. Harsh judgment, or old pain making you guarded.",
+        looks: ["pushing people away to protect yourself", "bitterness about past hurt", "being critical when you are really hurting"],
+        stem: "Where my guard has turned into a wall is..." }
+    },
+    s14: {
+      up: { line: "Mind over mood. This chapter is about fair, logical thinking and clear communication.",
+        looks: ["a decision made with reason and care", "explaining something with real clarity", "keeping your head in a messy situation"],
+        stem: "Where clear thinking would help me most is..." },
+      rev: { line: "Same authority, but it's cold or controlling. Too rational, or using words as weapons.",
+        looks: ["overruling others with logic", "being cold to avoid being vulnerable", "criticizing instead of listening"],
+        stem: "Where I use logic to avoid feeling something is..." }
+    },
+    p01: {
+      up: { line: "A seed of opportunity. This chapter is about something real and tangible being offered, like money, work, or health.",
+        looks: ["a new job, income, or opportunity", "a chance to build something that lasts", "a fresh start with your body or finances"],
+        stem: "The opportunity in front of me that I could plant and grow is..." },
+      rev: { line: "Same offering, but it's slipping. A missed chance, or a plan that is not grounded yet.",
+        looks: ["an opportunity you hesitated on", "money plans that aren't realistic", "a promising start with no follow-through"],
+        stem: "What is stopping me from planting this seed is..." }
+    },
+    p02: {
+      up: { line: "Juggling. This chapter is about balancing a lot at once, with flexibility.",
+        looks: ["balancing work, family, and money", "adapting to changing priorities", "keeping several things in the air"],
+        stem: "What I am juggling right now, and what I could set down, is..." },
+      rev: { line: "Same juggling, but things are dropping. Overwhelm, or priorities that need sorting.",
+        looks: ["too many demands, not enough time", "dropping a ball you can't afford to", "chaos where you wanted flow"],
+        stem: "Which priority I keep neglecting is..." }
+    },
+    p03: {
+      up: { line: "Teamwork and craft. This chapter is about building something with other people who bring different skills.",
+        looks: ["a project that needs collaboration", "getting recognition for good work", "learning from someone more experienced"],
+        stem: "Who I could build something with, and what we would make, is..." },
+      rev: { line: "Same team energy, but it's off. Poor teamwork, or work that isn't meeting the standard.",
+        looks: ["a group project that is falling apart", "feeling unappreciated for your work", "cutting corners on something that matters"],
+        stem: "Where collaboration isn't working, and what I would change, is..." }
+    },
+    p04: {
+      up: { line: "Holding on. This chapter is about security, saving, and protecting what you have.",
+        looks: ["building financial security", "keeping tight control of your resources", "feeling safe because you have a cushion"],
+        stem: "What I am protecting, and whether it still needs that, is..." },
+      rev: { line: "Same hold, but it's too tight or starting to loosen. Hoarding, fear of loss, or finally letting go.",
+        looks: ["holding on out of fear, not need", "spending to cope", "loosening your grip on money or control"],
+        stem: "What I am gripping that I could hold more loosely is..." }
+    },
+    p05: {
+      up: { line: "Hard times and feeling left out in the cold. This chapter is about scarcity, and help being closer than it seems.",
+        looks: ["a money, health, or work struggle", "feeling alone in a hard stretch", "help available that you haven't asked for"],
+        stem: "Where I am struggling, and who I could ask for help, is..." },
+      rev: { line: "Same hardship, but it's easing. Recovery is possible, or you're still not asking for support.",
+        looks: ["slowly recovering from a rough patch", "finally accepting help", "staying isolated to avoid asking"],
+        stem: "What helps me get back on my feet is..." }
+    },
+    p06: {
+      up: { line: "Giving and receiving. This chapter is about generosity, fairness, and balance in what moves between people.",
+        looks: ["helping someone, or being helped", "a fair exchange", "gratitude for a kindness"],
+        stem: "Where giving and receiving in my life feel balanced, or don't, is..." },
+      rev: { line: "Same exchange, but uneven. Strings attached, or one-sided giving.",
+        looks: ["generosity that comes with expectations", "always being the one who gives", "debt or obligation weighing on you"],
+        stem: "Where a gift or favor has strings attached is..." }
+    },
+    p07: {
+      up: { line: "Patience while something grows. This chapter is about checking in on your long-term efforts.",
+        looks: ["a long project that is still growing", "waiting for results", "deciding whether to keep investing"],
+        stem: "What I have been working on that needs more time is..." },
+      rev: { line: "Same waiting, but it's frustrating. Impatience, or effort that may not be paying off.",
+        looks: ["feeling like your work isn't paying off", "giving up right before a payoff", "time and energy poured into the wrong thing"],
+        stem: "Whether what I am working on is worth the wait is..." }
+    },
+    p09: {
+      up: { line: "Self-made comfort. This chapter is about independence and enjoying what your own work has built.",
+        looks: ["financial independence", "a peaceful, beautiful space you made", "enjoying the fruits of long effort"],
+        stem: "What I have built on my own that I am proud of is..." },
+      rev: { line: "Same independence, but it's shaky. Overworking to prove something, or being too isolated.",
+        looks: ["working nonstop to feel worthy", "money that doesn't feel stable", "being too alone in your success"],
+        stem: "What I am trying to prove with all my effort is..." }
+    },
+    p10: {
+      up: { line: "Legacy and family. This chapter is about long-term security and the people it's built for.",
+        looks: ["family support and shared history", "building something that outlasts you", "a sense of roots and belonging"],
+        stem: "What I want to build that lasts beyond me is..." },
+      rev: { line: "Same wish for a stable legacy, but there's friction. Family conflict, or money tied to old patterns.",
+        looks: ["conflict over money or inheritance", "family expectations weighing on you", "financial security that feels fragile"],
+        stem: "What I inherited, good or bad, that I am sorting through is..." }
+    },
+    p11: {
+      up: { line: "A student of the material world. This chapter is about a practical new interest or a down-to-earth goal.",
+        looks: ["learning a practical skill", "a financial or health goal", "a grounded, careful first step"],
+        stem: "The practical goal I am ready to start working on is..." },
+      rev: { line: "Same practical start, but unfocused. Procrastination, or ideas that aren't grounded yet.",
+        looks: ["putting off a practical task", "a plan with no follow-through", "distraction from a real goal"],
+        stem: "What I keep putting off that I know matters is..." }
+    },
+    p12: {
+      up: { line: "Slow and steady. This chapter is about reliability, hard work, and getting the job done.",
+        looks: ["consistent effort on a long-term plan", "being the dependable one", "a methodical approach to a goal"],
+        stem: "What I could do steadily, a little at a time, is..." },
+      rev: { line: "Same steady energy, but stuck. Boredom, stubbornness, or stagnation.",
+        looks: ["a rut you can't seem to leave", "refusing to change a method that isn't working", "working hard without progress"],
+        stem: "Where I keep doing the same thing and hoping for a different result is..." }
+    },
+    p13: {
+      up: { line: "Nurturing and practical. This chapter is about creating comfort, abundance, and care you can touch.",
+        looks: ["making a warm, welcoming home", "providing for yourself and others", "a balance of work and care"],
+        stem: "How I can take care of my home, body, and money at the same time is..." },
+      rev: { line: "Same care, but out of balance. Neglecting yourself, smothering others, or worrying about money.",
+        looks: ["putting everyone first until you are empty", "stress about money and home", "working too much to make time for care"],
+        stem: "Where I have neglected my own basic needs is..." }
+    },
+    p14: {
+      up: { line: "Abundance and stability. This chapter is about security earned through steady, wise decisions.",
+        looks: ["financial or career success", "being a generous provider", "enjoying the results of good choices"],
+        stem: "What I have built that other people can count on is..." },
+      rev: { line: "Same stability, but it's rigid or greedy. Materialism, stubbornness, or insecurity about money.",
+        looks: ["chasing money for a sense of worth", "refusing to adapt", "fear of losing what you have"],
+        stem: "What I think I need to have in order to feel secure is..." }
+    },
+    p08: {
+      up: { line: "Craft and skill. This chapter is about focus, practice, and getting better at something through effort.",
+        looks: ["learning a trade or skill", "dedicated, detailed work", "quality over speed"],
+        stem: "The skill I am building, and how it is going, is..." },
+      rev: { line: "Same work, but it's off. Perfectionism, boredom, or cutting corners.",
+        looks: ["perfectionism that never lets you finish", "a job that has gone dull", "sloppy work because you are burned out"],
+        stem: "Where perfectionism or boredom is slowing me down is..." }
     }
   };
   var WRITTEN_COUNT = Object.keys(STORY).length;
@@ -747,7 +1280,7 @@ body{margin:0;background:#09191f}
   function renderManual() {
     var positions = SPREADS[$("tr-spread").value].positions;
     var html = "";
-    function opt(c) { return "<option value='" + c.id + "'>" + esc(c.name) + (STORY[c.id] ? " *" : "") + "</option>"; }
+    function opt(c) { return "<option value='" + c.id + "'>" + esc(c.name) + "</option>"; }
     positions.forEach(function (p, idx) {
       html += "<div class='tr-manualrow'><div class='tr-rowlabel'>" + esc(p.name) + "</div>" +
         "<label for='tr-card" + idx + "'>Card</label><select id='tr-card" + idx + "'><option value=''>Choose a card</option>";
