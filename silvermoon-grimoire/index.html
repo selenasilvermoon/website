@@ -287,11 +287,11 @@ Six|nu|M|love,healing|Harmony, care and home.
 Seven|nu|M|wisdom|Study, mystery and inner knowing.
 Eight|nu|M|prosperity,courage|Power, material results and cycles.
 Nine|nu|M|cleansing,wisdom|Completion and release. Three times three.
-New Moon|mo|M|growth,wisdom|Meaning: beginnings and intentions. Good for: setting intentions and starting something new.
-Waxing Moon|mo|M|growth,prosperity,love,courage|Meaning: growth, attraction and courage. Good for: drawing in and building prosperity, love or confidence.
-Full Moon|mo|M|wisdom,love,healing|Meaning: culmination, gratitude and insight. Good for: giving thanks, divination and charging tools. A monthly full moon rite is often called an esbat.
-Waning Moon|mo|M|cleansing,protection,peace|Meaning: release and clearing. Good for: letting go, banishing and cleansing your space.
-Dark Moon|mo|M|peace,cleansing|Meaning: rest and reflection just before the new moon. Good for: quiet inner work and shadow work.
+New Moon|mo|M|growth,prosperity,love,courage,healing|Use it for: starting something you want to create or manifest. This grimoire uses the astronomical New Moon date, when the moon cannot be seen. You can also begin when the first crescent appears, usually a day or so later.
+Waxing Moon|mo|M|growth,prosperity,love,courage,healing|Use it for: building, growth and attraction. The visible light is increasing. Continue what you started at the New Moon, or begin here if you missed it.
+Full Moon|mo|M|wisdom,cleansing,protection,peace|Use it for: starting release work, charging tools and water, divination and gratitude. The Full Moon has two jobs here: release and charging. A monthly full moon rite is often called an esbat.
+Waning Moon|mo|M|cleansing,protection,peace|Use it for: continuing to release, clear, banish and break habits. The visible light is decreasing.
+Dark Moon|mo|M|peace,cleansing,protection|Use it for: rest, shadow work and heavy banishing. This grimoire counts the 3 days before the New Moon date. Other calendars may count it differently.
 Sunday|ti|C|courage,healing,prosperity|Sun. Success and vitality.
 Monday|ti|C|peace,wisdom|Moon. Dreams, intuition and home.
 Tuesday|ti|C|courage,protection|Mars. Action and defense. The French name is mardi.
@@ -423,6 +423,13 @@ Lughnasadh (Lammas)|August 1|8|1|F|prosperity,courage|Gaelic first harvest festi
 Mabon|About September 22|9|22|M|prosperity,peace,cleansing|The autumn equinox festival. Aidan Kelly named it Mabon, after a figure in Welsh myth, in 1974. Nearby, Scotland's Michaelmas on September 29 had a special cake called struan.|Balance, harvest, gratitude. Rust, brown, deep red.|Apples, squash, grapes, fall leaves.|Share gratitude, press leaves, donate food.
 `;
 var ITEMS = RAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:p[1],t:p[2],i:p[3]?p[3].split(","):[],d:p[4]};});
+var HERB={"Rosemary": ["Protection, purification, remembrance, clear thinking and love.", "Sun and Fire", "Set a sprig or a spoonful in a dish on your altar to guard your space, clear it or sharpen your focus. For remembrance, name who or what you are honoring as you set it down.", ""], "Lavender": ["Peace, rest, love, purification and healing.", "Mercury and Air", "Place it in a dish on your altar to call in calm, gentle clearing or a soft, honest love. Take three slow breaths as you name what you want to settle.", ""], "Basil": ["Money, protection and love.", "Mars and Fire", "Put it in a dish with a coin to call in money, or set it on your altar to ask for protection over your home. Name your intention as you set it down.", ""], "Mint": ["Money, healing, protection and travel.", "Mercury and Air", "Place it in a dish on your altar to get things moving, call in money or ask for comfort while you heal.", "Use ordinary kitchen mint, such as spearmint or peppermint. Pennyroyal is a different, toxic mint."], "Bay Leaf": ["Wishes, success, protection, purification and insight.", "Sun and Fire", "Hold one leaf while you speak your wish or question, then set it in a dish on your altar. This grimoire does not have you burn it.", ""], "Thyme": ["Courage, purification, healing and sight beyond the ordinary.", "Venus and Water", "Place it in a dish on your altar before something that takes nerve. Name the brave step as you set it down.", ""], "Sage (garden)": ["Cleansing, wisdom, protection, longevity and wishes.", "Jupiter and Air", "Place it in a dish on your altar to call in wisdom, protection or clearing. For a wish, name it as you set down the sage.", "This is common kitchen sage, not white sage."], "Chamomile": ["Money, luck, calm, rest and purification.", "Sun and Water", "Put it in a dish on your altar to call in money, luck or a calmer home. An unopened chamomile tea bag in the dish works too.", "It can trigger ragweed-family allergies."], "Cinnamon": ["Success, money, protection, love and added power.", "Sun and Fire", "Set one cinnamon stick in a dish on your altar to add warmth and drive to your intention. Name what you want to speed along.", "It can irritate skin, eyes and lungs, so do not blow or scatter the powder."], "Mugwort": ["Divination, dreams, protection and inner sight.", "Venus and Earth. Some practitioners link it with the Moon.", "Place it in a dish on your altar during divination or dream intentions. Set your question beside the dish and speak it.", "Avoid ingesting it. Not for pregnancy."], "St. John's Wort": ["Protection, strength, courage and sunlight against darkness. It is long tied to Midsummer.", "Sun and Fire", "Set the dried herb in a dish on your altar to ask for protection or courage, especially for Midsummer workings.", "It interacts with many medications."], "Rose": ["Love, self-love, healing, peace and divination.", "Venus and Water", "Put petals in a dish on your altar to welcome love, honor your own worth or soothe a tender heart. This targets no one.", ""], "Vervain": ["Protection, purification, love and peace. It has a long reputation in European magic.", "Venus and Earth", "Place it in a dish on your altar to guard a working, clear your space or call in love and peace. This targets no one.", ""]};
+ITEMS.forEach(function(o){var h=o.c==="he"&&HERB[o.n];if(!h)return;o.h=h;o.d="Magic: "+h[0]+" Planet and element: "+h[1]+" In your spell: "+h[2]+(h[3]?" Care: "+h[3]:"");});
+var HERBCARE="Keep herbs 12 inches from any flame and away from pets and children. Do not eat, apply or burn them as part of this grimoire.";
+function about(box,o){
+ if(!o.h){box.appendChild(el("p",o.d));if(o.c==="mo")box.appendChild(el("p",moonWhen(o.n),"moonline"));return;}
+ [["Magic",o.h[0]],["Planet and element",o.h[1]],["In your spell",o.h[2]],["Care",(o.h[3]?o.h[3]+" ":"")+HERBCARE]].forEach(function(a){var p=el("p");p.appendChild(el("strong",a[0]+": "));p.appendChild(el("span",a[1]));box.appendChild(p);});
+}
 var HOLS = HRAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:"ho",date:p[1],m:+p[2],day:+p[3],t:p[4],i:p[5].split(","),d:p[6],th:p[7],fd:p[8],act:p[9]};});
 /* name | intentions | card message | question to ask yourself */
 var TRAW = `
@@ -520,7 +527,7 @@ function entry(it){
  w.appendChild(head);w.appendChild(more);return w;
 }
 function fill(box,it){
- box.appendChild(el("p",it.d));
+ about(box,it);
  if(it.ask)box.appendChild(el("p","Ask yourself: "+it.ask));
  if(it.c==="sy"&&nextCard(it.n))box.appendChild(nextBlock(it.n));
  if(it.c==="ho"){[["Themes and colors",it.th],["Food and decorations",it.fd],["Things to do",it.act]].forEach(function(a){box.appendChild(el("h3",a[0]));box.appendChild(el("p",a[1]));});mayNote(box,it);}
@@ -538,10 +545,12 @@ var CORRGROUPS=[["For your altar",["co","he","tr","cr","sc","ri","fo"]],["When t
 function corrBlock(it){
  var d=el("details",undefined,"multi"),sm=el("summary","Correspondences");d.appendChild(sm);var inner=el("div",undefined,"body");d.appendChild(inner);
  inner.appendChild(el("p","Correspondences are things this grimoire links with an intention. You can use them to build your spell. Choose the ones you feel called to. You don't need them all. In spell work, simple can be very effective."));
+ var sk=it.c==="st"?spellKey(it.n):"";
+ if(sk){inner.appendChild(el("h4","Moon timing for this spell"));inner.appendChild(el("p",timingText(SP[sk],today())));}
  it.i.forEach(function(k){var sec=el("details",undefined,"intent"),b=el("div",undefined,"body corrgroup");sec.appendChild(el("summary","Correspondences for "+k));sec.appendChild(b);
   CORRGROUPS.forEach(function(g){var any=false;g[1].forEach(function(cat){var m=ALL.filter(function(o){return o.c===cat&&o.n!==it.n&&o.i.indexOf(k)>-1;});if(!m.length)return;
    if(!any){b.appendChild(el("h4",g[0]));any=true;}
-   var p=el("p");p.appendChild(el("span",CATS[cat],"meta"));p.appendChild(el("span",HOW[cat],"how"));m.forEach(function(o){p.appendChild(btn(o.n,function(){popup(o);},"link"));});b.appendChild(p);});});
+   var p=el("p");p.appendChild(el("span",CATS[cat],"meta"));p.appendChild(el("span",HOW[cat],"how"));m.forEach(function(o){p.appendChild(btn(o.n,function(){popup(o);},"link"));});if(cat==="mo")m.forEach(function(o){var w=sk?clashText(sk,o.n):"";p.appendChild(el("span",o.n+". "+moonWhen(o.n)+(w?" Differs from this spell's timing.":""),"how"));});b.appendChild(p);});});
   inner.appendChild(sec);});
  return d;
 }
@@ -574,7 +583,8 @@ function pickButton(o,d){
 function popup(o){
  var d=$("pop");d.textContent="";
  d.appendChild(el("div",CATS[o.c],"meta"));var h=el("h2",o.n);h.id="poptitle";d.appendChild(h);
- if(o.date)d.appendChild(el("p",o.date));d.appendChild(el("p",o.d));
+ if(o.date)d.appendChild(el("p",o.date));about(d,o);
+ if(o.c==="mo"){var key=activeSpell(),warn=clashText(key,o.n);if(warn)d.appendChild(el("p",warn+" You can still add it.","notice"));else if(!spellKey(key))d.appendChild(el("p","Choose a spell to see whether this moon matches its timing.","meta"));}
  if(o.ask)d.appendChild(el("p","Ask yourself: "+o.ask));
  d.appendChild(pickButton(o,d));
  d.appendChild(el("p","For more information, open this in a new tab. Do not close the current tab, or you may lose your spell.","keepnote"));
@@ -597,7 +607,7 @@ function holidayParts(box,it){[["Themes and colors",it.th],["Food and decoration
 function item(o,full){
  var w=el("div",undefined,"item");w.appendChild(el("h4",o.n));
  if(o.date)w.appendChild(el("p",o.date,"meta"));
- w.appendChild(el("p",o.d));
+ about(w,o);
  if(o.ask)w.appendChild(el("p","Ask yourself: "+o.ask));
  if(o.c==="sy"&&nextCard(o.n))w.appendChild(nextBlock(o.n));
  if(o.c==="ho"){if(full)holidayParts(w,o);else mayNote(w,o);}
@@ -617,7 +627,7 @@ function waterDates(now){
  function span(startFull){for(var i=0;i<ev.length-1;i++){if(ev[i].full!==startFull)continue;var a=add(ev[i].d,1),z=add(ev[i+1].d,-1);if(dayNum(z)>=today)return nice(a)+" to "+nice(z);}return "";}
  var nm=next(false),dz=add(nm,-1);
  if(dayNum(dz)<today){nm=ev.filter(function(e){return !e.full&&dayNum(e.d)>today;})[0].d;dz=add(nm,-1);}
- return {"new":nice(next(false)),waxing:span(false),full:nice(next(true)),waning:span(true),dark:nice(add(nm,-2))+" to "+nice(dz)};
+ return {"new":nice(next(false)),waxing:span(false),full:nice(next(true)),waning:span(true),dark:nice(add(nm,-3))+" to "+nice(dz)};
 }
 function moonExtras(){
  var out=[],w=waterDates(today());
@@ -628,7 +638,7 @@ function moonExtras(){
  a.b.appendChild(el("p","Safety: no crystals or herbs in the water. Do not drink it, cook with it or put it on your body. Keep it away from children, pets, outlets and electronics. Pour it out if it looks or smells off.","notice"));
  out.push(a.d);
  var b=drop("What moon water means in each phase");
- table(b.b,[["New Moon water","For fresh starts and new intentions.","Next: "+w["new"]],["Waxing Moon water","For growth, such as prosperity, love or confidence.","Current or next window: "+w.waxing],["Full Moon water","For gratitude, insight and charging tools that are safe around water.","Next: "+w.full],["Waning Moon water","For release and clearing your space.","Current or next window: "+w.waning],["Dark Moon water","For rest, reflection and quiet inner work.","Next: about "+w.dark]]);
+ table(b.b,[["New Moon water","For fresh starts and new intentions.","Next: "+w["new"]],["Waxing Moon water","For growth, such as prosperity, love or confidence.","Current or next window: "+w.waxing],["Full Moon water","For starting release work, gratitude, divination and charging tools that are safe around water.","Next: "+w.full],["Waning Moon water","For release and clearing your space.","Current or next window: "+w.waning],["Dark Moon water","For rest, shadow work and heavy banishing.","Next: about "+w.dark]]);
  b.b.appendChild(el("p","Dates are approximate and use the time zone chosen on the Wheel of the Year page. Writers differ on these meanings.","meta"));
  out.push(b.d);
  var c=drop("Moon Goddesses and Sacred Feminine Figures");
@@ -651,7 +661,7 @@ function cards(box,list,state){
   else if(BLURB[cat])sm.appendChild(el("small",BLURB[cat]));
   d.appendChild(sm);d.appendChild(b);
   if(cat==="wa")b.appendChild(el("p",WATERNOTE,"notice"));
-  if(cat==="mo"&&m.length){b.appendChild(el("h3","The phases: meanings and uses"));b.appendChild(el("p","Writers differ on phase meanings.","meta"));}
+  if(cat==="mo"&&m.length){b.appendChild(el("h3","The phases: meanings and uses"));b.appendChild(el("p","Practices vary. This is the rule this grimoire follows."));table(b,[["Create or manifest","Start at the New Moon. Continue while the moon waxes."],["Release or clear","Start at the Full Moon. Continue while the moon wanes."],["Wisdom and divination","Work at the Full Moon."],["Shadow work and heavy banishing","Work during the Dark Moon."]]);}
   if(cat==="st"){var gs=[];m.forEach(function(o){if(gs.indexOf(o.group)<0)gs.push(o.group);});
    gs.forEach(function(g){var x=drop(g,state.exact||state.q||gs.length===1);if(g==="Justice and Consequences")x.b.appendChild(el("p",HEXNOTE,"notice"));m.filter(function(o){return o.group===g;}).forEach(function(o){x.b.appendChild(item(o,state.exact));});b.appendChild(x.d);});}
   else m.forEach(function(o){b.appendChild(item(o,state.exact));});
@@ -756,22 +766,53 @@ function phaseTime(k){var T=k/1236.85,r=Math.PI/180,full=Math.abs(k-Math.floor(k
 function dayNum(d){return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
 function moonEvents(now){var k0=Math.floor((now.getTime()-Date.UTC(2000,0,6,18,14))/86400000/29.530588861)-2,out=[];for(var i=0;i<14;i++){out.push({full:false,d:zday(phaseTime(k0+i))});out.push({full:true,d:zday(phaseTime(k0+i+0.5))});}return out;}
 /* which phases fit a given calendar day */
-function fits(day,ev){var n=dayNum(day),set={},last=null;ev.forEach(function(e){var x=dayNum(e.d);if(x<=n)last=e;if(e.full&&Math.abs(x-n)<=1)set.full=1;if(!e.full){if(n>=x&&n-x<=1)set["new"]=1;if(x>n&&x-n<=2)set.dark=1;}});
+function fits(day,ev){var n=dayNum(day),set={},last=null;ev.forEach(function(e){var x=dayNum(e.d);if(x<=n)last=e;if(e.full&&Math.abs(x-n)<=1)set.full=1;if(!e.full){if(n>=x&&n-x<=1)set["new"]=1;if(x>n&&x-n<=3)set.dark=1;}});
  if(last&&dayNum(last.d)<n)set[last.full?"waning":"waxing"]=1;return set;}
 function nice(d,wk){var o={month:"long",day:"numeric",year:"numeric"};if(wk)o.weekday="long";return d.toLocaleDateString("en-US",o);}
+var RULE={
+"new":["Start at the New Moon. You can also begin or continue while the moon is waxing.","start at the New Moon and continue into the waxing moon",["New Moon","Waxing Moon"]],
+full:["Start at the Full Moon. You can also begin or continue while the moon is waning.","start at the Full Moon and continue into the waning moon",["Full Moon","Waning Moon"]],
+fullonly:["Do this at the Full Moon.","do it at the Full Moon",["Full Moon"]],
+dark:["Do this during the Dark Moon, the 3 days before the New Moon.","do it during the Dark Moon",["Dark Moon"]]};
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);}
+function sortedMoons(now){return moonEvents(now).sort(function(a,b){return a.d-b.d;});}
+/* the first moon of one kind on or after a day number */
+function nextMoon(ev,full,from){return ev.filter(function(e){return e.full===full&&dayNum(e.d)>=from;})[0].d;}
+function darkDates(ev,now){var nm=ev.filter(function(e){return !e.full&&dayNum(e.d)>dayNum(now);})[0].d;return {a:addDays(nm,-3),z:addDays(nm,-1)};}
+/* is this day inside a spell's moon window? */
+function inWindow(p,d,ev){var n=dayNum(d),last=null;
+ if(p==="fullonly")return ev.some(function(e){return e.full&&Math.abs(dayNum(e.d)-n)<=1;});
+ if(p==="dark")return ev.some(function(e){var x=dayNum(e.d)-n;return !e.full&&x>=1&&x<=3;});
+ ev.forEach(function(e){if(dayNum(e.d)<=n)last=e;});
+ return !!last&&last.full===(p==="full");}
 function timingText(s,now){
- var ev=moonEvents(now),today=dayNum(now),moon=s.moon.toLowerCase(),want=["new","full","dark","waxing","waning"].filter(function(p){return moon.indexOf(p)>-1;});
- function next(full){return ev.filter(function(e){return e.full===full&&dayNum(e.d)>=today;})[0].d;}
- var parts=[s.day+", "+s.moon+"."];
- if(want.indexOf("full")>-1)parts.push("Next full moon: "+nice(next(true))+".");
- if(want.indexOf("new")>-1)parts.push("Next new moon: "+nice(next(false))+".");
- if(want.indexOf("dark")>-1){var nm=next(false),dk=new Date(nm.getFullYear(),nm.getMonth(),nm.getDate()-1);if(dayNum(dk)<today)dk=now;parts.push("Next dark moon: about "+nice(dk)+".");}
+ var ev=sortedMoons(now),t=dayNum(now),p=s.phase,parts=["Moon: "+RULE[p][0]];
+ if(p==="new"||p==="full"){
+  var isFull=p==="full",start=nextMoon(ev,isFull,t);
+  if(inWindow(p,now,ev)&&dayNum(start)!==t){var end=addDays(nextMoon(ev,!isFull,t),-1);parts.push("You can begin now, through "+nice(end)+".");}
+  parts.push("Next "+(isFull?"Full":"New")+" Moon: "+nice(start)+".");
+ }else if(p==="fullonly")parts.push("Next Full Moon: "+nice(nextMoon(ev,true,t))+".");
+ else{var k=darkDates(ev,now);parts.push((dayNum(k.a)<=t?"It is the Dark Moon now: ":"Next Dark Moon: ")+nice(k.a)+" to "+nice(k.z)+".");}
  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
- for(var i=0;i<120;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12);if(s.day.indexOf(days[d.getDay()])<0)continue;var f=fits(d,ev);if(want.some(function(p){return f[p];})){parts.push("Next day that matches both: "+nice(d,true)+".");break;}}
+ for(var i=0;i<120;i++){var d=addDays(now,i);if(s.day.indexOf(days[d.getDay()])<0||!inWindow(p,d,ev))continue;parts.push("Suggested day: "+s.day+". Next one in this moon window: "+nice(d,true)+".");break;}
  parts.push("Any time you can do it is fine.");return parts.join(" ");}
+/* next date or window for a moon entry */
+function moonWhen(name){var now=today(),ev=sortedMoons(now),t=dayNum(now);
+ if(name==="New Moon")return "Next New Moon: "+nice(nextMoon(ev,false,t))+".";
+ if(name==="Full Moon")return "Next Full Moon: "+nice(nextMoon(ev,true,t))+".";
+ if(name==="Dark Moon"){var k=darkDates(ev,now);return (dayNum(k.a)<=t?"It is the Dark Moon now: ":"Next Dark Moon: ")+nice(k.a)+" to "+nice(k.z)+".";}
+ var wax=name==="Waxing Moon";
+ for(var i=0;i<ev.length-1;i++){if(ev[i].full===wax)continue;var a=addDays(ev[i].d,1),z=addDays(ev[i+1].d,-1);if(dayNum(z)<t)continue;
+  return dayNum(a)<=t?"The moon is "+(wax?"waxing":"waning")+" now, through "+nice(z)+".":"Next "+name+": "+nice(a)+" to "+nice(z)+".";}
+ return "";}
+function spellKey(n){return SP[n]?n:SP[String(n).toLowerCase()]?String(n).toLowerCase():"";}
+function activeSpell(){return $("pick").value||(current&&current.key)||"";}
+function clashText(key,moon){key=spellKey(key);if(!key||!SP[key])return "";var r=RULE[SP[key].phase];
+ if(r[2].indexOf(moon)>-1)return "";
+ return "Heads up: "+moon+" differs from this spell's timing. For "+(EVERY[key]?cap(key):key)+", "+r[1]+".";}
 
 /* moon and next holiday */
-function moonPhase(d){var f=fits(d,moonEvents(d));if(f["new"])return "New Moon";if(f.full)return "Full Moon";return f.waxing?"Waxing Moon":"Waning Moon";}
+function moonPhase(d){var f=fits(d,moonEvents(d));if(f["new"])return "New Moon";if(f.full)return "Full Moon";if(f.dark)return "Dark Moon";return f.waxing?"Waxing Moon":"Waning Moon";}
 /* spell writer */
 var SP={
  protection:{day:"Saturday or Tuesday",moon:"waning moon",color:"black or white",herb:"rosemary",item:"a pinch of salt in a small dish",words:["My space is mine. What harms me cannot stay.","I stand guarded, steady and clear.","This boundary holds, and I hold it."],act:"Trace a circle around your supplies with your finger and picture a steady light surrounding you."},
@@ -918,6 +959,8 @@ NEW["Enchant a Travel Item"]=E("Tuesday or Saturday","waxing or full moon","blac
 NEW["Enchant a Creative Tool"]=E("Wednesday or Friday","waxing moon","orange or yellow","mint","your journal, paintbrush or instrument",
  "Wake my ideas whenever I pick you up./Through you, my spark moves freely./We make, and what we make is ours.","“Help my ideas flow.”");
 Object.keys(NEW).forEach(function(k){SP[k]=NEW[k];});
+var PHASE={"love": "new", "prosperity": "new", "healing": "new", "courage": "new", "creativity": "new", "growth": "new", "Open the Way": "new", "Courage to Choose": "new", "A New Chapter": "new", "Gossip to Gold": "new", "Envy to Gold": "new", "Fear to Courage": "new", "Rejection to Redirection": "new", "Magnetic Presence": "new", "Cloak of Confidence": "new", "Silver Tongue": "new", "See Me Clearly": "new", "What Goes Out Returns": "new", "Enchant a Work or School Item": "new", "Enchant a Home Item": "new", "Enchant a Presence Item": "new", "Enchant a Love Keepsake": "new", "Enchant a Travel Item": "new", "Enchant a Creative Tool": "new", "protection": "full", "peace": "full", "cleansing": "full", "Shatter Illusions": "full", "Cord Cutting": "full", "Unbinding": "full", "Mirror Box": "full", "Return to Sender": "full", "Freezer Spell": "full", "Karmic Return": "full", "Break Through": "full", "Peace While I Wait": "full", "Saining": "full", "Evil Eye Protection and Removal": "full", "Anger to Power": "full", "Veil of Quiet": "full", "wisdom": "fullonly", "Truth Revealed": "fullonly", "Justice": "fullonly", "If It's Meant to Be": "fullonly", "Ask for a Sign": "fullonly", "Inner Knowing": "fullonly", "Banishing": "dark", "Hex Breaking": "dark", "Shadow Work": "dark", "Justice Work": "dark"};
+Object.keys(SP).forEach(function(k){SP[k].phase=PHASE[k];});
 function kind(k){return KINDS.filter(function(x){return x.n===k;})[0];}
 function isThreshold(k){var x=kind(k);return !!x&&x.group==="At the Threshold";}
 var EVERY={protection:"I need protection",love:"I want to invite love, including self-love",prosperity:"I want to grow money or success",healing:"I need comfort while I heal",peace:"I need calm",cleansing:"I want to clear and refresh",courage:"I need courage",wisdom:"I need clarity",creativity:"I want inspiration",growth:"I want a new beginning"};
@@ -1058,7 +1101,8 @@ function drawSpell(box,s){
  box.appendChild(el("h3","Best timing"));box.appendChild(el("p",s.timing));
  [["For your altar or sacred space","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));if(a[1]==="ul")box.appendChild(el("p","Any energetically cleansed spot works."));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
  box.appendChild(el("h3","Words to say"));box.appendChild(el("p","“"+s.words+"”"));
- if(Array.isArray(s.picks)&&s.picks.length){box.appendChild(el("h3","Correspondences you chose"));var pl=el("ul");s.picks.forEach(function(x){pl.appendChild(el("li",x));});box.appendChild(pl);}
+ if(Array.isArray(s.picks)&&s.picks.length){box.appendChild(el("h3","Correspondences you chose"));var pl=el("ul");s.picks.forEach(function(x){pl.appendChild(el("li",x));});box.appendChild(pl);
+  s.picks.forEach(function(x){var mm=/^(.* Moon) \(/.exec(x),w=mm?clashText(s.key,mm[1]):"";if(w)box.appendChild(el("p",w,"notice"));});}
  box.appendChild(el("p","Make it yours: add your own intention, words and practices.","moonline"));
  box.appendChild(el("p",s.safety.join(" "),"notice"));
 }
@@ -1267,10 +1311,12 @@ function eventsFor(y){
  plain(day(y,6,23),JOHN);plain(day(y,11,11),MARTIN);plain(day(y,11,16),NOV16);plain(day(y,11,30),NOV30);plain(day(y,12,31),HOG);
  var moons=yearMoons(y),inYear=function(e){return e.d.getFullYear()===y;};
  moons.filter(inYear).forEach(function(e){
-  add(e.d,e.full?"Full Moon":"New Moon",{about:e.full?"The moon is opposite the sun and looks fully lit. Many witches use it for gratitude, divination and charging tools. Some call their full moon gatherings esbats.":"The moon sits between Earth and the sun and cannot be seen. Many witches use it for new intentions and beginnings.",
-   ways:e.full?["Charge water-safe tools or make moon water. See the Moon card for steps and safety.","Practice divination and give thanks at your altar."]:["Set your intention at your altar with a candle.","Cast a spell for something you want to begin."],spell:e.full?"wisdom":"growth"},{moving:true,rank:3});
+  add(e.d,e.full?"Full Moon":"New Moon",{about:e.full?"The moon is opposite the sun and looks fully lit. In this grimoire it is the time to start release work, charge tools and water, practice divination and give thanks. Some call their full moon gatherings esbats.":"The moon sits between Earth and the sun and cannot be seen. In this grimoire it is the time to start what you want to create or manifest. You can also begin when the first crescent appears, usually a day or so later.",
+   ways:e.full?["Start release or clearing work. You can continue while the moon wanes.","Charge water-safe tools or make moon water. See the Moon card for steps and safety.","Practice divination and give thanks at your altar."]:["Set your intention at your altar with a candle.","Cast a spell for something you want to create or manifest. You can continue while the moon waxes."],spell:e.full?"wisdom":"growth"},{moving:true,rank:3});
   if(!e.full){var p=shift(e.d,-1);if(p.getFullYear()===y)plain(p,DEIP,{moving:true,rank:2});}
  });
+ moons.filter(function(e){return !e.full;}).forEach(function(e){var a=shift(e.d,-3);if(a.getFullYear()!==y)return;
+  add(a,"Dark Moon",{about:"The 3 days before the New Moon, as this grimoire counts them. A time for rest, shadow work and heavy banishing.",ways:["Rest, or do shadow work at your altar.","Work a heavy banishing."],spell:"Shadow Work"},{moving:true,rank:3,end:shift(e.d,-1)});});
  var pn=yearMoons(y+1).filter(function(e){return !e.full&&e.d.getFullYear()===y+1;})[0];
  if(pn){var q=shift(pn.d,-1);if(q.getFullYear()===y)plain(q,DEIP,{moving:true,rank:2});}
  var fulls=moons.filter(function(e){return e.full;});
@@ -1331,7 +1377,7 @@ function buildZones(){
  if(all.length){var g2=el("optgroup");g2.label="All time zones";all.forEach(function(z){var o=el("option",z.replace(/_/g," "));o.value=z;g2.appendChild(o);});sel.appendChild(g2);}
  if(TZ&&!Array.prototype.some.call(sel.options,function(o){return o.value===TZ;})){var ex=el("option",TZ);ex.value=TZ;sel.appendChild(ex);}
  sel.value=TZ;
- sel.onchange=function(){TZ=sel.value;try{localStorage.setItem(TZKEY,TZ);}catch(e){}header();renderCalendar();render();$("tzstatus").textContent="Showing dates for "+zoneName()+". This applies to the whole grimoire.";};
+ sel.onchange=function(){TZ=sel.value;try{localStorage.setItem(TZKEY,TZ);}catch(e){}header();renderCalendar();render();if($("pick").value)describe();$("tzstatus").textContent="Showing dates for "+zoneName()+". This applies to the whole grimoire.";};
  $("tzstatus").textContent="Showing dates for "+zoneName()+". This applies to the whole grimoire.";
 }
 function header(){
