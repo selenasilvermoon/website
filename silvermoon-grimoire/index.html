@@ -40,7 +40,16 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 #q{border-radius:999px;font-size:1.15rem;box-shadow:0 0 26px rgba(150,130,240,.35)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.1rem 1.2rem;box-shadow:0 0 22px rgba(120,110,220,.22);backdrop-filter:blur(7px)}
 .tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:.1rem .65rem;border:1px solid}
-.t-F{color:#bfe8c4}.t-M{color:#d8c6ff}.t-C{color:#ecd9a0}.t-G{color:#cfe3ff}
+.t-F{color:#bfe8c4}.t-M{color:#d8c6ff}.t-C{color:#ecd9a0}.t-G{color:#cfe3ff}.t-H{color:#f4c9de}
+details.cat{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:.8rem;box-shadow:0 0 22px rgba(120,110,220,.22)}
+details.cat>summary{cursor:pointer;padding:1rem 1.2rem;font-family:Figtree,sans-serif;font-weight:700;font-size:1.35rem;color:var(--gold)}
+details.cat>summary small{font-weight:500;font-size:.85rem;color:var(--soft);margin-left:.5rem}
+.item{border-top:1px solid var(--line);padding:.8rem 0}
+.item h4,.fig h4{display:inline;font-family:Figtree,sans-serif;font-weight:700;font-size:1.15rem;margin:0 .5rem 0 0}
+.item p,.fig p{margin:.35rem 0}
+.item .row{margin-top:.3rem}
+.item .row button{font-size:.82rem;padding:.25rem .8rem}
+.fig{border-top:1px solid var(--line);padding:.7rem 0}
 .meta{font-size:.75rem;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 .link{font-size:.82rem;padding:.25rem .75rem;margin:.2rem .2rem 0 0}
 .panel{max-width:52rem;margin:0 auto}
@@ -159,7 +168,6 @@ a.btn{display:inline-block;text-decoration:none}
 <div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button><button id="cleardraft">Clear draft</button></div>
 <p id="spellstatus" aria-live="polite"></p>
 </div>
-<details class="multi"><summary>What about crossing?</summary><div class="body" id="crossinfo"></div></details>
 </section>
 
 <section id="v-tarot" class="panel" hidden>
@@ -187,11 +195,16 @@ a.btn{display:inline-block;text-decoration:none}
 <li>Never leave a flame unattended. A battery candle works fine.</li>
 <li>Spells do not replace medical, mental health, legal, financial or emergency help.</li>
 </ul>
+<h2>Hexing</h2>
+<p>A hex is meant to cause misfortune. The hex here is limited to bad luck, failed schemes and consequences, done only with your intention, candle, altar and correspondences. The writer blocks wording it recognizes as crossing those limits, but no word filter catches everything.</p>
+<h2>Origins</h2>
+<p>Spells in this grimoire are modern. Where an older custom inspired one, the entry says so. Entries have not all been fact-checked against original sources yet.</p>
 <h2>How entries are labeled</h2>
 <p><span class="tag t-F">Folk custom</span> A custom associated with a named region.</p>
 <p><span class="tag t-M">Modern pagan</span> Common in modern pagan and witchcraft practice.</p>
 <p><span class="tag t-C">Ceremonial or astrological</span> From older astrological or ceremonial systems.</p>
 <p><span class="tag t-G">General</span> Practical notes and substitutions.</p>
+<p><span class="tag t-H">History note</span> Background only, with no magical use claimed.</p>
 <p>This is a personal grimoire. Traditions disagree, and these are the associations chosen for it. Closed practices and Indigenous practices are not included.</p>
 </div></section>
 </main>
@@ -239,11 +252,11 @@ Six|nu|M|love,healing|Harmony, care and home.
 Seven|nu|M|wisdom|Study, mystery and inner knowing.
 Eight|nu|M|prosperity,courage|Power, material results and cycles.
 Nine|nu|M|cleansing,wisdom|Completion and release. Three times three.
-New Moon|mo|M|growth,wisdom|Set intentions and begin.
-Waxing Moon|mo|M|growth,prosperity,love,courage|Build, attract and increase.
-Full Moon|mo|M|wisdom,love,healing|Culmination, gratitude, divination and charging. A monthly full moon rite is often called an esbat.
-Waning Moon|mo|M|cleansing,protection,peace|Release, clear and decrease.
-Dark Moon|mo|M|peace,cleansing|Rest and reflection just before the new moon.
+New Moon|mo|M|growth,wisdom|Meaning: beginnings and intentions. Good for: setting intentions and starting something new.
+Waxing Moon|mo|M|growth,prosperity,love,courage|Meaning: growth, attraction and courage. Good for: drawing in and building prosperity, love or confidence.
+Full Moon|mo|M|wisdom,love,healing|Meaning: culmination, gratitude and insight. Good for: giving thanks, divination and charging tools. A monthly full moon rite is often called an esbat.
+Waning Moon|mo|M|cleansing,protection,peace|Meaning: release and clearing. Good for: letting go, banishing and cleansing your space.
+Dark Moon|mo|M|peace,cleansing|Meaning: rest and reflection just before the new moon. Good for: quiet inner work and shadow work.
 Sunday|ti|C|courage,healing,prosperity|Sun. Success and vitality.
 Monday|ti|C|peace,wisdom|Moon. Dreams, intuition and home.
 Tuesday|ti|C|courage,protection|Mars. Action and defense. The French name is mardi.
@@ -297,7 +310,7 @@ Mugwort|he|M|wisdom,protection|Dreams and divination. Avoid ingesting. Not for p
 St. John's Wort|he|F|protection|Europe: among the herbs tied to Midsummer and protection. Interacts with many medications.
 Rose|he|M|love,peace,healing|Love of self and others.
 Vervain|he|M|protection,love,cleansing|An herb with a long reputation in European magic.
-Rowan|tr|F|protection|Scotland: rowan was placed over doors and byres to guard against harm, often around May Day. Do not eat raw berries.
+Rowan|tr|F|protection|Scotland: rowan was placed over doors and byres to guard against harm, often around May Day, and there was a custom of planting it to ward off witches. This is protective folklore only. No rowan washes or drinks, and do not eat raw berries.
 Oak|tr|M|courage,protection,prosperity|Strength and endurance.
 Hawthorn|tr|F|love,growth,protection|Britain and Ireland: tied to May. Lone hawthorns were often left undisturbed, and bringing blossom indoors was considered unlucky in many places.
 Birch|tr|M|growth,cleansing|New beginnings.
@@ -350,6 +363,12 @@ The Morrígan|de|F|courage|Irish. Sovereignty, battle and fate.
 Cerridwen|de|F|wisdom,creativity,growth|Welsh. Cauldron and transformation. Modern pagans often call her a goddess.
 Epona|de|F|protection,growth|Gaulish, from ancient France and beyond. Horses.
 Cernunnos|de|F|prosperity,growth|Gaulish name for an antlered figure. Much modern lore is newer.
+Florida Water|wa|H||An American version of Eau de Cologne. The 1808 New York date, credited to Robert I. Murray, comes from the trademark holders.
+Eau de Cologne|wa|H||Made in Cologne since 1709 and linked with the Farina family, though family details differ. Early on it was also promoted as a medicinal "aqua mirabilis," or miracle water. The 1792 founding story of the 4711 brand is disputed. Its sales are documented from 1799.
+Hungary Water|wa|H||An early alcohol based perfume made with rosemary. Its invention date is lost, its legends mostly date to the 1600s, and calling it the oldest cannot be proven.
+Carmelite Water|wa|H||Sources conflict. Several credit a 1611 Paris version to the Discalced Carmelites (one says monks). Another credits Carmelite nuns with a version from the 1300s.
+Four Thieves Vinegar|wa|H||A legend with many recipes, set anywhere from the 1300s to the 1700s. No recipe is given here, and some versions contain rue, which is poisonous. It does not protect anyone from illness.
+Evil Eye|fk|F||The belief that an envious or ill meaning look can bring misfortune. Versions of it appear in many cultures. In Scottish Highland lore, envious glances were said to wither crops, sour milk and strike livestock, and one account describes using a bowl of water with a sixpence to check for it. Many living protections against it belong to Jewish, Muslim, Hindu, Sikh and other communities, and they are not turned into spells here. This grimoire never casts the evil eye. Sudden illness, especially in a baby or child, needs medical care. Origin note: this summary has not yet been checked against original sources.
 No white candle? No candle at all?|su|G||Use a battery light, a drawing of a flame or a moment facing a window.
 Herb substitute|su|G|protection,peace,prosperity|Rosemary is a popular all-purpose stand-in. A drawing or the written name of a plant also works.
 Crystal substitute|su|G||Clear quartz is a popular stand-in. A plain stone you like also works.
@@ -420,13 +439,15 @@ Karmic Return|Justice and Consequences|Asking that people meet the natural resul
 Shadow Work|Inner Work|Honest reflection on the parts of yourself you hide or avoid. The idea of the shadow comes from Jungian psychology.|I want to understand my own patterns|wisdom,healing,growth
 Open the Way|Clearing the Path|Inviting new opportunities and a clear way forward.|I want new opportunities|growth,prosperity
 Break Through|Clearing the Path|Working through a stubborn obstacle.|I am stuck behind an obstacle|courage,growth
-Crossing|Words to Know|Laying misfortune on another person. It is closely associated with Hoodoo. It is explained here only, and this grimoire does not write it.||
+Saining|Blessing and Cleansing|A modern spell, inspired by Scottish saining. Saining is a Scots word for blessing, protecting or consecrating, and rites usually used water and smoke. At Highland Hogmanay, juniper smoke was used to bless the household and livestock. Many surviving saining prayers and charms are Christian. The steps and words here are new.|I want to bless and protect my space|protection,cleansing
+Evil Eye Protection and Removal|Protection and Reversal|A modern spell for guarding against envy and clearing the feeling of an envious eye. It never casts the evil eye and cannot tell you whether anyone has. The water and silver colored object are inspired by a Highland account of a bowl of water with a sixpence.|I want protection from envy or the evil eye|protection,cleansing
+Hex|Hexing|Wishing misfortune on someone who has done wrong: bad luck, schemes falling apart, or their own actions catching up with them. This is a modern spell. The word hex came into English from Pennsylvania German.|I want to hex someone who has done wrong|protection,courage
 `;
-var KINDS=KRAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:"st",t:p[0]==="Crossing"?"G":"M",group:p[1],d:p[2],need:p[3],i:p[4]?p[4].split(","):[]};});
-CATS.st="Spell Types";
+var KINDS=KRAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:"st",t:"M",group:p[1],d:p[2],need:p[3],i:p[4]?p[4].split(","):[]};});
+CATS.st="Spell Types";CATS.wa="Magical Waters";CATS.fk="Folklore";
 ITEMS=ITEMS.filter(function(o){return o.c!=="sy";}).concat(TAROT,RUNES);
 var ALL = ITEMS.concat(HOLS,KINDS);
-var TAGS = {F:"Folk custom",M:"Modern pagan",C:"Ceremonial or astrological",G:"General"};
+var TAGS = {F:"Folk custom",M:"Modern pagan",C:"Ceremonial or astrological",G:"General",H:"History note"};
 function $(id){return document.getElementById(id);}
 function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function btn(text,fn,cls){var b=el("button",text,cls);b.type="button";b.onclick=fn;return b;}
@@ -451,7 +472,7 @@ function fill(box,it){
  box.appendChild(el("span",TAGS[it.t],"tag t-"+it.t));
  box.appendChild(el("p",it.d));
  if(it.ask)box.appendChild(el("p","Ask yourself: "+it.ask));
- if(it.c==="ho"){[["Themes and colors",it.th],["Food and decorations",it.fd],["Things to do",it.act]].forEach(function(a){box.appendChild(el("h3",a[0]));box.appendChild(el("p",a[1]));});}
+ if(it.c==="ho"){[["Themes and colors",it.th],["Food and decorations",it.fd],["Things to do",it.act]].forEach(function(a){box.appendChild(el("h3",a[0]));box.appendChild(el("p",a[1]));});mayNote(box,it);}
  var r=el("div",undefined,"row");
  function favText(){return store.favs.indexOf(it.n)>-1?"★ Saved":"☆ Save";}
  var fav=btn(favText(),function(){var x=store.favs.indexOf(it.n);if(x>-1)store.favs.splice(x,1);else store.favs.push(it.n);if(!persist())box.appendChild(el("p","Your browser blocked saving.","notice"));fav.textContent=favText();if(!$("v-saved").hidden)renderSaved();});
@@ -481,12 +502,82 @@ function popup(o){
  d.showModal();d.scrollTop=0;
 }
 var AZ=["he","tr","cr","sc","an","de"];
-var ORDER=["mo","ti","se","el","co","nu","as","he","tr","cr","sc","an","ri","fo","de","su","sy","ho","st"];
-function grouped(box,list){
- box.textContent="";
- ORDER.forEach(function(cat){var m=list.filter(function(o){return o.c===cat;});if(!m.length)return;
+var ORDER=["mo","ti","se","el","co","nu","as","he","tr","cr","sc","an","ri","fo","wa","fk","de","su","sy","ho","st"];
+var HEXNOTE="A hex is meant to cause misfortune. Here it stays with you, your intention, your candle, your altar and your correspondences. It never wishes death, illness or injury, never targets a child, and never involves contacting someone, touching their things, leaving anything on their property, putting anything in their food or drink or on their body, breaking the law, or harming anyone, including you.";
+var WATERNOTE="These are history notes only. Magical uses for these waters have not been established here, they are not used in any spell, and none is offered as a replacement for another. Alcohol based colognes, including Florida Water, are flammable, so keep them away from candles and flame. Do not make washes or body products from these notes. Moon water is in the Moon card.";
+var MAYDEW="Washing your face in May dew is a long-standing Scottish custom, and it is also recorded in Ireland, where it was done for luck. If you try it, use dew only from clean, unsprayed grass or plants away from roads and pet areas, and keep it out of your eyes and mouth.";
+function mayNote(box,it){if(it.n!=="Beltane")return;box.appendChild(el("h3","A note on May dew"));box.appendChild(el("p",MAYDEW));}
+function saveBtn(it,host){
+ function t(){return store.favs.indexOf(it.n)>-1?"★ Saved":"☆ Save";}
+ var b=btn(t(),function(){var x=store.favs.indexOf(it.n);if(x>-1)store.favs.splice(x,1);else store.favs.push(it.n);if(!persist())host.appendChild(el("p","Your browser blocked saving.","notice"));b.textContent=t();});
+ b.setAttribute("aria-label","Save "+it.n);return b;
+}
+function holidayParts(box,it){[["Themes and colors",it.th],["Food and decorations",it.fd],["Things to do",it.act]].forEach(function(a){box.appendChild(el("h3",a[0]));box.appendChild(el("p",a[1]));});mayNote(box,it);}
+function item(o,full){
+ var w=el("div",undefined,"item");w.appendChild(el("h4",o.n));w.appendChild(el("span",TAGS[o.t],"tag t-"+o.t));
+ if(o.date)w.appendChild(el("p",o.date,"meta"));
+ w.appendChild(el("p",o.d));
+ if(o.ask)w.appendChild(el("p","Ask yourself: "+o.ask));
+ if(o.c==="ho"){if(full)holidayParts(w,o);else mayNote(w,o);}
+ var r=el("div",undefined,"row");r.appendChild(saveBtn(o,w));
+ if(o.c==="st"&&SP[o.n])r.appendChild(btn("Write this spell",function(){openSpell(o.n);},"primary"));
+ w.appendChild(r);
+ if(o.i.length&&(full||o.c==="st"))w.appendChild(corrBlock(o));
+ return w;
+}
+function drop(title,open){var d=el("details",undefined,"multi"),b=el("div",undefined,"body");d.appendChild(el("summary",title));d.appendChild(b);d.open=!!open;return {d:d,b:b};}
+function table(box,rows){rows.forEach(function(a){var f=el("div",undefined,"fig");f.appendChild(el("h4",a[0]));a.slice(1).forEach(function(t){f.appendChild(el("p",t));});box.appendChild(f);});}
+/* upcoming moon dates for the moon water section */
+function waterDates(now){
+ var ev=moonEvents(now).sort(function(a,b){return a.d-b.d;}),today=dayNum(now);
+ function add(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);}
+ function next(full){return ev.filter(function(e){return e.full===full&&dayNum(e.d)>=today;})[0].d;}
+ function span(startFull){for(var i=0;i<ev.length-1;i++){if(ev[i].full!==startFull)continue;var a=add(ev[i].d,1),z=add(ev[i+1].d,-1);if(dayNum(z)>=today)return nice(a)+" to "+nice(z);}return "";}
+ var nm=next(false),dz=add(nm,-1);
+ if(dayNum(dz)<today){nm=ev.filter(function(e){return !e.full&&dayNum(e.d)>today;})[0].d;dz=add(nm,-1);}
+ return {"new":nice(next(false)),waxing:span(false),full:nice(next(true)),waning:span(true),dark:nice(add(nm,-2))+" to "+nice(dz)};
+}
+function moonExtras(){
+ var out=[],w=waterDates(new Date());
+ var a=drop("Collecting moon water");
+ a.b.appendChild(el("p","Moon water, as it is done today, is water left out beneath the night sky as part of a spiritual or mindfulness practice. It is treated here as a modern practice. No older Scottish, Irish or French source has been confirmed."));
+ var ol=el("ol");["Pour tap or bottled water into a clean container. Cover it and label it with the date, the moon phase and DO NOT DRINK.","Set it outside or by a window. Cloudy nights are fine.","Hold your intention for that phase.","Bring it in before direct sun reaches it. A clear container of water can focus sunlight and start a fire."].forEach(function(t){ol.appendChild(el("li",t));});a.b.appendChild(ol);
+ a.b.appendChild(el("h3","Ways to use it"));a.b.appendChild(el("p","Keep it on your altar, sprinkle a little around your space, or dab a little on tools that are safe to get wet."));
+ a.b.appendChild(el("p","Safety: no crystals or herbs in the water. Do not drink it, cook with it or put it on your body. Keep it away from children, pets, outlets and electronics. Pour it out if it looks or smells off.","notice"));
+ out.push(a.d);
+ var b=drop("What moon water means in each phase");
+ table(b.b,[["New Moon water","For fresh starts and new intentions.","Next: "+w["new"]],["Waxing Moon water","For growth, such as prosperity, love or confidence.","Current or next window: "+w.waxing],["Full Moon water","For gratitude, insight and charging tools that are safe around water.","Next: "+w.full],["Waning Moon water","For release and clearing your space.","Current or next window: "+w.waning],["Dark Moon water","For rest, reflection and quiet inner work.","Next: about "+w.dark]]);
+ b.b.appendChild(el("p","Dates are approximate and use your device's time zone. These meanings are modern, and writers differ.","meta"));
+ out.push(b.d);
+ var c=drop("Moon Goddesses and Sacred Feminine Figures");
+ c.b.appendChild(el("p","Not every culture sees the moon as female. Each figure below is connected to the moon in a different way."));
+ table(c.b,[["Selene","Greek. The Moon itself in divine form."],["Luna","Roman. The divine embodiment of the Moon."],["Artemis","Greek. Her link with the moon came later in antiquity."],["Hecate","Greek. Her link with the moon also came later in antiquity."],["Diana","Roman. Identified as a moon goddess."],["Arianrhod","Welsh. Her name is often read as \"Silver Wheel\" and connected to the moon. That moon reading is an interpretation. No Scottish or Irish moon goddess has been established here."],["Isis","Egyptian, not European. Early Egypt did not treat her as a moon goddess, and Egyptians saw the face of the moon as masculine. Her moon goddess image grew especially through devotees in the Greek and Roman world. In some myths she heals the lunar eye of Horus.","Origin note: this still needs checking against stronger sources."],["Mary Magdalene","Not a goddess. She is a Christian figure and saint. In the Gospel of John, she is the first to see the risen Jesus. The idea that she was a prostitute is not in the Gospels. Her link with the moon comes from modern divine feminine writing, and no older source has been established."]]);
+ out.push(c.d);
+ return out;
+}
+var BLURB={mo:"Phases, moon water, moon goddesses",wa:"History of well known waters",fk:"Old beliefs and what they meant",st:"Every spell type, including hexing"};
+function cards(box,list,state){
+ box.textContent="";var made=[];
+ ORDER.forEach(function(cat){
+  var m=list.filter(function(o){return o.c===cat;});
+  var extras=[];
+  if(cat==="mo"&&!state.exact&&!state.intent){extras=moonExtras();if(state.q)extras=extras.filter(function(d){var h=("moon "+d.textContent).toLowerCase();return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){return h.indexOf(w)>-1;});});}
+  if(!m.length&&!extras.length)return;
   if(AZ.indexOf(cat)>-1)m.sort(function(a,b){return a.n.localeCompare(b.n);});
-  box.appendChild(el("h3",CATS[cat],"group"));m.forEach(function(o){box.appendChild(entry(o));});});
+  var d=el("details",undefined,"cat"),sm=el("summary",CATS[cat]),b=el("div",undefined,"body");d.dataset.cat=cat;
+  if(state.filtered&&m.length)sm.appendChild(el("small",m.length+(m.length===1?" match":" matches")));
+  else if(BLURB[cat])sm.appendChild(el("small",BLURB[cat]));
+  d.appendChild(sm);d.appendChild(b);
+  if(cat==="wa")b.appendChild(el("p",WATERNOTE,"notice"));
+  if(cat==="mo"&&m.length){b.appendChild(el("h3","The phases: meanings and uses"));b.appendChild(el("p","Phase meanings are modern practice, and writers differ.","meta"));}
+  if(cat==="st"){var gs=[];m.forEach(function(o){if(gs.indexOf(o.group)<0)gs.push(o.group);});
+   gs.forEach(function(g){var x=drop(g,state.exact||state.q||gs.length===1);if(g==="Hexing")x.b.appendChild(el("p",HEXNOTE,"notice"));m.filter(function(o){return o.group===g;}).forEach(function(o){x.b.appendChild(item(o,state.exact));});b.appendChild(x.d);});}
+  else m.forEach(function(o){b.appendChild(item(o,state.exact));});
+  extras.forEach(function(x){b.appendChild(x);});
+  box.appendChild(d);made.push(d);
+ });
+ if(state.exact||made.length===1||(state.q&&made.length<=3))made.forEach(function(d){d.open=true;});
+ return made.length;
 }
 function hay(o){return (o.n+" "+CATS[o.c]+" "+o.d+" "+(o.th||"")+" "+(o.fd||"")+" "+(o.need||"")+" "+(o.group||"")+" "+o.i.map(function(k){return k+" "+INTENTS[k];}).join(" ")).toLowerCase();}
 function hasWords(o,q){var h=hay(o);return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){return h.indexOf(w)>-1;});}
@@ -506,7 +597,7 @@ function multi(host,title,groups,onchange){
   set:function(v){inputs.forEach(function(i){if(i.value===v)i.checked=true;});changed();}};
 }
 var exact=null;
-var types=multi("f-types","Browse by type",[{options:ORDER.filter(function(c){return c!=="ho"&&c!=="st";}).concat("ho").map(function(c){return [c,CATS[c]];})}],function(){exact=null;render();});
+var types=multi("f-types","Browse by type",[{options:ORDER.map(function(c){return [c,CATS[c]];})}],function(){exact=null;render();});
 var intents=multi("f-intents","Browse by intention",[{options:Object.keys(INTENTS).map(function(k){return [k,cap(k)];})}],function(){exact=null;render();});
 var groupNames=[];KINDS.forEach(function(k){if(k.need&&groupNames.indexOf(k.group)<0)groupNames.push(k.group);});
 function render(){
@@ -515,18 +606,19 @@ function render(){
  var chosen=types.chosen().concat(intents.chosen());
  chosen.forEach(function(c){var b=btn(c.label+"  ✕",c.off);b.setAttribute("aria-label","Remove "+c.label);pk.appendChild(b);});
  if(chosen.length||q||exact)pk.appendChild(btn("Clear all",function(){types.clear();intents.clear();$("q").value="";$("any").checked=false;exact=null;render();},"primary"));
- if(!chosen.length&&!q&&!exact){r.textContent="";$("count").textContent="Pick a type or an intention to begin.";return;}
  var m=exact?[exact]:ALL.filter(function(o){
-  if(o.c==="st"&&(t.length||n.length))return false;
+  if(o.c==="st"&&n.length&&t.indexOf("st")<0)return false;
   if(t.length&&t.indexOf(o.c)<0)return false;
   if(n.length){var hit=function(k){return o.i.indexOf(k)>-1;};if(!(any?n.some(hit):n.every(hit)))return false;}
   return !q||hasWords(o,q);});
- grouped(r,m);
- $("count").textContent=m.length?m.length+" found":"Nothing matches all of those. Remove a choice, or tick Widen results.";
+ var list=m,wantMoon=!t.length||t.indexOf("mo")>-1;
+ var count=cards(r,list,{exact:!!exact,q:wantMoon?q:"",intent:n.length>0||!wantMoon,filtered:!!(n.length||q)&&!exact});
+ var filtering=chosen.length||q||exact;
+ $("count").textContent=!filtering?"Tap a card to open it, or narrow things down with the choices above.":count?count+(count===1?" card":" cards")+" to explore.":"Nothing matches all of those. Remove a choice, or tick Widen results.";
 }
 $("q").oninput=function(){exact=null;render();};
 $("any").onchange=function(){exact=null;render();};
-function openEntry(name){var o=ALL.filter(function(x){return x.n===name;})[0];if(!o)return false;types.clear();intents.clear();$("q").value="";exact=o;display("corr");render();var b=$("results").querySelector(".entry>button");if(b)b.click();return true;}
+function openEntry(name){var o=ALL.filter(function(x){return x.n===name;})[0];if(!o)return false;types.clear();intents.clear();$("q").value="";exact=o;display("corr");render();return true;}
 
 /* sections, with working browser Back button */
 var VIEWS=[["craft","Spellcraft"],["corr","Correspondences"],["holidays","Wheel of the Year"],["tarot","Tarot and Runes"],["saved","My Grimoire"]],spots={},view="craft";
@@ -664,6 +756,18 @@ NEW["Courage to Choose"]=S("Tuesday","waxing moon","red or orange","thyme","pape
 NEW["A New Chapter"]=S("Sunday or Thursday","new or waxing moon","white or green","mint","a key or a book with a blank page",
  "I honor what was, and I welcome what is next./I step across with open eyes./A new page begins, and I am ready to meet it.",
  "Name one thing you are taking with you and one you are leaving behind. Then move your key, or turn to the blank page.");
+NEW["Saining"]=S("Sunday or Monday","new or waning moon","white","juniper or rosemary (burning is optional)","a small bowl of clean water",
+ "I bless this space and all that is good within it./May this home be guarded and kept./What does not belong here may go, and what is good may stay.",
+ "Dip your fingertips in the water and sprinkle a few drops around the edges of your space, never on anyone's body. If you choose smoke, let a very small amount of juniper smolder in a heatproof dish that stays put.",
+ "This is a modern spell inspired by Scottish saining. Smoke is optional. If you use it, open a window, never leave it, and keep it away from pets, birds, children, pregnant people and anyone with breathing trouble. Juniper can irritate sensitive people. Never swallow it. Keep water away from outlets and electronics.");
+NEW["Evil Eye Protection and Removal"]=S("Saturday or Tuesday","waning moon","white or silver","rosemary","a bowl of water and a clean silver colored object, such as a spoon",
+ "No envious eye holds me. I am clear and I am guarded./What envy sent my way loosens and falls away./My home, my work and my good things are kept safe from jealous eyes.",
+ "Gently place the silver colored object in the water. Picture envy sliding off you. When you finish, take the object out, dry it and pour the water down the drain.",
+ "This is a modern spell. It does not diagnose anything or show whether anyone has looked at you with ill will. Do not drink the water or put it on anyone. Sudden illness, especially in a baby or child, needs medical care.");
+NEW["Hex"]=S("Saturday or Tuesday","waning or dark moon","black","rosemary","paper and a pen",
+ "Your schemes come apart before they can succeed./May your luck run thin for as long as you keep doing wrong./What you have done now catches up with you.",
+ "Write what the person did, using only what you know. Fold the paper away from you and set it on your altar while you focus on the misfortune you are wishing. When you finish, tear it up and put it in your own trash.",
+ "A hex is meant to cause misfortune. This one never wishes death, illness or injury and never targets a child. Keep it on your own altar. Do not contact the person, touch their things, leave anything on their property, put anything in their food or drink or on their body, break the law, or harm anyone, including yourself. If anyone is in danger, call 911.");
 Object.keys(NEW).forEach(function(k){SP[k]=NEW[k];});
 function kind(k){return KINDS.filter(function(x){return x.n===k;})[0];}
 function isThreshold(k){var x=kind(k);return !!x&&x.group==="At the Threshold";}
@@ -676,28 +780,42 @@ function describe(){
  showCarry();
 }
 function openSpell(k){show("craft");$("pick").value=k;describe();saveDraft();$("writer").scrollIntoView();}
-$("crossinfo").appendChild(el("p",kind("Crossing").d));
 function showCarry(){var m=$("carrybox");m.textContent="";if(!carry){puller(m,function(c){carry=c;saveDraft();showCarry();});return;}m.appendChild(cardBox(carry));m.appendChild(btn("Leave this card off my spell",function(){carry=null;showCarry();saveDraft();},"link"));}
 var CRYSTAL={protection:"black tourmaline",love:"rose quartz",prosperity:"citrine or green aventurine",healing:"amethyst or clear quartz",peace:"amethyst",cleansing:"clear quartz",courage:"carnelian",wisdom:"amethyst",creativity:"carnelian or citrine",growth:"green aventurine","Banishing":"black tourmaline","Mirror Box":"black tourmaline","Return to Sender":"black tourmaline","Hex Breaking":"black tourmaline","Freezer Spell":"black tourmaline","Shadow Work":"amethyst","Open the Way":"citrine","Break Through":"carnelian"};
+CRYSTAL["Saining"]="clear quartz";CRYSTAL["Evil Eye Protection and Removal"]="black tourmaline";CRYSTAL["Hex"]="black tourmaline";
 function crystalLine(k){var c=CRYSTAL[k]||"clear quartz";return cap(c)+", optional (substitute: "+(/clear quartz/.test(c)?"":"clear quartz or ")+"any plain stone that is meaningful to you)";}
 var STARTER={"protection": "I ask for protection around ______.", "love": "I welcome love that is ______.", "prosperity": "I welcome new opportunities for ______.", "healing": "I welcome comfort as I heal from ______.", "peace": "I welcome calm as I face ______.", "cleansing": "I release ______ from my space and my life.", "courage": "I ask for courage to ______.", "wisdom": "I ask for clarity about ______.", "creativity": "I welcome fresh ideas for ______.", "growth": "I welcome a new beginning with ______.", "Shatter Illusions": "I ask to see clearly what is real about ______.", "Truth Revealed": "I ask for the truth about ______ to come to light.", "Cord Cutting": "I release my attachment to ______.", "Unbinding": "I release the hold that ______ has had on me.", "Banishing": "I release ______ and send it out of my life.", "Mirror Box": "I ask for the harm in ______ to reflect back to its source, with nothing added.", "Return to Sender": "I release what was sent to me about ______ back to its source.", "Hex Breaking": "I release any ill will affecting my ______.", "Freezer Spell": "I ask for the harmful talk or behavior about ______ to stop.", "Justice": "I ask for truth and a fair outcome in ______.", "Karmic Return": "I release ______ to its natural consequences.", "Shadow Work": "I welcome honest insight into why I ______.", "Open the Way": "I welcome an open path toward ______.", "Break Through": "I ask for a way through ______."};
 var MORE={"If It's Meant to Be": "If ______ is meant to be, let it remain. If it is not, let it end naturally.", "Ask for a Sign": "I ask for guidance about ______.", "Inner Knowing": "I welcome the truth of how I feel about ______.", "Peace While I Wait": "I welcome calm while I wait to know about ______.", "Courage to Choose": "I ask for courage to choose ______.", "A New Chapter": "I welcome the chapter where I ______."};Object.keys(MORE).forEach(function(k){STARTER[k]=MORE[k];});
 CRYSTAL["If It's Meant to Be"]="clear quartz";CRYSTAL["Ask for a Sign"]="amethyst";CRYSTAL["Inner Knowing"]="amethyst";CRYSTAL["Peace While I Wait"]="amethyst";CRYSTAL["Courage to Choose"]="carnelian";CRYSTAL["A New Chapter"]="green aventurine";
+STARTER["Saining"]="I ask for blessing and protection over ______.";STARTER["Evil Eye Protection and Removal"]="I ask to be guarded from envy around ______.";STARTER["Hex"]="I ask that the schemes of ______ fall apart.";
 var CRISIS=/\b(suicid\w*|kill myself|end my life|want to die|self[- ]?harm|hurt myself)\b/i;
 var HARM=/\b((hurt|harm|kill|curse|hex|punish|destroy|control|force) (him|her|them|someone|somebody|my (boss|ex|coworker|neighbor|enemy|husband|wife|partner|boyfriend|girlfriend|mom|dad))|revenge|suffer|make \w+( \w+)? (love|want|obsess\w*|suffer|pay|leave|come back)|obsess(ed)? (with|over) me|break (them|him|her) up|(him|her|them) (to )?come back)\b/i;
+/* wishing death, illness or injury on someone else: blocked for every spell */
+var WISH=/\b(make|let|may|want|wish|hope)\b[^.!?]{0,40}\b(he|she|they|him|her|them|my (boss|ex|coworker|neighbor|enemy|husband|wife|partner|boyfriend|girlfriend|mom|dad))\b[^.!?]{0,25}\b(die|dies|dead|sick|ill|injured|hurt|suffers?|in pain|bleed|get cancer)\b/i;
+/* extra checks for the hex spell. No word filter catches everything. */
+var HEXBLOCK=[
+ [/\b(die|dies|died|dying|dead|death|kill\w*|murder\w*|sick\w*|ill|illness\w*|disease\w*|cancer\w*|injur\w*|hurt\w*|harm|harms|harmed|wound\w*|pain\w*|bleed\w*|blood|suffer\w*|accident\w*|crash\w*|stroke|heart attack|miscarr\w*|infertil\w*|blind\w*|paraly\w*|choke\w*|drown\w*|rot|rots|break\w* (his|her|their) \w+)\b/i,"wishes of death, illness, injury or suffering"],
+ [/\b(child|children|kid|kids|baby|babies|toddler|infant|teen|teens|teenager|son|daughter|minor)\b/i,"anything aimed at or naming a child"],
+ [/\b(food|meal|drink|coffee|(his|her|their) (tea|house|home|car|truck|property|yard|porch|door|doorstep|desk|office|stuff|things|belongings|hair|body|skin|clothes|pet|dog|cat)|text|call (him|her|them)|message|email|follow|stalk\w*)\b/i,"contact, belongings, property, food, drink or anyone's body"],
+ [/\b(poison\w*|steal\w*|break in\w*|vandal\w*|burn\w*|slash\w*|weapon|gun|knife|stab\w*|shoot\w*|beat\w*|attack\w*|threaten\w*)\b/i,"violence or anything illegal"],
+ [/\b(control\w*|force\w*|obsess\w*|make (him|her|them) (love|want|leave|come back)|come back to me|break (them|him|her) up)\b/i,"controlling anyone's love or choices"]
+];
 var current=null,variant=0;
 function compose(){
  var own=$("own").value.trim(),msg=$("msg");msg.textContent="";
  if(CRISIS.test(own)){msg.appendChild(el("p","It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.","notice"));return;}
- if(HARM.test(own)){msg.appendChild(el("p","This writer does not make spells to harm or control another person. For justice work, try wording like: let the truth come out and let fair consequences follow. If someone is in danger, call 911.","notice"));return;}
-var k=(current&&compose.again)?current.key:$("pick").value;
+ var k=(current&&compose.again)?current.key:$("pick").value;
+ if(k==="Hex"){
+  var typed=own+" "+$("who").value,bad=HEXBLOCK.filter(function(h){return h[0].test(typed);})[0];
+  if(bad){msg.appendChild(el("p","This hex can't include "+bad[1]+". Try wording like: let their schemes fall apart, or let their actions catch up with them. If someone is in danger, call 911.","notice"));return;}
+ }else if(HARM.test(own)||WISH.test(own)){msg.appendChild(el("p","This spell can't include wishes to harm or control another person. For justice work, try wording like: let the truth come out and let fair consequences follow. Hexing is its own choice in the spell list, with its own limits. If someone is in danger, call 911.","notice"));return;}
  var s=SP[k],flame=!$("noflame").checked,who=$("who").value.trim();
  var safety=["Do not eat, drink or apply any ingredient. Check that plants are safe for your pets and household. If you use incense, check that it is safe for your pets and lungs."];
  if(flame)safety.push("Never leave a candle unattended. Keep it away from herbs, paper, cloth, children and pets.");
  if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
  if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
  if(s.extra)safety.push(s.extra);
- current={key:k,card:carry,title:(isThreshold(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
+ current={key:k,card:carry,title:(isThreshold(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||["Saining","Evil Eye Protection and Removal","Hex"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
   timing:timingText(s,new Date()),
   supplies:[flame?"A "+s.color+" candle (substitute: "+(/white/.test(s.color)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle",cap(s.herb),cap(s.item),crystalLine(k)],
   steps:["Cleanse your altar or sacred space in your own way. It is best to use a space that is physically clean and energetically cleansed with something like incense or sound, such as tuning forks or bells. Place your items there and take three slow breaths.",
@@ -741,7 +859,7 @@ function restoreDraft(d){
  note();
 }
 function holding(){if(!pending)return false;$("msg").textContent="First choose Continue or Clear draft for your unfinished spell.";$("draftbanner").scrollIntoView();return true;}
-function twoTap(b,label,fn){if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn();}else{b.dataset.sure="1";b.textContent="Tap again to confirm";setTimeout(function(){delete b.dataset.sure;b.textContent=label;},5000);}}
+function twoTap(b,label,fn){clearTimeout(b._t);if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn();}else{b.dataset.sure="1";b.textContent="Tap again to confirm";b._t=setTimeout(function(){delete b.dataset.sure;b.textContent=label;},5000);}}
 function write(){variant=0;$("flair").value="";var before=current;compose();if(current&&current!==before){unsaved=true;saveDraft();$("spellbox").scrollIntoView();}}
 $("write").onclick=function(){if(holding())return;var b=this;if(current&&unsaved){if(!b.dataset.sure){$("msg").textContent="You have a spell you haven't saved or downloaded. Tap again to replace it.";}twoTap(b,"Write my spell",write);}else write();};
 $("again").onclick=function(){if(!current)return;variant++;compose.again=true;compose();compose.again=false;unsaved=true;saveDraft();};
