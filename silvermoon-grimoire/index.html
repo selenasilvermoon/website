@@ -81,6 +81,16 @@ label{display:block;margin:.9rem 0 .3rem}
 footer{text-align:center;color:var(--soft);font-size:.8rem;margin-top:2.5rem}
 b,strong{font-weight:700}
 ul,ol{padding-left:1.6rem}li{padding-left:.2rem;margin-bottom:.3rem}
+#menu{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1.2rem}
+#menu button{font-size:.9rem}
+#menu button[aria-current="page"]{background:linear-gradient(135deg,#f1e2b0,#cdb4f0);color:#1a1440;border-color:transparent;font-weight:700}
+.intent{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;margin-top:.8rem;background:rgba(10,10,35,.45)}
+.intent summary{cursor:pointer;padding:.65rem 1rem;font-weight:700;font-size:1.05rem}
+.intent .body p{border-top:1px solid var(--line);padding-top:.5rem;margin:.5rem 0 0}
+dialog{width:min(92vw,34rem);max-height:85vh;overflow:auto;color:var(--ink);background:#17163f;border:1px solid var(--gold);border-radius:20px;padding:1.2rem}
+dialog::backdrop{background:rgba(4,4,18,.72)}
+a.btn{display:inline-block;text-decoration:none}
+.keepnote{border:2px solid var(--gold);border-radius:14px;padding:.7rem 1rem;margin-top:1rem;background:rgba(236,217,160,.09)}
 </style>
 </head>
 <body>
@@ -104,22 +114,15 @@ ul,ol{padding-left:1.6rem}li{padding-left:.2rem;margin-bottom:.3rem}
 <p class="sub">Folk magic and modern pagan correspondences, holidays and simple spells</p>
 <p class="moonline" id="today"></p>
 </header>
+<nav id="menu" aria-label="Sections"></nav>
 <main>
-<div class="panel"><button id="home" hidden>← All chapters</button></div>
-
-<section id="v-home" class="panel">
-<input id="homeq" type="search" aria-label="Search the whole grimoire" placeholder="What are you seeking?">
-<div id="homeresults" aria-live="polite"></div>
-<div id="chapters"></div>
-</section>
-
 <section id="v-corr" class="panel" hidden>
 <h2>Correspondences</h2>
 <p>Open a menu and tick as many boxes as you like. No typing needed.</p>
 <div id="f-types"></div>
 <div id="f-intents"></div>
 <label class="check" style="margin-top:.7rem"><input type="checkbox" id="any"> Widen results: match any ticked intention instead of all of them</label>
-<label for="q">Search inside these results (optional)</label><input id="q" type="search" placeholder="Try green, Friday or rowan">
+<label for="q">Or search the whole grimoire by word (optional)</label><input id="q" type="search" placeholder="Try green, Friday or rowan">
 <div class="picked" id="picked"></div>
 <p class="meta" id="count" aria-live="polite"></p>
 <div id="results"></div>
@@ -131,35 +134,34 @@ ul,ol{padding-left:1.6rem}li{padding-left:.2rem;margin-bottom:.3rem}
 <div id="hols"></div>
 </section>
 
-<section id="v-craft" class="panel" hidden>
+<section id="v-craft" class="panel">
 <h2>Spellcraft</h2>
-<p>Tick everything you need help with to see which kinds of spellwork fit. Open one to learn what it means.</p>
-<div id="f-needs"></div>
-<p class="meta" id="craftcount" aria-live="polite"></p>
-<div id="crafts"></div>
-<div style="height:1rem"></div>
-</section>
-
-<section id="v-spell" class="panel" hidden>
+<div class="keepnote" id="draftbanner" hidden><b>You have an unfinished spell.</b><div class="row"><button class="primary" id="resume">Continue</button><button id="dropdraft">Clear draft</button></div></div>
 <div class="card" id="writer">
-<h2>Write a simple spell</h2>
+<label for="pick" style="margin-top:0">What do you need help with?</label><select id="pick"><option value="">Choose one</option></select>
+<div id="about-spell" aria-live="polite"></div>
+<div id="fields" hidden>
+<h3 style="margin-top:1.2rem">Write your spell</h3>
 <p>This is a beginner starting point. Add your own intention, flair and practices.</p>
-<label for="pick">Choose a spell</label><select id="pick"></select>
-<label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Example: I want to feel calm before my interview">
+<label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Leave blank to get an example in your spell">
 <label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
 <div id="carrybox"></div>
 <label class="check"><input type="checkbox" id="noflame"> Make it flame free</label>
 <div class="row"><button class="primary" id="write">Write my spell</button></div>
+</div>
 <div id="msg" aria-live="polite"></div>
 </div>
 <div class="card" id="spellbox" hidden style="margin-top:1rem">
 <div id="spell"></div>
 <div id="spellcard"></div>
 <label for="flair">My own flair, words and practices</label><textarea id="flair" rows="4" maxlength="500"></textarea>
-<div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button></div>
+<div class="keepnote" id="keepnote" aria-live="polite"></div>
+<div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button><button id="cleardraft">Clear draft</button></div>
 <p id="spellstatus" aria-live="polite"></p>
 </div>
+<details class="multi"><summary>What about crossing?</summary><div class="body" id="crossinfo"></div></details>
 </section>
+
 <section id="v-tarot" class="panel" hidden>
 <h2>Tarot and Runes</h2>
 <div class="card"><p>Take a breath, hold your question in mind and pull one card for clarification.</p><div id="quickpull"></div></div>
@@ -193,6 +195,7 @@ ul,ol{padding-left:1.6rem}li{padding-left:.2rem;margin-bottom:.3rem}
 <p>This is a personal grimoire. Traditions disagree, and these are the associations chosen for it. Closed practices and Indigenous practices are not included.</p>
 </div></section>
 </main>
+<dialog id="pop" aria-labelledby="poptitle"></dialog>
 <footer><p><button id="aboutbtn">Safety and Sources</button></p>The Silvermoon Grimoire by Selena Silvermoon. Nothing you type is sent anywhere.</footer>
 </div>
 <script>
@@ -399,6 +402,12 @@ var RUNES=ITEMS.filter(function(o){return o.c==="sy";});
 var KRAW = `
 Shatter Illusions|Truth and Clarity|Seeing past what has been fooling you or others.|I need to see through illusions|wisdom,cleansing
 Truth Revealed|Truth and Clarity|Asking for the truth to be exposed or have light shed on it.|I want the truth to come out|wisdom,courage
+If It's Meant to Be|At the Threshold|For when you are unsure of the right move. If this is meant to be, it remains. If it is not, it comes to a natural end.|I don't know the right move, and I want what's meant to be to decide|wisdom,peace
+Ask for a Sign|At the Threshold|Asking for guidance before you decide.|I want guidance before I decide|wisdom
+Inner Knowing|At the Threshold|Listening for what you truly feel about one particular situation.|I want to hear what I truly feel about this|wisdom,healing
+Peace While I Wait|At the Threshold|Finding calm while the answer is still unknown.|I don't have an answer yet, and I need calm|peace
+Courage to Choose|At the Threshold|Finding the nerve to act on a choice you have made.|I know my choice, but I'm scared to act on it|courage
+A New Chapter|At the Threshold|Honoring the step from what was into what is next.|I'm between what was and what's next|growth,courage
 Cord Cutting|Release|Symbolically releasing your emotional tie to a person, place or pattern.|I need to let someone or something go|cleansing,healing,peace
 Unbinding|Release|Freeing yourself from an old vow, tie or working that holds you back.|I feel tied to an old promise or pattern|cleansing,courage,growth
 Banishing|Release|Sending an unwanted influence, habit or energy away.|I need something unwanted gone|cleansing,protection
@@ -450,13 +459,26 @@ function fill(box,it){
  if(it.c==="st"&&SP[it.n])r.appendChild(btn("Write this spell",function(){openSpell(it.n);},"primary"));
  box.appendChild(r);
  var pull=el("div");box.appendChild(pull);puller(pull,function(c){carry=c;});
- if(it.i.length){
-  var d=el("details",undefined,"multi"),sm=el("summary",(it.c==="st"?"Helpful correspondences":"What goes with this"));d.appendChild(sm);var inner=el("div",undefined,"body");d.appendChild(inner);
-  d.ontoggle=function(){if(!d.open||inner.firstChild)return;it.i.forEach(function(k){inner.appendChild(el("h3","For "+k));
-   Object.keys(CATS).forEach(function(cat){if(cat==="st")return;var m=ALL.filter(function(o){return o.c===cat&&o!==it&&o.i.indexOf(k)>-1;});if(!m.length)return;
-    var p=el("p");p.appendChild(el("span",CATS[cat]+": ","meta"));m.forEach(function(o){p.appendChild(btn(o.n,function(){jump(o);},"link"));});inner.appendChild(p);});});};
-  box.appendChild(d);
- }
+ if(it.i.length)box.appendChild(corrBlock(it));
+}
+function corrBlock(it){
+ var d=el("details",undefined,"multi"),sm=el("summary",(it.c==="st"?"Helpful correspondences":"What goes with this"));d.appendChild(sm);var inner=el("div",undefined,"body");d.appendChild(inner);
+ inner.appendChild(el("p","Use whichever ones you feel most drawn to. You don't need them all."));
+ it.i.forEach(function(k){var sec=el("details",undefined,"intent"),b=el("div",undefined,"body");sec.appendChild(el("summary","For "+k));sec.appendChild(b);
+  Object.keys(CATS).forEach(function(cat){if(cat==="st")return;var m=ALL.filter(function(o){return o.c===cat&&o.n!==it.n&&o.i.indexOf(k)>-1;});if(!m.length)return;
+   var p=el("p");p.appendChild(el("span",CATS[cat]+": ","meta"));m.forEach(function(o){p.appendChild(btn(o.n,function(){popup(o);},"link"));});b.appendChild(p);});
+  inner.appendChild(sec);});
+ return d;
+}
+function popup(o){
+ var d=$("pop");d.textContent="";
+ d.appendChild(el("div",CATS[o.c],"meta"));var h=el("h2",o.n);h.id="poptitle";d.appendChild(h);
+ d.appendChild(el("span",TAGS[o.t],"tag t-"+o.t));if(o.date)d.appendChild(el("p",o.date));d.appendChild(el("p",o.d));
+ if(o.ask)d.appendChild(el("p","Ask yourself: "+o.ask));
+ d.appendChild(el("p","For more information, open this in a new tab. Do not close the current tab, or you may lose your spell.","keepnote"));
+ var r=el("div",undefined,"row"),a=el("a","Open in a new tab","btn primary");a.href=location.href.split("#")[0]+"#entry="+encodeURIComponent(o.n);a.target="_blank";a.rel="noopener";
+ r.appendChild(a);r.appendChild(btn("Close",function(){d.close();}));d.appendChild(r);
+ d.showModal();d.scrollTop=0;
 }
 var AZ=["he","tr","cr","sc","an","de"];
 var ORDER=["mo","ti","se","el","co","nu","as","he","tr","cr","sc","an","ri","fo","de","su","sy","ho","st"];
@@ -487,15 +509,6 @@ var exact=null;
 var types=multi("f-types","Browse by type",[{options:ORDER.filter(function(c){return c!=="ho"&&c!=="st";}).concat("ho").map(function(c){return [c,CATS[c]];})}],function(){exact=null;render();});
 var intents=multi("f-intents","Browse by intention",[{options:Object.keys(INTENTS).map(function(k){return [k,cap(k)];})}],function(){exact=null;render();});
 var groupNames=[];KINDS.forEach(function(k){if(k.need&&groupNames.indexOf(k.group)<0)groupNames.push(k.group);});
-var needs=multi("f-needs","What do you need help with?",groupNames.map(function(g){return {title:g,options:KINDS.filter(function(k){return k.group===g&&k.need;}).map(function(k){return [k.n,k.need];})};}),function(){renderCraft();});
-function renderCraft(){
- var v=needs.values(),box=$("crafts");box.textContent="";
- var list=KINDS.filter(function(k){return !v.length||v.indexOf(k.n)>-1;});
- $("craftcount").textContent=v.length?list.length+(list.length===1?" match":" matches"):"Showing all spell types";
- var last="";list.forEach(function(k){if(k.group!==last){box.appendChild(el("h3",k.group,"group"));last=k.group;}box.appendChild(entry(k));});
- if(v.length)box.appendChild(btn("Clear my choices",function(){needs.clear();renderCraft();},"link"));
- box.appendChild(btn("Open the Spell Writer",function(){openSpell($("pick").value);},"link"));
-}
 function render(){
  var t=types.values(),n=intents.values(),q=$("q").value.trim(),any=$("any").checked,r=$("results"),pk=$("picked");
  pk.textContent="";
@@ -504,7 +517,7 @@ function render(){
  if(chosen.length||q||exact)pk.appendChild(btn("Clear all",function(){types.clear();intents.clear();$("q").value="";$("any").checked=false;exact=null;render();},"primary"));
  if(!chosen.length&&!q&&!exact){r.textContent="";$("count").textContent="Pick a type or an intention to begin.";return;}
  var m=exact?[exact]:ALL.filter(function(o){
-  if(o.c==="st")return false;
+  if(o.c==="st"&&(t.length||n.length))return false;
   if(t.length&&t.indexOf(o.c)<0)return false;
   if(n.length){var hit=function(k){return o.i.indexOf(k)>-1;};if(!(any?n.some(hit):n.every(hit)))return false;}
   return !q||hasWords(o,q);});
@@ -513,25 +526,31 @@ function render(){
 }
 $("q").oninput=function(){exact=null;render();};
 $("any").onchange=function(){exact=null;render();};
-function jump(o){types.clear();intents.clear();$("q").value="";exact=o;show("corr");render();var b=$("results").querySelector(".entry>button");if(b){b.click();b.scrollIntoView();}}
-$("homeq").oninput=function(){var q=this.value.trim(),r=$("homeresults");$("chapters").hidden=!!q;r.textContent="";if(!q)return;var m=ALL.filter(function(o){return hasWords(o,q);});grouped(r,m);if(!m.length)r.appendChild(el("p","Nothing found yet. Clear the box to browse the chapters."));};
+function openEntry(name){var o=ALL.filter(function(x){return x.n===name;})[0];if(!o)return false;types.clear();intents.clear();$("q").value="";exact=o;display("corr");render();var b=$("results").querySelector(".entry>button");if(b)b.click();return true;}
 
-/* chapters */
-function show(v){
- ["home","corr","holidays","craft","spell","tarot","saved","about"].forEach(function(n){$("v-"+n).hidden=n!==v&&!(v==="craft"&&n==="spell");});
- $("home").hidden=v==="home";document.body.classList.toggle("inner",v!=="home");
+/* sections, with working browser Back button */
+var VIEWS=[["craft","Spellcraft"],["corr","Correspondences"],["holidays","Wheel of the Year"],["tarot","Tarot and Runes"],["saved","My Grimoire"]],spots={},view="craft";
+function display(v){
+ spots[view]=window.scrollY;view=v;
+ ["craft","corr","holidays","tarot","saved","about"].forEach(function(n){$("v-"+n).hidden=n!==v;});
+ Array.prototype.forEach.call($("menu").children,function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ document.body.classList.toggle("inner",v!=="craft");
  if(v==="saved")renderSaved();
 }
-[["☾","corr","Correspondences","Colors, herbs, moon, days and more"],["✹","holidays","Wheel of the Year","Holidays and traditions"],["✦","craft","Spellcraft","Spell types and the Spell Writer"],["✧","tarot","Tarot and Runes","Meanings and a quick card pull"],["★","saved","My Grimoire","Your saved spells and favorites"]].forEach(function(a){
- var b=btn("",function(){show(a[1]);window.scrollTo(0,0);},"chapter");b.appendChild(el("span",a[0],"ico"));var t=el("span");t.appendChild(el("b",a[2]));t.appendChild(el("small",a[3]));b.appendChild(t);b.appendChild(el("span","›","go"));$("chapters").appendChild(b);});
-$("home").onclick=function(){show("home");window.scrollTo(0,0);};
+function show(v){if(v===view)return;display(v);try{history.pushState({v:v},"","#"+v);}catch(e){}window.scrollTo(0,spots[v]||0);}
+window.addEventListener("popstate",function(){if($("pop").open)$("pop").close();route();window.scrollTo(0,spots[view]||0);});
+function route(){var h=location.hash.slice(1);if(h.indexOf("entry=")===0){var n="";try{n=decodeURIComponent(h.slice(6));}catch(e){}if(openEntry(n))return;}
+ display(["corr","holidays","tarot","saved","about"].indexOf(h)>-1?h:"craft");}
+VIEWS.forEach(function(a){var b=btn(a[1],function(){show(a[0]);});b.dataset.view=a[0];$("menu").appendChild(b);});
 $("aboutbtn").onclick=function(){show("about");window.scrollTo(0,0);};
+window.addEventListener("storage",function(e){if(e.key===KEY&&e.newValue){try{store=clean(JSON.parse(e.newValue));if(view==="saved")renderSaved();}catch(x){}}});
 
 /* tarot clarifying pull: 22 Major Arcana, upright */
 var carry=null;
 function randomCard(){var i;if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);i=a[0]%TAROT.length;}else i=Math.floor(Math.random()*TAROT.length);var c=TAROT[i];return {n:c.n,d:c.d,ask:c.ask};}
 function cardBox(c){var d=el("div",undefined,"tarot");d.appendChild(el("div","Clarifying card","meta"));d.appendChild(el("h3",c.n));d.appendChild(el("p",c.d));d.appendChild(el("p","Ask yourself: "+c.ask));return d;}
 function puller(host,onpull){
+ host.classList.add("puller");
  var out=el("div");out.setAttribute("aria-live","polite");
  var b=btn("Pull a clarifying card",function(){var c=randomCard();onpull(c);out.textContent="";out.appendChild(cardBox(c));out.appendChild(el("p","This card will go along to your next spell and its PDF.","meta"));b.textContent="Pull a different card";});
  var r=el("div",undefined,"row");r.appendChild(b);host.appendChild(r);host.appendChild(out);
@@ -627,28 +646,58 @@ var NEW={
  "This obstacle does not get the last word./I find the way through, over or around./What blocks me gives way as I move.",
  "Write the obstacle. Draw a bold line through it, then write the first action you will take.")
 };
+NEW["If It's Meant to Be"]=S("Monday","full moon","white or purple","rosemary","a piece of string",
+ "If this is meant to be, let it remain as it is. If it is not meant to be, let it come to a natural end. I don't know the right move, so I place this with the universe./If this is meant to be, may it stay. If it is not, may it end naturally. I will not steer it./I place this with the universe. If it is meant to be, it remains. If it is not, it ends.",
+ "Lay the string in front of you. Leave it exactly as it is, without tying, pulling or cutting it. Rest your open hands on either side to show that you are not steering the outcome.");
+NEW["Ask for a Sign"]=S("Monday","full or waxing moon","purple or white","bay leaf","a journal and a pen",
+ "Show me what I need to see before I choose./I ask for guidance, and I will pay attention./Let a clear sign meet me in good time.",
+ "Write your question and today's date. Leave space to note what you notice over the next few days.","A sign or card is for reflection. It does not replace facts or professional advice.");
+NEW["Inner Knowing"]=S("Monday","full moon","purple or blue","lavender","a bowl of water",
+ "Beneath the noise, I hear myself./I am willing to know what I truly feel./My own knowing has room to speak.",
+ "Name each choice out loud, one at a time. After each, pause and notice how your body and thoughts respond.");
+NEW["Peace While I Wait"]=S("Monday","waning moon","blue or white","lavender","a smooth stone",
+ "I do not need the answer tonight./I can wait and still be at peace./The unknown can stay unknown while I rest.",
+ "Hold the stone while you take five slow breaths. Set it down to show you are setting the question down for now.");
+NEW["Courage to Choose"]=S("Tuesday","waxing moon","red or orange","thyme","paper and a pen",
+ "I can be afraid and still choose./I trust myself to take the next step./My choice deserves my courage.",
+ "Write your choice and one small step you will take. Read it out loud.");
+NEW["A New Chapter"]=S("Sunday or Thursday","new or waxing moon","white or green","mint","a key or a book with a blank page",
+ "I honor what was, and I welcome what is next./I step across with open eyes./A new page begins, and I am ready to meet it.",
+ "Name one thing you are taking with you and one you are leaving behind. Then move your key, or turn to the blank page.");
 Object.keys(NEW).forEach(function(k){SP[k]=NEW[k];});
-[{title:"Everyday intentions",keys:Object.keys(SP).filter(function(k){return !NEW[k];})}].concat(groupNames.map(function(g){return {title:g,keys:KINDS.filter(function(k){return k.group===g&&NEW[k.n];}).map(function(k){return k.n;})};})).forEach(function(g){var og=el("optgroup");og.label=g.title;g.keys.forEach(function(k){var o=el("option",cap(k));o.value=k;og.appendChild(o);});$("pick").appendChild(og);});
-function openSpell(k){show("craft");$("pick").value=k;$("spellbox").hidden=true;current=null;$("msg").textContent="";showCarry();$("writer").scrollIntoView();}
-function showCarry(){var m=$("carrybox");m.textContent="";if(!carry)return;m.appendChild(cardBox(carry));m.appendChild(btn("Leave this card off my spell",function(){carry=null;showCarry();},"link"));}
+function kind(k){return KINDS.filter(function(x){return x.n===k;})[0];}
+function isThreshold(k){var x=kind(k);return !!x&&x.group==="At the Threshold";}
+var EVERY={protection:"I need protection",love:"I want to invite love, including self-love",prosperity:"I want to grow money or success",healing:"I need comfort while I heal",peace:"I need calm",cleansing:"I want to clear and refresh",courage:"I need courage",wisdom:"I need clarity",creativity:"I want inspiration",growth:"I want a new beginning"};
+groupNames.map(function(g){return {title:g,options:KINDS.filter(function(k){return k.group===g&&NEW[k.n];}).map(function(k){return [k.n,k.need+" ("+k.n+")"];})};}).concat([{title:"Everyday Intentions",options:Object.keys(EVERY).map(function(k){return [k,EVERY[k]+" ("+cap(k)+")"];})}]).forEach(function(g){var og=el("optgroup");og.label=g.title;g.options.forEach(function(a){var o=el("option",a[1]);o.value=a[0];og.appendChild(o);});$("pick").appendChild(og);});
+function describe(){
+ var k=$("pick").value,box=$("about-spell");box.textContent="";$("fields").hidden=!k;$("msg").textContent="";if(!k)return;
+ var x=kind(k)||{n:cap(k),c:"st",t:"M",d:EVERY[k]+".",i:[k]};
+ box.appendChild(el("h2",x.n));box.firstChild.style.marginTop="1rem";box.appendChild(el("span",TAGS[x.t],"tag t-"+x.t));box.appendChild(el("p",x.d));box.appendChild(corrBlock(x));
+ showCarry();
+}
+function openSpell(k){show("craft");$("pick").value=k;describe();saveDraft();$("writer").scrollIntoView();}
+$("crossinfo").appendChild(el("p",kind("Crossing").d));
+function showCarry(){var m=$("carrybox");m.textContent="";if(!carry){puller(m,function(c){carry=c;saveDraft();showCarry();});return;}m.appendChild(cardBox(carry));m.appendChild(btn("Leave this card off my spell",function(){carry=null;showCarry();saveDraft();},"link"));}
 var CRYSTAL={protection:"black tourmaline",love:"rose quartz",prosperity:"citrine or green aventurine",healing:"amethyst or clear quartz",peace:"amethyst",cleansing:"clear quartz",courage:"carnelian",wisdom:"amethyst",creativity:"carnelian or citrine",growth:"green aventurine","Banishing":"black tourmaline","Mirror Box":"black tourmaline","Return to Sender":"black tourmaline","Hex Breaking":"black tourmaline","Freezer Spell":"black tourmaline","Shadow Work":"amethyst","Open the Way":"citrine","Break Through":"carnelian"};
 function crystalLine(k){var c=CRYSTAL[k]||"clear quartz";return cap(c)+", optional (substitute: "+(/clear quartz/.test(c)?"":"clear quartz or ")+"any plain stone that is meaningful to you)";}
 var STARTER={"protection": "I ask for protection around ______.", "love": "I welcome love that is ______.", "prosperity": "I welcome new opportunities for ______.", "healing": "I welcome comfort as I heal from ______.", "peace": "I welcome calm as I face ______.", "cleansing": "I release ______ from my space and my life.", "courage": "I ask for courage to ______.", "wisdom": "I ask for clarity about ______.", "creativity": "I welcome fresh ideas for ______.", "growth": "I welcome a new beginning with ______.", "Shatter Illusions": "I ask to see clearly what is real about ______.", "Truth Revealed": "I ask for the truth about ______ to come to light.", "Cord Cutting": "I release my attachment to ______.", "Unbinding": "I release the hold that ______ has had on me.", "Banishing": "I release ______ and send it out of my life.", "Mirror Box": "I ask for the harm in ______ to reflect back to its source, with nothing added.", "Return to Sender": "I release what was sent to me about ______ back to its source.", "Hex Breaking": "I release any ill will affecting my ______.", "Freezer Spell": "I ask for the harmful talk or behavior about ______ to stop.", "Justice": "I ask for truth and a fair outcome in ______.", "Karmic Return": "I release ______ to its natural consequences.", "Shadow Work": "I welcome honest insight into why I ______.", "Open the Way": "I welcome an open path toward ______.", "Break Through": "I ask for a way through ______."};
+var MORE={"If It's Meant to Be": "If ______ is meant to be, let it remain. If it is not, let it end naturally.", "Ask for a Sign": "I ask for guidance about ______.", "Inner Knowing": "I welcome the truth of how I feel about ______.", "Peace While I Wait": "I welcome calm while I wait to know about ______.", "Courage to Choose": "I ask for courage to choose ______.", "A New Chapter": "I welcome the chapter where I ______."};Object.keys(MORE).forEach(function(k){STARTER[k]=MORE[k];});
+CRYSTAL["If It's Meant to Be"]="clear quartz";CRYSTAL["Ask for a Sign"]="amethyst";CRYSTAL["Inner Knowing"]="amethyst";CRYSTAL["Peace While I Wait"]="amethyst";CRYSTAL["Courage to Choose"]="carnelian";CRYSTAL["A New Chapter"]="green aventurine";
 var CRISIS=/\b(suicid\w*|kill myself|end my life|want to die|self[- ]?harm|hurt myself)\b/i;
 var HARM=/\b((hurt|harm|kill|curse|hex|punish|destroy|control|force) (him|her|them|someone|somebody|my (boss|ex|coworker|neighbor|enemy|husband|wife|partner|boyfriend|girlfriend|mom|dad))|revenge|suffer|make \w+( \w+)? (love|want|obsess\w*|suffer|pay|leave|come back)|obsess(ed)? (with|over) me|break (them|him|her) up|(him|her|them) (to )?come back)\b/i;
 var current=null,variant=0;
 function compose(){
  var own=$("own").value.trim(),msg=$("msg");msg.textContent="";
- if(CRISIS.test(own)){$("spellbox").hidden=true;current=null;msg.appendChild(el("p","It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.","notice"));return;}
- if(HARM.test(own)){$("spellbox").hidden=true;current=null;msg.appendChild(el("p","This writer does not make spells to harm or control another person. For justice work, try wording like: let the truth come out and let fair consequences follow. If someone is in danger, call 911.","notice"));return;}
-var k=$("pick").value;
+ if(CRISIS.test(own)){msg.appendChild(el("p","It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.","notice"));return;}
+ if(HARM.test(own)){msg.appendChild(el("p","This writer does not make spells to harm or control another person. For justice work, try wording like: let the truth come out and let fair consequences follow. If someone is in danger, call 911.","notice"));return;}
+var k=(current&&compose.again)?current.key:$("pick").value;
  var s=SP[k],flame=!$("noflame").checked,who=$("who").value.trim();
  var safety=["Do not eat, drink or apply any ingredient. Check that plants are safe for your pets and household. If you use incense, check that it is safe for your pets and lungs."];
  if(flame)safety.push("Never leave a candle unattended. Keep it away from herbs, paper, cloth, children and pets.");
  if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
  if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
  if(s.extra)safety.push(s.extra);
- current={card:carry,title:(NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
+ current={key:k,card:carry,title:(isThreshold(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
   timing:timingText(s,new Date()),
   supplies:[flame?"A "+s.color+" candle (substitute: "+(/white/.test(s.color)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle",cap(s.herb),cap(s.item),crystalLine(k)],
   steps:["Cleanse your altar or sacred space in your own way. It is best to use a space that is physically clean and energetically cleansed with something like incense or sound, such as tuning forks or bells. Place your items there and take three slow breaths.",
@@ -659,22 +708,51 @@ var k=$("pick").value;
  drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();$("spellstatus").textContent="";
 }
 function spellCard(){var h=$("spellcard");h.textContent="";if(!current)return;
- if(current.card){h.appendChild(cardBox(current.card));var r=el("div",undefined,"row");r.appendChild(btn("Pull a different card",function(){carry=current.card=randomCard();spellCard();showCarry();}));r.appendChild(btn("Remove card",function(){carry=current.card=null;spellCard();showCarry();}));h.appendChild(r);}
- else{var r2=el("div",undefined,"row");r2.appendChild(btn("Pull a clarifying card",function(){carry=current.card=randomCard();spellCard();showCarry();}));h.appendChild(r2);}}
+ if(current.card){h.appendChild(cardBox(current.card));var r=el("div",undefined,"row");r.appendChild(btn("Pull a different card",function(){carry=current.card=randomCard();spellCard();showCarry();saveDraft();}));r.appendChild(btn("Remove card",function(){carry=current.card=null;spellCard();showCarry();saveDraft();}));h.appendChild(r);}
+ else{var r2=el("div",undefined,"row");r2.appendChild(btn("Pull a clarifying card",function(){carry=current.card=randomCard();spellCard();showCarry();saveDraft();}));h.appendChild(r2);}}
 function drawSpell(box,s){
  box.textContent="";box.appendChild(el("h2",s.title));
  if(s.who)box.appendChild(el("p","For "+s.who));
  box.appendChild(el("p","Intention: "+s.intention));
  box.appendChild(el("h3","Best timing"));box.appendChild(el("p",s.timing));
- [["For your altar or sacred space","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));if(a[1]==="ul")box.appendChild(el("p","Any energetically cleansed spot works.","meta"));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
+ [["For your altar or sacred space","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));if(a[1]==="ul")box.appendChild(el("p","Any energetically cleansed spot works."));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
  box.appendChild(el("h3","Words to say"));box.appendChild(el("p","“"+s.words+"”"));
  box.appendChild(el("p","Make it yours: add your own intention, flair and practices.","moonline"));
  box.appendChild(el("p",s.safety.join(" "),"notice"));
 }
-$("write").onclick=function(){variant=0;$("flair").value="";compose();if(current)$("spellbox").scrollIntoView();};
-$("again").onclick=function(){variant++;compose();};
-$("keep").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;s.id=Date.now();store.spells.unshift(s);$("spellstatus").textContent=persist()?"Saved to My Grimoire.":"Your browser blocked saving. Download the PDF instead.";};
-$("dl").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;downloadPDF(s);};
+var DKEY="silvermoon_draft_v1",pending=null,draftFailed=false,unsaved=false;
+function note(){var n=$("keepnote");n.textContent="";
+ if(draftFailed){n.appendChild(el("b","Your draft couldn't be saved. Download your PDF before closing this page."));return;}
+ n.appendChild(el("b","Save or download your spell before closing this page."));
+ n.appendChild(el("div","Your draft saves automatically on this device, but a draft isn't a permanent copy. On a shared device, clear your draft when you're done."));}
+function saveDraft(){
+ if(pending)return;
+ var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,carry:carry,unsaved:unsaved};
+ if(!(d.own||d.who||d.flair||d.current))return;
+ try{localStorage.setItem(DKEY,JSON.stringify(d));draftFailed=false;}catch(e){draftFailed=true;$("msg").textContent="Your draft couldn't be saved. Download your PDF before closing this page.";}
+ note();
+}
+function removeDraft(){try{localStorage.removeItem(DKEY);}catch(e){}}
+function resetWriter(){current=null;carry=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
+function restoreDraft(d){
+ $("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";carry=d.carry||null;showCarry();
+ current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;
+ if(current){drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();}
+ note();
+}
+function holding(){if(!pending)return false;$("msg").textContent="First choose Continue or Clear draft for your unfinished spell.";$("draftbanner").scrollIntoView();return true;}
+function twoTap(b,label,fn){if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn();}else{b.dataset.sure="1";b.textContent="Tap again to confirm";setTimeout(function(){delete b.dataset.sure;b.textContent=label;},5000);}}
+function write(){variant=0;$("flair").value="";var before=current;compose();if(current&&current!==before){unsaved=true;saveDraft();$("spellbox").scrollIntoView();}}
+$("write").onclick=function(){if(holding())return;var b=this;if(current&&unsaved){if(!b.dataset.sure){$("msg").textContent="You have a spell you haven't saved or downloaded. Tap again to replace it.";}twoTap(b,"Write my spell",write);}else write();};
+$("again").onclick=function(){if(!current)return;variant++;compose.again=true;compose();compose.again=false;unsaved=true;saveDraft();};
+$("keep").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;s.id=Date.now();store.spells.unshift(s);if(persist()){unsaved=false;saveDraft();$("spellstatus").textContent="Saved to My Grimoire.";}else{store.spells.shift();$("spellstatus").textContent="Your browser blocked saving. Download the PDF instead.";}};
+$("dl").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;downloadPDF(s,function(){unsaved=false;saveDraft();});};
+$("cleardraft").onclick=function(){twoTap(this,"Clear draft",function(){removeDraft();pending=null;$("draftbanner").hidden=true;resetWriter();});};
+$("resume").onclick=function(){var d=pending;pending=null;$("draftbanner").hidden=true;restoreDraft(d);};
+$("dropdraft").onclick=function(){twoTap(this,"Clear draft",function(){removeDraft();pending=null;$("draftbanner").hidden=true;$("msg").textContent="";saveDraft();});};
+$("pick").onchange=function(){describe();saveDraft();};
+["own","who","flair"].forEach(function(id){$(id).oninput=saveDraft;});$("noflame").onchange=saveDraft;
+window.addEventListener("beforeunload",function(e){if(draftFailed&&current&&unsaved){e.preventDefault();e.returnValue="";}});
 
 /* PDF: drawn on a US Letter canvas, then wrapped in a one page PDF. No outside services. */
 function address(){return SITE_ADDRESS||(location.host?(location.host+location.pathname).replace(/index\.html$/,"").replace(/\/$/,""):"The Silvermoon Grimoire");}
@@ -733,10 +811,10 @@ function pdfBlob(canvas){
  return new Blob(parts,{type:"application/pdf"});
 }
 function saveFile(blob,name){var u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
-function downloadPDF(s){
+function downloadPDF(s,done){
  var fonts=document.fonts?Promise.all(["500","italic 500","700"].map(function(w){return document.fonts.load(w+" 24px Figtree");})).catch(function(){}):Promise.resolve();
  fonts.then(function(){return LOGO_FILE?loadImg(LOGO_FILE).then(function(i){return i||loadImg(defaultLogo());}):loadImg(defaultLogo());}).then(function(logo){
-  try{saveFile(pdfBlob(makeCanvas(s,logo)),s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".pdf");}
+  try{saveFile(pdfBlob(makeCanvas(s,logo)),s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".pdf");if(done)done();}
   catch(e){$("spellstatus").textContent="The PDF could not be made in this browser. Try another browser.";}
  });
 }
@@ -765,7 +843,9 @@ $("restore").onchange=function(){var file=this.files[0];if(!file)return;var inpu
 puller($("quickpull"),function(c){carry=c;});
 $("tarotlist").appendChild(el("h3","Major Arcana","group"));TAROT.forEach(function(o){$("tarotlist").appendChild(entry(o));});
 $("tarotlist").appendChild(el("h3","Runes (Norse and Germanic)","group"));RUNES.forEach(function(o){$("tarotlist").appendChild(entry(o));});
-render();renderCraft();show("home");
+render();
+try{var dr=JSON.parse(localStorage.getItem(DKEY));if(dr&&(dr.own||dr.who||dr.flair||dr.current)){pending=dr;$("draftbanner").hidden=false;}}catch(e){}
+note();route();
 </script>
 </body>
 </html>
