@@ -4,90 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sky Today | Selena Silvermoon</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500;700&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#1c0f2f}
-.ssm{background:#1c0f2f;color:#cfc6de;font:20px/1.75 Raleway,Arial,sans-serif;text-align:center}
+body{margin:0;background:#09191f}
+.ssm{position:relative;color:#ded8ee;font:500 20px/1.75 Raleway,Arial,sans-serif;text-align:center;background:linear-gradient(180deg,#211c38 0,#211c38 6%,#3c3254 20%,#25273f 34%,#122c36 52%,#0d222b 76%,#09191f 100%)}
 .ssm *{box-sizing:border-box}
-.ssm h1,.ssm h2,.ssm h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#faf7ff;line-height:1.2;margin:0 0 20px}
-.ssm h1{font-size:clamp(46px,8vw,86px)}
-.ssm h2{font-size:clamp(40px,6vw,58px)}
-.ssm h3{font-size:36px}
+.ssm h1,.ssm h2,.ssm h3,.ssm .logo{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.35}
+.ssm h1,.ssm h2,.ssm h3{margin:0 0 18px}
+.ssm h1{font-size:clamp(30px,7vw,60px);margin-bottom:6px}
+.ssm h2{font-size:clamp(28px,4.6vw,44px)}
+.ssm h3{font-size:28px;margin:14px 0 8px}
 .ssm p{margin:0 0 20px}
 .ssm a{color:inherit;text-decoration:none}
-.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #e8d3a8;outline-offset:3px}
-.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-.ssm header{position:sticky;top:0;z-index:5;background:#1b0d2e;border-bottom:1px solid #3d2860}
-.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
-.ssm .logo{font:30px "Cormorant Garamond",Georgia,serif;color:#e8d3a8;display:inline-block;text-align:left}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.ssm .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.ssm .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite,drift 14s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@keyframes drift{50%{transform:translate(9px,-14px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ssm .stars i{animation:none;opacity:.7}}
+.ssm header{position:sticky;top:0;z-index:5;background:#211c38;border-bottom:1px solid #3c3254}
+.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.ssm .logo{font-size:22px;margin:0}
+.ssm footer p.logo{margin-bottom:12px}
 .ssm header details{position:relative}
-.ssm header summary{list-style:none;cursor:pointer;font-size:34px;line-height:1;padding:6px 8px}
+.ssm header summary{list-style:none;cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
 .ssm header summary::-webkit-details-marker{display:none}
-.ssm header nav{position:absolute;right:0;top:56px;width:220px;background:#251540;border:1px solid #523a7a;border-radius:16px;padding:8px 0;text-align:left}
-.ssm header nav a{display:block;padding:10px 22px}
-.ssm section{padding:80px 0;scroll-margin-top:80px}
-.ssm .hero{padding:100px 0 120px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%) 0 0/170px 190px,radial-gradient(1px 1px at 70% 60%,#d9ccff 50%,transparent 51%) 0 0/110px 130px,radial-gradient(ellipse at 15% 100%,#4a3a68 0,transparent 45%),radial-gradient(ellipse at 85% 92%,#3d3060 0,transparent 40%),linear-gradient(#2b2a4d,#32365c 40%,#1c0f2f)}
-.ssm .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:15px;color:#b99ad8}
-.ssm .gold{color:#c9a877}
+.ssm header nav{position:absolute;right:0;top:50px;width:210px;background:#2b2340;border:1px solid #a395bd;text-align:left;padding:6px 0}
+.ssm header nav a{display:block;padding:9px 20px}
 .ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
-.ssm .btn{display:inline-block;border:1px solid #8b6aa9;border-radius:50px;padding:16px 42px;color:#faf7ff;margin:14px 6px 0}
-.ssm .solid{background:#8d6ca9;color:#12071f}
-.ssm .moons{display:flex;justify-content:center;gap:14%;padding:34px 0}
-.ssm .moons i{width:34px;height:34px;border-radius:50%;background:#8d6ca9}
-.ssm .moons i:nth-child(1){background:#3d2954}
-.ssm .moons i:nth-child(2){background:linear-gradient(90deg,transparent 50%,#62477d 50%)}
-.ssm .moons i:nth-child(4){background:linear-gradient(90deg,#62477d 50%,transparent 50%)}
-.ssm .sub{font:italic 27px/1.6 "Cormorant Garamond",Georgia,serif;color:#b8accb}
-.ssm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px;text-align:left}
-.ssm .card{border:1px solid #432c66;border-radius:30px;padding:40px 30px;background:#1d0f31}
-.ssm .card:hover{border-color:#8b6aa9;background:#241439}
-.ssm .icon{font-size:48px;color:#8d6ca9;margin-bottom:18px;line-height:1}
-.ssm .welcome{background:linear-gradient(#1c0f2f,#2c1b4d,#1c0f2f)}
-.ssm .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;text-align:left}
-.ssm .photo{aspect-ratio:3/4;border:2px dashed #7a5c9c;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#0e0818,#2a1d3a)}
-.ssm .circle{background:linear-gradient(#241532,#2d1b38)}
-.ssm .stack .btn{display:block;max-width:520px;margin:18px auto 0}
-.ssm footer{border-top:1px solid #3d2860;text-align:left;padding-bottom:30px}
-.ssm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px}
-.ssm footer a,.ssm footer span.link{display:block;padding:4px 0}
-.ssm .copy{text-align:center;border-top:1px solid #35234f;margin-top:40px;padding-top:26px;font-size:16px;color:#9d8fb4}
-.ssm .pagehero{padding:50px 0 44px}
-.ssm .pagehero h1{font-size:clamp(46px,7vw,72px)}
+.ssm .join{display:inline-block;color:#ecd9a0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;padding:12px 28px;margin-top:6px}
+.ssm .join:hover{background:#173f52}
+.ssm footer{background:#211c38;padding:44px 0 26px}
+.ssm .cats{display:flex;justify-content:center;align-items:center;gap:10px;white-space:nowrap;margin:26px 0}
+.ssm .cats a:hover{color:#ecd9a0}
+.ssm .moon{width:18px;height:20px;flex:none}
+.ssm .connect{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px}
+.ssm .signup{margin:30px auto 0;padding-top:30px;border-top:1px solid #594a78;max-width:760px;font-size:18px}
+.ssm .signup h3{font-size:23px;margin-top:0}
+.ssm .eyebrow{color:#ecd9a0;font-size:16px;margin-bottom:8px}
+.ssm .copy{margin:34px 0 0;font-size:16px;color:#b6adcc}
+@media (max-width:520px){.ssm .cats{font-size:15px;gap:5px}.ssm .cats .moon{width:13px;height:15px}.ssm .wrap{padding-left:14px;padding-right:14px}}
+@media (max-width:359px){.ssm .cats{font-size:13px;gap:3px}.ssm .cats .moon{width:11px;height:13px}}
 .ssm .app{max-width:1100px;margin:0 auto;padding:12px 12px 40px;text-align:left}
 .ssm .app h2{font-size:36px;margin:0 0 14px}
 .ssm .app h3{font-size:30px;margin:18px 0 8px}
-.ssm .app .card,.ssm .app section.card{border:1px solid #432c66;border-radius:22px;padding:22px 16px;margin:16px 0;background:#1d0f31;scroll-margin-top:90px}
-.ssm .app .card:hover{border-color:#432c66;background:#1d0f31}
-.ssm .app input,.ssm .app select,.ssm .app button{font:inherit;max-width:100%;padding:9px 14px;border-radius:12px;border:1px solid #8b6aa9;background:#faf7ff;color:#1c0f2f}
-.ssm .app button{background:#8d6ca9;color:#12071f;border-radius:50px;padding:10px 24px;cursor:pointer}
-.ssm .app details{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app .card,.ssm .app section.card{border:1px solid #594a78;border-radius:22px;padding:22px 16px;margin:16px 0;background:#211c38;scroll-margin-top:90px}
+.ssm .app .card:hover{border-color:#594a78;background:#211c38}
+.ssm .app input,.ssm .app select,.ssm .app button{font:inherit;max-width:100%;padding:9px 14px;border-radius:4px;border:1px solid #a395bd;background:#fbf8f0;color:#211c38}
+.ssm .app button{background:transparent;color:#ecd9a0;border:1px solid #ecd9a0;border-radius:4px;padding:10px 24px;cursor:pointer}
+.ssm .app button:hover{background:#173f52}
+.ssm .app details{border-top:1px solid #594a78;padding:12px 0}
 .ssm .app summary{cursor:pointer;color:#faf7ff}
-.ssm .app summary span{color:#e8d3a8}
+.ssm .app summary span{color:#ecd9a0}
 .ssm .app .soft{color:#b8accb}
-.ssm .app b{color:#e8d3a8}
-.ssm .app .item{border-top:1px solid #432c66;padding:12px 0}
+.ssm .app b{color:#ecd9a0}
+.ssm .app .item{border-top:1px solid #594a78;padding:12px 0}
 .ssm .app .item:first-of-type{border-top:0}
 .ssm .app .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ssm .app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .ssm .app .grid label{display:block}
 .ssm .app .grid input{width:100%}
 .ssm .app .grid>*{min-width:0}
-.ssm .app .math{background:#150a25;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.ssm .app .math{background:#17142a;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
 .ssm .app .y{display:inline-block;margin:6px 14px 10px 0}
 .ssm .app .positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:28px}
-.ssm .app .pos{border-top:1px solid #432c66;padding:9px 0}
+.ssm .app .pos{border-top:1px solid #594a78;padding:9px 0}
 .ssm .app #out{overflow-wrap:break-word}
 .ssm .app{font-size:20px}
 .ssm .app .center{text-align:center}
 .ssm .app .eyebrow{margin:34px 0 4px}
 .ssm .app .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
 .ssm .app .bar.small button{background:transparent;color:#faf7ff;font-size:.9em;padding:7px 18px}
-.ssm .app details.sec{border:1px solid #432c66;border-radius:22px;background:#1d0f31;margin:12px 0;padding:0;scroll-margin-top:90px}
+.ssm .app details.sec{border:1px solid #594a78;border-radius:22px;background:#211c38;margin:12px 0;padding:0;scroll-margin-top:90px}
 .ssm .app details.sec>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;list-style:none}
 .ssm .app details.sec>summary::-webkit-details-marker{display:none}
 .ssm .app details.sec>summary h2{margin:0;font-size:31px;line-height:1.2}
-.ssm .app details.sec>summary::after{content:"+";color:#e8d3a8;font-size:34px;line-height:1}
+.ssm .app details.sec>summary::after{content:"+";color:#ecd9a0;font-size:34px;line-height:1}
 .ssm .app details.sec[open]>summary::after{content:"\2212"}
 .ssm .app details.sec>.secbody{padding:0 18px 18px}
 .ssm .app .when{text-align:center}
@@ -98,7 +92,7 @@ body{margin:0;background:#1c0f2f}
 .ssm .app .check input{width:22px;height:22px;vertical-align:-3px}
 .ssm .app #bplace{flex:1;min-width:0;width:100%}
 .ssm .app input,.ssm .app select{min-width:0}
-.ssm .app .item.current{background:#2a1846;border-radius:12px;padding:12px}
+.ssm .app .item.current{background:#40345b;border-radius:12px;padding:12px}
 .ssm .app [hidden]{display:none!important}
 .ssm .app .zone{border:2px solid var(--edge);border-top-width:10px;border-radius:24px;background:var(--zone);margin:44px 0;padding:6px 12px 18px}
 .ssm .app .z-chart{--zone:#33205a;--edge:#a98ad8}
@@ -106,17 +100,17 @@ body{margin:0;background:#1c0f2f}
 .ssm .app .z-sky{--zone:#162f52;--edge:#7fb0df}
 .ssm .app .z-dict{--zone:#123d3c;--edge:#77c2b4}
 .ssm .app .zone .grouphead{text-align:center;margin:0 0 14px;padding-top:18px;scroll-margin-top:90px}
-.ssm .app .zone .grouphead h2{font-size:46px;color:#e8d3a8;margin:0 0 8px;line-height:1.15}
+.ssm .app .zone .grouphead h2{font-size:46px;color:#ecd9a0;margin:0 0 8px;line-height:1.15}
 .ssm .app .zone .soft{color:#d6cce6}
 .ssm .app .controls{justify-content:center}
-.ssm .app .tapnote{text-align:center;font-size:1.15rem;font-weight:700;color:#e8d3a8;margin:14px 0 8px}
+.ssm .app .tapnote{text-align:center;font-size:1.15rem;font-weight:700;color:#ecd9a0;margin:14px 0 8px}
 .ssm .app .wheelwrap{position:relative}
 .ssm .app .wheel .tap{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .ssm .app .wheel .spot{fill:transparent;stroke:transparent;stroke-width:3}
-.ssm .app .wheel .tap:hover .spot,.ssm .app .wheel .tap:focus-visible .spot{stroke:#8b6aa9}
-.ssm .app .wheel .tap.on .spot{stroke:#e8d3a8}
-.ssm .app .wheeltip{position:absolute;z-index:5;box-sizing:border-box;width:min(330px,100%);background:#2a1b45;border:2px solid #e8d3a8;border-radius:16px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.6);text-align:left;color:#faf7ff}
-.ssm .app .wheeltip h3{margin:0 40px 8px 0;font-size:1.35rem;color:#e8d3a8}
+.ssm .app .wheel .tap:hover .spot,.ssm .app .wheel .tap:focus-visible .spot{stroke:#a395bd}
+.ssm .app .wheel .tap.on .spot{stroke:#ecd9a0}
+.ssm .app .wheeltip{position:absolute;z-index:5;box-sizing:border-box;width:min(330px,100%);background:#2b2340;border:2px solid #ecd9a0;border-radius:16px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.6);text-align:left;color:#faf7ff}
+.ssm .app .wheeltip h3{margin:0 40px 8px 0;font-size:1.35rem;color:#ecd9a0}
 .ssm .app .wheeltip p{margin:5px 0;font-size:1.05rem;line-height:1.45}
 .ssm .app .wheeltip .tipclose{position:absolute;top:6px;right:8px;width:40px;height:40px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#faf7ff;font-size:1.7rem;line-height:1;cursor:pointer}
 .ssm .app .wheeltip.sheet{position:fixed;left:10px;right:10px;width:auto;max-height:46vh;overflow:auto;z-index:1000}
@@ -126,18 +120,71 @@ body{margin:0;background:#1c0f2f}
 .ssm .app .wheel .slice:hover .edge,.ssm .app .wheel .slice:focus-visible .edge{stroke:#b99ad8}
 .ssm .app .wheel .slice.on .edge{stroke:#fff}
 .ssm .app .wheeltip .more{font-weight:400}
-.ssm .app .wheeltip h4{margin:14px 0 4px;font-size:1.15rem;color:#e8d3a8}
+.ssm .app .wheeltip h4{margin:14px 0 4px;font-size:1.15rem;color:#ecd9a0}
 .ssm .app .wheeltip.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 20px));max-height:84vh;overflow:auto;z-index:1000;box-shadow:0 0 0 100vmax rgba(5,2,12,.6)}
-.ssm .app .wheeltip .agebtn{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%;box-sizing:border-box;margin:7px 0;padding:11px 14px;border:1px solid #8b6aa9;border-radius:12px;background:#1d0f31;color:#faf7ff;font:inherit;font-size:1rem;text-align:left;cursor:pointer}
+.ssm .app .wheeltip .agebtn{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%;box-sizing:border-box;margin:7px 0;padding:11px 14px;border:1px solid #a395bd;border-radius:12px;background:#211c38;color:#faf7ff;font:inherit;font-size:1rem;text-align:left;cursor:pointer}
 .ssm .app .wheeltip .agebtn span{flex:1 1 220px}
-.ssm .app .wheeltip .agebtn em{font-style:normal;color:#e8d3a8}
-.ssm .app .wheeltip .agebtn.isnow{border:2px solid #e8d3a8;background:#432c66}
-.ssm .app .wheeltip.modal .tipclose,.ssm .app .wheeltip.sheet .tipclose{position:sticky;top:0;float:right;margin:-8px -10px 0 8px;background:#432c66;z-index:2}
+.ssm .app .wheeltip .agebtn em{font-style:normal;color:#ecd9a0}
+.ssm .app .wheeltip .agebtn.isnow{border:2px solid #ecd9a0;background:#594a78}
+.ssm .app .wheeltip.modal .tipclose,.ssm .app .wheeltip.sheet .tipclose{position:sticky;top:0;float:right;margin:-8px -10px 0 8px;background:#594a78;z-index:2}
 .ssm .app .wheeltip.modal h3,.ssm .app .wheeltip.sheet h3{margin-right:0}
-.ssm .midbg{background:#ded3ee}
-.ssm .triplemoon svg{fill:#5f3f85}
-.ssm .midbg .app>.bar.small button{color:#2a1846;border-color:#5f3f85}
-.ssm .midbg .app>p.soft{color:#3b2757}
+.ssm .app .z-save{--zone:#3d2a14;--edge:#d9b672}
+.ssm .app fieldset.bdate{border:0;padding:0;margin:12px 0}
+.ssm .app fieldset.bdate legend{padding:0;font-weight:700}
+.ssm .app .dategrid{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:12px}
+.ssm .app .dategrid label{min-width:0}
+.ssm .app .dategrid select,.ssm .app .dategrid input{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:520px){.ssm .app .dategrid{grid-template-columns:1fr 1fr}.ssm .app .dategrid label:first-child{grid-column:1/-1}}
+#report{display:none}
+.ssm header{position:sticky;top:0;z-index:5}
+.ssm header details summary{color:#ded8ee}
+.ssm header nav{line-height:1.5}
+.ssm .darktop{position:relative;overflow:hidden;background:linear-gradient(180deg,#211c38,#3c3254)}
+.ssm .darktop .stars{position:absolute}
+.ssm .darktop>.hero,.ssm .darktop>.topbar{position:relative;z-index:1}
+.ssm .pagehero{padding:38px 0 8px}
+.ssm .pagehero .eyebrow{letter-spacing:.3em;text-transform:uppercase}
+.ssm .app.topbar{padding-top:4px;padding-bottom:26px}
+.ssm .midbg{position:relative;background:#f4ecdc}
+.ssm .app{font-variant-numeric:lining-nums}
+.ssm .app svg text{font-variant-numeric:lining-nums}
+.ssm .app h1,.ssm .app h2,.ssm .app h3{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400}
+.ssm .app h2{font-size:clamp(24px,4.4vw,34px);line-height:1.35}
+.ssm .app h3{font-size:clamp(21px,3.6vw,26px);line-height:1.35}
+.ssm .app details.sec{border-radius:6px;background:#211c38}
+.ssm .app details.sec>summary h2{font-size:clamp(21px,3.6vw,28px);line-height:1.35}
+.ssm .app .zone{border:0;border-radius:6px}
+.ssm .app .z-chart{--zone:#594a78}
+.ssm .app .z-prof{--zone:#40345b}
+.ssm .app .z-sky{--zone:#173f52}
+.ssm .app .z-save{--zone:#211c38;background:#211c38}
+.ssm .app .z-dict{--zone:#0e2c38}
+.ssm .app .zone .grouphead h2{font-size:clamp(27px,5.4vw,42px);color:#f3efff;line-height:1.3}
+.ssm .app .wheeltip,.ssm .app .wheeltip h3{line-height:1.5}
+.ssm .midbg .app>p.soft{color:#3c3254;text-align:center}
+.ssm .triplemoon svg{fill:#4a2f6b}
+@media print{@page{margin:.6in}
+html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+body.hasreport>*:not(#report){display:none !important}
+#report{display:block;color:#1c0f2f;font:11.5pt/1.5 Raleway,Arial,sans-serif;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#report h1,#report h2,#report h3{font-family:Georgia,serif;color:#594a78;line-height:1.25;break-after:avoid}
+#report h1{font-size:28pt;margin:.2em 0}
+#report .rcover{text-align:center;border-bottom:3px solid #8d6ca9;padding-bottom:12px;margin-bottom:12px}
+#report .rcover p{margin:2px 0}
+#report .rbrand,#report .rname{font-family:Georgia,serif;font-size:15pt;color:#594a78}
+#report .rmade{color:#5b4b73;font-size:10pt}
+#report .rpart+.rpart{break-before:page}
+#report h2{font-size:20pt;border-bottom:2px solid #8d6ca9;padding-bottom:4px;margin:0 0 10px}
+#report h3{font-size:15pt;margin:18px 0 6px}
+#report h4{font-size:12pt;color:#594a78;margin:10px 0 2px;break-after:avoid}
+#report p{margin:4px 0}
+#report .item,#report .math{break-inside:avoid;border-left:3px solid #b99ad8;padding:2px 0 2px 10px;margin:8px 0}
+#report .rsub,#report .rwheel,#report .pos{break-inside:avoid}
+#report .soft{color:#4b3a66}
+#report svg.wheel{display:block;width:100%;max-width:5.6in;height:auto;margin:8px auto;break-inside:avoid}
+#report .key{text-align:center;font-size:10pt}
+#report .key span{display:inline-block;margin:0 6px}
+}
 .ssm .triplemoon{padding:34px 12px}
 .ssm .triplemoon svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto}
 </style>
@@ -145,34 +192,44 @@ body{margin:0;background:#1c0f2f}
 <body>
 <div class="ssm" id="home">
 <header><div class="wrap">
-<a class="logo" href="../#home">&#9790; Selena Silvermoon</a>
+<a class="logo" href="../#home">Selena Silvermoon</a>
 <details><summary aria-label="Menu">&#9776;</summary><nav>
-<a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a>
+<a href="../#home">Home</a><a href="../#services">Explore</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a>
 </nav></details>
 </div></header>
+<div class="darktop">
+<div class="stars" aria-hidden="true"><i style="left:37.0%;top:37.5%;width:1px;height:1px;animation-delay:-0.8s,-0.6s"></i><i style="left:24.7%;top:99.9%;width:1px;height:1px;animation-delay:-0.8s,-9.0s"></i><i style="left:48.7%;top:39.0%;width:2px;height:2px;animation-delay:-2.3s,-12.6s"></i><i style="left:9.0%;top:23.4%;width:2px;height:2px;animation-delay:-0.1s,-3.7s"></i><i style="left:47.4%;top:91.1%;width:2px;height:2px;animation-delay:-2.9s,-9.3s"></i><i style="left:99.2%;top:6.3%;width:1px;height:1px;animation-delay:-2.5s,-5.3s"></i><i style="left:33.8%;top:69.1%;width:1px;height:1px;animation-delay:-2.0s,-9.1s"></i><i style="left:58.2%;top:14.2%;width:1px;height:1px;animation-delay:-0.3s,-13.2s"></i><i style="left:70.2%;top:14.8%;width:2px;height:2px;animation-delay:-3.4s,-6.4s"></i><i style="left:88.1%;top:28.6%;width:3px;height:3px;animation-delay:-1.4s,-12.3s"></i><i style="left:15.8%;top:60.1%;width:1px;height:1px;animation-delay:-2.1s,-4.4s"></i><i style="left:95.0%;top:84.3%;width:2px;height:2px;animation-delay:-2.0s,-2.8s"></i><i style="left:35.6%;top:28.4%;width:1px;height:1px;animation-delay:-2.6s,-11.3s"></i><i style="left:91.3%;top:54.5%;width:3px;height:3px;animation-delay:-1.4s,-12.7s"></i><i style="left:34.3%;top:26.7%;width:2px;height:2px;animation-delay:-1.7s,-5.3s"></i><i style="left:17.5%;top:39.6%;width:2px;height:2px;animation-delay:-0.7s,-9.3s"></i><i style="left:20.2%;top:76.6%;width:1px;height:1px;animation-delay:-1.2s,-0.2s"></i><i style="left:34.2%;top:17.0%;width:2px;height:2px;animation-delay:-1.7s,-3.2s"></i><i style="left:56.4%;top:40.7%;width:2px;height:2px;animation-delay:-0.3s,-1.0s"></i><i style="left:3.4%;top:66.3%;width:1px;height:1px;animation-delay:-3.1s,-7.4s"></i><i style="left:80.8%;top:50.5%;width:1px;height:1px;animation-delay:-2.8s,-13.7s"></i><i style="left:19.0%;top:91.3%;width:1px;height:1px;animation-delay:-1.4s,-9.2s"></i><i style="left:74.4%;top:35.1%;width:1px;height:1px;animation-delay:-3.9s,-0.0s"></i><i style="left:21.0%;top:87.5%;width:2px;height:2px;animation-delay:-0.1s,-13.5s"></i><i style="left:17.2%;top:33.8%;width:3px;height:3px;animation-delay:-1.7s,-1.7s"></i><i style="left:60.5%;top:49.7%;width:1px;height:1px;animation-delay:-1.9s,-2.2s"></i><i style="left:10.8%;top:72.1%;width:1px;height:1px;animation-delay:-2.6s,-10.1s"></i><i style="left:72.6%;top:71.5%;width:3px;height:3px;animation-delay:-1.9s,-5.5s"></i><i style="left:45.5%;top:5.1%;width:2px;height:2px;animation-delay:-0.2s,-1.6s"></i><i style="left:72.5%;top:70.8%;width:1px;height:1px;animation-delay:-2.4s,-0.3s"></i><i style="left:82.9%;top:52.8%;width:2px;height:2px;animation-delay:-3.9s,-10.5s"></i><i style="left:50.3%;top:70.5%;width:3px;height:3px;animation-delay:-0.8s,-3.2s"></i><i style="left:38.4%;top:52.0%;width:3px;height:3px;animation-delay:-0.8s,-4.1s"></i><i style="left:90.9%;top:74.3%;width:2px;height:2px;animation-delay:-3.7s,-13.7s"></i><i style="left:63.2%;top:8.0%;width:1px;height:1px;animation-delay:-1.7s,-10.4s"></i><i style="left:51.6%;top:62.5%;width:2px;height:2px;animation-delay:-3.8s,-11.0s"></i><i style="left:65.1%;top:10.9%;width:2px;height:2px;animation-delay:-1.9s,-5.3s"></i><i style="left:84.7%;top:31.2%;width:3px;height:3px;animation-delay:-1.2s,-8.6s"></i><i style="left:93.6%;top:72.8%;width:3px;height:3px;animation-delay:-3.3s,-8.5s"></i><i style="left:67.3%;top:19.6%;width:2px;height:2px;animation-delay:-3.3s,-7.1s"></i><i style="left:26.9%;top:6.9%;width:1px;height:1px;animation-delay:-2.9s,-3.8s"></i><i style="left:78.0%;top:62.5%;width:2px;height:2px;animation-delay:-3.3s,-13.8s"></i><i style="left:80.4%;top:50.4%;width:2px;height:2px;animation-delay:-1.1s,-12.4s"></i><i style="left:24.5%;top:24.6%;width:2px;height:2px;animation-delay:-1.0s,-7.1s"></i><i style="left:25.0%;top:81.3%;width:2px;height:2px;animation-delay:-2.4s,-11.6s"></i><i style="left:49.7%;top:10.6%;width:2px;height:2px;animation-delay:-0.4s,-1.2s"></i><i style="left:78.0%;top:99.3%;width:1px;height:1px;animation-delay:-3.7s,-11.0s"></i><i style="left:2.2%;top:19.1%;width:1px;height:1px;animation-delay:-1.1s,-1.3s"></i><i style="left:86.9%;top:90.5%;width:2px;height:2px;animation-delay:-3.7s,-1.3s"></i><i style="left:35.8%;top:98.1%;width:3px;height:3px;animation-delay:-0.3s,-11.1s"></i><i style="left:85.9%;top:65.4%;width:1px;height:1px;animation-delay:-1.5s,-11.6s"></i><i style="left:72.5%;top:60.0%;width:1px;height:1px;animation-delay:-1.3s,-4.2s"></i><i style="left:96.7%;top:6.6%;width:2px;height:2px;animation-delay:-3.6s,-12.8s"></i><i style="left:34.8%;top:16.0%;width:3px;height:3px;animation-delay:-1.0s,-5.5s"></i><i style="left:72.8%;top:6.5%;width:2px;height:2px;animation-delay:-2.1s,-1.2s"></i><i style="left:33.7%;top:19.9%;width:1px;height:1px;animation-delay:-3.8s,-0.8s"></i><i style="left:82.5%;top:55.9%;width:1px;height:1px;animation-delay:-1.3s,-12.3s"></i><i style="left:47.9%;top:56.3%;width:3px;height:3px;animation-delay:-3.7s,-14.0s"></i><i style="left:22.5%;top:21.8%;width:1px;height:1px;animation-delay:-0.7s,-1.9s"></i><i style="left:6.1%;top:88.7%;width:2px;height:2px;animation-delay:-2.3s,-8.6s"></i><i style="left:81.4%;top:43.7%;width:2px;height:2px;animation-delay:-2.7s,-10.3s"></i><i style="left:69.2%;top:98.3%;width:2px;height:2px;animation-delay:-2.0s,-5.1s"></i><i style="left:18.7%;top:26.6%;width:3px;height:3px;animation-delay:-3.8s,-11.7s"></i><i style="left:50.0%;top:97.2%;width:2px;height:2px;animation-delay:-2.1s,-13.1s"></i><i style="left:80.7%;top:56.9%;width:2px;height:2px;animation-delay:-1.6s,-1.9s"></i><i style="left:64.7%;top:12.4%;width:2px;height:2px;animation-delay:-1.6s,-0.5s"></i><i style="left:50.7%;top:29.6%;width:2px;height:2px;animation-delay:-1.5s,-0.4s"></i><i style="left:83.0%;top:1.4%;width:1px;height:1px;animation-delay:-3.3s,-6.3s"></i><i style="left:76.8%;top:84.2%;width:1px;height:1px;animation-delay:-2.3s,-8.1s"></i><i style="left:37.3%;top:50.2%;width:1px;height:1px;animation-delay:-4.0s,-10.0s"></i><i style="left:98.6%;top:35.8%;width:2px;height:2px;animation-delay:-3.8s,-9.1s"></i><i style="left:84.3%;top:64.6%;width:2px;height:2px;animation-delay:-1.9s,-8.1s"></i><i style="left:75.3%;top:43.0%;width:2px;height:2px;animation-delay:-3.0s,-9.4s"></i><i style="left:92.9%;top:66.3%;width:1px;height:1px;animation-delay:-2.6s,-0.9s"></i><i style="left:51.0%;top:48.4%;width:1px;height:1px;animation-delay:-1.9s,-2.4s"></i><i style="left:64.7%;top:78.6%;width:1px;height:1px;animation-delay:-3.1s,-10.4s"></i><i style="left:68.4%;top:45.4%;width:3px;height:3px;animation-delay:-1.2s,-5.6s"></i><i style="left:44.7%;top:62.9%;width:2px;height:2px;animation-delay:-2.0s,-9.2s"></i><i style="left:13.6%;top:97.1%;width:2px;height:2px;animation-delay:-0.4s,-10.0s"></i><i style="left:36.2%;top:57.3%;width:2px;height:2px;animation-delay:-0.8s,-7.3s"></i><i style="left:17.4%;top:14.6%;width:3px;height:3px;animation-delay:-3.3s,-1.2s"></i><i style="left:21.8%;top:63.6%;width:2px;height:2px;animation-delay:-1.0s,-12.3s"></i><i style="left:95.6%;top:1.4%;width:1px;height:1px;animation-delay:-1.8s,-11.6s"></i><i style="left:31.4%;top:97.7%;width:2px;height:2px;animation-delay:-2.9s,-10.3s"></i><i style="left:30.2%;top:31.1%;width:3px;height:3px;animation-delay:-0.2s,-3.0s"></i><i style="left:85.5%;top:41.5%;width:2px;height:2px;animation-delay:-3.6s,-0.0s"></i><i style="left:51.6%;top:20.3%;width:1px;height:1px;animation-delay:-3.7s,-10.6s"></i><i style="left:90.6%;top:42.5%;width:2px;height:2px;animation-delay:-0.6s,-2.0s"></i><i style="left:93.6%;top:43.6%;width:2px;height:2px;animation-delay:-0.2s,-5.7s"></i><i style="left:99.0%;top:28.5%;width:1px;height:1px;animation-delay:-3.1s,-4.4s"></i></div>
 <div class="hero pagehero"><div class="wrap">
 <p class="eyebrow">Astrology</p>
 <h1>Sky Today</h1>
 <p class="narrow">Explore your birth chart, find the theme of your year and see today's sky.</p>
 </div></div>
-<div class="midbg"><main class="app">
+<div class="app topbar">
 <div class="bar">
 <button type="button" data-jump="birth-form">My Birth Chart</button>
 <button type="button" data-jump="prof-help">Profections</button>
 <button type="button" data-jump="sky-head">Today's Sky</button>
+<button type="button" data-jump="savepdf">Save as PDF</button>
 <button type="button" data-jump="dictionary">Dictionary</button>
 </div>
 <div class="bar small">
 <button type="button" id="openall">Open all sections</button>
 <button type="button" id="closeall">Close all sections</button>
 </div>
-
+</div>
+</div>
+<div class="midbg"><main class="app">
 <div class="zone z-chart">
 <div class="grouphead"><h2>Your Birth Chart</h2></div>
 <details class="sec" id="birth-form" open><summary><h2>My birth chart: enter details</h2></summary><div class="secbody">
 <p class="tapnote">Enter your details once. This whole page will use them.</p>
+<fieldset class="bdate"><legend>Birth date</legend>
+<div class="dategrid">
+<label>Month <select id="bmonth"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+<label>Day <input type="text" id="bday" inputmode="numeric" maxlength="2" placeholder="Day" autocomplete="off"></label>
+<label>Year <input type="text" id="byear" inputmode="numeric" maxlength="4" placeholder="Year" autocomplete="off"></label>
+</div></fieldset>
 <div class="grid">
-<label>Birth date <input type="date" id="bdate" min="1900-01-01"></label>
 <label>Birth time <input type="time" id="btime"></label>
 </div>
 <p><label class="check"><input type="checkbox" id="notime"> I don't know the birth time</label></p>
@@ -239,6 +296,22 @@ body{margin:0;background:#1c0f2f}
 <div id="out" aria-live="polite">The sky has not loaded. If this message stays here, the app code is not running.</div>
 
 </div>
+<div class="zone z-save">
+<div class="grouphead"><h2>Save Your Results</h2></div>
+<details class="sec" id="savepdf"><summary><h2>Save my results as a PDF</h2></summary><div class="secbody">
+<p>Choose what to include.</p>
+<p><label class="check"><input type="checkbox" id="pdfchart" disabled> Birth chart</label></p>
+<p><label class="check"><input type="checkbox" id="pdfprof" disabled> Annual profections</label></p>
+<p><label class="check"><input type="checkbox" id="pdfsky" checked> The sky for the date shown</label></p>
+<p><label class="check"><input type="checkbox" id="pdfdict"> Astrology dictionary (adds pages)</label></p>
+<p class="soft" id="pdfneed">To save a birth chart or profections, enter your birth details first.</p>
+<p><label>Name for the cover (optional) <input type="text" id="pdfname" maxlength="60" autocomplete="off"></label></p>
+<p><button type="button" id="pdfgo">Save my results as a PDF</button></p>
+<p id="pdferr" class="err" role="alert"></p>
+<p>This opens your device's print screen. Choose the option to save as a PDF. On a phone or tablet, you may find it under the share or printer choices. If nothing opens, open this page in Safari or Chrome.</p>
+<p class="soft">Your PDF shows the birth details you entered, so share it only with people you want to see them.</p>
+</div></details>
+</div>
 <div class="zone z-dict">
 <div class="grouphead"><h2>Astrology Dictionary</h2></div>
 <details class="sec" id="dictionary"><summary><h2>Look up a term</h2></summary><div class="secbody" id="dictbody"></div></details>
@@ -249,11 +322,15 @@ body{margin:0;background:#1c0f2f}
 <div class="triplemoon" aria-hidden="true"><svg viewBox="0 0 150 50" fill="#8d6ca9"><path d="M17 3C39 3 49 14 49 25C49 36 39 47 17 47C29 40 34 33 34 25C34 17 29 10 17 3Z"/><circle cx="75" cy="25" r="21"/><path d="M133 3C111 3 101 14 101 25C101 36 111 47 133 47C121 40 116 33 116 25C116 17 121 10 133 3Z"/></svg></div></div>
 
 <footer><div class="wrap">
-<div class="cols">
-<div><p class="logo">&#9790; Selena Silvermoon</p><p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology.</p></div>
-<div><p class="eyebrow">Explore</p><a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a></div>
-<div><p class="eyebrow">Connect</p><span class="link">Instagram</span><span class="link">Facebook</span><span class="link">YouTube</span></div>
-</div>
+<p class="logo">Selena Silvermoon</p>
+<p class="narrow">Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>
+<div class="cats"><a href="../tarot/">Tarot</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="../astrology/">Astrology</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="../numerology/">Numerology</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="../silvermoon-grimoire/">Grimoire</a></div>
+<p class="eyebrow">Connect</p>
+<div class="connect"><span>Instagram</span><span>Facebook</span><span>YouTube</span></div>
+<div class="signup"><h3>Join Me on My Journey</h3>
+<p>Although I've been practicing for 20+ years, I'm just getting started on sharing my journey online. I'm always working on new apps to help fellow witches. I create tools that I want and need, and I feel like they could be helpful to others too.</p>
+<p>Join my email list to get updates on new tools, news, and other offerings as they become available.</p>
+<a class="join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a></div>
 <p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
 </div></footer>
 </div>
@@ -299,7 +376,8 @@ const TERMS=[
 ["Rising sign (Ascendant)","The sign coming up over the eastern horizon at your birth. It needs an accurate birth time and place."],
 ["Midheaven (MC)","The point where the zodiac crosses the upper meridian. It is read for career and public life."],
 ["House","One of 12 areas of life. Planets say what, signs say how, houses say where."],
-["Whole Sign houses","The whole rising sign is your 1st house, the next sign is your 2nd, and so on. This page uses this system."],
+["Whole Sign houses","The whole rising sign is your 1st house, the next sign is your 2nd, and so on. It is one of the two choices on this page."],
+["Placidus houses","A house system based on birth time and place, so houses can be different sizes. It is the default on this page."],
 ["Lunar nodes (☊ ☋)","The two points where the Moon's path crosses the Sun's path. The North Node is read as growth you are reaching toward. The South Node is read as what is familiar. Mean is a smoothed position. True includes the wobble."],
 ["Black Moon Lilith (⚸)","A calculated point, the far point of the Moon's orbit. It is read as the untamed, instinctive part of you, including what has been shamed or pushed down. Its hard side is read as rage, shutting people out, or hiding that part. Mean is smoothed. True follows the orbit's wobble, and the two can land far apart. The asteroid Lilith is a different thing and is not shown."],
 ["Chiron (⚷)","A small body orbiting between Saturn and Uranus. It is read as a tender spot that can become a source of wisdom."],
@@ -697,15 +775,16 @@ function openAndShow(id){
 /* ---------- chart wheel ---------- */
 function polar(r,a){const t=a*Math.PI/180;return [(360+r*Math.cos(t)).toFixed(1),(360-r*Math.sin(t)).toFixed(1)]}
 function spread(list,gap){
- const items=list.map(p=>({...p,at:p.l})).sort((a,b)=>a.at-b.at);
- for(let pass=0;pass<300;pass++){
+ const items=list.map(p=>({...p,at:p.l})).sort((a,b)=>a.at-b.at), n=items.length;
+ for(let pass=0;pass<600&&n>1;pass++){
   let moved=false;
-  for(let i=0;i<items.length;i++){
-   const a=items[i],b=items[(i+1)%items.length], d=norm(b.at-a.at);
-   if(items.length>1&&(d<gap-0.05||d>359)){const push=(gap-(d>359?d-360:d))/2;a.at=norm(a.at-push);b.at=norm(b.at+push);moved=true}
+  for(let i=0;i<n;i++){
+   const a=items[i],b=items[(i+1)%n], d=b.at-a.at+(i===n-1?360:0);
+   if(d<gap-0.05){const push=(gap-d)/2;a.at-=push;b.at+=push;moved=true}
   }
   if(!moved)break;
  }
+ items.forEach(p=>{p.at=norm(p.at)});
  return items;
 }
 const wheelData={};
@@ -975,8 +1054,8 @@ function birthdayIn(b,year){return new Date(year,b.m-1,b.d,12)}
 function buildChart(){
  const err=$("birtherr"); err.textContent="";
  const fail=m=>{err.textContent=m};
- const bd=$("bdate").value; if(!bd) return fail("Enter a birth date.");
- const [y,m,d]=bd.split("-").map(Number), birth={y,m,d};
+ const bd=readBirthDate(); if(bd.error) return fail(bd.error);
+ const {y,m,d}=bd, birth={y,m,d};
  const now=new Date(), today={y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()};
  const age=ageOn(birth,today);
  if(y<1900||age<0) return fail("Enter a birth date from 1900 up to today.");
@@ -1012,10 +1091,12 @@ function buildChart(){
  const ang=hasHouses?angles(utc,loc.latitude,loc.longitude):null;
  chart={birth,age,noTime,loc,offset,notes,utc,pts,ang,youth:age<18,wall,mode,
   standard:loc?standardOffset(y,loc.timezone):null,recorded:loc?resolveLocal(wall,loc.timezone).offset:null};
+ chart.lilith=$("lilithtype").value; chart.nodes=$("nodetype").value;
  setHouses(chart);
  openState["birth-summary"]=true; openState["prof-now"]=true;
  renderNatal(); renderProf(age);
  render(skyDate||new Date()); /* the sky uses the same birth details */
+ updateSaveBoxes();
  openAndShow("birth-summary");
 }
 function renderNatal(){
@@ -1132,7 +1213,114 @@ function renderProf(viewAge){
  $("profage").onchange=e=>{openState["prof-now"]=true;renderProf(+e.target.value);$("profage").focus({preventScroll:true})};
 }
 
+/* ---------- save as PDF (the browser's own print screen makes the file) ---------- */
+const PRINT_COLORS={"#150a25":"#ffffff","#faf7ff":"#1c0f2f","#e8d3a8":"#6b4a12","#cfc3e0":"#3b2757","#b8accb":"#4b3a66","#c9a877":"#7a5a1e",
+ "#7fb8c9":"#2f6f85","#e29a9a":"#a63d3d","#8fcf9f":"#2f7a45","#e2b07a":"#9a5a12"};
+const PRINT_SLICES={"#e8d3a8":"#f2dca6","#1d0f31":"#ffffff","#2a1846":"#eee6f8"};
+function printable(node){
+ const box=node.cloneNode(true);
+ /* leave out anything that only works on a screen */
+ box.querySelectorAll("button,select,label,input,.tapnote,.wheeltip,.wheel .spot,.wheel .edge,.wheel title,[data-noprint]").forEach(x=>x.remove());
+ box.querySelectorAll("p").forEach(p=>{if(!p.textContent.trim())p.remove()});
+ box.querySelectorAll("svg.wheel").forEach(svg=>{
+  const prof=!!svg.querySelector(".slice");
+  svg.querySelectorAll("[fill],[stroke]").forEach(el=>["fill","stroke"].forEach(a=>{
+   const v=el.getAttribute(a); if(!v)return;
+   if(prof&&el.tagName==="path"&&a==="fill"&&PRINT_SLICES[v]) el.setAttribute(a,PRINT_SLICES[v]);
+   else if(PRINT_COLORS[v]) el.setAttribute(a,PRINT_COLORS[v]);
+  }));
+  svg.querySelectorAll(".tap").forEach(g=>["class","tabindex","role","aria-label"].forEach(a=>g.removeAttribute(a)));
+ });
+ box.querySelectorAll("[style]").forEach(el=>{el.removeAttribute("style")});
+ /* every collapsed section prints open */
+ [...box.querySelectorAll("details")].reverse().forEach(d=>{
+  const div=document.createElement("div"); div.className=d.classList.contains("sec")?"rsec":"rsub";
+  const sum=d.querySelector(":scope > summary");
+  if(sum){
+   const inner=sum.querySelector("h2"), h=document.createElement(d.classList.contains("sec")?"h3":"h4");
+   h.innerHTML=(inner||sum).innerHTML; div.appendChild(h); sum.remove();
+  }
+  while(d.firstChild)div.appendChild(d.firstChild);
+  if(div.querySelector("svg.wheel")) div.classList.add("rwheel");
+  d.replaceWith(div);
+ });
+ box.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id")); box.removeAttribute("id");
+ return box;
+}
+function reportPart(title,nodes){
+ const part=document.createElement("section"); part.className="rpart";
+ part.innerHTML=`<h2>${title}</h2>`;
+ nodes.forEach(n=>part.appendChild(printable(n)));
+ return part;
+}
+function birthLines(){
+ const c=chart, b=c.birth, d=new Date(c.wall);
+ const rows=[["Birth date",fmt(new Date(b.y,b.m-1,b.d,12))],
+  ["Birth time",c.noTime?"Not known":d.toLocaleTimeString("en-US",{timeZone:"UTC",hour:"numeric",minute:"2-digit"})],
+  ["Birth place",c.loc?c.loc.name:"Not entered"]];
+ if(!c.noTime) rows.push(["Clock time used",fmtOffset(c.offset)+" ("+{auto:"recorded time rules",standard:"standard time",daylight:"daylight saving time",custom:"my own offset"}[c.mode]+")"]);
+ if(c.ang) rows.push(["House system",SYSNAME[c.sys]]);
+ rows.push(["Lilith",c.lilith==="true"?"True Black Moon":"Mean Black Moon"],["Lunar nodes",c.nodes==="true"?"True node":"Mean node"]);
+ return rows.map(r=>`<p><b>${r[0]}:</b> ${esc(r[1])}</p>`).join("");
+}
+function buildReport(want,name){
+ const old=$("report"); if(old)old.remove();
+ const rep=document.createElement("div"); rep.id="report";
+ const personal=chart&&(want.chart||want.prof);
+ rep.innerHTML=`<div class="rcover"><p class="rbrand">☾ Selena Silvermoon</p><h1>Astrology Report</h1>${name?`<p class="rname">${esc(name)}</p>`:""}${personal?birthLines():""}<p class="rmade">Saved on ${fmt(new Date())}</p></div>`;
+ if(want.chart) rep.appendChild(reportPart("Birth Chart",[$("natal")]));
+ if(want.prof){
+  const how=document.createElement("div");
+  how.innerHTML=[...document.querySelectorAll("#prof-help .secbody > p:not([class])")].filter(p=>!p.querySelector("button")).map(p=>p.outerHTML).join("");
+  const body=$("prof").cloneNode(true);
+  /* the 12 houses list in the birth chart already has the long descriptions */
+  if(want.chart&&chart.ang) body.querySelectorAll("#prof-chart p.more").forEach(x=>x.remove());
+  rep.appendChild(reportPart("Annual Profections",[how,body]));
+ }
+ if(want.sky){
+  const when=document.createElement("div");
+  when.innerHTML=`<p>${$("skywhen").innerHTML}</p>`;
+  const body=$("out").cloneNode(true);
+  body.querySelectorAll("p.soft").forEach(p=>{if(p.textContent.indexOf("Change the time")>=0)p.textContent="These move fast, often within hours."});
+  rep.appendChild(reportPart($("skytitle").textContent==="Today's Sky"?"The Sky on the Day Shown":"Sky for the Date Shown",[when,body]));
+ }
+ if(want.dict) rep.appendChild(reportPart("Astrology Dictionary",[$("dictbody")]));
+ document.body.appendChild(rep); document.body.classList.add("hasreport");
+ return rep;
+}
+function updateSaveBoxes(){
+ ["pdfchart","pdfprof"].forEach(id=>{const x=$(id), was=x.disabled; x.disabled=!chart; if(was&&chart)x.checked=true; if(!chart)x.checked=false});
+ $("pdfneed").hidden=!!chart;
+}
+function savePDF(){
+ const err=$("pdferr"); err.textContent="";
+ const want={chart:$("pdfchart").checked&&!!chart,prof:$("pdfprof").checked&&!!chart,sky:$("pdfsky").checked,dict:$("pdfdict").checked};
+ if(!Object.values(want).some(Boolean)){err.textContent="Check at least one part to save.";return}
+ if(want.sky&&!A){err.textContent="The sky has not loaded, so it cannot be saved.";return}
+ closeTip();
+ const name=$("pdfname").value.trim();
+ buildReport(want,name);
+ /* the browser suggests the page title as the file name */
+ const title=document.title;
+ document.title="Astrology Report"+(name?" - "+name:"");
+ window.addEventListener("afterprint",()=>{document.title=title},{once:true});
+ if(typeof window.print!=="function"){err.textContent="This browser cannot open the print screen. Open the page in Safari or Chrome.";return}
+ window.print();
+}
+
+/* ---------- birthday fields ---------- */
+function readBirthDate(){
+ const m=$("bmonth").value, ds=$("bday").value.trim(), ys=$("byear").value.trim();
+ if(!m||!ds||!ys) return {error:"Enter your birth month, day and year."};
+ if(!/^\d{1,2}$/.test(ds)) return {error:"Enter the birth day as a number."};
+ if(!/^\d{4}$/.test(ys)) return {error:"Enter the birth year with all 4 numbers."};
+ const y=+ys, d=+ds, test=new Date(Date.UTC(y,+m-1,d));
+ if(d<1||test.getUTCMonth()!==+m-1) return {error:`${$("bmonth").selectedOptions[0].text} ${d}, ${y} is not a real date. Check the day and year.`};
+ return {y,m:+m,d};
+}
+
 /* ---------- start up ---------- */
+$("pdfgo").onclick=savePDF;
 $("dictbody").innerHTML=TERMS.map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("")+ASPECTS.map(a=>`<details><summary>${a[1]} ${a[0]} (${a[2]}°)</summary><p>${a[4]}</p></details>`).join("");
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const t=b.getAttribute("data-jump");openAndShow(t==="prof-help"&&$("prof-now")?"prof-now":t)});
 const setAll=v=>document.querySelectorAll("main details.sec").forEach(d=>{d.open=v;openState[d.id]=v});
