@@ -46,13 +46,16 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 .ev .evn{font-family:Figtree,sans-serif;font-weight:700}
 .ev.wheel .evn{color:#d9c8ff}
 .ev .evd{display:block;font-size:.85rem;margin-left:1.1rem}
+.ev.moonev{border-left:3px solid #c3d0e4;padding-left:.6rem}
+.ev.moonev .evn,.ev.moonev .evd{color:#c3d0e4}
+.moontag{display:inline-block;background:#c3d0e4;color:#151636;border-radius:99px;padding:0 .55rem;font-size:.7rem;font-weight:700;margin-right:.4rem;vertical-align:middle}
+.tzcard{padding:.6rem 1rem}.tzcard p#tzstatus{margin:0 0 .2rem}.tzcard summary{cursor:pointer;color:var(--gold)}
 .ev .evs{display:block;font-size:.8rem;color:var(--soft);margin-left:1.1rem}
 .ev .body{padding:.2rem 0 .2rem 1.1rem}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:.9rem;align-items:start}
 .month{background:rgba(14,16,44,.93);border:1px solid var(--line);border-radius:20px;padding:.9rem 1rem}
 .month.now{border:2px solid var(--gold)}
 .month h4{font-family:Figtree,sans-serif;font-size:1.3rem;color:var(--gold);margin:0 0 .4rem}
-.moonhead{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.4rem}
 .calyear{text-align:center;color:var(--gold);font-size:1.7rem;margin:1.3rem 0 .6rem}
 #v-holidays.panel{max-width:72rem}
 @media (min-width:700px){#results,#myfavs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:.9rem;align-items:start}#results>details.cat[open],#myfavs>details.cat[open]{grid-column:1/-1}#myfavs>p{grid-column:1/-1}.catgrid>.spellcat{flex:0 0 calc(50% - .4rem)}}
@@ -70,6 +73,7 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 .savedspell .evd{display:block;font-size:.85rem;margin-left:1.1rem}
 .spellcat select{width:100%;text-align:center;text-align-last:center}
 .views button[aria-pressed=true]{background:var(--gold);color:#1b1640}
+.protect{border:1px solid var(--gold);border-radius:16px;padding:.2rem 1rem .8rem;margin:1rem 0}
 .corrgroup h4{margin:.9rem 0 .2rem;font-family:Figtree,sans-serif;color:var(--gold)}
 .corrgroup .how{display:block;font-size:.85rem;color:var(--soft)}
 details.cat{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:.8rem;box-shadow:0 0 22px rgba(120,110,220,.22)}
@@ -170,9 +174,10 @@ a.btn{display:inline-block;text-decoration:none}
 </section>
 
 <section id="v-holidays" class="panel" hidden>
-<h2>Wheel of the Year</h2>
-<div class="card"><label for="tz" style="margin-top:0">Time zone</label><select id="tz"></select><p id="tzstatus" aria-live="polite"></p>
-<p>This calendar shows Northern Hemisphere seasons. Where a date differs in the Southern Hemisphere, a note appears underneath it. Tap any name to learn about it. ✦ marks the eight Wheel of the Year holidays. The other days come from several traditions, and not every witch observes them. The eight holidays were brought together as one Wheel in the 1900s, though some of them are far older.</p></div>
+<h2>Wheel of the Year Calendar</h2>
+<div class="card tzcard"><p id="tzstatus" aria-live="polite"></p>
+<details><summary>Change time zone or learn more</summary><label for="tz">Time zone</label><select id="tz"></select><p>Your time zone choice applies to the whole grimoire.</p>
+<p>This calendar shows Northern Hemisphere seasons. Where a date differs in the Southern Hemisphere, a note appears underneath it. Tap any name to learn about it. Moon dates are marked in silver. ✦ marks the eight Wheel of the Year holidays. The other days come from several traditions, and not every witch observes them. The eight holidays were brought together as one Wheel in the 1900s, though some of them are far older.</p></details></div>
 <div id="cal"></div>
 </section>
 
@@ -191,7 +196,6 @@ a.btn{display:inline-block;text-decoration:none}
 <label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Leave blank to get an example in your spell">
 <label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
 <div id="pickbox"></div>
-<div id="carrybox"></div>
 <label class="check"><input type="checkbox" id="noflame"> Make it flame free</label>
 <div class="row"><button class="primary" id="write">Write my spell</button></div>
 </div>
@@ -199,7 +203,6 @@ a.btn{display:inline-block;text-decoration:none}
 </div>
 <div class="card" id="spellbox" hidden style="margin-top:1rem">
 <div id="spell"></div>
-<div id="spellcard"></div>
 <label for="flair">My notes, words, and practices</label><textarea id="flair" rows="4" maxlength="500"></textarea>
 <div class="keepnote" id="keepnote" aria-live="polite"></div>
 <div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button><button id="cleardraft">Clear draft</button></div>
@@ -209,9 +212,8 @@ a.btn{display:inline-block;text-decoration:none}
 
 <section id="v-tarot" class="panel" hidden>
 <h2>Tarot and Runes</h2>
-<div class="card" id="spreadlink" hidden style="margin-bottom:1rem"><p>These cards are here to support your spellwork. For a full spread, visit my tarot page.</p><a class="btn primary" id="spreada" target="_blank" rel="noopener">Pull a full spread</a></div>
+<div class="card" id="spreadlink" style="margin-bottom:1rem;text-align:center"><a class="btn primary" id="spreada" target="_blank" rel="noopener">Do a full tarot spread</a><p style="margin-bottom:0">The cards below explain each card's meaning.</p></div>
 <p>Looking for more clarity? After a Major Arcana card, look at the one that follows it. This uses the Fool's Journey, a way of reading the 22 cards as a story. The order here follows the Rider-Waite-Smith deck. The French Marseille deck swaps the places of Strength and Justice.</p>
-<div class="card"><p>Take a breath, hold your question in mind and pull one card for clarification.</p><div id="quickpull"></div></div>
 <div id="tarotlist"></div>
 </section>
 
@@ -248,7 +250,7 @@ a.btn{display:inline-block;text-decoration:none}
 <script>
 /* SETTINGS: change these two lines later */
 var SITE_ADDRESS = "";  /* Example: "yourdomain.com/grimoire". Blank uses the page's own address. */
-var TAROT_PAGE = ""; /* Paste your full tarot page address between the quotes to show the "Pull a full spread" button. */
+var TAROT_PAGE = "https://selenasilvermoon.com/tarot/"; /* Your full tarot page address. */
 var LOGO_FILE = "";     /* Example: "logo.png" uploaded into the grimoire folder. Blank uses the moon logo. */
 
 var INTENTS = {
@@ -484,8 +486,8 @@ Open the Way|Clearing the Path|Inviting new opportunities and a clear way forwar
 Break Through|Clearing the Path|Working through a stubborn obstacle.|I am stuck behind an obstacle|courage,growth
 Saining|Blessing and Cleansing|Inspired by Scottish saining. Saining is a Scots word for blessing, protecting or consecrating, and rites usually used water and smoke. At Highland Hogmanay, juniper smoke was used to bless the household and livestock. Many surviving saining prayers and charms are Christian. The steps and words here were written for this grimoire.|I want to bless and protect my space|protection,cleansing
 Evil Eye Protection and Removal|Protection and Reversal|A spell for guarding against envy and clearing the feeling of an envious eye. It never casts the evil eye and cannot tell you whether anyone has. The water and silver colored object are inspired by a Highland account of a bowl of water with a sixpence.|I want protection from envy or the evil eye|protection,cleansing
-Gossip to Gold|Transmutation|Turning talk about you into abundance: every time your name is in their mouth, you ask for something good to come to you.|I want talk about me to turn into abundance|prosperity,protection
-Envy to Gold|Transmutation|Turning someone's envy into fuel for your own success.|I want envy to feed my success|prosperity,protection
+Gossip to Gold|Transmutation|Turning talk about you into abundance: every time your name is in their mouth, you ask for something good to come to you.|I want talk about me to turn into abundance|prosperity
+Envy to Gold|Transmutation|Turning someone's envy into fuel for your own success.|I want envy to feed my success|prosperity
 Fear to Courage|Transmutation|Transforming a fear into the nerve to move.|I want to turn fear into courage|courage
 Anger to Power|Transmutation|Transforming anger into focused personal power.|I want to turn my anger into power|courage,cleansing
 Rejection to Redirection|Transmutation|Transforming the sting of a no into a new direction.|I want rejection to point me somewhere better|growth,healing
@@ -537,22 +539,45 @@ function fill(box,it){
  r.appendChild(fav);
  if(it.c==="st"&&SP[it.n])r.appendChild(btn("Write this spell",function(){openSpell(it.n);},"primary"));
  box.appendChild(r);
- var pull=el("div");box.appendChild(pull);puller(pull,function(c){carry=c;});
  if(it.i.length)box.appendChild(corrBlock(it));
 }
 var HOW={co:"Use a candle or cloth in this color.",he:"Set one on your altar. Do not eat or apply it, and do not burn it unless you know it is safe.",tr:"Use a picture, or a fallen twig or leaf from a tree you know is safe. Some trees are poisonous.",cr:"Place one on your altar. A plain stone works too.",sc:"Use it to scent or cleanse your space. Oils and smoke can harm pets and lungs.",ri:"A tool to include in your working.",fo:"An offering to set on your altar. Keep it away from pets.",mo:"A moon phase for timing your spell.",ti:"A day or time for your spell.",se:"A season that suits this work.",ho:"A holiday that suits this work.",de:"Only if you want to honor or call on one. Learn about them first.",an:"A symbol. Use a picture or figure, never a live animal or animal parts you have not sourced lawfully.",nu:"Use that many items, or repeat your words that many times.",el:"An element to represent, such as a bowl of water or a stone.",as:"For astrological timing or symbolism."};
 var CORRGROUPS=[["For your altar",["co","he","tr","cr","sc","ri","fo"]],["When to do it",["mo","ti","se","ho"]],["Optional extras",["de","an","nu","el","as"]]];
+var LISTS={"Mirror Box": ["reflection and return", ["Black", "Silver", "Rosemary", "Black Tourmaline", "Candle", "Saturn"]], "Return to Sender": ["sending back only what was sent to you", ["Black", "White", "Rosemary", "Black Tourmaline", "Candle", "Iron", "Saturn"]], "Hex Breaking": ["breaking and clearing ill will", ["Black", "White", "Rosemary", "Sage (garden)", "Black Tourmaline", "Selenite", "Candle", "Bowl of Water", "Salt", "Saturn"]], "Banishing": ["sending something away", ["Black", "Rosemary", "Sage (garden)", "Black Tourmaline", "Candle", "Salt", "Saturn", "Nine"]], "Freezer Spell": ["stilling gossip or harmful behavior", ["White", "Blue", "Rosemary", "Black Tourmaline", "Saturn", "Water"]], "Justice": ["truth and fairness", ["Purple", "White", "Blue", "Bay Leaf", "Oak", "Clear Quartz", "Candle", "Jupiter", "Libra"]], "Karmic Return": ["natural consequences", ["Black", "Purple", "Rosemary", "Candle", "Bowl of Water", "Saturn", "Libra"]], "Justice Work": ["a person's own deeds catching up with them", ["Black", "Purple", "Rosemary", "Black Tourmaline", "Candle", "Saturn", "Libra"]], "Evil Eye Protection and Removal": ["guarding against envy and clearing it", ["White", "Silver", "Rosemary", "Rowan", "Black Tourmaline", "Candle", "Bowl of Water", "Salt", "Water"]], "Cord Cutting": ["releasing an emotional tie", ["White", "Black", "Rosemary", "Selenite", "Clear Quartz", "Candle", "Nine", "Saturn"]], "Unbinding": ["freeing yourself from an old tie", ["White", "Mint", "Selenite", "Candle", "Nine"]], "Veil of Quiet": ["drawing less attention", ["White", "Blue", "Lavender", "Amethyst", "Candle", "Moon"]]};
+var MYWAY="How you protect yourself is up to you. If you already have a protection ritual you do before spell work, stick with it. Stick to what you know works best. What we recommend here is only a suggestion, and it is optional. You can add or change anything. Follow your intuition and your own internal guidance.";
+/* one list of correspondences, grouped; keep() decides what goes in it */
+function corrList(box,self,keep,sk){
+ var b=el("div",undefined,"corrgroup");box.appendChild(b);
+ CORRGROUPS.forEach(function(g){var any=false;g[1].forEach(function(cat){
+  var m=ALL.filter(function(o){return o.c===cat&&o.n!==self&&keep(o);});if(!m.length)return;
+  if(!any){b.appendChild(el("h4",g[0]));any=true;}
+  var p=el("p");p.appendChild(el("span",CATS[cat],"meta"));p.appendChild(el("span",HOW[cat],"how"));m.forEach(function(o){p.appendChild(btn(o.n,function(){popup(o);},"link"));});
+  if(cat==="mo")m.forEach(function(o){p.appendChild(el("span",o.n+". "+moonWhen(o.n),"how"));});b.appendChild(p);});});
+}
+function protectBox(){
+ var w=el("div",undefined,"protect");w.appendChild(el("h3","First: Protect yourself"));
+ w.appendChild(el("p","Protection comes first in every spell. Do it before you begin your spell work."));
+ w.appendChild(el("p",MYWAY,"notice"));
+ w.appendChild(el("p","Our suggestion: Physically clean your space. Cleanse it and yourself in your own way, such as with sound. Then set your protection. You can say, “I am guarded and protected as I work.”"));
+ var d=el("details",undefined,"multi"),b=el("div",undefined,"body");d.appendChild(el("summary","Optional protection correspondences"));d.appendChild(b);
+ corrList(b,"",function(o){return ["mo","ti","se","ho"].indexOf(o.c)<0&&o.i.indexOf("protection")>-1;});
+ w.appendChild(d);return w;
+}
+function joinWords(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 function corrBlock(it){
- var d=el("details",undefined,"multi"),sm=el("summary","Correspondences");d.appendChild(sm);var inner=el("div",undefined,"body");d.appendChild(inner);
- inner.appendChild(el("p","Correspondences are things this grimoire links with an intention. You can use them to build your spell. Choose the ones you feel called to. You don't need them all. In spell work, simple can be very effective."));
- var sk=it.c==="st"?spellKey(it.n):"";
+ var sk=it.c==="st"?spellKey(it.n):"",pick=sk?LISTS[sk]:null;
+ var d=el("details",undefined,"multi spelllist"),sm=el("summary",sk?"Optional correspondences for this spell":"Optional correspondences");d.appendChild(sm);var inner=el("div",undefined,"body");d.appendChild(inner);
+ var lead=pick?"The purpose of this spell is "+pick[0]+". This grimoire suggests the list below for that purpose.":"Correspondences are things this grimoire links with an intention. "+(sk?"This spell is":"This is")+" linked with "+joinWords(it.i)+", and everything for "+(it.i.length>1?"those intentions":"that intention")+" is in the one list below.";
+ inner.appendChild(el("p",lead+" You can use them to build your spell. Choose the ones you feel called to. You don't need them all. In spell work, simple can be very effective."));
  if(sk){inner.appendChild(el("h4","Moon timing for this spell"));inner.appendChild(el("p",timingText(SP[sk],today())));}
- it.i.forEach(function(k){var sec=el("details",undefined,"intent"),b=el("div",undefined,"body corrgroup");sec.appendChild(el("summary","Correspondences for "+k));sec.appendChild(b);
-  CORRGROUPS.forEach(function(g){var any=false;g[1].forEach(function(cat){var m=ALL.filter(function(o){return o.c===cat&&o.n!==it.n&&o.i.indexOf(k)>-1;});if(!m.length)return;
-   if(!any){b.appendChild(el("h4",g[0]));any=true;}
-   var p=el("p");p.appendChild(el("span",CATS[cat],"meta"));p.appendChild(el("span",HOW[cat],"how"));m.forEach(function(o){p.appendChild(btn(o.n,function(){popup(o);},"link"));});if(cat==="mo")m.forEach(function(o){var w=sk?clashText(sk,o.n):"";p.appendChild(el("span",o.n+". "+moonWhen(o.n)+(w?" Differs from this spell's timing.":""),"how"));});b.appendChild(p);});});
-  inner.appendChild(sec);});
- return d;
+ corrList(inner,it.n,function(o){
+  var linked=it.i.some(function(k){return o.i.indexOf(k)>-1;});
+  if(sk){var s=SP[sk];
+   if(o.c==="mo")return RULE[s.phase][2].indexOf(o.n)>-1;
+   if(pick)return o.c==="ti"?s.day.indexOf(o.n)>-1:pick[1].indexOf(o.n)>-1;}
+  return linked;});
+ if(!sk)return d;
+ var w=el("div",undefined,"spellcorr");w.appendChild(protectBox());w.appendChild(el("h3","Next: Your spell"));w.appendChild(d);return w;
 }
 var picks=[];
 function pickLabel(n){var o=ALL.filter(function(x){return x.n===n;})[0];return o?n+" ("+CATS[o.c]+")":n;}
@@ -639,7 +664,7 @@ function moonExtras(){
  out.push(a.d);
  var b=drop("What moon water means in each phase");
  table(b.b,[["New Moon water","For fresh starts and new intentions.","Next: "+w["new"]],["Waxing Moon water","For growth, such as prosperity, love or confidence.","Current or next window: "+w.waxing],["Full Moon water","For starting release work, gratitude, divination and charging tools that are safe around water.","Next: "+w.full],["Waning Moon water","For release and clearing your space.","Current or next window: "+w.waning],["Dark Moon water","For rest, shadow work and heavy banishing.","Next: about "+w.dark]]);
- b.b.appendChild(el("p","Dates are approximate and use the time zone chosen on the Wheel of the Year page. Writers differ on these meanings.","meta"));
+ b.b.appendChild(el("p","Dates are approximate and use the time zone chosen on the Wheel of the Year Calendar page. Writers differ on these meanings.","meta"));
  out.push(b.d);
  var c=drop("Moon Goddesses and Sacred Feminine Figures");
  c.b.appendChild(el("p","Not every culture sees the moon as female. Each figure below is connected to the moon in a different way."));
@@ -717,7 +742,7 @@ function nextBlock(name){var c=nextCard(name);if(!c)return null;var d=el("detail
  b.appendChild(el("p",c.d));b.appendChild(el("p",(name==="The World"?"The journey circles back to The Fool. ":"")+"Ask yourself: How might "+c.n+" show what comes after "+name+" in your question?"));d.appendChild(b);return d;}
 
 /* sections, with working browser Back button */
-var VIEWS=[["craft","Spellcraft"],["corr","Correspondences"],["holidays","Wheel of the Year"],["tarot","Tarot and Runes"],["saved","My Grimoire"]],spots={},view="craft";
+var VIEWS=[["craft","Spellcraft"],["corr","Correspondences"],["holidays","Wheel of the Year Calendar"],["tarot","Tarot and Runes"],["saved","My Grimoire"]],spots={},view="craft";
 function display(v){
  spots[view]=window.scrollY;view=v;
  ["craft","corr","holidays","tarot","saved","about"].forEach(function(n){$("v-"+n).hidden=n!==v;});
@@ -734,16 +759,8 @@ VIEWS.forEach(function(a){var b=btn(a[1],function(){show(a[0]);});b.dataset.view
 $("aboutbtn").onclick=function(){show("about");window.scrollTo(0,0);};
 window.addEventListener("storage",function(e){if(e.key===KEY&&e.newValue){try{store=clean(JSON.parse(e.newValue));if(view==="saved")renderSaved();}catch(x){}}});
 
-/* tarot clarifying pull: 22 Major Arcana, upright */
-var carry=null;
-function randomCard(){var i;if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);i=a[0]%TAROT.length;}else i=Math.floor(Math.random()*TAROT.length);var c=TAROT[i];return {n:c.n,d:c.d,ask:c.ask};}
-function cardBox(c){var d=el("div",undefined,"tarot");d.appendChild(el("div","Clarifying card","meta"));d.appendChild(el("h3",c.n));d.appendChild(el("p",c.d));d.appendChild(el("p","Ask yourself: "+c.ask));var nb=nextBlock(c.n);if(nb)d.appendChild(nb);return d;}
-function puller(host,onpull){
- host.classList.add("puller");
- var out=el("div");out.setAttribute("aria-live","polite");
- var b=btn("Pull a clarifying card",function(){var c=randomCard();onpull(c);out.textContent="";out.appendChild(cardBox(c));out.appendChild(el("p","This card will go along to your next spell and its PDF.","meta"));b.textContent="Pull a different card";});
- var r=el("div",undefined,"row");r.appendChild(b);host.appendChild(r);host.appendChild(out);
-}
+/* a card saved with an older spell still shows */
+function cardBox(c){var d=el("div",undefined,"tarot");d.appendChild(el("div","Clarifying card","meta"));d.appendChild(el("h3",c.n));d.appendChild(el("p",c.d));d.appendChild(el("p","Ask yourself: "+c.ask));return d;}
 
 /* ---------- time zone ---------- */
 var TZKEY="silvermoon_tz_v1",TZ="";
@@ -969,7 +986,6 @@ function describe(){
  syncCards();var k=$("pick").value,box=$("about-spell");box.textContent="";$("fields").hidden=!k;$("msg").textContent="";if(!k)return;
  var x=kind(k)||{n:cap(k),c:"st",t:"M",d:EVERY[k]+".",i:[k]};
  box.appendChild(el("h2",x.n));box.firstChild.style.marginTop="1rem";box.appendChild(el("p",x.d));box.appendChild(corrBlock(x));
- showCarry();
 }
 var ICONS={"Truth and Clarity":"🔍","At the Threshold":"🚪","Release":"✂️","Protection and Reversal":"🛡️","Stillness":"❄️","Justice and Consequences":"⚖️","Inner Work":"🪞","Clearing the Path":"🗝️","Blessing and Cleansing":"🌿","Transmutation":"⚗️","Glamour Magic":"💫","Enchant Your Items":"🪄","Everyday Intentions":"✨"};
 var VKEY="silvermoon_view_v2",cardView=true,PKEY="silvermoon_path_v1",areaPath=false;
@@ -1013,7 +1029,7 @@ $("viewlist").onclick=function(){cardView=false;remember(VKEY,"list");setView();
 $("pathtype").onclick=function(){areaPath=false;remember(PKEY,"type");setView();};$("patharea").onclick=function(){areaPath=true;remember(PKEY,"area");setView();};
 setView();
 function openSpell(k){show("craft");$("pick").value=k;describe();saveDraft();$("writer").scrollIntoView();}
-function showCarry(){var m=$("carrybox");m.textContent="";if(!carry){puller(m,function(c){carry=c;saveDraft();showCarry();});return;}m.appendChild(cardBox(carry));m.appendChild(btn("Leave this card off my spell",function(){carry=null;showCarry();saveDraft();},"link"));}
+
 var CRYSTAL={protection:"black tourmaline",love:"rose quartz",prosperity:"citrine or green aventurine",healing:"amethyst or clear quartz",peace:"amethyst",cleansing:"clear quartz",courage:"carnelian",wisdom:"amethyst",creativity:"carnelian or citrine",growth:"green aventurine","Banishing":"black tourmaline","Mirror Box":"black tourmaline","Return to Sender":"black tourmaline","Hex Breaking":"black tourmaline","Freezer Spell":"black tourmaline","Shadow Work":"amethyst","Open the Way":"citrine","Break Through":"carnelian"};
 CRYSTAL["Saining"]="clear quartz";CRYSTAL["Evil Eye Protection and Removal"]="black tourmaline";CRYSTAL["Justice Work"]="black tourmaline";
 [["Gossip to Gold","citrine or green aventurine"],["Envy to Gold","citrine or green aventurine"],["Fear to Courage","carnelian"],["Anger to Power","carnelian"],["Rejection to Redirection","green aventurine"],["Magnetic Presence","carnelian or citrine"],["Cloak of Confidence","carnelian"],["Silver Tongue","clear quartz"],["See Me Clearly","clear quartz"],["Veil of Quiet","amethyst"],["What Goes Out Returns","citrine or green aventurine"],["Enchant a Work or School Item","clear quartz"],["Enchant a Home Item","black tourmaline"],["Enchant a Presence Item","carnelian or citrine"],["Enchant a Love Keepsake","rose quartz"],["Enchant a Travel Item","black tourmaline"],["Enchant a Creative Tool","carnelian or citrine"]].forEach(function(a){CRYSTAL[a[0]]=a[1];});
@@ -1048,8 +1064,7 @@ function suppliesFor(k,s,flame){
 }
 function stepsFor(k,s,flame,own){
  var herb=/ or /.test(s.herb)?"your chosen herb":"the "+s.herb;
- var clean="Cleanse your altar or sacred space in your own way. It is best to use a space that is physically clean and energetically cleansed with something like incense or sound, such as tuning forks or bells. Place your items there and take three slow breaths.";
- if(k==="Justice Work")clean="Protect yourself first. Physically clean your space. Cleanse it and yourself in your own way, such as with sound, and set your protection. You can say, “I am guarded and protected as I work.”";
+ var clean="Protect yourself first, before any spell work. If you already have your own protection ritual, use it. Our suggestion is optional: physically clean your space, cleanse it and yourself in your own way, such as with sound, and set your protection. You can say, “I am guarded and protected as I work.” Add or change anything and follow your intuition. Then place your items on your altar or sacred space and take three slow breaths.";
  var set=!flame?"Set your battery-operated candle"+(s.stages?"s":"")+" on your altar. Sprinkle a little of "+herb+" around "+(s.stages?"them":"it")+", or keep it in a small dish. Keep it away from pets."
   :(s.stages?"Set each candle in its own sturdy, fire-safe holder on a fire-safe plate.":"Set your candle in a sturdy, fire-safe holder on a fire-safe plate.")+" "+(s.herb==="bay leaf"?"Put 1 bay leaf":"Put a small amount of "+herb+(/bay leaf/.test(s.herb)?" (about 1 teaspoon, or 1 bay leaf)":" (about 1 teaspoon)"))+" in a small dish at least 12 inches from any flame. With "+(s.stages?"battery candles, you may sprinkle it around them.":"a battery candle, you may sprinkle it around the candle.")+" Keep it away from pets.";
  var light=flame?"Safely light your candle or turn on your battery-operated candle.":"Turn on your battery-operated candle.";
@@ -1084,16 +1099,13 @@ function compose(){
  if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
  if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
  if(s.extra)safety.push(s.extra);
- current={key:k,card:carry,picks:picks.map(pickLabel),title:(isThreshold(k)||ownTitle(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||ownTitle(k)||["Saining","Evil Eye Protection and Removal","Justice Work"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
+ current={key:k,picks:picks.map(pickLabel),title:(isThreshold(k)||ownTitle(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||ownTitle(k)||["Saining","Evil Eye Protection and Removal","Justice Work"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
   timing:timingText(s,today()),
   supplies:suppliesFor(k,s,flame),
   steps:stepsFor(k,s,flame,own),
   words:s.words[variant%s.words.length],safety:safety};
- drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();$("spellstatus").textContent="";
+ drawSpell($("spell"),current);$("spellbox").hidden=false;$("spellstatus").textContent="";
 }
-function spellCard(){var h=$("spellcard");h.textContent="";if(!current)return;
- if(current.card){h.appendChild(cardBox(current.card));var r=el("div",undefined,"row");r.appendChild(btn("Pull a different card",function(){carry=current.card=randomCard();spellCard();showCarry();saveDraft();}));r.appendChild(btn("Remove card",function(){carry=current.card=null;spellCard();showCarry();saveDraft();}));h.appendChild(r);}
- else{var r2=el("div",undefined,"row");r2.appendChild(btn("Pull a clarifying card",function(){carry=current.card=randomCard();spellCard();showCarry();saveDraft();}));h.appendChild(r2);}}
 function drawSpell(box,s){
  box.textContent="";box.appendChild(el("h2",s.title));
  if(s.who)box.appendChild(el("p","For "+s.who));
@@ -1113,17 +1125,17 @@ function note(){var n=$("keepnote");n.textContent="";
  n.appendChild(el("div","Your draft saves automatically on this device, but a draft isn't a permanent copy. On a shared device, clear your draft when you're done."));}
 function saveDraft(){
  if(pending)return;
- var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,carry:carry,picks:picks,unsaved:unsaved};
+ var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,picks:picks,unsaved:unsaved};
  if(!(d.own||d.who||d.flair||d.current||picks.length)){removeDraft();return;}
  try{localStorage.setItem(DKEY,JSON.stringify(d));draftFailed=false;}catch(e){draftFailed=true;$("msg").textContent="Your draft couldn't be saved. Download your PDF before closing this page.";}
  note();
 }
 function removeDraft(){try{localStorage.removeItem(DKEY);}catch(e){}}
-function resetWriter(){picks=[];showPicks();current=null;carry=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
+function resetWriter(){picks=[];showPicks();current=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
 function restoreDraft(d){
- if(d.pick==="Hex")d.pick="Justice Work";$("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";carry=d.carry||null;showCarry();picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
- current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;
- if(current){drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();}
+ if(d.pick==="Hex")d.pick="Justice Work";$("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
+ current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;if(current)delete current.card;
+ if(current){drawSpell($("spell"),current);$("spellbox").hidden=false;}
  note();
 }
 function holding(){if(!pending)return false;$("msg").textContent="First choose Continue or Clear draft for your unfinished spell.";$("draftbanner").scrollIntoView();return true;}
@@ -1233,7 +1245,6 @@ $("restore").onchange=function(){var file=this.files[0];if(!file)return;var inpu
 (function(){var sky=$("sky");function dot(cls,top,size){var d=el("div",undefined,cls);d.style.left=Math.random()*100+"%";d.style.top=top+"%";if(size){d.style.width=d.style.height=size+"px";}d.style.animationDelay=(-Math.random()*10)+"s";sky.appendChild(d);}
  for(var i=0;i<90;i++)dot("star",Math.random()*65,1+Math.random()*2);for(i=0;i<16;i++)dot("fly",55+Math.random()*42);
  })();
-puller($("quickpull"),function(c){carry=c;});
 $("tarotlist").appendChild(el("h3","Major Arcana","group"));TAROT.forEach(function(o){$("tarotlist").appendChild(entry(o));});
 $("tarotlist").appendChild(el("h3","Runes (Norse and Germanic)","group"));RUNES.forEach(function(o){$("tarotlist").appendChild(entry(o));});
 /* ---------- calendar ---------- */
@@ -1331,11 +1342,19 @@ function eventsFor(y){
  return list;
 }
 function longDate(d){return d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});}
+function isMoonDate(e){return e.rank>1||/^Blue Moon/.test(e.n);}
+function dateNote(e){
+ if(e.rank>1)return "Changes each month";
+ if(/^Blue Moon/.test(e.n))return "Only happens some years";
+ if(/Eclipse/.test(e.n))return "One-time date";
+ if(e.n===CLAVIE.n)return "Changes in some years";
+ return e.moving?"Changes each year":"";}
 function dateLine(e){
- var y=e.d.getFullYear(),t="In "+y+", "+(e.end?"this runs "+longDate(e.d)+" to "+longDate(e.end):"this is "+longDate(e.d));
- return t+(e.moving?" · Moving date":"");}
+ var y=e.d.getFullYear(),t="In "+y+", "+(e.end?"this runs "+longDate(e.d)+" to "+longDate(e.end):"this is "+longDate(e.d)),n=dateNote(e);
+ return t+(n?" ("+n.charAt(0).toLowerCase()+n.slice(1)+")":"");}
 function calEvent(e){
- var d=el("details",undefined,"ev"+(e.wheel?" wheel":"")),sm=el("summary");
+ var d=el("details",undefined,"ev"+(e.wheel?" wheel":"")+(isMoonDate(e)?" moonev":"")),sm=el("summary");
+ if(isMoonDate(e))sm.appendChild(el("span","☾ Moon date","moontag"));
  sm.appendChild(el("span",(e.wheel?"✦ ":"")+e.n,"evn"));sm.appendChild(el("span",dateLine(e),"evd"));
  if(e.south)sm.appendChild(el("span","(Southern Hemisphere: "+e.south+")","evs"));
  d.appendChild(sm);
@@ -1360,14 +1379,13 @@ function renderCalendar(){
   if(y!==lastYear){box.appendChild(el("h3",String(y),"calyear"));var grid=el("div",undefined,"months");box.appendChild(grid);lastYear=y;}
   var all=cache[y].filter(function(e){return e.d.getMonth()===mo;}).sort(function(a,b){return a.d-b.d||a.rank-b.rank;});
   var card=el("article",undefined,"month"+(i===0?" now":""));card.appendChild(el("h4",m.toLocaleDateString("en-US",{month:"long",year:"numeric"})+(i===0?" (this month)":"")));
-  all.filter(function(e){return e.rank===1;}).forEach(function(e){card.appendChild(calEvent(e));});
-  var lunar=all.filter(function(e){return e.rank>1;});
-  card.appendChild(el("div","Monthly moon dates","meta moonhead"));lunar.forEach(function(e){card.appendChild(calEvent(e));});
+  all.forEach(function(e){card.appendChild(calEvent(e));});
   if(y>2027)card.appendChild(el("p","Eclipses after 2027 have not been added yet.","meta"));
   grid.appendChild(card);
  }
 }
 function zoneName(){return (TZ||deviceZone()||"your device's time zone").replace(/_/g," ");}
+function tzLine(){return "Dates shown for "+zoneName()+(TZ?" (your choice).":" (automatic).");}
 function buildZones(){
  var sel=$("tz");sel.textContent="";
  var auto=el("option","Automatic: "+(deviceZone()||"your device").replace(/_/g," "));auto.value="";sel.appendChild(auto);
@@ -1377,8 +1395,8 @@ function buildZones(){
  if(all.length){var g2=el("optgroup");g2.label="All time zones";all.forEach(function(z){var o=el("option",z.replace(/_/g," "));o.value=z;g2.appendChild(o);});sel.appendChild(g2);}
  if(TZ&&!Array.prototype.some.call(sel.options,function(o){return o.value===TZ;})){var ex=el("option",TZ);ex.value=TZ;sel.appendChild(ex);}
  sel.value=TZ;
- sel.onchange=function(){TZ=sel.value;try{localStorage.setItem(TZKEY,TZ);}catch(e){}header();renderCalendar();render();if($("pick").value)describe();$("tzstatus").textContent="Showing dates for "+zoneName()+". This applies to the whole grimoire.";};
- $("tzstatus").textContent="Showing dates for "+zoneName()+". This applies to the whole grimoire.";
+ sel.onchange=function(){TZ=sel.value;try{localStorage.setItem(TZKEY,TZ);}catch(e){}header();renderCalendar();render();if($("pick").value)describe();$("tzstatus").textContent=tzLine();};
+ $("tzstatus").textContent=tzLine();
 }
 function header(){
  var now=today(),next=null;
@@ -1387,7 +1405,7 @@ function header(){
  $("today").textContent="Tonight's moon (approximate): "+moonPhase(now)+(next?". Next Wheel holiday: "+next.n+(nd===0?" is today.":" in "+nd+(nd===1?" day.":" days.")):".");
 }
 buildZones();header();renderCalendar();
-if(TAROT_PAGE){$("spreada").href=TAROT_PAGE;$("spreadlink").hidden=false;}
+if(TAROT_PAGE)$("spreada").href=TAROT_PAGE;else $("spreada").hidden=true;
 showPicks();
 render();
 try{var dr=JSON.parse(localStorage.getItem(DKEY));if(dr&&(dr.own||dr.who||dr.flair||dr.current||(dr.picks&&dr.picks.length))){pending=dr;$("draftbanner").hidden=false;}}catch(e){}
