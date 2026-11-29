@@ -79,6 +79,10 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 .ingset{margin:.2rem 0 1rem}.inglabel{font-weight:700;margin:.4rem 0 0}.pickis{font-size:.82rem;color:var(--soft);margin:0 0 .4rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}button.chip{font-size:.85rem;padding:.35rem .8rem}button.chip[aria-pressed="true"]{background:var(--gold);color:#151636;border-color:var(--gold);font-weight:700}
 #editor textarea{width:100%;box-sizing:border-box}.edline{margin-bottom:.4rem}
+#backspell{position:sticky;top:.4rem;z-index:5;margin:.4rem 0}#backspell button{box-shadow:0 4px 14px #0008}
+button.chip small{display:block;font-size:.62rem;font-weight:600;opacity:.85;line-height:1.1}
+.moreing>summary{cursor:pointer;color:var(--gold);padding:.35rem 0}.moreing input{margin-bottom:.4rem}.ingset button.lookup{text-align:left;display:block;margin-top:.1rem;background:none;border:0;box-shadow:none;padding:.35rem 0;color:var(--gold);text-decoration:underline;font-size:.9rem}
+.myev .evn,.myev .moontag{color:#f3b6d4}.mydate{margin-bottom:.8rem}#addbox input:not([type=checkbox]),#addbox textarea{width:100%;box-sizing:border-box}#addbox input[type=checkbox]{width:auto}.small{font-size:.86rem;color:var(--soft)}
 .corrgroup h4{margin:.9rem 0 .2rem;font-family:Figtree,sans-serif;color:var(--gold)}
 .corrgroup .how{display:block;font-size:.85rem;color:var(--soft)}
 details.cat{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:.8rem;box-shadow:0 0 22px rgba(120,110,220,.22)}
@@ -168,6 +172,7 @@ a.btn{display:inline-block;text-decoration:none}
 <main>
 <section id="v-corr" class="panel" hidden>
 <h2>Correspondences</h2>
+<div id="backspell" hidden><button type="button" class="primary" id="backbtn">← Back to my spell</button></div>
 <p>Open a menu and tick as many boxes as you like. No typing needed.</p>
 <div id="f-types"></div>
 <div id="f-intents"></div>
@@ -196,9 +201,10 @@ a.btn{display:inline-block;text-decoration:none}
 <label for="pick" id="picklabel" class="seek big">What do you seek?</label><select id="pickarea" aria-labelledby="picklabel" hidden></select><select id="pick"><option value="">Choose one</option></select>
 <div id="about-spell" aria-live="polite"></div>
 <div id="fields" hidden>
-<h3 style="margin-top:1.2rem">Choose your ingredients <span class="opt">(optional)</span></h3>
-<p>Pick what calls to you, or leave the grimoire's picks.</p>
+<h3 style="margin-top:1.2rem">Choose your ingredients </h3>
+<p>We've suggested ingredients. Keep them, swap them or use what you have. Tap to select or unselect. Your spell uses only what's selected.</p>
 <div id="ingredients"></div>
+<p id="ingstatus" class="small" aria-live="polite"></p>
 <div id="pickbox"></div>
 <label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140">
 <label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
@@ -231,8 +237,20 @@ a.btn{display:inline-block;text-decoration:none}
 <section id="v-saved" class="panel" hidden>
 <h2>My Grimoire</h2>
 <p class="notice">Your saves stay in this browser on this device. Clearing your browser data erases them. Save a backup file to keep them safe or move them to another device.</p>
+<div id="backupinfo" aria-live="polite"></div>
 <div class="row"><button id="backup">Save backup file</button><button id="restorebtn">Restore from a backup file</button><input type="file" id="restore" accept=".json,application/json" hidden></div>
 <p id="savedstatus" aria-live="polite"></p>
+<p class="small">Your backup includes your saved spells, saved entries and calendar dates. It doesn't include an unfinished spell or your site settings. Restoring adds to what's already here. It can bring back things you deleted after that backup was made. If a calendar date was changed in both places, the newer version is kept.</p>
+<p class="notice"><b>Backup files aren't password protected.</b> Anyone who has your file can open it and read your spells, notes and calendar dates. Keep it somewhere private.</p>
+<h3 class="group">My Calendar</h3>
+<details class="multi" id="addbox"><summary>Add your own date</summary><div class="body">
+<label for="dtitle">Name</label><input id="dtitle" maxlength="80">
+<label for="ddate">Date</label><input id="ddate" type="date">
+<label for="dnote">Note (optional)</label><textarea id="dnote" rows="2" maxlength="300"></textarea>
+<label class="check"><input type="checkbox" id="dyear"> Repeats every year</label>
+<div class="row"><button type="button" class="primary" id="dsave">Add this date</button><button type="button" id="dcancel" hidden>Cancel</button></div>
+<p id="dmsg" aria-live="polite"></p></div></details>
+<div id="mydates"></div>
 <h3 class="group">My spells</h3><div id="myspells"></div>
 <h3 class="group">My favorites</h3><div id="myfavs"></div>
 </section>
@@ -525,8 +543,8 @@ function btn(text,fn,cls){var b=el("button",text,cls);b.type="button";b.onclick=
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 
 /* storage */
-var KEY="silvermoon_grimoire_v1", store={favs:[],spells:[]};
-function clean(o){return {favs:(Array.isArray(o.favs)?o.favs:[]).filter(function(x){return typeof x==="string";}),spells:(Array.isArray(o.spells)?o.spells:[]).filter(function(s){return s&&typeof s.title==="string"&&Array.isArray(s.supplies)&&Array.isArray(s.steps)&&Array.isArray(s.safety);})};}
+var KEY="silvermoon_grimoire_v1", store={favs:[],spells:[],dates:[]};
+function clean(o){return {favs:(Array.isArray(o.favs)?o.favs:[]).filter(function(x){return typeof x==="string";}),spells:(Array.isArray(o.spells)?o.spells:[]).filter(function(s){return s&&typeof s.title==="string"&&Array.isArray(s.supplies)&&Array.isArray(s.steps)&&Array.isArray(s.safety);}),dates:(Array.isArray(o.dates)?o.dates:[]).filter(function(x){return x&&typeof x.id==="string"&&typeof x.title==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.date);}).map(function(x){var y={id:x.id,date:x.date,title:x.title.slice(0,80),note:typeof x.note==="string"?x.note.slice(0,300):"",yearly:!!x.yearly,from:x.from==="wheel"?"wheel":"own",updated:+x.updated||0};if(/^\d{4}-\d\d-\d\d$/.test(x.end))y.end=x.end;return y;})};}
 try{var raw=localStorage.getItem(KEY);if(raw)store=clean(JSON.parse(raw));store.favs=store.favs.map(function(n){return n==="Hex"?"Justice Work":n;});}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));return true;}catch(e){return false;}}
 
@@ -593,7 +611,7 @@ function corrBlock(it){
 var picks=[];
 function pickLabel(n){var o=ALL.filter(function(x){return x.n===n;})[0];return o?n+" ("+CATS[o.c]+")":n;}
 function updatePicks(){
- showPicks();
+ if($("pick").value)absorbPicks($("pick").value);renderIngredients();showPicks();
  if(current&&!current.edited&&!editing&&(!$("pick").value||$("pick").value===current.key)){compose.again=true;compose();compose.again=false;unsaved=true;}
  saveDraft();
 }
@@ -604,9 +622,17 @@ function showPicks(){
 }
 function pickButton(o,d){
  var wrap=el("div"),status=el("p",undefined);status.setAttribute("aria-live","polite");
- function label(){return picks.indexOf(o.n)>-1?"✓ Added. Tap to remove":"＋ Add to my spell";}
+ /* colors, herbs and crystals go straight to the ingredient choices once a spell is picked */
+ function row(){var k=$("pick").value,key=catKey(o);return k&&key&&offers(k,key)?key:"";}
+ function label(){var key=row();return (key?chosen($("pick").value,key).indexOf(o.n)>-1:picks.indexOf(o.n)>-1)?"✓ Selected. Tap to remove":"＋ Add to my spell";}
  var b=btn(label(),function(){
   if(pending){status.textContent="You have an unfinished spell. Go to Spellcraft and choose Continue or Clear draft first.";return;}
+  var key=row();
+  if(key){var k=$("pick").value,swap=sel[key]===null&&suggested(k,key).length&&suggested(k,key).indexOf(o.n)<0;toggleChoice(k,key,o.n);ingredientsChanged();b.textContent=label();
+   var on=chosen(k,key).indexOf(o.n)>-1;
+   status.textContent=!on?"Removed from your ingredients.":"Added to your ingredients."+(swap?" It replaces our suggestion. You can select the suggestion again on the Spellcraft page.":"");
+   if(current&&current.key===k&&(current.edited||editing))status.textContent+=" Your edited spell hasn't changed.";
+   return;}
   var i=picks.indexOf(o.n);if(i>-1)picks.splice(i,1);else picks.push(o.n);updatePicks();b.textContent=label();
   if(draftFailed)status.textContent="Your browser couldn't save your draft.";
   else if(i>-1)status.textContent="Removed from your spell.";
@@ -650,6 +676,7 @@ function item(o,full){
  var r=el("div",undefined,"row");r.appendChild(saveBtn(o,w));
  if(o.c==="st"&&SP[o.n])r.appendChild(btn("Write this spell",function(){openSpell(o.n);},"primary"));
  w.appendChild(r);
+ if(catKey(o)&&!$("backspell").hidden&&$("pick").value&&offers($("pick").value,catKey(o)))w.appendChild(pickButton(o));
  if(o.i.length&&(full||o.c==="st"))w.appendChild(corrBlock(o));
  return w;
 }
@@ -756,6 +783,7 @@ function nextBlock(name){var c=nextCard(name);if(!c)return null;var d=el("detail
 var VIEWS=[["craft","Spellcraft"],["corr","Correspondences"],["holidays","Wheel of the Year Calendar"],["tarot","Tarot and Runes"],["saved","My Grimoire"]],spots={},view="craft";
 function display(v){
  spots[view]=window.scrollY;view=v;
+ if(v==="craft"&&!$("backspell").hidden){$("backspell").hidden=true;renderIngredients();render();}
  ["craft","corr","holidays","tarot","saved","about"].forEach(function(n){$("v-"+n).hidden=n!==v;});
  Array.prototype.forEach.call(document.querySelectorAll("#menu button,#menu2 button"),function(b){if(b.dataset.view===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
  document.body.classList.toggle("inner",v!=="craft");
@@ -768,7 +796,7 @@ function route(){var h=location.hash.slice(1);if(h.indexOf("entry=")===0){var n=
 VIEWS.forEach(function(a){var b=btn(a[1],function(){show(a[0]);});b.dataset.view=a[0];$("menu").appendChild(b);
  var c=btn(a[1],function(){show(a[0]);$("v-"+a[0]).scrollIntoView();});c.dataset.view=a[0];$("menu2").appendChild(c);});
 $("aboutbtn").onclick=function(){show("about");window.scrollTo(0,0);};
-window.addEventListener("storage",function(e){if(e.key===KEY&&e.newValue){try{store=clean(JSON.parse(e.newValue));if(view==="saved")renderSaved();}catch(x){}}});
+window.addEventListener("storage",function(e){if(e.key===KEY&&e.newValue){try{store=clean(JSON.parse(e.newValue));if(view==="saved")renderSaved();renderCalendar();}catch(x){}}});
 
 /* a card saved with an older spell still shows */
 function cardBox(c){var d=el("div",undefined,"tarot");d.appendChild(el("div","Clarifying card","meta"));d.appendChild(el("h3",c.n));d.appendChild(el("p",c.d));d.appendChild(el("p","Ask yourself: "+c.ask));return d;}
@@ -1066,19 +1094,25 @@ var HEXBLOCK=[
 var current=null,variant=0;
 var RELEASE="Release your attachment to the outcome. Send your intention into the universe and let it go.";
 function ownTitle(k){var x=kind(k);return !!x&&["Transmutation","Glamour Magic","Enchant Your Items"].indexOf(x.group)>-1||k==="Justice Work";}
-function suppliesFor(k,s,flame){
- var list=[];
+function suppliesFor(k,s,flame,stones){
+ var list=[],c=s.color.join(" or ");
  if(s.stages){list.push(flame?"Four candles: black, white, yellow and red. Battery candles work well. You can also use one white candle for all four stages.":"Four battery-operated candles, or one for all four stages");
   if(flame)list.push("A sturdy, fire-safe holder for each flame candle, set on fire-safe plates");}
- else{list.push(flame?"A "+s.color+" candle (substitute: "+(/white/.test(s.color)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle");
+ else{list.push(flame?(c?(/^[aeiou]/i.test(c)?"An ":"A ")+c+" candle":"A candle in any color you have")+" (substitute: "+(/white/.test(c)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle");
   if(flame)list.push("A sturdy, fire-safe candle holder and a fire-safe plate");}
- list.push(cap(s.herb),"A small dish for your herb",cap(s.item),crystalLine(k));return list;
+ s.herbs.forEach(function(h){list.push(cap(h));});if(s.herbs.length)list.push(s.herbs.length>1?"Small dishes for your herbs":"A small dish for your herb");
+ list.push(cap(s.item));
+ stones.forEach(function(n){list.push(n+" (substitute: "+(n==="Clear Quartz"?"":"clear quartz or ")+"any plain stone that is meaningful to you)");});
+ return list;
 }
 function stepsFor(k,s,flame,own){
- var herb=/ or /.test(s.herb)?"your chosen herb":"the "+s.herb;
  var clean="Protect yourself first, before any spell work. If you already have your own protection ritual, use it. Our suggestion is optional: physically clean your space, cleanse it and yourself in your own way, such as with sound, and set your protection. You can say, “I am guarded and protected as I work.” Add or change anything and follow your intuition. Then place your items on your altar or sacred space and take three slow breaths.";
- var set=!flame?"Set your battery-operated candle"+(s.stages?"s":"")+" on your altar. Sprinkle a little of "+herb+" around "+(s.stages?"them":"it")+", or keep it in a small dish. Keep it away from pets."
-  :(s.stages?"Set each candle in its own sturdy, fire-safe holder on a fire-safe plate.":"Set your candle in a sturdy, fire-safe holder on a fire-safe plate.")+" "+(/^(bay leaf|cinnamon stick)$/.test(s.herb)?"Put 1 "+s.herb:"Put a small amount of "+herb+(/bay leaf/.test(s.herb)?" (about 1 teaspoon, or 1 bay leaf)":" (about 1 teaspoon)"))+" in a small dish at least 12 inches from any flame."+(/^(bay leaf|cinnamon stick)$/.test(s.herb)?"":" With "+(s.stages?"battery candles, you may sprinkle it around them.":"a battery candle, you may sprinkle it around the candle."))+" Keep it away from pets.";
+ var set=!flame?"Set your battery-operated candle"+(s.stages?"s":"")+" on your altar.":(s.stages?"Set each candle in its own sturdy, fire-safe holder on a fire-safe plate.":"Set your candle in a sturdy, fire-safe holder on a fire-safe plate.");
+ if(s.herbs.length){var whole=function(w){return /^(bay leaf|cinnamon stick)$/.test(w);},many=s.herbs.length>1;
+  var amounts=s.herbs.map(function(w){return whole(w)?"1 "+w:w==="a few seeds"?w:"about 1 teaspoon of "+w;});
+  set+=" Put "+joinWords(amounts)+(many?" in small dishes, or one shared dish,":" in a small dish")+" at least 12 inches from any flame.";
+  if(!s.herbs.every(whole))set+=(flame?" With battery candles, you may sprinkle loose herbs around "+(s.stages?"them.":"your candle."):" You may sprinkle loose herbs around your battery candle"+(s.stages?"s.":"."));
+  set+=" Keep "+(many?"them":"it")+" away from pets.";}
  var light=flame?"Safely light your candle or turn on your battery-operated candle.":"Turn on your battery-operated candle.";
  var speak=own?"Say your intention out loud: “"+own+"”":"Speak your intention. Think about what you want this spell to do. Put it into one clear sentence and say it out loud. You can begin with “I welcome,” “I release” or “I ask for.” For example: “"+STARTER[k]+"”";
  var out=flame?"safely put out your candle or turn it off":"turn off your light";
@@ -1132,39 +1166,94 @@ function drawSpell(box,s){
  box.appendChild(el("p","Make it yours: add your own intention, words and practices.","moonline"));
  box.appendChild(el("p",s.safety.join(" "),"notice"));
 }
-/* ---------- ingredients ---------- */
-var choice={color:"",herb:"",crystal:""},choiceFor="";
+/* ---------- ingredients: one place to choose ---------- */
+var ING={color:["co","Candle color","colors"],herb:["he","Herbs","herbs"],crystal:["cr","Crystals","crystals"]};
+function blankSel(){return {color:null,herb:null,crystal:null};}
+function blankOwn(){return {color:[],herb:[],crystal:[]};}
+var sel=blankSel(),mine=blankOwn(),choiceFor="",ingOpen={};
 var HERBWORD={"Rosemary":"rosemary","Lavender":"lavender","Basil":"basil","Mint":"mint","Bay Leaf":"bay leaf","Thyme":"thyme","Sage (garden)":"garden sage","Chamomile":"chamomile","Cinnamon":"cinnamon stick","Mugwort":"mugwort","St. John's Wort":"St. John's Wort","Rose":"rose petals","Vervain":"vervain"};
 var CRYSTALDO={"Clear Quartz":"picture your intention growing stronger","Amethyst":"ask for calm and a clear inner voice","Rose Quartz":"ask for tenderness toward yourself and honest love","Black Tourmaline":"ask for help staying shielded and grounded","Citrine":"ask for bright confidence","Carnelian":"ask for the motivation to act","Green Aventurine":"ask for luck and opportunity","Selenite":"ask for help clearing what no longer belongs, and keep the stone dry","Hag Stone":"ask it to help guard you"};
-var KINDSOF={color:"co",herb:"he",crystal:"cr"};
+var SEEDS="A few seeds";
 function entryNamed(n){return ALL.filter(function(o){return o.n===n;})[0];}
+function shown(n){return n==="Sage (garden)"?"Garden sage":n;}
 function mentions(text,name){var w=name==="Sage (garden)"?"garden sage":name.toLowerCase();return new RegExp("\\b"+w.replace(/[.()]/g,"\\$&")+"\\b","i").test(text);}
-/* the grimoire's own suggestion for one kind of ingredient, as written in the spell */
-function suggestion(k,kindName){return kindName==="color"?SP[k].color:kindName==="herb"?SP[k].herb:(CRYSTAL[k]||"clear quartz");}
-function ingredientPool(k,kindName){
- var cat=KINDSOF[kindName],intents=kind(k)?kind(k).i:[k],mine=suggestion(k,kindName);
- var list=ALL.filter(function(o){if(o.c!==cat)return false;if(mentions(mine,o.n))return true;
-  return LISTS[k]?LISTS[k][1].indexOf(o.n)>-1:intents.some(function(i){return o.i.indexOf(i)>-1;});});
- return list.sort(function(a,b){return (mentions(mine,b.n)?1:0)-(mentions(mine,a.n)?1:0);}).map(function(o){return o.n;});
+function catKey(o){return !o?"":o.c==="co"?"color":o.c==="he"?"herb":o.c==="cr"?"crystal":"";}
+function offers(k,key){return !(key==="color"&&SP[k].stages);}
+/* the grimoire's own suggestion for one kind of ingredient */
+function suggestion(k,key){return key==="color"?SP[k].color:key==="herb"?SP[k].herb:(CRYSTAL[k]||"clear quartz");}
+function suggested(k,key){var t=suggestion(k,key),a=ALL.filter(function(o){return o.c===ING[key][0]&&mentions(t,o.n);}).map(function(o){return o.n;});if(key==="herb"&&/seeds/.test(t))a.push(SEEDS);return a;}
+function chosen(k,key){return sel[key]===null?suggested(k,key):sel[key];}
+/* the first time someone picks their own, the suggestion steps aside */
+function toggleChoice(k,key,n){
+ var now=chosen(k,key).slice(),i=now.indexOf(n);
+ if(i>-1)now.splice(i,1);else if(sel[key]===null&&suggested(k,key).indexOf(n)<0)now=[n];else now.push(n);
+ sel[key]=now;
 }
+function ingredientPool(k,key){
+ var intents=kind(k)?kind(k).i:[k],start=suggested(k,key);
+ var list=ALL.filter(function(o){if(o.c!==ING[key][0]||start.indexOf(o.n)>-1)return false;return LISTS[k]?LISTS[k][1].indexOf(o.n)>-1:intents.some(function(i){return o.i.indexOf(i)>-1;});}).map(function(o){return o.n;});
+ return start.concat(list);
+}
+function ingredientsChanged(){
+ var k=$("pick").value;renderIngredients();showPicks();
+ if(current&&current.key===k&&!current.edited&&!editing){compose.again=true;compose();compose.again=false;unsaved=true;$("ingstatus").textContent="Your spell below is updated.";}
+ else if(current&&current.key===k)$("ingstatus").textContent="Your edited spell hasn't changed. Add this using Edit this spell, or tap Create my spell for a fresh one.";
+ saveDraft();
+}
+/* anything added before a spell was chosen moves onto the ingredient screen */
+function absorbPicks(k){
+ var took={};
+ picks.slice().forEach(function(n){var o=entryNamed(n),key=catKey(o);if(!key||!offers(k,key))return;
+  if(!took[key]){took[key]=1;if(sel[key]===null)sel[key]=[];}if(sel[key].indexOf(n)<0)sel[key].push(n);picks.splice(picks.indexOf(n),1);});
+}
+function addOwn(k,key,text){
+ var v=text.trim().replace(/\s+/g," ").slice(0,40);if(!v)return "Type a name first.";
+ if(CRISIS.test(v))return "It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.";
+ if(HARM.test(v)||WISH.test(v)||(k==="Justice Work"&&HEXBLOCK.some(function(h){return h[0].test(v);})))return "That wording can't be added. Please type only the name of your ingredient.";
+ var low=v.toLowerCase(),known=ALL.filter(function(o){return o.c===ING[key][0]&&(o.n.toLowerCase()===low||shown(o.n).toLowerCase()===low||(HERBWORD[o.n]||"").toLowerCase()===low);})[0];
+ var n=known?known.n:v;
+ if(!known&&mine[key].indexOf(n)<0)mine[key].push(n);
+ if(chosen(k,key).indexOf(n)<0)toggleChoice(k,key,n);
+ ingredientsChanged();return "";
+}
+function lookUp(key){
+ $("backspell").hidden=false;types.clear();intents.clear();$("q").value="";$("any").checked=false;exact=null;types.set(ING[key][0]);
+ show("corr");window.scrollTo(0,0);
+}
+function backToSpell(){$("backspell").hidden=true;show("craft");renderIngredients();$("ingredients").scrollIntoView();}
 function renderIngredients(){
  var box=$("ingredients"),k=$("pick").value;box.textContent="";
- if(k!==choiceFor){choice={color:"",herb:"",crystal:""};choiceFor=k;}
+ if(k!==choiceFor){sel=blankSel();mine=blankOwn();choiceFor=k;ingOpen={};$("ingstatus").textContent="";}
  if(!k)return;
- [["color","Candle color"],["herb","Herb"],["crystal","Crystal"]].forEach(function(a){
-  var key=a[0];if(key==="color"&&SP[k].stages)return;
-  var pool=ingredientPool(k,key);if(!pool.length)return;
-  var set=el("div",undefined,"ingset"),label=el("p",a[1],"inglabel"),chips=el("div",undefined,"chips");label.id="ing-"+key;chips.setAttribute("role","group");chips.setAttribute("aria-labelledby",label.id);
-  [""].concat(pool).forEach(function(n){var b=btn(n===""?"Grimoire's pick":n==="Sage (garden)"?"Garden sage":n,function(){choice[key]=n;Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",String(c.dataset.v===n));});saveDraft();},"chip");
-   b.dataset.v=n;b.setAttribute("aria-pressed",String(choice[key]===n));chips.appendChild(b);});
-  set.appendChild(label);set.appendChild(el("p","Grimoire's pick: "+suggestion(k,key).replace(" (no burning needed)",""),"pickis"));set.appendChild(chips);box.appendChild(set);});
+ absorbPicks(k);
+ Object.keys(ING).forEach(function(key){
+  if(!offers(k,key))return;
+  var plural=ING[key][2],start=suggested(k,key),on=chosen(k,key),pool=ingredientPool(k,key);
+  on.concat(mine[key]).forEach(function(n){if(pool.indexOf(n)<0)pool.push(n);});
+  var set=el("div",undefined,"ingset");set.dataset.key=key;
+  var label=el("p",ING[key][1],"inglabel");label.id="ing-"+key;set.appendChild(label);
+  function chip(n){var b=btn("",function(){toggleChoice(k,key,n);ingredientsChanged();
+     var again=Array.prototype.filter.call($("ingredients").querySelectorAll('.ingset[data-key="'+key+'"] button.chip'),function(c){return c.dataset.v===n;})[0];if(again)again.focus({preventScroll:true});},"chip");
+   b.dataset.v=n;b.setAttribute("aria-pressed",String(on.indexOf(n)>-1));b.appendChild(el("span",(on.indexOf(n)>-1?"✓ ":"")+shown(n)));if(start.indexOf(n)>-1)b.appendChild(el("small","Suggested"));return b;}
+  var chips=el("div",undefined,"chips");chips.setAttribute("role","group");chips.setAttribute("aria-labelledby",label.id);pool.forEach(function(n){chips.appendChild(chip(n));});set.appendChild(chips);
+  if(!on.length)set.appendChild(el("p",key==="color"?"No color selected. Your spell will say to use any candle you have.":"None selected. Your spell will leave "+plural+" out.","pickis"));
+  else if(key==="color"&&on.length>1)set.appendChild(el("p","With more than one color, use whichever you like.","pickis"));
+  if(sel[key]!==null)set.appendChild(btn("Go back to our suggestion",function(){sel[key]=null;ingredientsChanged();},"link"));
+  var d=el("details",undefined,"moreing"),b=el("div");d.appendChild(el("summary","See all "+plural+" or add your own"));d.appendChild(b);d.open=!!ingOpen[key];d.addEventListener("toggle",function(){ingOpen[key]=d.open;});
+  var rest=ALL.filter(function(o){return o.c===ING[key][0]&&pool.indexOf(o.n)<0;});
+  if(rest.length){b.appendChild(el("p","These aren't linked to this spell's purpose in the grimoire. Look them up before you choose.","pickis"));var mc=el("div",undefined,"chips morechips");rest.forEach(function(o){mc.appendChild(chip(o.n));});b.appendChild(mc);}
+  var il=el("label","Use your own "+(key==="color"?"color":key)),inp=el("input"),msg=el("p",undefined,"pickis");inp.maxLength=40;inp.id="own-"+key;il.htmlFor=inp.id;msg.setAttribute("aria-live","polite");
+  var add=function(){var m=addOwn(k,key,inp.value);if(m)msg.textContent=m;};
+  inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();add();}};
+  b.appendChild(il);b.appendChild(inp);b.appendChild(btn("Add it",add));b.appendChild(msg);
+  set.appendChild(d);
+  var look=btn("What do these "+plural+" mean? Look in Correspondences",function(){lookUp(key);},"link lookup");set.appendChild(look);
+  box.appendChild(set);});
 }
 /* what each added extra does inside the spell */
 function extraLine(o){var n=o.n;
  if(o.c==="co")return "Add a cloth or object in "+n.toLowerCase()+", at least 12 inches from any flame.";
- if(o.c==="he")return "Set "+HERBWORD[n]+" in its own small dish, at least 12 inches from any flame.";
  if(o.c==="tr")return "For "+n+", set a picture on your altar, or a fallen twig or leaf only if you know it is safe, away from flame and pets.";
- if(o.c==="cr")return "Hold your "+n.toLowerCase()+", "+(CRYSTALDO[n]||"picture your intention")+", then set it on your altar.";
  if(o.c==="sc")return "Use "+n.toLowerCase()+" to scent or cleanse your space only if it is safe for your pets and lungs. Keep oils off your skin and away from flame.";
  if(o.c==="fo")return "Set "+n.toLowerCase()+" on your altar as an offering, away from flame and pets.";
  if(o.c==="de")return "If you honor "+n+", invite their presence in your own words. Learn about them first.";
@@ -1176,30 +1265,29 @@ function extraLine(o){var n=o.n;
 }
 var NUMWORD={One:"one time",Two:"two times",Three:"three times",Four:"four times",Five:"five times",Six:"six times",Seven:"seven times",Eight:"eight times",Nine:"nine times"};
 var TIMECATS=["mo","ti","se","ho"];
-/* puts every choice into the supplies and steps */
+function herbWord(n){return n===SEEDS?"a few seeds":HERBWORD[n]||n;}
+/* puts exactly what is selected into the supplies and steps */
 function buildSpell(k,flame,own){
  var base=SP[k],s={};Object.keys(base).forEach(function(x){s[x]=base[x];});
- if(choice.color&&!s.stages)s.color=choice.color.toLowerCase();
- if(choice.herb)s.herb=HERBWORD[choice.herb];
- var supplies=suppliesFor(k,s,flame),steps=stepsFor(k,s,flame,own),why=[],care=[],bring=[],timing=[],extra=[],used=[choice.color,choice.herb,choice.crystal];
- var herbName=choice.herb||ALL.filter(function(o){return o.c==="he"&&mentions(s.herb,o.n);}).map(function(o){return o.n;}),herbs=[].concat(herbName);
- herbs.forEach(function(n){var o=entryNamed(n);if(!o)return;if(choice.herb)why.push((n==="Sage (garden)"?"Garden sage":n)+": "+o.h[0]);if(o.h[3])care.push((n==="Sage (garden)"?"Garden sage":n)+": "+o.h[3]);});
- if(!choice.herb)herbs.forEach(function(n){var o=entryNamed(n);if(o)why.push((n==="Sage (garden)"?"Garden sage":n)+": "+o.h[0]);});
- if(choice.color)why.unshift(choice.color+": "+entryNamed(choice.color).d);
- var herbSay=/ or /.test(s.herb)?"your herb":"your "+s.herb;
- bring.push("Rest your hand beside the herb dish, away from any flame, and ask "+herbSay+" to support your intention.");
- var cr=choice.crystal||ALL.filter(function(o){return o.c==="cr"&&o.n.toLowerCase()===(CRYSTAL[k]||"clear quartz");}).map(function(o){return o.n;})[0];
- if(cr){why.push(cr+": "+entryNamed(cr).d);
-  if(choice.crystal)supplies[supplies.length-1]=cr+" (substitute: "+(cr==="Clear Quartz"?"":"clear quartz or ")+"any plain stone that is meaningful to you)";
-  bring.push((choice.crystal?"Hold your ":"If you are using your crystal, hold your ")+cr.toLowerCase()+", "+CRYSTALDO[cr]+", and set it on your altar.");}
+ var colors=offers(k,"color")?chosen(k,"color"):[],herbs=chosen(k,"herb"),stones=chosen(k,"crystal");
+ s.color=colors.map(function(n){return entryNamed(n)?n.toLowerCase():n;});s.herbs=herbs.map(herbWord);
+ var supplies=suppliesFor(k,s,flame,stones),steps=stepsFor(k,s,flame,own),why=[],care=[],bring=[],timing=[],extra=[],used=colors.concat(herbs,stones),typed=[];
+ [["color",colors],["herb",herbs],["crystal",stones]].forEach(function(a){a[1].forEach(function(n){var o=entryNamed(n);
+  if(!o){if(n!==SEEDS)typed.push(n);return;}
+  why.push(shown(n)+": "+(o.h?o.h[0]:o.d));if(o.h&&o.h[3])care.push(shown(n)+": "+o.h[3]);});});
+ if(typed.length)care.push("You added your own: "+joinWords(typed)+". The grimoire has no notes on "+(typed.length>1?"these":"this")+", so you decide the purpose. Check safety for yourself, your pets and your household before using "+(typed.length>1?"them":"it")+", and keep "+(typed.length>1?"them":"it")+" away from flame. Check that a stone is water safe before it touches water.");
+ if(s.herbs.length)bring.push("Rest your hand beside your herbs, away from any flame, and ask your "+joinWords(s.herbs.map(function(w){return w.replace(/^a few /,"");}))+" to support your intention.");
+ stones.forEach(function(n){var o=entryNamed(n),w=o?n.toLowerCase():n;bring.push("Hold your "+w+", "+(CRYSTALDO[n]||"picture your intention")+", and set it on your altar.");});
  var times="";
  picks.forEach(function(n){var o=entryNamed(n);if(!o||used.indexOf(n)>-1)return;
   if(TIMECATS.indexOf(o.c)>-1){timing.push(pickLabel(n));return;}
   if(o.c==="nu"){if(!times&&NUMWORD[n])times=NUMWORD[n];else return;why.push(n+": "+o.d);return;}
-  var line=extraLine(o);if(!line)return;extra.push(line);supplies.push((o.n==="Sage (garden)"?"Garden sage":o.n)+" (your extra)");why.push(o.n+": "+(o.h?o.h[0]:o.d));
-  if(o.h&&o.h[3])care.push(o.n+": "+o.h[3]);if(o.c==="tr"&&/poison/i.test(o.d))care.push(o.n+": "+o.d);if(o.n==="Honey")care.push("Never give honey to babies.");});
+  /* herbs and crystals live on the ingredient screen */
+  if(o.c==="he"||o.c==="cr")return;
+  var line=extraLine(o);if(!line)return;extra.push(line);supplies.push(o.n+" (your extra)");why.push(o.n+": "+o.d);
+  if(o.c==="tr"&&/poison/i.test(o.d))care.push(o.n+": "+o.d);if(o.n==="Honey")care.push("Never give honey to babies.");});
  var at=-1;steps.forEach(function(x,i){if(at<0&&/^(Speak your intention|Say your intention)/.test(x))at=i;});
- var add=["Bring in your ingredients. "+bring.join(" ")];if(extra.length)add.push("Add your extras. "+extra.join(" "));
+ var add=[];if(bring.length)add.push("Bring in your ingredients. "+bring.join(" "));if(extra.length)add.push("Add your extras. "+extra.join(" "));
  Array.prototype.splice.apply(steps,[at+1,0].concat(add));
  if(times)steps=steps.map(function(x){return x.replace(/(Say the words below|saying the words below) three times/i,"$1 "+times);});
  return {s:s,supplies:supplies,steps:steps,why:why,care:care,timing:timing};
@@ -1263,17 +1351,20 @@ function note(){var n=$("keepnote");n.textContent="";
  n.appendChild(el("div","Your draft saves automatically on this device, but a draft isn't a permanent copy. On a shared device, clear your draft when you're done."));}
 function saveDraft(){
  if(pending)return;
- var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,picks:picks,unsaved:unsaved,choice:choice,editing:editing};
- if(!(d.own||d.who||d.flair||d.current||picks.length)){removeDraft();return;}
+ var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,picks:picks,unsaved:unsaved,sel:sel,mine:mine,editing:editing};
+ if(!(d.own||d.who||d.flair||d.current||picks.length||(d.pick&&(sel.color||sel.herb||sel.crystal)))){removeDraft();return;}
  try{localStorage.setItem(DKEY,JSON.stringify(d));draftFailed=false;}catch(e){draftFailed=true;$("msg").textContent="Your draft couldn't be saved. Download your PDF before closing this page.";}
  note();
 }
 function removeDraft(){try{localStorage.removeItem(DKEY);}catch(e){}}
-function resetWriter(){picks=[];showPicks();current=null;editing=null;choiceFor="";unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
+function resetWriter(){picks=[];showPicks();current=null;editing=null;choiceFor=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
 function restoreDraft(d){
  if(d.pick==="Hex")d.pick="Justice Work";$("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
  current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;if(current)delete current.card;
- if(d.choice){["color","herb","crystal"].forEach(function(x){var n=d.choice[x];choice[x]=n&&entryNamed(n)?n:"";});renderIngredients();}
+ var texts=function(a){return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x.length<=40;}):null;};
+ if(d.sel){["color","herb","crystal"].forEach(function(x){sel[x]=texts(d.sel[x]);mine[x]=(d.mine&&texts(d.mine[x]))||[];});}
+ else if(d.choice){["color","herb","crystal"].forEach(function(x){if(d.choice[x]&&entryNamed(d.choice[x]))sel[x]=[d.choice[x]];});}
+ renderIngredients();showPicks();
  var e=d.editing;editing=current&&e&&Array.isArray(e.supplies)&&Array.isArray(e.steps)?snapshot(e):null;
  if(current){$("spellbox").hidden=false;showSpell();}
  note();
@@ -1364,7 +1455,7 @@ function downloadPDF(s,done){
 /* My Grimoire */
 var openSaved={};
 function renderSaved(){
- var a=$("myspells"),f=$("myfavs");a.textContent="";f.textContent="";
+ var a=$("myspells"),f=$("myfavs");a.textContent="";f.textContent="";backupInfo();renderDates();
  if(!store.spells.length)a.appendChild(el("p","No saved spells yet."));
  store.spells.forEach(function(s,i){var c=el("details",undefined,"savedspell"),sm=el("summary");c.dataset.id=String(s.id);
   sm.appendChild(el("span",s.title,"evn"));sm.appendChild(el("span",(s.id>1e11?"Saved "+nice(zday(new Date(s.id))):"Saved spell")+(s.who?" \u00B7 For "+s.who:""),"evd"));c.appendChild(sm);
@@ -1376,13 +1467,12 @@ function renderSaved(){
  cards(f,m,{exact:false,q:"",intent:true,filtered:false});
  Array.prototype.forEach.call(f.querySelectorAll("details.cat"),function(d){var n=d.querySelectorAll(".item").length;d.open=true;var sm=d.querySelector("summary"),old=sm.querySelector("small");if(old)old.remove();sm.appendChild(el("small",n+" saved"));Array.prototype.forEach.call(d.querySelectorAll("details.multi"),function(x){if(x.querySelector(".item"))x.open=true;});});
 }
-$("backup").onclick=function(){saveFile(new Blob([JSON.stringify(store,null,1)],{type:"application/json"}),"my-silvermoon-grimoire-backup.json");};
+$("backup").onclick=makeBackup;
 $("restorebtn").onclick=function(){$("restore").click();};
-$("restore").onchange=function(){var file=this.files[0];if(!file)return;var input=this,r=new FileReader();r.onload=function(){try{var o=clean(JSON.parse(r.result));
-  /* restoring adds to what is here, it never erases */
-  o.favs.forEach(function(n){if(store.favs.indexOf(n)<0)store.favs.push(n);});
-  var have=store.spells.map(function(s){return s.id;});o.spells.forEach(function(s){if(have.indexOf(s.id)<0)store.spells.push(s);});
-  $("savedstatus").textContent=persist()?"Backup restored.":"Loaded, but your browser blocked saving.";renderSaved();}catch(e){$("savedstatus").textContent="That file could not be read as a grimoire backup.";}input.value="";};r.readAsText(file);};
+$("restore").onchange=function(){var file=this.files[0];if(!file)return;var input=this,r=new FileReader();r.onload=function(){try{var raw=JSON.parse(r.result);if(!raw||!(Array.isArray(raw.spells)||Array.isArray(raw.favs)))throw 0;
+  var n=mergeBackup(clean(raw)),kept=persist();fillDateForm(null);renderCalendar();renderSaved();$("savedstatus").textContent=kept?restoreWords(n):"Loaded, but your browser blocked saving.";}catch(e){$("savedstatus").textContent="That file could not be read as a grimoire backup.";}input.value="";};r.readAsText(file);};
+$("dsave").onclick=saveDateForm;$("dcancel").onclick=function(){fillDateForm(null);};
+$("backbtn").onclick=backToSpell;
 
 /* sky and forest */
 (function(){var sky=$("sky");function dot(cls,top,size){var d=el("div",undefined,cls);d.style.left=Math.random()*100+"%";d.style.top=top+"%";if(size){d.style.width=d.style.height=size+"px";}d.style.animationDelay=(-Math.random()*10)+"s";sky.appendChild(d);}
@@ -1390,6 +1480,109 @@ $("restore").onchange=function(){var file=this.files[0];if(!file)return;var inpu
  })();
 $("tarotlist").appendChild(el("h3","Major Arcana","group"));TAROT.forEach(function(o){$("tarotlist").appendChild(entry(o));});
 $("tarotlist").appendChild(el("h3","Runes (Norse and Germanic)","group"));RUNES.forEach(function(o){$("tarotlist").appendChild(entry(o));});
+/* ---------- My Calendar ---------- */
+function pad(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function validIso(v){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||"");if(!m)return false;var d=new Date(+m[1],+m[2]-1,+m[3],12);return +m[1]>1899&&iso(d)===v;}
+function fromIso(v){return new Date(+v.slice(0,4),+v.slice(5,7)-1,+v.slice(8,10),12);}
+/* where a date lands in a given year; Feb 29 shows on Feb 28 in other years */
+function inYearOf(x,y){var d=fromIso(x.date);if(!x.yearly)return d.getFullYear()===y?d:null;if(y<d.getFullYear())return null;var r=new Date(y,d.getMonth(),d.getDate(),12);if(r.getMonth()!==d.getMonth())r=new Date(y,d.getMonth()+1,0,12);return r;}
+function nextTime(x){var now=today(),first=fromIso(x.date);if(!x.yearly)return first;var y=Math.max(now.getFullYear(),first.getFullYear()),r=inYearOf(x,y);if(iso(r)<iso(now))r=inYearOf(x,y+1);return r;}
+function isPast(x){return !x.yearly&&(x.end||x.date)<iso(today());}
+function fullDate(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"long",day:"numeric",year:"numeric"});}
+function findDate(id){return store.dates.filter(function(x){return x.id===id;})[0];}
+function datesChanged(){renderCalendar();if(!$("v-saved").hidden)renderSaved();}
+function wheelId(e){return "wheel|"+e.n+"|"+iso(e.d);}
+function calendarButton(e,host){
+ var id=wheelId(e);function label(){return findDate(id)?"✓ In My Calendar. Tap to remove":"＋ Add to My Calendar";}
+ var b=btn(label(),function(){var had=findDate(id),before=store.dates.slice();
+  if(had)store.dates.splice(store.dates.indexOf(had),1);else{var x={id:id,date:iso(e.d),title:e.n,note:"",yearly:false,from:"wheel",updated:Date.now()};if(e.end)x.end=iso(e.end);store.dates.push(x);}
+  if(!persist()){store.dates=before;host.appendChild(el("p","Your browser blocked saving.","notice"));return;}
+  b.textContent=label();msg.textContent=findDate(id)?"Added. You'll find it in My Grimoire under My Calendar.":"Removed from My Calendar.";if(!$("v-saved").hidden)renderSaved();});
+ var w=el("div"),msg=el("p",undefined,"meta");msg.setAttribute("aria-live","polite");w.appendChild(b);w.appendChild(msg);return w;
+}
+/* a calendar file that phone and computer calendar apps can open */
+function icsText(v){return String(v).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+function icsFold(line){var out="",n=0,enc=new TextEncoder();Array.from(line).forEach(function(c){var len=enc.encode(c).length;if(n+len>73){out+="\r\n ";n=1;}out+=c;n+=len;});return out;}
+function icsFile(list){
+ var stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//The Silvermoon Grimoire//EN","CALSCALE:GREGORIAN"];
+ list.forEach(function(x){var end=fromIso(x.end||x.date);end.setDate(end.getDate()+1);
+  L.push("BEGIN:VEVENT","UID:"+encodeURIComponent(x.id)+"@silvermoon-grimoire","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+x.date.replace(/-/g,""),"DTEND;VALUE=DATE:"+iso(end).replace(/-/g,""),"SUMMARY:"+icsText(x.title));
+  if(x.note)L.push("DESCRIPTION:"+icsText(x.note));if(x.yearly)L.push("RRULE:FREQ=YEARLY"+(x.date.slice(5)==="02-29"?";BYMONTH=2;BYMONTHDAY=-1":""));L.push("END:VEVENT");});
+ L.push("END:VCALENDAR");return L.map(icsFold).join("\r\n")+"\r\n";
+}
+function saveIcs(list,name){saveFile(new Blob([icsFile(list)],{type:"text/calendar"}),name);}
+var editDate=null;
+function fillDateForm(x){
+ editDate=x?x.id:null;$("dtitle").value=x?x.title:"";$("ddate").value=x?x.date:"";$("dnote").value=x?x.note:"";$("dyear").checked=!!(x&&x.yearly);
+ $("dsave").textContent=x?"Save changes":"Add this date";$("dcancel").hidden=!x;$("dmsg").textContent="";
+}
+function saveDateForm(){
+ var title=$("dtitle").value.trim(),date=$("ddate").value;
+ if(!title||!validIso(date)){$("dmsg").textContent="Add a name and a date first.";return;}
+ var old=editDate&&findDate(editDate),before=JSON.stringify(store.dates);
+ var x=old||{id:"own|"+Date.now()+"|"+Math.random().toString(36).slice(2,8),from:"own"};
+ if(old&&old.date!==date)delete x.end;
+ x.title=title;x.date=date;x.note=$("dnote").value.trim();x.yearly=$("dyear").checked;x.updated=Date.now();
+ if(!old)store.dates.push(x);
+ if(!persist()){store.dates=JSON.parse(before);$("dmsg").textContent="Your browser blocked saving.";return;}
+ var was=!!old;fillDateForm(null);$("dmsg").textContent=was?"Changes saved.":"Added to My Calendar.";datesChanged();
+}
+function dateCard(x){
+ var c=el("div",undefined,"item mydate");c.dataset.id=x.id;
+ c.appendChild(el("h4",x.title));
+ var when=nextTime(x),t=fullDate(when);if(x.end&&x.end!==x.date)t+=" to "+fullDate(fromIso(x.end));if(x.yearly)t+=" (repeats every year)";
+ c.appendChild(el("p",t,"meta"));if(x.note)c.appendChild(el("p",x.note));
+ var r=el("div",undefined,"row");
+ r.appendChild(btn("Edit",function(){fillDateForm(x);var d=$("addbox");d.open=true;d.scrollIntoView();$("dtitle").focus({preventScroll:true});}));
+ r.appendChild(btn("Delete",function(){if(this.dataset.sure){var i=store.dates.indexOf(findDate(x.id));if(i>-1)store.dates.splice(i,1);persist();if(editDate===x.id)fillDateForm(null);datesChanged();}else{this.dataset.sure="1";this.textContent="Tap again to delete";}}));
+ r.appendChild(btn("Add to my phone or computer calendar",function(){saveIcs([x],"silvermoon-date.ics");}));
+ c.appendChild(r);return c;
+}
+function renderDates(){
+ var box=$("mydates");box.textContent="";
+ var up=store.dates.filter(function(x){return !isPast(x);}).sort(function(a,b){return nextTime(a)-nextTime(b);}),past=store.dates.filter(isPast).sort(function(a,b){return fromIso(b.date)-fromIso(a.date);});
+ if(!store.dates.length)box.appendChild(el("p","No dates yet. Add your own here, or tap a date on the Wheel of the Year Calendar and choose Add to My Calendar."));
+ up.forEach(function(x){box.appendChild(dateCard(x));});
+ if(up.length>1){box.appendChild(btn("Send all upcoming dates to my phone or computer calendar",function(){saveIcs(up,"silvermoon-calendar.ics");}));}
+ if(up.length)box.appendChild(el("p","The calendar file is a one-time copy. Changes you make later won't update your phone or computer calendar.","small"));
+ if(past.length){var d=el("details",undefined,"multi"),b=el("div",undefined,"body");d.appendChild(el("summary","Past dates ("+past.length+")"));d.appendChild(b);past.forEach(function(x){b.appendChild(dateCard(x));});box.appendChild(d);}
+}
+
+/* ---------- backup ---------- */
+var BKEY="silvermoon_backup_v1";
+function signature(){return JSON.stringify([store.favs.slice().sort(),store.spells.map(function(s){return String(s.id);}).sort(),store.dates.map(function(x){return [x.id,x.date,x.title,x.note,x.yearly].join("|");}).sort()]);}
+function backupInfo(){
+ var box=$("backupinfo"),last=null;box.textContent="";
+ try{last=JSON.parse(localStorage.getItem(BKEY));}catch(e){}
+ var any=store.favs.length||store.spells.length||store.dates.length;
+ if(!last||!last.at){if(any)box.appendChild(el("p","You haven't made a backup yet. Save a backup file to keep a copy of what you've saved.","keepnote"));return;}
+ var line="Last backup made on "+new Date(last.at).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})+".";
+ if(last.sig!==signature())box.appendChild(el("p",line+" You've made changes since then. Save a new backup file to include them.","keepnote"));
+ else box.appendChild(el("p",line,"meta"));
+}
+function makeBackup(){
+ saveFile(new Blob([JSON.stringify(store,null,1)],{type:"application/json"}),"my-silvermoon-grimoire-backup.json");
+ try{localStorage.setItem(BKEY,JSON.stringify({at:Date.now(),sig:signature()}));}catch(e){}
+ backupInfo();$("savedstatus").textContent="Backup file created. Check that your device kept it.";
+}
+/* restoring adds to what is here and never erases; for calendar dates the newer version wins */
+function mergeBackup(o){
+ var n={spells:0,favs:0,dates:0,updated:0};
+ o.favs.forEach(function(x){if(store.favs.indexOf(x)<0){store.favs.push(x);n.favs++;}});
+ var have=store.spells.map(function(s){return s.id;});o.spells.forEach(function(s){if(have.indexOf(s.id)<0){store.spells.push(s);have.push(s.id);n.spells++;}});
+ o.dates.forEach(function(x){var mineNow=findDate(x.id);if(!mineNow){store.dates.push(x);n.dates++;}else if(x.updated>mineNow.updated){store.dates[store.dates.indexOf(mineNow)]=x;n.updated++;}});
+ return n;
+}
+function count(n,word){return n+" "+word+(n===1?"":"s");}
+function restoreWords(n){
+ if(!(n.spells+n.favs+n.dates+n.updated))return "Backup checked. There was nothing new to add.";
+ var added=[];if(n.spells)added.push(count(n.spells,"spell"));if(n.favs)added.push(n.favs+(n.favs===1?" saved entry":" saved entries"));if(n.dates)added.push(count(n.dates,"calendar date"));
+ var t="Backup restored."+(added.length?" Added "+joinWords(added)+".":"");
+ if(n.updated)t+=" Updated "+count(n.updated,"calendar date")+" with the newer version in the file.";
+ return t;
+}
+
 /* ---------- calendar ---------- */
 /* exact moment of a solstice or equinox: standard astronomical formula (Meeus). i: 0 March, 1 June, 2 September, 3 December */
 function sunTurn(year,i){
@@ -1511,6 +1704,7 @@ function calEvent(e){
   if(e.hol)r.appendChild(saveBtn(e.hol,b));
   if(x.spell&&SP[x.spell])r.appendChild(btn("Write a "+(x.spell===x.spell.toLowerCase()?x.spell+" spell":"spell: "+x.spell),function(){openSpell(x.spell);},"primary"));
   if(r.firstChild)b.appendChild(r);
+  b.appendChild(calendarButton(e,b));
   d.appendChild(b);});
  return d;
 }
@@ -1522,7 +1716,11 @@ function renderCalendar(){
   if(y!==lastYear){box.appendChild(el("h3",String(y),"calyear"));var grid=el("div",undefined,"months");box.appendChild(grid);lastYear=y;}
   var all=cache[y].filter(function(e){return e.d.getMonth()===mo;}).sort(function(a,b){return a.d-b.d||a.rank-b.rank;});
   var card=el("article",undefined,"month"+(i===0?" now":""));card.appendChild(el("h4",m.toLocaleDateString("en-US",{month:"long",year:"numeric"})+(i===0?" (this month)":"")));
-  all.forEach(function(e){card.appendChild(calEvent(e));});
+  var rows=all.map(function(e){return {d:e.d,rank:e.rank||0,node:calEvent(e)};});
+  store.dates.forEach(function(x){if(x.from!=="own")return;var when=inYearOf(x,y);if(!when||when.getMonth()!==mo)return;
+   var mineEv=el("details",undefined,"ev myev"),ms=el("summary"),mb=el("div",undefined,"body");ms.appendChild(el("span","★ My date","moontag"));ms.appendChild(el("span",x.title,"evn"));ms.appendChild(el("span",longDate(when),"evd"));
+   if(x.note)mb.appendChild(el("p",x.note));mb.appendChild(btn("Change this in My Calendar",function(){show("saved");fillDateForm(x);$("addbox").open=true;$("addbox").scrollIntoView();}));mineEv.appendChild(ms);mineEv.appendChild(mb);rows.push({d:when,rank:9,node:mineEv});});
+  rows.sort(function(a,b){return a.d-b.d||a.rank-b.rank;}).forEach(function(r){card.appendChild(r.node);});
   if(y>2027)card.appendChild(el("p","Eclipses after 2027 have not been added yet.","meta"));
   grid.appendChild(card);
  }
@@ -1551,7 +1749,7 @@ buildZones();header();renderCalendar();
 if(TAROT_PAGE)$("spreada").href=TAROT_PAGE;else $("spreada").hidden=true;
 showPicks();
 render();
-try{var dr=JSON.parse(localStorage.getItem(DKEY));if(dr&&(dr.own||dr.who||dr.flair||dr.current||(dr.picks&&dr.picks.length))){pending=dr;$("draftbanner").hidden=false;}}catch(e){}
+try{var dr=JSON.parse(localStorage.getItem(DKEY));if(dr&&(dr.own||dr.who||dr.flair||dr.current||(dr.picks&&dr.picks.length)||(dr.pick&&dr.sel&&(dr.sel.color||dr.sel.herb||dr.sel.crystal)))){pending=dr;$("draftbanner").hidden=false;}}catch(e){}
 note();route();
 </script>
 </body>
