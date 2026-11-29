@@ -133,6 +133,7 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-clarresult{border-top:1px solid var(--purple);margin-top:14px;padding-top:12px}
 .ssm .tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
 /*CREDIT*/
+.ssm .tr-app .tr-pausecard input[type="text"]{max-width:300px;display:block;margin:0 auto}
 .ssm .tr-app .tr-pausecard label{color:#f3efff;margin:12px 0 6px;font-size:17px}
 .ssm .tr-app .tr-pausecard .tr-cname{color:#f3efff}
 .ssm .tr-app .tr-back{display:block;width:120px;height:auto;margin:0 auto 14px;border:2px solid var(--gold)}
@@ -1121,16 +1122,26 @@ body{margin:0;background:#09191f}
     var c = item.card;
     var url = imgUrl(c);
     var textFace = "<span class='tr-facetext'><span class='tr-suit'>" + esc(c.suit) + "</span><span class='tr-cname'>" + esc(c.name) + "</span></span>";
-    var inner = url ? "<img src='" + esc(url) + "' alt='" + esc(c.name + (item.rev ? ", reversed" : "")) + "'>" : textFace;
+    var inner = url ? "<img data-file='" + esc(fileName(c)) + "' src='" + esc(url) + "' alt='" + esc(c.name + (item.rev ? ", reversed" : "")) + "'>" : textFace;
     return "<div class='tr-face" + (item.rev ? " tr-rev" : "") + "' data-fallback='" + esc(textFace) + "'>" + inner + "</div>";
   }
 
+  var BASES = [IMAGE_BASE, "cards/", "Cards-jpg/", "Cards/Cards-jpg/", "cards/Cards-jpg/", "../Cards/", "../cards/"];
+  var goodBase = "";
   function wireImages(container) {
     var faces = container.querySelectorAll(".tr-face");
     Array.prototype.forEach.call(faces, function (f) {
       var img = f.querySelector("img");
       if (img) {
+        img.addEventListener("load", function () { goodBase = img.getAttribute("data-base") || goodBase; });
         img.addEventListener("error", function () {
+          var n = parseInt(img.getAttribute("data-try") || "0", 10) + 1;
+          if (n < BASES.length) {
+            img.setAttribute("data-try", String(n));
+            img.setAttribute("data-base", BASES[n]);
+            img.src = BASES[n] + img.getAttribute("data-file") + IMAGE_EXT;
+            return;
+          }
           f.innerHTML = f.getAttribute("data-fallback");
           f.className = "tr-face";
         });
