@@ -55,11 +55,15 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 .moonhead{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.4rem}
 .calyear{text-align:center;color:var(--gold);font-size:1.7rem;margin:1.3rem 0 .6rem}
 #v-holidays.panel{max-width:72rem}
-@media (min-width:700px){#results,#myfavs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:.9rem;align-items:start}#results>details.cat[open],#myfavs>details.cat[open]{grid-column:1/-1}#myfavs>p{grid-column:1/-1}#spellcards{grid-template-columns:1fr 1fr}}
-#spellcards{display:grid;gap:.8rem;margin-top:.6rem}
-.spellcat{border:1px solid var(--line);border-radius:18px;padding:.8rem 1rem;background:rgba(20,22,56,.85)}
-.spellcat label{margin:0 0 .5rem;font-family:Figtree,sans-serif;font-weight:700;font-size:1.15rem;color:var(--gold)}
-.spellcat select{width:100%}
+@media (min-width:700px){#results,#myfavs{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;column-gap:.9rem;align-items:start}#results>details.cat[open],#myfavs>details.cat[open]{grid-column:1/-1}#myfavs>p{grid-column:1/-1}#spellcards>.spellcat{flex:0 0 calc(50% - .4rem)}}
+#spellcards{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:.6rem}
+#spellcards[hidden]{display:none}
+.seek{display:block;text-align:center;margin:.2rem 0 .6rem}
+.seek.big{font-family:Figtree,sans-serif;font-size:1.3rem;font-weight:700;margin-top:1.1rem}
+.views{justify-content:center}
+.spellcat{flex:0 0 100%;box-sizing:border-box;min-width:0;text-align:center;border:1px solid var(--line);border-radius:18px;padding:.8rem 1rem;background:rgba(20,22,56,.85)}
+.spellcat label{display:block;margin:0 0 .5rem;font-family:Figtree,sans-serif;font-weight:700;font-size:1.15rem;color:var(--gold)}
+.spellcat select{width:100%;text-align:center;text-align-last:center}
 .views button[aria-pressed=true]{background:var(--gold);color:#1b1640}
 .corrgroup h4{margin:.9rem 0 .2rem;font-family:Figtree,sans-serif;color:var(--gold)}
 .corrgroup .how{display:block;font-size:.85rem;color:var(--soft)}
@@ -170,15 +174,16 @@ a.btn{display:inline-block;text-decoration:none}
 <h2>Spellcraft</h2>
 <div class="keepnote" id="draftbanner" hidden><b>You have an unfinished spell.</b><div class="row"><button class="primary" id="resume">Continue</button><button id="dropdraft">Clear draft</button></div></div>
 <div class="card" id="writer">
-<div class="row views" style="margin-top:0" role="group" aria-label="Choose a view"><button type="button" id="viewlist" aria-pressed="true">Simple list</button><button type="button" id="viewcards" aria-pressed="false">Cards</button></div>
-<p id="cardsask" hidden>What do you need help with?</p><div id="spellcards" hidden></div>
-<label for="pick" id="picklabel">What do you need help with?</label><select id="pick"><option value="">Choose one</option></select>
+<p class="seek" id="viewlabel">Choose your view</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="viewlabel"><button type="button" id="viewcards" aria-pressed="true">Cards</button><button type="button" id="viewlist" aria-pressed="false">Simple list</button></div>
+<p id="cardsask" class="seek big" hidden>What do you seek?</p><div id="spellcards" hidden></div>
+<label for="pick" id="picklabel" class="seek big">What do you seek?</label><select id="pick"><option value="">Choose one</option></select>
 <div id="about-spell" aria-live="polite"></div>
 <div id="fields" hidden>
 <h3 style="margin-top:1.2rem">Write your spell</h3>
 <p>This is a beginner starting point. Add your own intention, flair and practices.</p>
 <label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Leave blank to get an example in your spell">
 <label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
+<div id="pickbox"></div>
 <div id="carrybox"></div>
 <label class="check"><input type="checkbox" id="noflame"> Make it flame free</label>
 <div class="row"><button class="primary" id="write">Write my spell</button></div>
@@ -507,7 +512,7 @@ var HOW={co:"Use a candle or cloth in this color.",he:"Set one on your altar. Do
 var CORRGROUPS=[["For your altar",["co","he","tr","cr","sc","ri","fo"]],["When to do it",["mo","ti","se","ho"]],["Optional extras",["de","an","nu","el","as"]]];
 function corrBlock(it){
  var d=el("details",undefined,"multi"),sm=el("summary","Correspondences");d.appendChild(sm);var inner=el("div",undefined,"body");d.appendChild(inner);
- inner.appendChild(el("p","Correspondences are things this grimoire links with an intention. You can use them to build your spell. Pick one or two that draw you. You don't need them all."));
+ inner.appendChild(el("p","Correspondences are things this grimoire links with an intention. You can use them to build your spell. Choose the ones you feel called to. You don't need them all. In spell work, simple can be very effective."));
  it.i.forEach(function(k){var sec=el("details",undefined,"intent"),b=el("div",undefined,"body corrgroup");sec.appendChild(el("summary","Correspondences for "+k));sec.appendChild(b);
   CORRGROUPS.forEach(function(g){var any=false;g[1].forEach(function(cat){var m=ALL.filter(function(o){return o.c===cat&&o.n!==it.n&&o.i.indexOf(k)>-1;});if(!m.length)return;
    if(!any){b.appendChild(el("h4",g[0]));any=true;}
@@ -515,11 +520,38 @@ function corrBlock(it){
   inner.appendChild(sec);});
  return d;
 }
+var picks=[];
+function pickLabel(n){var o=ALL.filter(function(x){return x.n===n;})[0];return o?n+" ("+CATS[o.c]+")":n;}
+function updatePicks(){
+ showPicks();
+ if(current&&(!$("pick").value||$("pick").value===current.key)){current.picks=picks.map(pickLabel);drawSpell($("spell"),current);unsaved=true;}
+ saveDraft();
+}
+function showPicks(){
+ var m=$("pickbox");m.textContent="";m.appendChild(el("h4","Correspondences in your spell"));
+ if(!picks.length){m.appendChild(el("p","None added yet. Open Correspondences, tap one, then tap Add to my spell. This is optional."));return;}
+ var r=el("div",undefined,"row");picks.forEach(function(n){var b=btn(n+" ✕",function(){picks.splice(picks.indexOf(n),1);updatePicks();},"link");b.setAttribute("aria-label","Remove "+n);r.appendChild(b);});m.appendChild(r);
+ m.appendChild(el("p","Tap a name to remove it.","meta"));
+}
+function pickButton(o,d){
+ var wrap=el("div"),status=el("p",undefined);status.setAttribute("aria-live","polite");
+ function label(){return picks.indexOf(o.n)>-1?"✓ Added. Tap to remove":"＋ Add to my spell";}
+ var b=btn(label(),function(){
+  if(pending){status.textContent="You have an unfinished spell. Go to Spellcraft and choose Continue or Clear draft first.";return;}
+  var i=picks.indexOf(o.n);if(i>-1)picks.splice(i,1);else picks.push(o.n);updatePicks();b.textContent=label();
+  if(draftFailed)status.textContent="Your browser couldn't save your draft.";
+  else if(i>-1)status.textContent="Removed from your spell.";
+  else if(current&&(!$("pick").value||$("pick").value===current.key))status.textContent="It's in your written spell now.";
+  else status.textContent=$("pick").value?"Added. It will be in your spell when you tap Write my spell.":"Added. Next, choose your spell on the Spellcraft page. It will be included when you write it.";
+ },"primary");
+ wrap.appendChild(b);wrap.appendChild(status);return wrap;
+}
 function popup(o){
  var d=$("pop");d.textContent="";
  d.appendChild(el("div",CATS[o.c],"meta"));var h=el("h2",o.n);h.id="poptitle";d.appendChild(h);
  if(o.date)d.appendChild(el("p",o.date));d.appendChild(el("p",o.d));
  if(o.ask)d.appendChild(el("p","Ask yourself: "+o.ask));
+ d.appendChild(pickButton(o,d));
  d.appendChild(el("p","For more information, open this in a new tab. Do not close the current tab, or you may lose your spell.","keepnote"));
  var r=el("div",undefined,"row"),a=el("a","Open in a new tab","btn primary");a.href=location.href.split("#")[0]+"#entry="+encodeURIComponent(o.n);a.target="_blank";a.rel="noopener";
  r.appendChild(a);r.appendChild(btn("Close",function(){d.close();}));d.appendChild(r);
@@ -814,8 +846,8 @@ function describe(){
  showCarry();
 }
 var ICONS={"Truth and Clarity":"🔍","At the Threshold":"🚪","Release":"✂️","Protection and Reversal":"🛡️","Stillness":"❄️","Justice and Consequences":"⚖️","Inner Work":"🪞","Clearing the Path":"🗝️","Blessing and Cleansing":"🌿","Hexing":"🕯️","Everyday Intentions":"✨"};
-var VKEY="silvermoon_view_v1",cardView=false;
-try{cardView=localStorage.getItem(VKEY)==="cards";}catch(e){}
+var VKEY="silvermoon_view_v2",cardView=true;
+try{cardView=localStorage.getItem(VKEY)!=="list";}catch(e){}
 Array.prototype.forEach.call($("pick").querySelectorAll("optgroup"),function(g,n){
  var c=el("div",undefined,"spellcat"),l=el("label",(ICONS[g.label]||"✨")+" "+g.label),sel=el("select");sel.id="sc"+n;l.htmlFor=sel.id;
  var first=el("option","Choose one");first.value="";sel.appendChild(first);
@@ -823,8 +855,9 @@ Array.prototype.forEach.call($("pick").querySelectorAll("optgroup"),function(g,n
  sel.onchange=function(){if(holding()){sel.value="";return;}$("pick").value=sel.value;describe();saveDraft();if(sel.value)$("about-spell").scrollIntoView();};
  c.appendChild(l);c.appendChild(sel);$("spellcards").appendChild(c);});
 function syncCards(){var v=$("pick").value;Array.prototype.forEach.call($("spellcards").querySelectorAll("select"),function(sel){sel.value=Array.prototype.some.call(sel.options,function(o){return o.value===v;})?v:"";});}
-function setView(c){cardView=c;$("spellcards").hidden=$("cardsask").hidden=!c;$("pick").hidden=$("picklabel").hidden=c;$("viewcards").setAttribute("aria-pressed",String(c));$("viewlist").setAttribute("aria-pressed",String(!c));syncCards();try{localStorage.setItem(VKEY,c?"cards":"list");}catch(e){}}
-$("viewlist").onclick=function(){setView(false);};$("viewcards").onclick=function(){setView(true);};
+function setView(c){cardView=c;$("spellcards").hidden=$("cardsask").hidden=!c;$("pick").hidden=$("picklabel").hidden=c;$("viewcards").setAttribute("aria-pressed",String(c));$("viewlist").setAttribute("aria-pressed",String(!c));syncCards();}
+function chooseView(c){setView(c);try{localStorage.setItem(VKEY,c?"cards":"list");}catch(e){}}
+$("viewlist").onclick=function(){chooseView(false);};$("viewcards").onclick=function(){chooseView(true);};
 setView(cardView);
 function openSpell(k){show("craft");$("pick").value=k;describe();saveDraft();$("writer").scrollIntoView();}
 function showCarry(){var m=$("carrybox");m.textContent="";if(!carry){puller(m,function(c){carry=c;saveDraft();showCarry();});return;}m.appendChild(cardBox(carry));m.appendChild(btn("Leave this card off my spell",function(){carry=null;showCarry();saveDraft();},"link"));}
@@ -862,7 +895,7 @@ function compose(){
  if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
  if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
  if(s.extra)safety.push(s.extra);
- current={key:k,card:carry,title:(isThreshold(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||["Saining","Evil Eye Protection and Removal","Hex"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
+ current={key:k,card:carry,picks:picks.map(pickLabel),title:(isThreshold(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||["Saining","Evil Eye Protection and Removal","Hex"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
   timing:timingText(s,today()),
   supplies:[flame?"A "+s.color+" candle (substitute: "+(/white/.test(s.color)?"":"a white candle or ")+"a battery-operated candle)":"A battery-operated candle",cap(s.herb),cap(s.item),crystalLine(k)],
   steps:["Cleanse your altar or sacred space in your own way. It is best to use a space that is physically clean and energetically cleansed with something like incense or sound, such as tuning forks or bells. Place your items there and take three slow breaths.",
@@ -882,6 +915,7 @@ function drawSpell(box,s){
  box.appendChild(el("h3","Best timing"));box.appendChild(el("p",s.timing));
  [["For your altar or sacred space","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));if(a[1]==="ul")box.appendChild(el("p","Any energetically cleansed spot works."));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
  box.appendChild(el("h3","Words to say"));box.appendChild(el("p","“"+s.words+"”"));
+ if(Array.isArray(s.picks)&&s.picks.length){box.appendChild(el("h3","Correspondences you chose"));var pl=el("ul");s.picks.forEach(function(x){pl.appendChild(el("li",x));});box.appendChild(pl);}
  box.appendChild(el("p","Make it yours: add your own intention, flair and practices.","moonline"));
  box.appendChild(el("p",s.safety.join(" "),"notice"));
 }
@@ -892,15 +926,15 @@ function note(){var n=$("keepnote");n.textContent="";
  n.appendChild(el("div","Your draft saves automatically on this device, but a draft isn't a permanent copy. On a shared device, clear your draft when you're done."));}
 function saveDraft(){
  if(pending)return;
- var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,carry:carry,unsaved:unsaved};
- if(!(d.own||d.who||d.flair||d.current))return;
+ var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,carry:carry,picks:picks,unsaved:unsaved};
+ if(!(d.own||d.who||d.flair||d.current||picks.length)){removeDraft();return;}
  try{localStorage.setItem(DKEY,JSON.stringify(d));draftFailed=false;}catch(e){draftFailed=true;$("msg").textContent="Your draft couldn't be saved. Download your PDF before closing this page.";}
  note();
 }
 function removeDraft(){try{localStorage.removeItem(DKEY);}catch(e){}}
-function resetWriter(){current=null;carry=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
+function resetWriter(){picks=[];showPicks();current=null;carry=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
 function restoreDraft(d){
- $("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";carry=d.carry||null;showCarry();
+ $("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";carry=d.carry||null;showCarry();picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
  current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;
  if(current){drawSpell($("spell"),current);$("spellbox").hidden=false;spellCard();}
  note();
@@ -941,6 +975,7 @@ function layout(ctx,s,scale,top,draw){
  head("Steps");s.steps.forEach(function(x,i){text(x,24,"#17141f",{indent:52,mark:(i+1)+"."});y+=4*scale;});
  head("Words to say");text("“"+s.words+"”",30,"#2b2160",{center:true,italic:true});
  if(s.card){head("Clarifying card: "+s.card.n);text(s.card.d+" Ask yourself: "+s.card.ask,24,"#222222");}
+ if(Array.isArray(s.picks)&&s.picks.length){head("Correspondences you chose");text(s.picks.join(", "),24,"#222222");}
  head("My own flair, words and practices");
  if(s.flair&&s.flair.trim())text(s.flair.trim(),24,"#222222");
  else for(var i=0;i<3;i++){y+=44*scale;if(draw){ctx.strokeStyle="#b9b3cc";ctx.beginPath();ctx.moveTo(130,y);ctx.lineTo(1145,y);ctx.stroke();}}
@@ -1159,8 +1194,9 @@ function header(){
 }
 buildZones();header();renderCalendar();
 if(TAROT_PAGE){$("spreada").href=TAROT_PAGE;$("spreadlink").hidden=false;}
+showPicks();
 render();
-try{var dr=JSON.parse(localStorage.getItem(DKEY));if(dr&&(dr.own||dr.who||dr.flair||dr.current)){pending=dr;$("draftbanner").hidden=false;}}catch(e){}
+try{var dr=JSON.parse(localStorage.getItem(DKEY));if(dr&&(dr.own||dr.who||dr.flair||dr.current||(dr.picks&&dr.picks.length))){pending=dr;$("draftbanner").hidden=false;}}catch(e){}
 note();route();
 </script>
 </body>
