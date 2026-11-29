@@ -133,6 +133,8 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-clarresult{border-top:1px solid var(--purple);margin-top:14px;padding-top:12px}
 .ssm .tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
 /*CREDIT*/
+.ssm .tr-app .tr-pausecard label{color:#f3efff;margin:12px 0 6px;font-size:17px}
+.ssm .tr-app .tr-pausecard .tr-cname{color:#f3efff}
 .ssm .tr-app .tr-back{display:block;width:120px;height:auto;margin:0 auto 14px;border:2px solid var(--gold)}
 .ssm .tr-app .tr-credit{color:#5a4d78;font-size:14px;line-height:1.6;text-align:center;margin:12px auto 0;max-width:760px}
 @media (max-width:640px){.ssm .tr-app{padding:0 14px;font-size:18px}.ssm .tr-app .tr-chapter{grid-template-columns:1fr}.ssm .tr-app .tr-chapter .tr-face{max-width:160px;margin:0 auto}.ssm .tr-app .tr-tab{font-size:17px}}
@@ -190,7 +192,7 @@ body{margin:0;background:#09191f}
   </div>
 
   <div id="tr-ritual" class="tr-ritual" hidden>
-    <img class="tr-back" src="cards/back.jpg" alt="" onerror="this.style.display='none'">
+    <img class="tr-back" src="Cards/CardBacks.jpg" alt="" onerror="this.style.display='none'">
     <p>Close your eyes.</p>
     <p>Picture the part of your story you're stuck on.</p>
     <p>Take a deep breath.</p>
@@ -227,7 +229,7 @@ body{margin:0;background:#09191f}
   if (!root) { return; }
 
   /* ---------- SETTINGS YOU CAN CHANGE ---------- */
-  var IMAGE_BASE = "cards/";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
+  var IMAGE_BASE = "Cards/";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
   var IMAGE_EXT = ".jpg";       /* File extension of your card images. */
   var REVERSED_CHANCE = 0.4;    /* Chance a drawn card is reversed. 0.5 is an even split. */
   var COUNTDOWN_SECONDS = 5;
@@ -1106,7 +1108,14 @@ body{margin:0;background:#09191f}
   }
 
   /* ---------- RENDERING ---------- */
-  function imgUrl(card) { return IMAGE_BASE ? IMAGE_BASE + card.id + IMAGE_EXT : ""; }
+  var MAJOR_FILES = ["00-TheFool","01-TheMagician","02-TheHighPriestess","03-TheEmpress","04-TheEmperor","05-TheHierophant","06-TheLovers","07-TheChariot","08-Strength","09-TheHermit","10-WheelOfFortune","11-Justice","12-TheHangedMan","13-Death","14-Temperance","15-TheDevil","16-TheTower","17-TheStar","18-TheMoon","19-TheSun","20-Judgement","21-TheWorld"];
+  var SUIT_FILES = { w: "Wands", c: "Cups", s: "Swords", p: "Pentacles" };
+  function fileName(card) {
+    var id = card.id;
+    if (id.charAt(0) === "m") { return MAJOR_FILES[parseInt(id.slice(1), 10)]; }
+    return SUIT_FILES[id.charAt(0)] + id.slice(1);
+  }
+  function imgUrl(card) { return IMAGE_BASE ? IMAGE_BASE + fileName(card) + IMAGE_EXT : ""; }
 
   function faceHtml(item) {
     var c = item.card;
