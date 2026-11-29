@@ -74,6 +74,11 @@ input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(1
 .spellcat select{width:100%;text-align:center;text-align-last:center}
 .views button[aria-pressed=true]{background:var(--gold);color:#1b1640}
 .protect{border:1px solid var(--gold);border-radius:16px;padding:.2rem 1rem .8rem;margin:1rem 0}
+#browse>summary,#learn>summary{cursor:pointer;color:var(--gold);padding:.3rem 0}#browse{text-align:center;margin-bottom:.6rem}#learn{margin-top:1rem;border-top:1px solid var(--line);padding-top:.6rem}
+.opt{font-weight:500;font-size:.85em;color:var(--soft)}
+.ingset{margin:.2rem 0 1rem}.inglabel{font-weight:700;margin:.4rem 0 0}.pickis{font-size:.82rem;color:var(--soft);margin:0 0 .4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}button.chip{font-size:.85rem;padding:.35rem .8rem}button.chip[aria-pressed="true"]{background:var(--gold);color:#151636;border-color:var(--gold);font-weight:700}
+#editor textarea{width:100%;box-sizing:border-box}.edline{margin-bottom:.4rem}
 .corrgroup h4{margin:.9rem 0 .2rem;font-family:Figtree,sans-serif;color:var(--gold)}
 .corrgroup .how{display:block;font-size:.85rem;color:var(--soft)}
 details.cat{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:.8rem;box-shadow:0 0 22px rgba(120,110,220,.22)}
@@ -185,27 +190,33 @@ a.btn{display:inline-block;text-decoration:none}
 <h2>Spellcraft</h2>
 <div class="keepnote" id="draftbanner" hidden><b>You have an unfinished spell.</b><div class="row"><button class="primary" id="resume">Continue</button><button id="dropdraft">Clear draft</button></div></div>
 <div class="card" id="writer">
-<p class="seek" id="pathlabel">Choose your path</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="pathlabel"><button type="button" id="pathtype" aria-pressed="true">By type of magic</button><button type="button" id="patharea" aria-pressed="false">By area of life</button></div>
-<p class="seek" id="viewlabel">Choose your view</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="viewlabel"><button type="button" id="viewcards" aria-pressed="true">Cards</button><button type="button" id="viewlist" aria-pressed="false">Simple list</button></div>
+<details id="browse"><summary>Change how you browse</summary><p class="seek" id="pathlabel">Choose your path</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="pathlabel"><button type="button" id="pathtype" aria-pressed="true">By type of magic</button><button type="button" id="patharea" aria-pressed="false">By area of life</button></div>
+<p class="seek" id="viewlabel">Choose your view</p><div class="row views" style="margin-top:0" role="group" aria-labelledby="viewlabel"><button type="button" id="viewcards" aria-pressed="true">Cards</button><button type="button" id="viewlist" aria-pressed="false">Simple list</button></div></details>
 <p id="cardsask" class="seek big" hidden>What do you seek?</p><div id="spellcards" class="catgrid" hidden></div><div id="areacards" class="catgrid" hidden></div>
 <label for="pick" id="picklabel" class="seek big">What do you seek?</label><select id="pickarea" aria-labelledby="picklabel" hidden></select><select id="pick"><option value="">Choose one</option></select>
 <div id="about-spell" aria-live="polite"></div>
 <div id="fields" hidden>
-<h3 style="margin-top:1.2rem">Write your spell</h3>
-<p>This is a beginner starting point. Add your own intention, words and practices.</p>
-<label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Leave blank to get an example in your spell">
-<label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
+<h3 style="margin-top:1.2rem">Choose your ingredients <span class="opt">(optional)</span></h3>
+<p>Pick what calls to you, or leave the grimoire's picks.</p>
+<div id="ingredients"></div>
 <div id="pickbox"></div>
+<label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140">
+<label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
 <label class="check"><input type="checkbox" id="noflame"> Make it flame free</label>
-<div class="row"><button class="primary" id="write">Write my spell</button></div>
+<div class="row"><button class="primary" id="write">Create my spell</button></div>
+<details id="learn"><summary>Learn more: protection and correspondences</summary><div id="learnbody"></div></details>
 </div>
 <div id="msg" aria-live="polite"></div>
 </div>
 <div class="card" id="spellbox" hidden style="margin-top:1rem">
 <div id="spell"></div>
+<div id="editor" hidden></div>
+<div id="spellactions">
+<div class="row"><button class="primary" id="editbtn">Edit this spell</button><button id="undoedit" hidden>Undo all my edits</button></div>
 <label for="flair">My notes, words, and practices</label><textarea id="flair" rows="4" maxlength="500"></textarea>
 <div class="keepnote" id="keepnote" aria-live="polite"></div>
-<div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button><button id="cleardraft">Clear draft</button></div>
+<div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try different words</button><button id="cleardraft">Clear draft</button></div>
+</div>
 <p id="spellstatus" aria-live="polite"></p>
 </div>
 </section>
@@ -583,12 +594,11 @@ var picks=[];
 function pickLabel(n){var o=ALL.filter(function(x){return x.n===n;})[0];return o?n+" ("+CATS[o.c]+")":n;}
 function updatePicks(){
  showPicks();
- if(current&&(!$("pick").value||$("pick").value===current.key)){current.picks=picks.map(pickLabel);drawSpell($("spell"),current);unsaved=true;}
+ if(current&&!current.edited&&!editing&&(!$("pick").value||$("pick").value===current.key)){compose.again=true;compose();compose.again=false;unsaved=true;}
  saveDraft();
 }
 function showPicks(){
- var m=$("pickbox");m.textContent="";m.appendChild(el("h4","Correspondences in your spell"));
- if(!picks.length){m.appendChild(el("p","None added yet. Open Correspondences, tap one, then tap Add to my spell. This is optional."));return;}
+ var m=$("pickbox");m.textContent="";if(!picks.length)return;m.appendChild(el("h4","Your extras"));
  var r=el("div",undefined,"row");picks.forEach(function(n){var b=btn(n+" ✕",function(){picks.splice(picks.indexOf(n),1);updatePicks();},"link");b.setAttribute("aria-label","Remove "+n);r.appendChild(b);});m.appendChild(r);
  m.appendChild(el("p","Tap a name to remove it.","meta"));
 }
@@ -600,8 +610,9 @@ function pickButton(o,d){
   var i=picks.indexOf(o.n);if(i>-1)picks.splice(i,1);else picks.push(o.n);updatePicks();b.textContent=label();
   if(draftFailed)status.textContent="Your browser couldn't save your draft.";
   else if(i>-1)status.textContent="Removed from your spell.";
-  else if(current&&(!$("pick").value||$("pick").value===current.key))status.textContent="It's in your written spell now.";
-  else status.textContent=$("pick").value?"Added. It will be in your spell when you tap Write my spell.":"Added. Next, choose your spell on the Spellcraft page. It will be included when you write it.";
+  else if(current&&current.edited)status.textContent="Added to your extras. Your edited spell hasn't changed. To keep your edits, add it using Edit this spell. Create my spell starts a fresh one.";
+  else if(current&&(!$("pick").value||$("pick").value===current.key))status.textContent="It's in your spell now.";
+  else status.textContent=$("pick").value?"Added. It will be in your spell when you tap Create my spell.":"Added. Next, choose your spell on the Spellcraft page. It will be included when you create it.";
  },"primary");
  wrap.appendChild(b);wrap.appendChild(status);return wrap;
 }
@@ -985,7 +996,8 @@ groupNames.map(function(g){return {title:g,options:KINDS.filter(function(k){retu
 function describe(){
  syncCards();var k=$("pick").value,box=$("about-spell");box.textContent="";$("fields").hidden=!k;$("msg").textContent="";if(!k)return;
  var x=kind(k)||{n:cap(k),c:"st",t:"M",d:EVERY[k]+".",i:[k]};
- box.appendChild(el("h2",x.n));box.firstChild.style.marginTop="1rem";box.appendChild(el("p",x.d));box.appendChild(corrBlock(x));
+ box.appendChild(el("h2",x.n));box.firstChild.style.marginTop="1rem";box.appendChild(el("p",x.d));box.appendChild(el("p","Protection comes first. It's Step 1 of your spell. If you have your own protection ritual, stick with it. Ours is only a suggestion.","notice"));
+ $("learnbody").textContent="";$("learnbody").appendChild(corrBlock(x));renderIngredients();
 }
 var ICONS={"Truth and Clarity":"🔍","At the Threshold":"🚪","Release":"✂️","Protection and Reversal":"🛡️","Stillness":"❄️","Justice and Consequences":"⚖️","Inner Work":"🪞","Clearing the Path":"🗝️","Blessing and Cleansing":"🌿","Transmutation":"⚗️","Glamour Magic":"💫","Enchant Your Items":"🪄","Everyday Intentions":"✨"};
 var VKEY="silvermoon_view_v2",cardView=true,PKEY="silvermoon_path_v1",areaPath=false;
@@ -1066,7 +1078,7 @@ function stepsFor(k,s,flame,own){
  var herb=/ or /.test(s.herb)?"your chosen herb":"the "+s.herb;
  var clean="Protect yourself first, before any spell work. If you already have your own protection ritual, use it. Our suggestion is optional: physically clean your space, cleanse it and yourself in your own way, such as with sound, and set your protection. You can say, “I am guarded and protected as I work.” Add or change anything and follow your intuition. Then place your items on your altar or sacred space and take three slow breaths.";
  var set=!flame?"Set your battery-operated candle"+(s.stages?"s":"")+" on your altar. Sprinkle a little of "+herb+" around "+(s.stages?"them":"it")+", or keep it in a small dish. Keep it away from pets."
-  :(s.stages?"Set each candle in its own sturdy, fire-safe holder on a fire-safe plate.":"Set your candle in a sturdy, fire-safe holder on a fire-safe plate.")+" "+(s.herb==="bay leaf"?"Put 1 bay leaf":"Put a small amount of "+herb+(/bay leaf/.test(s.herb)?" (about 1 teaspoon, or 1 bay leaf)":" (about 1 teaspoon)"))+" in a small dish at least 12 inches from any flame. With "+(s.stages?"battery candles, you may sprinkle it around them.":"a battery candle, you may sprinkle it around the candle.")+" Keep it away from pets.";
+  :(s.stages?"Set each candle in its own sturdy, fire-safe holder on a fire-safe plate.":"Set your candle in a sturdy, fire-safe holder on a fire-safe plate.")+" "+(/^(bay leaf|cinnamon stick)$/.test(s.herb)?"Put 1 "+s.herb:"Put a small amount of "+herb+(/bay leaf/.test(s.herb)?" (about 1 teaspoon, or 1 bay leaf)":" (about 1 teaspoon)"))+" in a small dish at least 12 inches from any flame."+(/^(bay leaf|cinnamon stick)$/.test(s.herb)?"":" With "+(s.stages?"battery candles, you may sprinkle it around them.":"a battery candle, you may sprinkle it around the candle."))+" Keep it away from pets.";
  var light=flame?"Safely light your candle or turn on your battery-operated candle.":"Turn on your battery-operated candle.";
  var speak=own?"Say your intention out loud: “"+own+"”":"Speak your intention. Think about what you want this spell to do. Put it into one clear sentence and say it out loud. You can begin with “I welcome,” “I release” or “I ask for.” For example: “"+STARTER[k]+"”";
  var out=flame?"safely put out your candle or turn it off":"turn off your light";
@@ -1099,12 +1111,13 @@ function compose(){
  if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
  if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
  if(s.extra)safety.push(s.extra);
- current={key:k,picks:picks.map(pickLabel),title:(isThreshold(k)||ownTitle(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||ownTitle(k)||["Saining","Evil Eye Protection and Removal","Justice Work"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
+ var made=buildSpell(k,flame,own);s=made.s;if(made.care.length)safety.push(made.care.join(" "));
+ editing=null;current={v:2,key:k,picks:made.timing,why:made.why,title:(isThreshold(k)||ownTitle(k)?k+": A Simple Spell":NEW[k]?"A Simple "+k+" Spell":"A Simple Spell for "+cap(k)),who:who,intention:own||(isThreshold(k)||ownTitle(k)||["Saining","Evil Eye Protection and Removal","Justice Work"].indexOf(k)>-1?kind(k).need:NEW[k]?KINDS.filter(function(x){return x.n===k;})[0].d.split(". ")[0].replace(/\.$/,""):"To invite "+k),
   timing:timingText(s,today()),
-  supplies:suppliesFor(k,s,flame),
-  steps:stepsFor(k,s,flame,own),
+  supplies:made.supplies,
+  steps:made.steps,
   words:s.words[variant%s.words.length],safety:safety};
- drawSpell($("spell"),current);$("spellbox").hidden=false;$("spellstatus").textContent="";
+ $("spellbox").hidden=false;$("spellstatus").textContent="";showSpell();
 }
 function drawSpell(box,s){
  box.textContent="";box.appendChild(el("h2",s.title));
@@ -1113,10 +1126,135 @@ function drawSpell(box,s){
  box.appendChild(el("h3","Best timing"));box.appendChild(el("p",s.timing));
  [["For your altar or sacred space","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));if(a[1]==="ul")box.appendChild(el("p","Any energetically cleansed spot works."));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
  box.appendChild(el("h3","Words to say"));box.appendChild(el("p","“"+s.words+"”"));
- if(Array.isArray(s.picks)&&s.picks.length){box.appendChild(el("h3","Correspondences you chose"));var pl=el("ul");s.picks.forEach(function(x){pl.appendChild(el("li",x));});box.appendChild(pl);
+ if(Array.isArray(s.picks)&&s.picks.length){box.appendChild(el("h3",s.v===2?"Timing you added":"Correspondences you chose"));var pl=el("ul");s.picks.forEach(function(x){pl.appendChild(el("li",x));});box.appendChild(pl);
   s.picks.forEach(function(x){var mm=/^(.* Moon) \(/.exec(x),w=mm?clashText(s.key,mm[1]):"";if(w)box.appendChild(el("p",w,"notice"));});}
+ if(Array.isArray(s.why)&&s.why.length){var wd=el("details",undefined,"multi"),wb=el("div",undefined,"body");wd.appendChild(el("summary","Why these ingredients"));wd.appendChild(wb);if(s.edited)wb.appendChild(el("p","These notes are for the spell as it was first created.","meta"));s.why.forEach(function(x){wb.appendChild(el("p",x));});box.appendChild(wd);}
  box.appendChild(el("p","Make it yours: add your own intention, words and practices.","moonline"));
  box.appendChild(el("p",s.safety.join(" "),"notice"));
+}
+/* ---------- ingredients ---------- */
+var choice={color:"",herb:"",crystal:""},choiceFor="";
+var HERBWORD={"Rosemary":"rosemary","Lavender":"lavender","Basil":"basil","Mint":"mint","Bay Leaf":"bay leaf","Thyme":"thyme","Sage (garden)":"garden sage","Chamomile":"chamomile","Cinnamon":"cinnamon stick","Mugwort":"mugwort","St. John's Wort":"St. John's Wort","Rose":"rose petals","Vervain":"vervain"};
+var CRYSTALDO={"Clear Quartz":"picture your intention growing stronger","Amethyst":"ask for calm and a clear inner voice","Rose Quartz":"ask for tenderness toward yourself and honest love","Black Tourmaline":"ask for help staying shielded and grounded","Citrine":"ask for bright confidence","Carnelian":"ask for the motivation to act","Green Aventurine":"ask for luck and opportunity","Selenite":"ask for help clearing what no longer belongs, and keep the stone dry","Hag Stone":"ask it to help guard you"};
+var KINDSOF={color:"co",herb:"he",crystal:"cr"};
+function entryNamed(n){return ALL.filter(function(o){return o.n===n;})[0];}
+function mentions(text,name){var w=name==="Sage (garden)"?"garden sage":name.toLowerCase();return new RegExp("\\b"+w.replace(/[.()]/g,"\\$&")+"\\b","i").test(text);}
+/* the grimoire's own suggestion for one kind of ingredient, as written in the spell */
+function suggestion(k,kindName){return kindName==="color"?SP[k].color:kindName==="herb"?SP[k].herb:(CRYSTAL[k]||"clear quartz");}
+function ingredientPool(k,kindName){
+ var cat=KINDSOF[kindName],intents=kind(k)?kind(k).i:[k],mine=suggestion(k,kindName);
+ var list=ALL.filter(function(o){if(o.c!==cat)return false;if(mentions(mine,o.n))return true;
+  return LISTS[k]?LISTS[k][1].indexOf(o.n)>-1:intents.some(function(i){return o.i.indexOf(i)>-1;});});
+ return list.sort(function(a,b){return (mentions(mine,b.n)?1:0)-(mentions(mine,a.n)?1:0);}).map(function(o){return o.n;});
+}
+function renderIngredients(){
+ var box=$("ingredients"),k=$("pick").value;box.textContent="";
+ if(k!==choiceFor){choice={color:"",herb:"",crystal:""};choiceFor=k;}
+ if(!k)return;
+ [["color","Candle color"],["herb","Herb"],["crystal","Crystal"]].forEach(function(a){
+  var key=a[0];if(key==="color"&&SP[k].stages)return;
+  var pool=ingredientPool(k,key);if(!pool.length)return;
+  var set=el("div",undefined,"ingset"),label=el("p",a[1],"inglabel"),chips=el("div",undefined,"chips");label.id="ing-"+key;chips.setAttribute("role","group");chips.setAttribute("aria-labelledby",label.id);
+  [""].concat(pool).forEach(function(n){var b=btn(n===""?"Grimoire's pick":n==="Sage (garden)"?"Garden sage":n,function(){choice[key]=n;Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",String(c.dataset.v===n));});saveDraft();},"chip");
+   b.dataset.v=n;b.setAttribute("aria-pressed",String(choice[key]===n));chips.appendChild(b);});
+  set.appendChild(label);set.appendChild(el("p","Grimoire's pick: "+suggestion(k,key).replace(" (no burning needed)",""),"pickis"));set.appendChild(chips);box.appendChild(set);});
+}
+/* what each added extra does inside the spell */
+function extraLine(o){var n=o.n;
+ if(o.c==="co")return "Add a cloth or object in "+n.toLowerCase()+", at least 12 inches from any flame.";
+ if(o.c==="he")return "Set "+HERBWORD[n]+" in its own small dish, at least 12 inches from any flame.";
+ if(o.c==="tr")return "For "+n+", set a picture on your altar, or a fallen twig or leaf only if you know it is safe, away from flame and pets.";
+ if(o.c==="cr")return "Hold your "+n.toLowerCase()+", "+(CRYSTALDO[n]||"picture your intention")+", then set it on your altar.";
+ if(o.c==="sc")return "Use "+n.toLowerCase()+" to scent or cleanse your space only if it is safe for your pets and lungs. Keep oils off your skin and away from flame.";
+ if(o.c==="fo")return "Set "+n.toLowerCase()+" on your altar as an offering, away from flame and pets.";
+ if(o.c==="de")return "If you honor "+n+", invite their presence in your own words. Learn about them first.";
+ if(o.c==="an")return "Set a picture or figure on your altar for this animal: "+n+".";
+ if(o.c==="el")return "Represent "+n+" on your altar in a way that is safe for you.";
+ if(o.c==="as")return "Name "+n+" as an astrological influence you are working with.";
+ if(o.c==="ri"){return ({"Candle":"","Bowl of Water":"Set a bowl of water on your altar, away from cords and electronics.","Salt":"Set a small dish of salt on your altar, away from pets.","Iron":"Set an iron object on your altar.","Horseshoe":"Set a horseshoe on your altar.","Jar":"Set a jar on your altar to hold small charm items. Keep candles out of it and off it.","Journal":"Keep your journal nearby, away from flame, and write down what you notice.","Altar Cloth":"Lay your altar cloth under your items, keeping it at least 12 inches from any flame."})[n]||"";}
+ return "Include "+n+" in a way that is safe for you.";
+}
+var NUMWORD={One:"one time",Two:"two times",Three:"three times",Four:"four times",Five:"five times",Six:"six times",Seven:"seven times",Eight:"eight times",Nine:"nine times"};
+var TIMECATS=["mo","ti","se","ho"];
+/* puts every choice into the supplies and steps */
+function buildSpell(k,flame,own){
+ var base=SP[k],s={};Object.keys(base).forEach(function(x){s[x]=base[x];});
+ if(choice.color&&!s.stages)s.color=choice.color.toLowerCase();
+ if(choice.herb)s.herb=HERBWORD[choice.herb];
+ var supplies=suppliesFor(k,s,flame),steps=stepsFor(k,s,flame,own),why=[],care=[],bring=[],timing=[],extra=[],used=[choice.color,choice.herb,choice.crystal];
+ var herbName=choice.herb||ALL.filter(function(o){return o.c==="he"&&mentions(s.herb,o.n);}).map(function(o){return o.n;}),herbs=[].concat(herbName);
+ herbs.forEach(function(n){var o=entryNamed(n);if(!o)return;if(choice.herb)why.push((n==="Sage (garden)"?"Garden sage":n)+": "+o.h[0]);if(o.h[3])care.push((n==="Sage (garden)"?"Garden sage":n)+": "+o.h[3]);});
+ if(!choice.herb)herbs.forEach(function(n){var o=entryNamed(n);if(o)why.push((n==="Sage (garden)"?"Garden sage":n)+": "+o.h[0]);});
+ if(choice.color)why.unshift(choice.color+": "+entryNamed(choice.color).d);
+ var herbSay=/ or /.test(s.herb)?"your herb":"your "+s.herb;
+ bring.push("Rest your hand beside the herb dish, away from any flame, and ask "+herbSay+" to support your intention.");
+ var cr=choice.crystal||ALL.filter(function(o){return o.c==="cr"&&o.n.toLowerCase()===(CRYSTAL[k]||"clear quartz");}).map(function(o){return o.n;})[0];
+ if(cr){why.push(cr+": "+entryNamed(cr).d);
+  if(choice.crystal)supplies[supplies.length-1]=cr+" (substitute: "+(cr==="Clear Quartz"?"":"clear quartz or ")+"any plain stone that is meaningful to you)";
+  bring.push((choice.crystal?"Hold your ":"If you are using your crystal, hold your ")+cr.toLowerCase()+", "+CRYSTALDO[cr]+", and set it on your altar.");}
+ var times="";
+ picks.forEach(function(n){var o=entryNamed(n);if(!o||used.indexOf(n)>-1)return;
+  if(TIMECATS.indexOf(o.c)>-1){timing.push(pickLabel(n));return;}
+  if(o.c==="nu"){if(!times&&NUMWORD[n])times=NUMWORD[n];else return;why.push(n+": "+o.d);return;}
+  var line=extraLine(o);if(!line)return;extra.push(line);supplies.push((o.n==="Sage (garden)"?"Garden sage":o.n)+" (your extra)");why.push(o.n+": "+(o.h?o.h[0]:o.d));
+  if(o.h&&o.h[3])care.push(o.n+": "+o.h[3]);if(o.c==="tr"&&/poison/i.test(o.d))care.push(o.n+": "+o.d);if(o.n==="Honey")care.push("Never give honey to babies.");});
+ var at=-1;steps.forEach(function(x,i){if(at<0&&/^(Speak your intention|Say your intention)/.test(x))at=i;});
+ var add=["Bring in your ingredients. "+bring.join(" ")];if(extra.length)add.push("Add your extras. "+extra.join(" "));
+ Array.prototype.splice.apply(steps,[at+1,0].concat(add));
+ if(times)steps=steps.map(function(x){return x.replace(/(Say the words below|saying the words below) three times/i,"$1 "+times);});
+ return {s:s,supplies:supplies,steps:steps,why:why,care:care,timing:timing};
+}
+
+/* ---------- editing ---------- */
+var editing=null;
+var EDITKEYS=["title","intention","supplies","steps","words"];
+function snapshot(s){var o={};EDITKEYS.forEach(function(x){o[x]=Array.isArray(s[x])?s[x].slice():String(s[x]);});return o;}
+function showSpell(){
+ var on=!!(current&&editing);
+ $("spell").hidden=on;$("spellactions").hidden=on;$("editor").hidden=!on;
+ if(!current)return;
+ drawSpell($("spell"),current);$("undoedit").hidden=!current.edited;
+ if(on)renderEditor();
+}
+function area(labelText,value,onput,rows){var w=el("div"),l=el("label",labelText),t=el("textarea");t.rows=rows||2;t.maxLength=500;t.value=value;t.id="ed"+(area.n=(area.n||0)+1);l.htmlFor=t.id;
+ t.oninput=function(){onput(t.value);saveDraft();};w.appendChild(l);w.appendChild(t);return w;}
+function renderEditor(){
+ var box=$("editor");box.textContent="";
+ box.appendChild(el("h2","Make it yours"));box.appendChild(el("p","Change anything, remove what you don't want and add your own. Follow your intuition. Tap Done editing when you're finished."));
+ box.appendChild(area("Spell name",editing.title,function(v){editing.title=v;},1));
+ box.appendChild(area("Intention",editing.intention,function(v){editing.intention=v;}));
+ [["supplies","For your altar","Item","Add an item",2],["steps","Steps","Step","Add a step",5]].forEach(function(a){
+  box.appendChild(el("h3",a[1]));
+  editing[a[0]].forEach(function(v,i){var w=el("div",undefined,"edline");w.appendChild(area(a[2]+" "+(i+1),v,function(x){editing[a[0]][i]=x;},a[4]));
+   var r=btn("Remove "+a[2].toLowerCase()+" "+(i+1),function(){editing[a[0]].splice(i,1);saveDraft();renderEditor();},"link");w.appendChild(r);box.appendChild(w);});
+  box.appendChild(btn(a[3],function(){editing[a[0]].push("");saveDraft();renderEditor();var all=box.querySelectorAll(".edline textarea");var n=editing.supplies.length+(a[0]==="steps"?editing.steps.length:0)-1;if(all[n])all[n].focus();}));});
+ box.appendChild(area("Words to say",editing.words,function(v){editing.words=v;},3));
+ var m=el("div");m.id="editmsg";m.setAttribute("aria-live","polite");box.appendChild(m);
+ Array.prototype.forEach.call(box.querySelectorAll("textarea"),function(t){var grow=function(){t.style.height="auto";t.style.height=(t.scrollHeight+4)+"px";};t.addEventListener("input",grow);setTimeout(grow,0);});
+ var row=el("div",undefined,"row");row.appendChild(btn("Done editing",finishEdit,"primary"));row.appendChild(btn("Cancel",function(){editing=null;saveDraft();showSpell();$("spellbox").scrollIntoView();}));box.appendChild(row);
+}
+function sentences(a){return String(a).split(/(?<=[.!?])\s+|\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function allText(o){return [o.title,o.intention,o.words].concat(o.supplies,o.steps);}
+/* the same limits as the intention box, checked on anything the person wrote */
+function editProblem(next,original,key){
+ var had={};allText(original).forEach(function(t){sentences(t).forEach(function(x){had[x]=1;});});
+ var typed=[];allText(next).forEach(function(t){sentences(t).forEach(function(x){if(!had[x])typed.push(x);});});
+ if(typed.some(function(x){return CRISIS.test(x);}))return "It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.";
+ if(key==="Justice Work"){var bad="";typed.forEach(function(x){HEXBLOCK.forEach(function(h){if(!bad&&h[0].test(x))bad=h[1];});});if(bad)return "Justice work here can't include "+bad+". Please change that wording. If someone is in danger, call 911.";}
+ else if(typed.some(function(x){return HARM.test(x)||WISH.test(x);}))return "This spell can't include wishes to harm or control another person. Please change that wording. If someone is in danger, call 911.";
+ return "";
+}
+function finishEdit(){
+ var tidy=function(a){return a.map(function(x){return x.trim();}).filter(Boolean);};
+ var original=current.original||snapshot(current);
+ var next={title:editing.title.trim()||original.title,intention:editing.intention.trim()||original.intention,supplies:tidy(editing.supplies),steps:tidy(editing.steps),words:editing.words.trim().replace(/^[“"]|[”"]$/g,"")||original.words};
+ var problem=editProblem(next,original,current.key);
+ if(problem){var m=$("editmsg");m.textContent="";m.appendChild(el("p",problem,"notice"));return;}
+ var added=false;if(!next.steps.length||!/protect/i.test(next.steps[0])){next.steps.unshift("Protect yourself first, in the way that works best for you.");added=true;}
+ var changed=JSON.stringify(next)!==JSON.stringify(snapshot(current));
+ if(changed){current.original=original;EDITKEYS.forEach(function(x){current[x]=next[x];});current.edited=true;unsaved=true;}
+ editing=null;saveDraft();showSpell();$("spellbox").scrollIntoView();
+ $("spellstatus").textContent=(changed?"Your edits are in. Save or download to keep them.":"No changes made.")+(added?" Protection comes first, so a short protection step was added. You can reword it.":"");
 }
 var DKEY="silvermoon_draft_v1",pending=null,draftFailed=false,unsaved=false;
 function note(){var n=$("keepnote");n.textContent="";
@@ -1125,24 +1263,28 @@ function note(){var n=$("keepnote");n.textContent="";
  n.appendChild(el("div","Your draft saves automatically on this device, but a draft isn't a permanent copy. On a shared device, clear your draft when you're done."));}
 function saveDraft(){
  if(pending)return;
- var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,picks:picks,unsaved:unsaved};
+ var d={pick:$("pick").value,own:$("own").value,who:$("who").value,noflame:$("noflame").checked,flair:$("flair").value,current:current,picks:picks,unsaved:unsaved,choice:choice,editing:editing};
  if(!(d.own||d.who||d.flair||d.current||picks.length)){removeDraft();return;}
  try{localStorage.setItem(DKEY,JSON.stringify(d));draftFailed=false;}catch(e){draftFailed=true;$("msg").textContent="Your draft couldn't be saved. Download your PDF before closing this page.";}
  note();
 }
 function removeDraft(){try{localStorage.removeItem(DKEY);}catch(e){}}
-function resetWriter(){picks=[];showPicks();current=null;unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
+function resetWriter(){picks=[];showPicks();current=null;editing=null;choiceFor="";unsaved=false;$("pick").value="";$("own").value=$("who").value=$("flair").value="";$("noflame").checked=false;$("spellbox").hidden=true;describe();}
 function restoreDraft(d){
  if(d.pick==="Hex")d.pick="Justice Work";$("pick").value=SP[d.pick]?d.pick:"";describe();$("own").value=d.own||"";$("who").value=d.who||"";$("noflame").checked=!!d.noflame;$("flair").value=d.flair||"";picks=Array.isArray(d.picks)?d.picks.filter(function(x){return typeof x==="string";}):[];showPicks();
  current=d.current&&clean({spells:[d.current]}).spells[0]||null;unsaved=!!d.unsaved;if(current)delete current.card;
- if(current){drawSpell($("spell"),current);$("spellbox").hidden=false;}
+ if(d.choice){["color","herb","crystal"].forEach(function(x){var n=d.choice[x];choice[x]=n&&entryNamed(n)?n:"";});renderIngredients();}
+ var e=d.editing;editing=current&&e&&Array.isArray(e.supplies)&&Array.isArray(e.steps)?snapshot(e):null;
+ if(current){$("spellbox").hidden=false;showSpell();}
  note();
 }
 function holding(){if(!pending)return false;$("msg").textContent="First choose Continue or Clear draft for your unfinished spell.";$("draftbanner").scrollIntoView();return true;}
 function twoTap(b,label,fn){clearTimeout(b._t);if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn();}else{b.dataset.sure="1";b.textContent="Tap again to confirm";b._t=setTimeout(function(){delete b.dataset.sure;b.textContent=label;},5000);}}
 function write(){variant=0;$("flair").value="";var before=current;compose();if(current&&current!==before){unsaved=true;saveDraft();$("spellbox").scrollIntoView();}}
-$("write").onclick=function(){if(holding())return;var b=this;if(current&&unsaved){if(!b.dataset.sure){$("msg").textContent="You have a spell you haven't saved or downloaded. Tap again to replace it.";}twoTap(b,"Write my spell",write);}else write();};
-$("again").onclick=function(){if(!current)return;variant++;compose.again=true;compose();compose.again=false;unsaved=true;saveDraft();};
+$("write").onclick=function(){if(holding())return;var b=this;if(current&&unsaved){if(!b.dataset.sure){$("msg").textContent="You have a spell you haven't saved or downloaded. Tap again to replace it.";}twoTap(b,"Create my spell",write);}else write();};
+$("again").onclick=function(){if(!current)return;variant++;var w=SP[current.key].words;current.words=w[variant%w.length];if(current.original)current.original.words=current.words;unsaved=true;showSpell();saveDraft();};
+$("editbtn").onclick=function(){if(!current)return;editing=snapshot(current);$("spellstatus").textContent="";showSpell();saveDraft();$("spellbox").scrollIntoView();};
+$("undoedit").onclick=function(){var b=this;twoTap(b,"Undo all my edits",function(){var o=current.original;if(!o)return;EDITKEYS.forEach(function(x){current[x]=o[x];});delete current.original;delete current.edited;unsaved=true;saveDraft();showSpell();$("spellstatus").textContent="Your edits were removed.";});};
 $("keep").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;s.id=Date.now();store.spells.unshift(s);if(persist()){unsaved=false;saveDraft();$("spellstatus").textContent="Saved to My Grimoire.";}else{store.spells.shift();$("spellstatus").textContent="Your browser blocked saving. Download the PDF instead.";}};
 $("dl").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;downloadPDF(s,function(){unsaved=false;saveDraft();});};
 $("cleardraft").onclick=function(){twoTap(this,"Clear draft",function(){removeDraft();pending=null;$("draftbanner").hidden=true;resetWriter();});};
@@ -1174,7 +1316,7 @@ function layout(ctx,s,scale,top,draw){
  head("Steps");s.steps.forEach(function(x,i){text(x,24,"#17141f",{indent:52,mark:(i+1)+"."});y+=4*scale;});
  head("Words to say");text("“"+s.words+"”",30,"#2b2160",{center:true,italic:true});
  if(s.card){head("Clarifying card: "+s.card.n);text(s.card.d+" Ask yourself: "+s.card.ask,24,"#222222");}
- if(Array.isArray(s.picks)&&s.picks.length){head("Correspondences you chose");text(s.picks.join(", "),24,"#222222");}
+ if(Array.isArray(s.picks)&&s.picks.length){head((s.v===2?"Timing you added":"Correspondences you chose"));text(s.picks.join(", "),24,"#222222");}
  head("My notes, words, and practices");
  if(s.flair&&s.flair.trim())text(s.flair.trim(),24,"#222222");
  else for(var i=0;i<3;i++){y+=44*scale;if(draw){ctx.strokeStyle="#b9b3cc";ctx.beginPath();ctx.moveTo(130,y);ctx.lineTo(1145,y);ctx.stroke();}}
@@ -1188,6 +1330,7 @@ function makeCanvas(s,logo){
  if(logo){var k=Math.min(150/logo.height,420/logo.width);x.drawImage(logo,(1275-logo.width*k)/2,90,logo.width*k,logo.height*k);}
  x.textAlign="center";x.fillStyle="#34296b";x.font="700 28px Figtree, sans-serif";x.fillText("THE SILVERMOON GRIMOIRE",637,278);
  var scale=1;while(scale>0.55&&layout(x,s,scale,292,false)>1475)scale-=0.03;
+ c.toolong=layout(x,s,scale,292,false)>1495;
  layout(x,s,scale,292,true);
  x.textAlign="center";x.fillStyle="#6b2d6b";x.font="500 23px Figtree, sans-serif";x.fillText("Created at "+address(),637,1532);
  x.fillStyle="#55505f";x.font="500 18px Figtree, sans-serif";x.fillText("For personal use. By Selena Silvermoon.",637,1562);
@@ -1213,7 +1356,7 @@ function saveFile(blob,name){var u=URL.createObjectURL(blob),a=el("a");a.href=u;
 function downloadPDF(s,done){
  var fonts=document.fonts?Promise.all(["500","italic 500","700"].map(function(w){return document.fonts.load(w+" 24px Figtree");})).catch(function(){}):Promise.resolve();
  fonts.then(function(){return LOGO_FILE?loadImg(LOGO_FILE).then(function(i){return i||loadImg(defaultLogo());}):loadImg(defaultLogo());}).then(function(logo){
-  try{saveFile(pdfBlob(makeCanvas(s,logo)),s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".pdf");if(done)done();}
+  try{var page=makeCanvas(s,logo);if(page.toolong){var msg="This spell is too long to fit on one PDF page. Shorten some steps or notes, then download again.";$("spellstatus").textContent=msg;$("savedstatus").textContent=msg;return;}saveFile(pdfBlob(page),s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".pdf");if(done)done();}
   catch(e){$("spellstatus").textContent="The PDF could not be made in this browser. Try another browser.";}
  });
 }
