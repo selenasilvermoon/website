@@ -1,1 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Silvermoon Grimoire</title>
+<meta name="description" content="Folk magic and modern pagan correspondences, holidays and simple spells.">
+<style>
+:root{--ink:#f3efff;--soft:#cdc6e8;--gold:#ecd9a0;--card:rgba(28,30,66,.72);--line:rgba(200,190,255,.28)}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Verdana,Geneva,sans-serif;line-height:1.6;background:linear-gradient(180deg,#0b0b2a 0%,#1d1650 35%,#2c2262 55%,#16303a 80%,#0c1f1a 100%) fixed}
+h1,h2,h3{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;line-height:1.25;margin:0 0 .5rem}
+#sky,#forest{position:fixed;left:0;width:100%;pointer-events:none}
+#sky{top:0;height:100%;z-index:0}
+#forest{bottom:0;height:32vh;z-index:0;opacity:.8}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+.fly{position:absolute;width:5px;height:5px;border-radius:50%;background:#f6e7a1;box-shadow:0 0 10px 4px rgba(246,231,161,.55);animation:fl 11s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+@keyframes fl{0%,100%{transform:translate(0,0);opacity:.15}35%{transform:translate(28px,-34px);opacity:1}70%{transform:translate(-22px,-12px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.star,.fly{animation:none}}
+.wrap{position:relative;z-index:1;max-width:1250px;margin:0 auto;padding:1.2rem 1.2rem 5rem}
+a{color:var(--gold)}
+header{text-align:center;padding:.5rem 0 1rem}
+#logo{width:110px;height:110px}
+h1{font-size:2.9rem;text-shadow:0 0 24px rgba(190,170,255,.75)}
+header p{color:var(--soft);margin:.2rem auto;max-width:50rem}
+.moonline{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1rem 0 1.5rem}
+button,.btn{font:inherit;color:var(--ink);background:rgba(70,60,135,.65);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+button:hover{box-shadow:0 0 16px rgba(190,170,255,.6)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"],.primary{background:linear-gradient(135deg,#f1e2b0,#cdb4f0);color:#1a1440;border-color:transparent}
+input,select,textarea{font:inherit;width:100%;color:var(--ink);background:rgba(12,14,40,.82);border:1px solid var(--line);border-radius:16px;padding:.75rem 1rem}
+::placeholder{color:#a9a2cc}
+#q{border-radius:999px;font-size:1.15rem;box-shadow:0 0 26px rgba(150,130,240,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin:.9rem 0}
+.chips button{font-size:.85rem;padding:.35rem .85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.1rem 1.2rem;box-shadow:0 0 22px rgba(120,110,220,.22);backdrop-filter:blur(7px)}
+.card h3{font-size:1.35rem}
+.card p{margin:.35rem 0}
+.meta{font-size:.75rem;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;font-size:.72rem;border-radius:999px;padding:.1rem .65rem;border:1px solid}
+.t-F{color:#bfe8c4}.t-M{color:#d8c6ff}.t-C{color:#ecd9a0}.t-G{color:#cfe3ff}
+.card.open{grid-column:1/-1}
+.link{font-size:.82rem;padding:.25rem .75rem;margin:.2rem .2rem 0 0}
+.panel{max-width:52rem;margin:0 auto}
+label{display:block;margin:.9rem 0 .3rem}
+.check{display:flex;gap:.6rem;align-items:center}
+.check input{width:1.3rem;height:1.3rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.notice{border-left:4px solid var(--gold);padding:.4rem .9rem;margin:.8rem 0;background:rgba(0,0,0,.25)}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--soft);font-size:.8rem;margin-top:2.5rem}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<svg id="forest" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="wrap">
+<p><a href="../">Back to Selena Silvermoon</a></p>
+<header>
+<svg id="logo" viewBox="0 0 120 120" role="img" aria-label="Silvermoon crescent and leaves">
+<circle cx="60" cy="60" r="54" fill="none" stroke="#ecd9a0" stroke-width="1.5"/>
+<path d="M72 22a39 39 0 1 0 22 62a31 31 0 0 1-22-62z" fill="#e8e4ff"/>
+<path d="M72 82q4-22 20-38" fill="none" stroke="#9fc7a8" stroke-width="2.5"/>
+<path d="M76 70q-12-3-13-14q12 1 13 14zM81 60q12 0 17-10q-13-2-17 10zM86 52q-9-6-7-16q10 5 7 16z" fill="#9fc7a8"/>
+</svg>
+<h1>The Silvermoon Grimoire</h1>
+<p>Folk magic and modern pagan correspondences, holidays and simple spells</p>
+<p class="moonline" id="today"></p>
+</header>
+<nav aria-label="Sections">
+<button data-view="search" aria-pressed="true">Search</button>
+<button data-view="holidays" aria-pressed="false">Holidays</button>
+<button data-view="spell" aria-pressed="false">Spell Writer</button>
+<button data-view="saved" aria-pressed="false">My Grimoire</button>
+<button data-view="about" aria-pressed="false">Safety and Sources</button>
+</nav>
+<main>
+<section id="v-search">
+<div class="panel"><label for="q" hidden>Search</label><input id="q" type="search" placeholder="What are you seeking? Try protection, green, Friday, rowan"></div>
+<div class="chips" id="intents"></div>
+<div class="chips" id="cats"></div>
+<p id="count" class="meta" aria-live="polite"></p>
+<div class="grid" id="results"></div>
+<div class="row"><button id="more" hidden>Show more</button></div>
+</section>
+<section id="v-holidays" hidden>
+<p class="notice">Dates are for the Northern Hemisphere. Solstice and equinox dates shift by a day or so each year.</p>
+<div class="grid" id="hols"></div>
+</section>
+<section id="v-spell" hidden>
+<div class="panel card">
+<h2>Write a simple spell</h2>
+<p>This is a beginner starting point. Add your own intention, flair and practices.</p>
+<label for="pick">Choose an intention</label><select id="pick"></select>
+<label for="own">Your intention in your own words (optional)</label><input id="own" maxlength="140" placeholder="Example: I want to feel calm before my interview">
+<label for="who">Name for your spell page (optional)</label><input id="who" maxlength="40">
+<label class="check"><input type="checkbox" id="noflame"> Make it flame free</label>
+<div class="row"><button class="primary" id="write">Write my spell</button></div>
+<div id="msg" aria-live="polite"></div>
+</div>
+<div class="panel card" id="spellbox" hidden style="margin-top:1rem">
+<div id="spell"></div>
+<label for="flair">My own flair, words and practices</label><textarea id="flair" rows="4" maxlength="500"></textarea>
+<div class="row"><button class="primary" id="dl">Download my spell (PDF)</button><button id="keep">Save to My Grimoire</button><button id="again">Try another version</button></div>
+<p id="spellstatus" aria-live="polite"></p>
+</div>
+</section>
+<section id="v-saved" hidden>
+<p class="notice">Your saves stay in this browser on this device. Clearing your browser data erases them. Save a backup file to keep them safe or move them to another device.</p>
+<div class="row"><button id="backup">Save backup file</button><button id="restorebtn">Restore from a backup file</button><input type="file" id="restore" accept=".json,application/json" hidden></div>
+<p id="savedstatus" aria-live="polite"></p>
+<h2>My spells</h2><div class="grid" id="myspells"></div>
+<h2 style="margin-top:1.5rem">My favorites</h2><div class="grid" id="myfavs"></div>
+</section>
+<section id="v-about" hidden><div class="panel card">
+<h2>Safety</h2>
+<ul>
+<li>Never eat, drink or put on your skin any plant, oil or stone because it appears here.</li>
+<li>Some plants are poisonous, including yew, foxglove, mistletoe, holly berries, rue and lily of the valley.</li>
+<li>Many essential oils and incense smoke can harm pets, especially cats and birds. Ask a vet.</li>
+<li>If you are pregnant, nursing, ill or on medication, ask a medical professional before using herbs or oils. St. John's wort interacts with many medications.</li>
+<li>Do not soak crystals unless you know they are water safe. Keep selenite, halite and malachite out of water.</li>
+<li>Never leave a flame unattended. A battery candle works fine.</li>
+<li>Spells do not replace medical, mental health, legal, financial or emergency help.</li>
+</ul>
+<h2>How entries are labeled</h2>
+<p><span class="tag t-F">Folk custom</span> A custom associated with a named region.</p>
+<p><span class="tag t-M">Modern pagan</span> Common in modern pagan and witchcraft practice.</p>
+<p><span class="tag t-C">Ceremonial or astrological</span> From older astrological or ceremonial systems.</p>
+<p><span class="tag t-G">General</span> Practical notes and substitutions.</p>
+<p>This is a personal grimoire. Traditions disagree, and these are the associations chosen for it. Closed practices and Indigenous practices are not included.</p>
+</div></section>
+</main>
+<footer>The Silvermoon Grimoire by Selena Silvermoon. Nothing you type is sent anywhere.</footer>
+</div>
+<script>
+/* SETTINGS: change these two lines later */
+var SITE_ADDRESS = "";  /* Example: "yourdomain.com/grimoire". Blank uses the page's own address. */
+var LOGO_FILE = "";     /* Example: "logo.png" uploaded into the grimoire folder. Blank uses the moon logo. */
 
+var INTENTS = {
+ protection:"protect safety safe ward guard shield boundary boundaries",
+ love:"self-love romance friendship heart affection",
+ prosperity:"money abundance wealth job career work success income",
+ healing:"health wellness recovery comfort grief",
+ peace:"calm sleep rest anxiety stress relax serenity",
+ cleansing:"clear clean purify release banish letting go negativity",
+ courage:"confidence strength brave voice power",
+ wisdom:"clarity focus study school intuition dreams insight divination decision",
+ creativity:"inspiration art writing ideas joy",
+ growth:"new beginnings change fertility start luck"
+};
+var CATS = {co:"Colors",nu:"Numbers",mo:"Moon",ti:"Days and Timing",el:"Elements and Directions",se:"Seasons",as:"Planets and Zodiac",he:"Herbs",tr:"Trees",cr:"Crystals",sc:"Incense and Oils",an:"Animals",sy:"Tarot and Runes",ri:"Candles and Ritual Items",fo:"Offerings and Food",de:"Deities",su:"Substitutions",ho:"Holidays"};
+/* name | category | tag | intentions | description */
+var RAW = `
+White|co|M|peace,cleansing,protection|Clarity and fresh starts. Often used as a stand-in for any color.
+Black|co|M|protection,cleansing|Boundaries, banishing, rest and absorbing what you want gone.
+Red|co|M|courage,love|Passion, vitality and action. Red thread also appears in protective folk charms.
+Pink|co|M|love,peace|Gentleness, self-love and friendship.
+Orange|co|M|creativity,courage,growth|Energy, enthusiasm and momentum.
+Yellow|co|M|creativity,wisdom|Joy, communication and mental brightness.
+Green|co|M|prosperity,growth,healing|Money, plants, health and steady increase.
+Blue|co|M|peace,healing,wisdom|Calm, truth and soothing.
+Purple|co|M|wisdom|Intuition, spiritual study and dignity.
+Brown|co|M|peace,protection|Grounding, home and animals.
+Gold|co|M|prosperity,courage|Sun energy, success and confidence.
+Silver|co|M|wisdom,peace|Moon energy, dreams and reflection.
+One|nu|M|growth,courage|Beginnings and self-direction.
+Two|nu|M|love,peace|Partnership and balance.
+Three|nu|M|creativity,growth|Expression and completion. Triples are prominent in Celtic art and story.
+Four|nu|M|protection|Stability, foundations and the four directions.
+Five|nu|M|courage,growth|Change and movement.
+Six|nu|M|love,healing|Harmony, care and home.
+Seven|nu|M|wisdom|Study, mystery and inner knowing.
+Eight|nu|M|prosperity,courage|Power, material results and cycles.
+Nine|nu|M|cleansing,wisdom|Completion and release. Three times three.
+New Moon|mo|M|growth,wisdom|Set intentions and begin.
+Waxing Moon|mo|M|growth,prosperity,love,courage|Build, attract and increase.
+Full Moon|mo|M|wisdom,love,healing|Culmination, gratitude, divination and charging. A monthly full moon rite is often called an esbat.
+Waning Moon|mo|M|cleansing,protection,peace|Release, clear and decrease.
+Dark Moon|mo|M|peace,cleansing|Rest and reflection just before the new moon.
+Monday|ti|C|peace,wisdom|Moon. Dreams, intuition and home.
+Tuesday|ti|C|courage,protection|Mars. Action and defense. The French name is mardi.
+Wednesday|ti|C|wisdom,creativity|Mercury. Study, words and travel.
+Thursday|ti|C|prosperity,growth|Jupiter. Expansion and opportunity.
+Friday|ti|C|love,creativity|Venus. Love, beauty and friendship.
+Saturday|ti|C|protection,cleansing|Saturn. Limits, endings and discipline.
+Sunday|ti|C|courage,healing,prosperity|Sun. Success and vitality.
+Planetary Hours|ti|C|wisdom|An old astrological system. Day and night are each split into 12 parts, and each part has a ruling planet. The first hour after sunrise matches the planet of that weekday. The order is Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.
+Dawn|ti|M|growth,courage|Beginnings and hope.
+Noon|ti|M|courage,prosperity|Peak strength.
+Dusk|ti|M|cleansing,peace|Release and transition.
+Midnight|ti|M|wisdom|Stillness and divination.
+Earth|el|C|prosperity,protection,growth|North in many modern circles. Stability, body, money and home. Often green or brown.
+Air|el|C|wisdom,creativity|East in many modern circles. Thought and speech. Often yellow.
+Fire|el|C|courage,cleansing,creativity|South in many modern circles. Will and change. Often red.
+Water|el|C|love,healing,peace|West in many modern circles. Feeling and intuition. Often blue.
+Spirit|el|M|wisdom|The fifth element in many modern practices. Connection and center.
+Spring|se|M|growth,love|Air in many systems. Planting and beginnings.
+Summer|se|M|courage,prosperity|Fire. Abundance and strength.
+Autumn|se|M|prosperity,cleansing|Water in many systems. Harvest, thanks and release.
+Winter|se|M|peace,wisdom|Earth. Rest and inner work.
+Sun|as|C|courage,prosperity,healing|Rules Leo. Vitality and success. Gold.
+Moon|as|C|peace,wisdom|Rules Cancer. Emotion and dreams. Silver.
+Mercury|as|C|wisdom,creativity|Rules Gemini and Virgo. Communication.
+Venus|as|C|love,creativity|Rules Taurus and Libra. Love and beauty.
+Mars|as|C|courage,protection|Rules Aries and, traditionally, Scorpio. Drive.
+Jupiter|as|C|prosperity,growth|Rules Sagittarius and, traditionally, Pisces. Expansion.
+Saturn|as|C|protection,cleansing|Rules Capricorn and, traditionally, Aquarius. Limits.
+Aries|as|C|courage|Fire sign. Initiative.
+Taurus|as|C|prosperity,peace|Earth sign. Comfort and steadiness.
+Gemini|as|C|wisdom,creativity|Air sign. Curiosity.
+Cancer|as|C|protection,healing|Water sign. Home and care.
+Leo|as|C|courage,creativity|Fire sign. Heart and expression.
+Virgo|as|C|healing,wisdom|Earth sign. Service and detail.
+Libra|as|C|love,peace|Air sign. Balance.
+Scorpio|as|C|cleansing,wisdom|Water sign. Depth and transformation.
+Sagittarius|as|C|growth,wisdom|Fire sign. Exploration.
+Capricorn|as|C|prosperity|Earth sign. Ambition and structure.
+Aquarius|as|C|creativity,wisdom|Air sign. Vision and community.
+Pisces|as|C|peace,wisdom|Water sign. Dreams and compassion.
+Rosemary|he|M|protection,cleansing,wisdom,love|Long linked with remembrance. Used for clearing and clear thinking.
+Lavender|he|M|peace,love,cleansing|Calm, rest and gentle clearing.
+Basil|he|M|prosperity,protection,love|Money and household blessing.
+Mint|he|M|prosperity,healing,cleansing|Freshness and movement.
+Bay Leaf|he|M|wisdom,prosperity,courage|Wishes, success and insight.
+Thyme|he|M|courage,healing|Bravery and renewal.
+Sage (garden)|he|M|cleansing,wisdom|Common kitchen sage for clearing and wisdom.
+Chamomile|he|M|peace,prosperity|Calm and sunny luck. Can trigger ragweed-family allergies.
+Cinnamon|he|M|prosperity,courage,love|Warmth, speed and success.
+Mugwort|he|M|wisdom,protection|Dreams and divination. Avoid ingesting. Not for pregnancy.
+St. John's Wort|he|F|protection|Europe: among the herbs tied to Midsummer and protection. Interacts with many medications.
+Rose|he|M|love,peace,healing|Love of self and others.
+Vervain|he|M|protection,love,cleansing|An herb with a long reputation in European magic.
+Rowan|tr|F|protection|Scotland: rowan was placed over doors and byres to guard against harm, often around May Day. Do not eat raw berries.
+Oak|tr|M|courage,protection,prosperity|Strength and endurance.
+Hawthorn|tr|F|love,growth,protection|Britain and Ireland: tied to May. Lone hawthorns were often left undisturbed, and bringing blossom indoors was considered unlucky in many places.
+Birch|tr|M|growth,cleansing|New beginnings.
+Willow|tr|M|peace,healing,wisdom|Moon, water and grief.
+Apple|tr|M|love,wisdom,healing|Love divination and the Otherworld in story.
+Hazel|tr|F|wisdom|Ireland: hazelnuts are linked with wisdom in old story. Scotland: nuts were burned at Halloween for love divination.
+Holly|tr|M|protection|Winter protection. Berries are poisonous.
+Clear Quartz|cr|M|wisdom,healing,cleansing|Used to amplify. A common all-purpose stone.
+Amethyst|cr|M|peace,wisdom|Calm and intuition.
+Rose Quartz|cr|M|love,peace,healing|Self-love and tenderness.
+Black Tourmaline|cr|M|protection,cleansing|Shielding and grounding.
+Citrine|cr|M|prosperity,creativity,courage|Sunny confidence.
+Carnelian|cr|M|courage,creativity|Motivation.
+Green Aventurine|cr|M|prosperity,growth|Luck and opportunity.
+Selenite|cr|M|cleansing,peace|Clearing. Keep it out of water.
+Hag Stone|cr|F|protection|Britain: a stone with a natural hole, hung up as a protective charm.
+Frankincense|sc|C|cleansing,wisdom,protection|Sun. Used in religious and ceremonial incense. Use safely around pets and lungs.
+Sandalwood|sc|M|peace,wisdom,healing|Meditation. A substitute scent or picture avoids using scarce wood.
+Cedar|sc|M|protection,prosperity|Steadiness. A cedar chip or twig works without burning it.
+Orange Oil|sc|M|creativity,prosperity|Joy and brightness. Oils can harm pets and skin.
+Lavender Oil|sc|M|peace|Rest. Oils can harm pets and skin.
+Cat|an|M|wisdom,protection|Independence and intuition.
+Raven and Crow|an|M|wisdom|Messages and change. Both appear in Celtic story.
+Hare|an|M|growth,wisdom|Moon, spring and shapeshifting tales.
+Stag|an|M|courage,growth|Wild strength and renewal.
+Salmon|an|F|wisdom|Ireland: the Salmon of Knowledge is a well-known tale.
+Bee|an|F|prosperity,peace|Britain and France: households had customs of telling the bees family news.
+Swan|an|M|love,peace|Grace and devotion.
+The Star (tarot)|sy|M|healing,peace|Hope and renewal.
+The Lovers (tarot)|sy|M|love|Connection and choice.
+Strength (tarot)|sy|M|courage|Gentle inner power.
+The High Priestess (tarot)|sy|M|wisdom|Intuition.
+Ace of Pentacles (tarot)|sy|M|prosperity,growth|A material beginning.
+The Empress (tarot)|sy|M|creativity,growth,love|Abundance and nurture.
+Algiz (rune)|sy|M|protection|Norse and Germanic alphabet, not Celtic. Modern readers use it for protection.
+Fehu (rune)|sy|M|prosperity|Norse and Germanic. Cattle and wealth.
+Sowilo (rune)|sy|M|courage,healing|Norse and Germanic. Sun and success.
+Berkano (rune)|sy|M|growth,healing|Norse and Germanic. Birch and new life.
+Candle|ri|M|wisdom,courage|Focus for an intention. Match the color, or use white. Battery candles count.
+Bowl of Water|ri|M|cleansing,peace|Water on the altar, reflection and release.
+Salt|ri|F|protection,cleansing|Britain and France among many places: salt appears in protective and luck customs. Keep away from pets and plants.
+Iron|ri|F|protection|Britain and Ireland: iron was widely believed to keep harmful beings away.
+Horseshoe|ri|F|protection,prosperity|Britain and France among others: a luck and protection charm.
+Jar|ri|M|protection,prosperity|Holds a charm's ingredients. Seal it and do not burn candles on glass.
+Journal|ri|M|wisdom,creativity,growth|Your own record of what you did and noticed.
+Altar Cloth|ri|M|peace|Marks a space as set apart. A scarf works.
+Bread|fo|M|prosperity,peace|Gratitude and sharing.
+Milk or Cream|fo|F|protection,peace|Ireland and Scotland: left out as an offering to the fairy folk. Do not leave where pets or wildlife can be harmed.
+Honey|fo|M|love,prosperity,healing|Sweetening and thanks. Never give honey to babies.
+Oatcakes|fo|M|prosperity|A simple Scottish-style food for sharing.
+Apples|fo|M|love,wisdom|Autumn offering and altar food.
+Brigid|de|F|healing,creativity,protection|Irish. Poetry, healing and smithcraft. Known as Brìde in Scottish Gaelic, with overlap with Saint Brigid.
+Lugh|de|F|courage,creativity,prosperity|Irish. A many-skilled figure linked with Lughnasadh.
+The Cailleach|de|F|wisdom|Scottish and Irish. The old woman of winter and landscape.
+The Morrígan|de|F|courage|Irish. Sovereignty, battle and fate.
+Cerridwen|de|F|wisdom,creativity,growth|Welsh. Cauldron and transformation. Modern pagans often call her a goddess.
+Epona|de|F|protection,growth|Gaulish, from ancient France and beyond. Horses.
+Cernunnos|de|F|prosperity,growth|Gaulish name for an antlered figure. Much modern lore is newer.
+No white candle? No candle at all?|su|G||Use a battery light, a drawing of a flame or a moment facing a window.
+Herb substitute|su|G|protection,peace,prosperity|Rosemary is a popular all-purpose stand-in. A drawing or the written name of a plant also works.
+Crystal substitute|su|G||Clear quartz is a popular stand-in. A plain stone you like also works.
+Color substitute|su|G||Use white, or write the color's name on paper.
+Wrong day or moon phase|su|G||Do it when you can. You can word it to draw in during a waxing moon or release during a waning one.
+`;
+/* name | date | month | day | tag | intentions | history | themes and colors | food and decor | things to do (family friendly) */
+var HRAW = `
+Samhain|October 31 to November 1|10|31|F|protection,wisdom,cleansing|Gaelic festival marking the start of winter. Irish and Scottish Halloween customs include bonfires, guising, divination games and turnip lanterns.|Endings, ancestors, the thinning year. Black, orange.|Apples, nuts, colcannon, turnip or pumpkin lanterns.|Share family stories, set out photos, carve a lantern.
+Yule|About December 21|12|21|M|peace,growth,protection|The name comes from an old Germanic midwinter season. Modern pagans celebrate it at the winter solstice. France has a Yule log custom, the bûche de Noël, tied to Christmas.|Return of light. Red, green, gold.|Evergreens, oranges, spiced bakes, a log cake.|Make a garland, light battery candles, name hopes for the new year.
+Imbolc|February 1 to 2|2|1|F|cleansing,healing,creativity|Gaelic festival of early spring linked with Brigid. Customs include Brigid's crosses in Ireland and Brìde's bed in Scotland. In France, February 2 is La Chandeleur, a Christian feast famous for crêpes.|Hearth, light, first stirrings. White, pale green.|Dairy foods, bannocks, crêpes, candles.|Weave a cross from straws or pipe cleaners, tidy the hearth, flip crêpes.
+Ostara|About March 20|3|20|M|growth,love,creativity|A modern pagan name for the spring equinox festival, inspired by the goddess Eostre, who is known mainly from a brief mention by the writer Bede.|Balance and new life. Pastels, green, yellow.|Eggs, greens, seeds, spring flowers.|Plant seeds, decorate eggs, take a nature walk.
+Beltane|May 1|5|1|F|love,growth,protection|Gaelic start of summer. Accounts from Ireland and Scotland include bonfires, driving cattle by or between fires, May dew and flowers or greenery for protection. In France, lily of the valley is given on May 1.|Vitality, blossom, protection. Red, white, green.|Flowers, ribbons, dairy, bannocks.|Make a flower crown, tie ribbons, greet the morning outside.
+Walpurgis Night|April 30|4|30|F|protection,cleansing|Germanic and Nordic Europe: the eve of May Day, with bonfires and folklore about witches gathering.|Warding off and welcoming spring. Red, black.|Spring foods, lanterns.|Tell folktales, clean your doorway, hang greenery.
+Litha|About June 21|6|21|M|courage,prosperity,healing|Modern pagan name for the summer solstice. Midsummer fires are old in Europe, including France's feux de la Saint-Jean on St. John's Eve, June 23.|Sun at its height. Gold, yellow, green.|Berries, honey, fresh herbs, sunflowers.|Watch the sunset, dry garden herbs, picnic outside.
+Lughnasadh (Lammas)|August 1|8|1|F|prosperity,courage|Gaelic first harvest festival linked with Lugh, with gatherings, games and berry picking. Lammas is the English loaf feast around the same date.|First harvest, skill, thanks. Gold, orange, brown.|Bread, grains, bilberries or blueberries.|Bake bread, play outdoor games, show off a new skill.
+Mabon|About September 22|9|22|M|prosperity,peace,cleansing|A modern name from the 1970s for the autumn equinox festival. Nearby, Scotland's Michaelmas on September 29 had a special cake called struan.|Balance, harvest, gratitude. Rust, brown, deep red.|Apples, squash, grapes, fall leaves.|Share gratitude, press leaves, donate food.
+`;
+var ITEMS = RAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:p[1],t:p[2],i:p[3]?p[3].split(","):[],d:p[4]};});
+var HOLS = HRAW.trim().split("\n").map(function(l){var p=l.split("|");return {n:p[0],c:"ho",date:p[1],m:+p[2],day:+p[3],t:p[4],i:p[5].split(","),d:p[6],th:p[7],fd:p[8],act:p[9]};});
+var ALL = ITEMS.concat(HOLS);
+var TAGS = {F:"Folk custom",M:"Modern pagan",C:"Ceremonial or astrological",G:"General"};
+function $(id){return document.getElementById(id);}
+function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function btn(text,fn,cls){var b=el("button",text,cls);b.type="button";b.onclick=fn;return b;}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* storage */
+var KEY="silvermoon_grimoire_v1", store={favs:[],spells:[]};
+function clean(o){return {favs:(Array.isArray(o.favs)?o.favs:[]).filter(function(x){return typeof x==="string";}),spells:(Array.isArray(o.spells)?o.spells:[]).filter(function(s){return s&&typeof s.title==="string"&&Array.isArray(s.supplies)&&Array.isArray(s.steps)&&Array.isArray(s.safety);})};}
+try{var raw=localStorage.getItem(KEY);if(raw)store=clean(JSON.parse(raw));}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));return true;}catch(e){return false;}}
+
+/* cards */
+function card(it){
+ var c=el("article",undefined,"card");
+ c.appendChild(el("div",CATS[it.c],"meta"));
+ c.appendChild(el("h3",it.n));
+ c.appendChild(el("span",TAGS[it.t],"tag t-"+it.t));
+ if(it.date)c.appendChild(el("p",it.date));
+ var short=el("p",it.d);c.appendChild(short);
+ var more=el("div");more.hidden=true;c.appendChild(more);
+ var row=el("div",undefined,"row");
+ var open=btn("Explore",function(){
+  more.hidden=!more.hidden;c.classList.toggle("open",!more.hidden);open.textContent=more.hidden?"Explore":"Close";
+  if(!more.hidden&&!more.firstChild)fill(more,it);
+ });
+ function favText(){return store.favs.indexOf(it.n)>-1?"★ Saved":"☆ Save";}
+ var fav=btn(favText(),function(){var x=store.favs.indexOf(it.n);if(x>-1)store.favs.splice(x,1);else store.favs.push(it.n);if(!persist())alertLine(c,"Your browser blocked saving.");fav.textContent=favText();if(!$("v-saved").hidden)renderSaved();});
+ row.appendChild(open);row.appendChild(fav);c.appendChild(row);
+ return c;
+}
+function alertLine(c,t){c.appendChild(el("p",t,"notice"));}
+function fill(box,it){
+ if(it.c==="ho"){[["Themes and colors",it.th],["Food and decorations",it.fd],["Things to do",it.act]].forEach(function(a){box.appendChild(el("h3",a[0]));box.appendChild(el("p",a[1]));});}
+ it.i.forEach(function(k){
+  box.appendChild(el("h3","Also used for "+k));
+  Object.keys(CATS).forEach(function(cat){
+   var m=ALL.filter(function(o){return o.c===cat&&o!==it&&o.i.indexOf(k)>-1;});
+   if(!m.length)return;
+   var p=el("p");p.appendChild(el("span",CATS[cat]+": ","meta"));
+   m.forEach(function(o){p.appendChild(btn(o.n,function(){jump(o.n);},"link"));});
+   box.appendChild(p);
+  });
+ });
+ if(!it.i.length)box.appendChild(el("p","This one works with any intention."));
+}
+
+/* search */
+var state={q:"",cat:"",intent:"",exact:"",limit:24};
+function matches(){
+ if(state.exact)return ALL.filter(function(o){return o.n===state.exact;});
+ var words=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+ return ALL.filter(function(o){
+  if(state.cat&&o.c!==state.cat)return false;
+  if(state.intent&&o.i.indexOf(state.intent)<0)return false;
+  var hay=(o.n+" "+CATS[o.c]+" "+o.d+" "+(o.th||"")+" "+(o.fd||"")+" "+o.i.map(function(k){return k+" "+INTENTS[k];}).join(" ")).toLowerCase();
+  return words.every(function(w){return hay.indexOf(w)>-1;});
+ });
+}
+function render(){
+ var m=matches(),r=$("results");r.textContent="";
+ m.slice(0,state.limit).forEach(function(o){r.appendChild(card(o));});
+ $("count").textContent=m.length?m.length+" found":"Nothing found yet. Try another word or tap an intention.";
+ $("more").hidden=m.length<=state.limit;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-intent]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.intent===state.intent));});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){b.setAttribute("aria-pressed",String(b.dataset.cat===state.cat));});
+}
+function jump(name){state={q:"",cat:"",intent:"",exact:name,limit:24};$("q").value=name;show("search");render();var b=$("results").querySelector("button");if(b)b.click();$("q").scrollIntoView();}
+Object.keys(INTENTS).forEach(function(k){var b=btn(cap(k),function(){state.exact="";$("q").value=state.q="";state.intent=state.intent===k?"":k;state.limit=24;render();});b.dataset.intent=k;$("intents").appendChild(b);});
+[""].concat(Object.keys(CATS)).forEach(function(k){var b=btn(k?CATS[k]:"Everything",function(){state.exact="";$("q").value=state.q="";state.cat=k;if(!k)state.intent="";state.limit=24;render();});b.dataset.cat=k;$("cats").appendChild(b);});
+$("q").oninput=function(){state.exact="";state.q=this.value.trim();state.cat="";state.intent="";state.limit=24;render();};
+$("more").onclick=function(){state.limit+=24;render();};
+
+/* views */
+function show(v){
+ ["search","holidays","spell","saved","about"].forEach(function(n){$("v-"+n).hidden=n!==v;});
+ Array.prototype.forEach.call(document.querySelectorAll("nav button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.view===v));});
+ if(v==="saved")renderSaved();
+}
+Array.prototype.forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){show(b.dataset.view);};});
+
+/* moon and next holiday */
+function moonPhase(d){var s=29.530588853,a=((d.getTime()-Date.UTC(2000,0,6,18,14))/86400000)%s;if(a<0)a+=s;var f=a/s;
+ if(f<0.034||f>0.966)return "New Moon";if(f<0.466)return "Waxing Moon";if(f<0.534)return "Full Moon";return "Waning Moon";}
+function daysTo(h,now){var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()),x=new Date(now.getFullYear(),h.m-1,h.day);if(x<t)x=new Date(now.getFullYear()+1,h.m-1,h.day);return Math.round((x-t)/86400000);}
+var NOW=new Date();
+var sorted=HOLS.slice().sort(function(a,b){return daysTo(a,NOW)-daysTo(b,NOW);});
+var nx=sorted[0],nd=daysTo(nx,NOW);
+$("today").textContent="Tonight's moon (approximate): "+moonPhase(NOW)+". Next holiday: "+nx.n+(nd===0?" is today.":" in about "+nd+(nd===1?" day.":" days."));
+sorted.forEach(function(h){$("hols").appendChild(card(h));});
+
+/* spell writer */
+var SP={
+ protection:{day:"Saturday or Tuesday",moon:"waning moon",color:"black or white",herb:"rosemary",item:"a pinch of salt in a small dish",words:["My space is mine. What harms me cannot stay.","I stand guarded, steady and clear.","This boundary holds, and I hold it."],act:"Trace a circle around your supplies with your finger and picture a steady light surrounding you."},
+ love:{day:"Friday",moon:"waxing moon",color:"pink",herb:"rose petals or lavender",item:"a small mirror",words:["I am worthy of love, and I begin by giving it to myself.","My heart is open to love that is honest and kind.","I welcome care that is freely given."],act:"Look in the mirror and name three things you appreciate about yourself."},
+ prosperity:{day:"Thursday or Sunday",moon:"waxing moon",color:"green or gold",herb:"basil or a bay leaf",item:"a coin",words:["Opportunity finds me, and I am ready to meet it.","What I tend will grow.","I welcome enough, and then some, by honest means."],act:"Hold the coin and name one real step you will take this week."},
+ healing:{day:"Sunday or Monday",moon:"waxing moon to draw in comfort",color:"blue or green",herb:"rosemary or lavender",item:"a bowl of water",words:["I give myself room to mend.","Comfort comes to me, and I let it in.","I am gentle with myself as I heal."],act:"Rest your fingertips near the water and take five slow breaths."},
+ peace:{day:"Monday",moon:"waning moon",color:"blue or white",herb:"lavender",item:"a smooth stone",words:["I set it down for now. I can rest.","Stillness is welcome here.","My breath is slow and my space is calm."],act:"Hold the stone and breathe out longer than you breathe in, five times."},
+ cleansing:{day:"Saturday",moon:"waning or dark moon",color:"white",herb:"rosemary or garden sage (no burning needed)",item:"paper and pen",words:["What is finished may leave.","I clear this space and make room.","I release what I no longer choose to carry."],act:"Write what you want to release, tear the paper into small pieces and throw it away."},
+ courage:{day:"Tuesday or Sunday",moon:"waxing moon",color:"red or orange",herb:"thyme",item:"something small you can carry",words:["I can be nervous and still go.","My voice has a place here.","I meet this with a steady heart."],act:"Stand tall, hold your carry item and say your words once quietly and once out loud."},
+ wisdom:{day:"Wednesday or Monday",moon:"full moon",color:"purple or yellow",herb:"bay leaf or rosemary",item:"a journal",words:["Let me see this clearly.","I listen, I notice and I learn.","The next step shows itself to me."],act:"Ask your question, then write for five minutes without correcting yourself."},
+ creativity:{day:"Wednesday or Friday",moon:"waxing moon",color:"orange or yellow",herb:"mint",item:"paper and something to draw with",words:["Ideas move through me freely.","I make before I judge.","My spark is awake."],act:"Make one imperfect mark, sentence or sketch right away."},
+ growth:{day:"Thursday or Sunday",moon:"new or waxing moon",color:"green",herb:"mint or a few seeds",item:"a seed, or a drawing of one",words:["I begin, and I let it take its time.","What I plant, I will tend.","I open the door to what is next."],act:"Plant or hold your seed and name the first small action you will take."}
+};
+Object.keys(SP).forEach(function(k){var o=el("option",cap(k));o.value=k;$("pick").appendChild(o);});
+var CRISIS=/\b(suicid\w*|kill myself|end my life|want to die|self[- ]?harm|hurt myself)\b/i;
+var HARM=/\b((hurt|harm|kill|curse|hex|punish|destroy|control|force) (him|her|them|someone|somebody|my (boss|ex|coworker|neighbor|enemy|husband|wife|partner|boyfriend|girlfriend|mom|dad))|revenge|suffer|make \w+( \w+)? (love|want|obsess\w*|suffer|pay|leave|come back)|obsess(ed)? (with|over) me|break (them|him|her) up|(him|her|them) (to )?come back)\b/i;
+function guess(text){var t=text.toLowerCase(),best="",score=0;Object.keys(INTENTS).forEach(function(k){var s=(k+" "+INTENTS[k]).split(" ").filter(function(w){return w.length>2&&new RegExp("\\b"+w).test(t);}).length;if(s>score){score=s;best=k;}});return best;}
+var current=null,variant=0;
+function compose(){
+ var own=$("own").value.trim(),msg=$("msg");msg.textContent="";
+ if(CRISIS.test(own)){$("spellbox").hidden=true;current=null;msg.appendChild(el("p","It sounds like you may be carrying something heavy, and you deserve a real person with you. In the US, call or text 988 any time. If you are in immediate danger, call 911.","notice"));return;}
+ if(HARM.test(own)){$("spellbox").hidden=true;current=null;msg.appendChild(el("p","This writer does not make spells to harm or control another person. Try focusing on your own protection, boundaries, release or self-love. If someone is in danger, call 911.","notice"));return;}
+ var k=$("pick").value,g=own?guess(own):"";
+ if(g&&g!==k){k=g;$("pick").value=g;msg.appendChild(el("p","Your words sound closest to "+g+", so that is what I used. To change it, clear your words and choose from the list.","notice"));}
+ else if(own&&!g)msg.appendChild(el("p","I used the intention chosen in the list. Pick a different one if it fits better.","notice"));
+ var s=SP[k],flame=!$("noflame").checked,who=$("who").value.trim();
+ var safety=["Do not eat, drink or apply any ingredient. Check that plants are safe for your pets and household."];
+ if(flame)safety.push("Never leave a candle unattended. Keep it away from herbs, paper, cloth, children and pets.");
+ if(k==="healing")safety.push("This is for comfort and focus. It does not replace medical or mental health care.");
+ if(k==="prosperity")safety.push("This is for focus. It is not financial advice or a promise of money.");
+ current={title:"A Simple Spell for "+cap(k),who:who,intention:own||("To invite "+k),
+  timing:s.day+", "+s.moon+". Any time you can do it is fine.",
+  supplies:[(flame?"A "+s.color+" candle (substitute: white, or a battery light)":"Something "+s.color+", or a battery light"),cap(s.herb)+" (substitute: the plant's name written on paper)",cap(s.item)],
+  steps:["Clear a small space and set out your supplies. Take three slow breaths.",(flame?"Safely light your candle.":"Turn on your light or set your colored item in the center.")+" Place the "+s.herb+" beside it.","Say your intention in your own words.",s.act,"Say the words below three times. Give thanks, then "+(flame?"put out the candle safely.":"close your space.")],
+  words:s.words[variant%s.words.length],safety:safety};
+ drawSpell($("spell"),current);$("spellbox").hidden=false;$("spellstatus").textContent="";
+}
+function drawSpell(box,s){
+ box.textContent="";box.appendChild(el("h2",s.title));
+ if(s.who)box.appendChild(el("p","For "+s.who));
+ box.appendChild(el("p","Intention: "+s.intention));
+ box.appendChild(el("h3","Best timing"));box.appendChild(el("p",s.timing));
+ [["Gather","ul",s.supplies],["Steps","ol",s.steps]].forEach(function(a){box.appendChild(el("h3",a[0]));var l=el(a[1]);a[2].forEach(function(x){l.appendChild(el("li",x));});box.appendChild(l);});
+ box.appendChild(el("h3","Words to say"));box.appendChild(el("p","“"+s.words+"”"));
+ box.appendChild(el("p","Make it yours: add your own intention, flair and practices.","moonline"));
+ box.appendChild(el("p",s.safety.join(" "),"notice"));
+}
+$("write").onclick=function(){variant=0;$("flair").value="";compose();};
+$("again").onclick=function(){variant++;compose();};
+$("keep").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;s.id=Date.now();store.spells.unshift(s);$("spellstatus").textContent=persist()?"Saved to My Grimoire.":"Your browser blocked saving. Download the PDF instead.";};
+$("dl").onclick=function(){if(!current)return;var s=JSON.parse(JSON.stringify(current));s.flair=$("flair").value;downloadPDF(s);};
+
+/* PDF: drawn on a US Letter canvas, then wrapped in a one page PDF. No outside services. */
+function address(){return SITE_ADDRESS||(location.host?(location.host+location.pathname).replace(/index\.html$/,"").replace(/\/$/,""):"The Silvermoon Grimoire");}
+function loadImg(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i);};i.onerror=function(){res(null);};i.src=src;});}
+function defaultLogo(){var svg=$("logo").cloneNode(true);svg.setAttribute("xmlns","http://www.w3.org/2000/svg");svg.setAttribute("width","240");svg.setAttribute("height","240");
+ var x=new XMLSerializer().serializeToString(svg).replace(/#e8e4ff/g,"#34296b").replace(/#ecd9a0/g,"#a8893a").replace(/#9fc7a8/g,"#4d7a5a");
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(x);}
+function lines(ctx,text,width){var out=[];String(text).split("\n").forEach(function(par){var line="";par.split(" ").forEach(function(w){
+  while(ctx.measureText(w).width>width){var n=w.length-1;while(n>1&&ctx.measureText(w.slice(0,n)).width>width)n--;if(line){out.push(line);line="";}out.push(w.slice(0,n));w=w.slice(n);}
+  var t=line?line+" "+w:w;if(ctx.measureText(t).width>width&&line){out.push(line);line=w;}else line=t;});out.push(line);});return out;}
+function layout(ctx,s,scale,top,draw){
+ var y=top,W=1275;
+ function text(t,size,color,o){o=o||{};ctx.font=(o.italic?"italic ":"")+Math.round(size*scale)+"px Georgia, 'Times New Roman', serif";ctx.fillStyle=color;ctx.textAlign=o.center?"center":"left";
+  var indent=o.indent||0;lines(ctx,t,1015-indent).forEach(function(l){y+=size*scale*1.34;if(draw)ctx.fillText(l,o.center?W/2:130+indent,y);});}
+ function head(t){y+=14*scale;text(t,31,"#2f5a43");}
+ text(s.title,52,"#2b2160",{center:true});
+ if(s.who)text("For "+s.who,28,"#6d5a1f",{center:true,italic:true});
+ text("Intention: "+s.intention,27,"#222222",{center:true});
+ head("Best timing");text(s.timing,24,"#222222");
+ head("Gather");s.supplies.forEach(function(x){text("•  "+x,24,"#222222",{indent:14});});
+ head("Steps");s.steps.forEach(function(x,i){text((i+1)+".  "+x,24,"#222222",{indent:14});});
+ head("Words to say");text("“"+s.words+"”",30,"#2b2160",{center:true,italic:true});
+ head("My own flair, words and practices");
+ if(s.flair&&s.flair.trim())text(s.flair.trim(),24,"#222222");
+ else for(var i=0;i<3;i++){y+=44*scale;if(draw){ctx.strokeStyle="#b9b3cc";ctx.beginPath();ctx.moveTo(130,y);ctx.lineTo(1145,y);ctx.stroke();}}
+ y+=18*scale;text(s.safety.join(" "),19,"#55505f",{italic:true});
+ return y;
+}
+function makeCanvas(s,logo){
+ var c=document.createElement("canvas");c.width=1275;c.height=1650;var x=c.getContext("2d");
+ x.fillStyle="#fdfbf4";x.fillRect(0,0,1275,1650);
+ x.strokeStyle="#34296b";x.lineWidth=4;x.strokeRect(55,55,1165,1540);x.strokeStyle="#a8893a";x.lineWidth=2;x.strokeRect(70,70,1135,1510);
+ if(logo){var k=Math.min(150/logo.height,420/logo.width);x.drawImage(logo,(1275-logo.width*k)/2,90,logo.width*k,logo.height*k);}
+ x.textAlign="center";x.fillStyle="#34296b";x.font="30px Georgia, serif";x.fillText("THE SILVERMOON GRIMOIRE",637,278);
+ var scale=1;while(scale>0.55&&layout(x,s,scale,292,false)>1475)scale-=0.03;
+ layout(x,s,scale,292,true);
+ x.textAlign="center";x.fillStyle="#2f5a43";x.font="23px Georgia, serif";x.fillText("Created at "+address(),637,1532);
+ x.fillStyle="#55505f";x.font="18px Georgia, serif";x.fillText("For personal use. By Selena Silvermoon.",637,1562);
+ return c;
+}
+function pdfBlob(canvas){
+ var bin=atob(canvas.toDataURL("image/jpeg",0.93).split(",")[1]),img=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
+ var enc=new TextEncoder(),parts=[],len=0,off=[];
+ function add(d){var b=typeof d==="string"?enc.encode(d):d;parts.push(b);len+=b.length;}
+ function obj(n,body){off[n]=len;add(n+" 0 obj\n"+body+"\nendobj\n");}
+ add("%PDF-1.4\n");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+ obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>");
+ off[4]=len;add("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+canvas.width+" /Height "+canvas.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.length+" >>\nstream\n");add(img);add("\nendstream\nendobj\n");
+ var cmd="q 612 0 0 792 0 0 cm /Im Do Q";
+ obj(5,"<< /Length "+cmd.length+" >>\nstream\n"+cmd+"\nendstream");
+ var start=len,xr="xref\n0 6\n0000000000 65535 f \n";for(var n=1;n<=5;n++)xr+=("0000000000"+off[n]).slice(-10)+" 00000 n \n";
+ add(xr+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"});
+}
+function saveFile(blob,name){var u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
+function downloadPDF(s){
+ (LOGO_FILE?loadImg(LOGO_FILE).then(function(i){return i||loadImg(defaultLogo());}):loadImg(defaultLogo())).then(function(logo){
+  try{saveFile(pdfBlob(makeCanvas(s,logo)),s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".pdf");}
+  catch(e){$("spellstatus").textContent="The PDF could not be made in this browser. Try another browser.";}
+ });
+}
+
+/* My Grimoire */
+function renderSaved(){
+ var a=$("myspells"),f=$("myfavs");a.textContent="";f.textContent="";
+ if(!store.spells.length)a.appendChild(el("p","No saved spells yet."));
+ store.spells.forEach(function(s,i){var c=el("article",undefined,"card open");drawSpell(c,s);if(s.flair)c.appendChild(el("p","My flair: "+s.flair));var r=el("div",undefined,"row");r.appendChild(btn("Download PDF",function(){downloadPDF(s);}));r.appendChild(btn("Delete",function(){if(this.dataset.sure){store.spells.splice(i,1);persist();renderSaved();}else{this.dataset.sure="1";this.textContent="Tap again to delete";}}));c.appendChild(r);a.appendChild(c);});
+ var m=ALL.filter(function(o){return store.favs.indexOf(o.n)>-1;});
+ if(!m.length)f.appendChild(el("p","Tap Save on any entry to keep it here."));
+ m.forEach(function(o){f.appendChild(card(o));});
+}
+$("backup").onclick=function(){saveFile(new Blob([JSON.stringify(store,null,1)],{type:"application/json"}),"my-silvermoon-grimoire-backup.json");};
+$("restorebtn").onclick=function(){$("restore").click();};
+$("restore").onchange=function(){var file=this.files[0];if(!file)return;var input=this,r=new FileReader();r.onload=function(){try{var o=clean(JSON.parse(r.result));
+  /* restoring adds to what is here, it never erases */
+  o.favs.forEach(function(n){if(store.favs.indexOf(n)<0)store.favs.push(n);});
+  var have=store.spells.map(function(s){return s.id;});o.spells.forEach(function(s){if(have.indexOf(s.id)<0)store.spells.push(s);});
+  $("savedstatus").textContent=persist()?"Backup restored.":"Loaded, but your browser blocked saving.";renderSaved();}catch(e){$("savedstatus").textContent="That file could not be read as a grimoire backup.";}input.value="";};r.readAsText(file);};
+
+/* sky and forest */
+(function(){var sky=$("sky");function dot(cls,top,size){var d=el("div",undefined,cls);d.style.left=Math.random()*100+"%";d.style.top=top+"%";if(size){d.style.width=d.style.height=size+"px";}d.style.animationDelay=(-Math.random()*10)+"s";sky.appendChild(d);}
+ for(var i=0;i<90;i++)dot("star",Math.random()*65,1+Math.random()*2);for(i=0;i<16;i++)dot("fly",55+Math.random()*42);
+ var out="";[["#1c4440",150,48,0.55],["#12302a",190,62,0.8],["#081b16",230,80,1]].forEach(function(l,n){var p="M0 300V"+l[1];for(var x=0;x<=1200;x+=34){var h=30+((x*7+n*53)%l[2]);p+="L"+(x+8)+" "+l[1]+"L"+(x+17)+" "+(l[1]-h)+"L"+(x+26)+" "+l[1];}out+='<path d="'+p+'L1200 '+l[1]+'V300Z" fill="'+l[0]+'" opacity="'+l[3]+'"/>';});$("forest").innerHTML=out;})();
+render();
+</script>
+</body>
+</html>
