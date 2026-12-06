@@ -21,6 +21,43 @@
 */
 window.MFS = {
   start: "2026-12-06",
+
+  /* THE LITTLE STICKY NOTES AROUND THE BOARD
+     Three of these show on the board each day, in different spots, and they
+     rotate daily. Add as many as you want. Keep each one short, with straight
+     quotes around it and a comma after it. Keep at least 3 in the list. */
+  notes: [
+    "Did you drink your water today?",
+    "Get up and dance after 30 minutes of sitting.",
+    "Unclench your jaw.",
+    "Drop your shoulders. They're up by your ears.",
+    "Go outside and look at something far away.",
+    "Text the friend you keep thinking about.",
+    "Close one tab. Just one.",
+    "Eat something that was once a plant.",
+    "Stretch. Yes, right now.",
+    "Take one slow breath. Make the exhale longer.",
+    "Have you eaten today? Real food counts.",
+    "Your phone can wait five minutes.",
+    "Open a window.",
+    "Wash your face and feel the water.",
+    "Put one thing back where it belongs.",
+    "Pet something soft.",
+    "Go to bed 15 minutes earlier tonight.",
+    "Say no to one thing today.",
+    "Check your posture. The slouch is showing.",
+    "Touch grass. Or a tree. Or a rock.",
+    "Play one song all the way through.",
+    "Wiggle your toes.",
+    "You are allowed to take the long way.",
+    "Send yourself something kind.",
+    "Eat a snack with some protein.",
+    "Light a candle for no reason.",
+    "Look up at the sky for ten seconds.",
+    "Hum something. It calms the nervous system.",
+    "Be nice to the person in the mirror.",
+    "Walk around the block, or just the room.",
+  ],
   themes: [
     {
       name: "Rest",
