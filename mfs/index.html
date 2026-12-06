@@ -115,6 +115,8 @@ body{margin:0;background:#09191f}
 .ssm .dlg{position:relative;width:min(660px,calc(100vw - 28px));max-height:88vh;overflow:auto;background:#211c38;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;padding:42px 22px 28px;text-align:center}
 .ssm .dclose{position:absolute;right:6px;top:6px;width:46px;height:46px;background:none;border:0;color:#ecd9a0;font-size:32px;line-height:1}
 .ssm .dclose:hover{color:#f3efff}
+.ssm .back{position:absolute;left:6px;top:8px;height:42px;padding:0 14px;background:none;border:0;color:#ecd9a0;font-size:17px;letter-spacing:.03em}
+.ssm .back:hover{color:#f3efff}
 .ssm .dh{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
 .ssm .dsub{font-size:18px;color:#cdc6e8;margin-bottom:14px}
 .ssm .dlist{list-style:none;margin:0;padding:0;text-align:left}
@@ -454,10 +456,11 @@ function openDay(k){
   if(isNaN(d.getTime())||!released(d))return;
   var m=msgFor(d),prev=addDays(d,-1),next=addDays(d,1),hp=released(prev),hn=released(next);
   var h='<h2 class="sr" id="dtitle">'+esc(niceDate(d))+'</h2>'
+    +'<button type="button" class="back" data-y="'+d.getFullYear()+'" data-m="'+d.getMonth()+'">&larr; Back to '+MONTHS[d.getMonth()]+'</button>'
     +paperHtml(m,"sm",false)
     +'<div class="dacts"><button type="button" class="btn" data-copy="'+k+'">Copy</button>'+(navigator.share?'<button type="button" class="btn" data-share="'+k+'">Share</button>':'')+'</div>'
     +'<div class="dnav"><button type="button" class="btn" '+(hp?'data-k="'+keyOf(prev)+'"':'disabled')+'>Earlier</button>'
-    +'<button type="button" class="btn" data-y="'+d.getFullYear()+'" data-m="'+d.getMonth()+'">All of '+MONTHS[d.getMonth()]+'</button>'
+    +'<button type="button" class="btn" data-y="'+d.getFullYear()+'" data-m="'+d.getMonth()+'">Back to list</button>'
     +'<button type="button" class="btn" '+(hn?'data-k="'+keyOf(next)+'"':'disabled')+'>Later</button></div>';
   dbody.innerHTML=h;
   try{history.replaceState(null,"","#"+k)}catch(e){}
