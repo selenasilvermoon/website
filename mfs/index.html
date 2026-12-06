@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memos From Source | Selena Silvermoon</title>
+<meta name="description" content="A new memo every day for bad MFs. Memos From Source, from Selena Silvermoon.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+html.lock{overflow:hidden}
+body{margin:0;background:#09191f}
+.ssm{position:relative;overflow:clip;color:#ded8ee;font:500 20px/1.75 Raleway,Arial,sans-serif;text-align:center;background:linear-gradient(180deg,#211c38 0,#211c38 6%,#3c3254 20%,#25273f 34%,#122c36 52%,#0d222b 76%,#09191f 100%)}
+.ssm *{box-sizing:border-box}
+.ssm h1,.ssm h2,.ssm h3{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.35;margin:0 0 18px}
+.ssm h1{font-size:clamp(28px,6.4vw,54px);margin-bottom:8px}
+.ssm h2{font-size:clamp(26px,4.2vw,40px)}
+.ssm p{margin:0 0 20px}
+.ssm a{color:inherit;text-decoration:none}
+.ssm a:focus-visible,.ssm button:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.ssm button{font:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ssm .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.ssm .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite,drift 14s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@keyframes drift{50%{transform:translate(9px,-14px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ssm .stars i{animation:none;opacity:.7}}
+.ssm .blk,.ssm .banner{position:relative;z-index:1}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.ssm .hero{padding:30px 0 30px}
+.ssm .emblem{display:block;width:112px;height:auto;margin:0 auto 14px}
+.ssm .tagline{color:#ecd9a0;font-size:22px;margin:0 0 14px;padding:0 14px}
+.ssm .explain{max-width:600px;margin:0 auto;padding:0 14px;font-size:17px;line-height:1.7;color:#cdc6e8}
+
+/* cork board and printed email */
+.ssm .board{background-color:#5b4638;background-image:radial-gradient(circle at 20% 30%,rgba(255,224,176,.13) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.2) 0 2px,transparent 3px),radial-gradient(circle at 45% 80%,rgba(255,224,176,.1) 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 15%,rgba(0,0,0,.18) 0 1.5px,transparent 2.5px);background-size:37px 41px,53px 47px,29px 31px,61px 59px;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;box-shadow:inset 0 0 90px rgba(0,0,0,.5);padding:64px 14px 46px}
+.ssm .paper{position:relative;max-width:620px;margin:0 auto;padding:46px 40px 18px;background:#f5f4f7;color:#2a2145;text-align:left;font:500 16px/1.6 Raleway,Arial,sans-serif;transform:rotate(-.7deg);box-shadow:0 2px 3px rgba(0,0,0,.35),0 20px 28px -8px rgba(0,0,0,.6)}
+.ssm .pin{position:absolute;left:50%;top:-18px;width:38px;height:44px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+.ssm .paper .hl{margin:0;font-size:15px;line-height:1.7;color:#2a2145}
+.ssm .paper .hl b{font-weight:500;color:#5b3f8f}
+.ssm .paper .subjrow{margin:12px 0 10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.ssm .paper .slabel{font-size:15px;color:#5b3f8f}
+.ssm .paper .subj{font:400 clamp(22px,4.6vw,30px)/1.3 "Cinzel Decorative",Georgia,serif;color:#4b3380}
+.ssm .paper .rule{border:0;border-top:1px solid #cfc8de;margin:0 0 18px}
+.ssm .paper .msg{margin:0 0 22px;font-size:clamp(21px,4.2vw,27px);line-height:1.5;color:#2a2145;overflow-wrap:anywhere}
+.ssm .paper .love{margin:0 0 22px;font:600 clamp(28px,5.6vw,36px)/1.2 Caveat,"Segoe Print","Bradley Hand",cursive;color:#4b3380}
+.ssm .paper .ps{margin:0 0 20px;font-size:16px;line-height:1.65;color:#2a2145}
+.ssm .paper .ps b{font-weight:500;color:#5b3f8f}
+.ssm .paper .sent{margin:0;font-size:14px;line-height:1.5;color:#6f6783}
+.ssm .paper .pgn{margin:16px 0 0;text-align:right;font-size:12px;line-height:1.4;color:#9a93ad}
+.ssm .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:36px}
+.ssm .btn{background:none;border:0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;color:#ecd9a0;padding:10px 28px;font-size:18px;letter-spacing:.04em}
+.ssm .btn:hover{background:rgba(14,44,56,.75)}
+.ssm .hint{margin:22px 0 0;font-size:17px;color:#eadfca}
+
+/* this week */
+.ssm .wk{background:#173f52;padding:48px 0 54px}
+.ssm .wkrange{color:#ecd9a0;font-size:19px;margin:-6px 0 28px}
+.ssm .wkgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:1040px;margin:0 auto;border:1px solid #3c5d70}
+.ssm .wd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 6px 18px;background:#0e2c38;border:0;border-left:1px solid #3c5d70;color:#ded8ee;font-size:16px;line-height:1.4}
+.ssm .wd:first-child{border-left:0}
+.ssm .wd:hover:not([aria-disabled=true]){background:#1d4a4d}
+.ssm .wd .wname{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#b9c9d6}
+.ssm .wd .wnum{font:400 30px/1.2 "Cinzel Decorative",Georgia,serif;color:#f3efff}
+.ssm .wd .wtheme{min-height:2.8em;display:flex;align-items:center;justify-content:center;text-align:center}
+.ssm .wd .wnote{font-size:14px;color:#9fb3c4;letter-spacing:.04em}
+.ssm .wd.today{background:#40345b;box-shadow:inset 0 0 0 2px #ecd9a0}
+.ssm .wd.today .wnote{color:#ecd9a0}
+.ssm .wd[aria-disabled=true]{cursor:default}
+.ssm .wd[aria-disabled=true] .wnum,.ssm .wd[aria-disabled=true] .wtheme{color:#9fb3c4}
+
+/* archive */
+.ssm .arch{background:#40345b;padding:50px 0 58px}
+.ssm .arch .sub{max-width:640px;margin:-6px auto 28px;font-size:19px}
+.ssm .yr{margin:0 auto 16px}
+.ssm .yearbtn{background:none;border:0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;color:#ecd9a0;font:400 26px/1.4 "Cinzel Decorative",Georgia,serif;padding:8px 36px}
+.ssm .yearbtn:hover{background:#211c38}
+.ssm .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:820px;margin:22px auto 8px}
+.ssm .months[hidden]{display:none}
+.ssm .mo{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px;background:#594a78;border:1px solid transparent;color:#f3efff;font-size:20px;line-height:1.4}
+.ssm .mo small{font-size:15px;color:#e6e1f4}
+.ssm .mo:hover:not([aria-disabled=true]){border-color:#ecd9a0}
+.ssm .mo[aria-disabled=true]{background:transparent;border-color:#594a78;color:#b6adcc;cursor:default}
+.ssm .mo[aria-disabled=true] small{color:#b6adcc}
+
+/* email band */
+.ssm .banner{background:#0e2c38;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;padding:44px 20px 48px}
+.ssm .banner h2{font-size:clamp(23px,3.6vw,34px);margin-bottom:14px}
+.ssm .banner p{max-width:640px;margin:0 auto 22px}
+.ssm .join{display:inline-block;color:#ecd9a0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;padding:12px 28px}
+.ssm .join:hover{background:#173f52}
+
+/* find me */
+.ssm .find{padding:50px 0 58px}
+.ssm .find .sub{max-width:560px;margin:-6px auto 28px;font-size:19px}
+.ssm .socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 22px}
+.ssm .soc{display:inline-block;min-width:150px;padding:11px 26px;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;color:#ecd9a0;font-size:18px;letter-spacing:.04em}
+.ssm a.soc:hover{background:#173f52}
+.ssm .soc.soon{color:#b9c9d6;border-color:#4a6a7c}
+
+/* pop-up */
+.ssm dialog{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:#ded8ee;font:inherit}
+.ssm dialog::backdrop{background:rgba(9,25,31,.84)}
+.ssm .dlg{position:relative;width:min(660px,calc(100vw - 28px));max-height:88vh;overflow:auto;background:#211c38;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;padding:42px 22px 28px;text-align:center}
+.ssm .dclose{position:absolute;right:6px;top:6px;width:46px;height:46px;background:none;border:0;color:#ecd9a0;font-size:32px;line-height:1}
+.ssm .dclose:hover{color:#f3efff}
+.ssm .dh{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.ssm .dsub{font-size:18px;color:#cdc6e8;margin-bottom:14px}
+.ssm .dlist{list-style:none;margin:0;padding:0;text-align:left}
+.ssm .dlist li{border-top:1px solid #3c3254}
+.ssm .drow{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;background:none;border:0;padding:14px 8px;text-align:left;font-size:19px}
+.ssm .drow:hover{background:#2b2340}
+.ssm .drow .dt{color:#ecd9a0;text-align:right}
+.ssm .paper.sm{transform:none;padding:26px 24px 14px;margin:6px auto 0;box-shadow:none}
+.ssm .paper.sm .msg{font-size:clamp(20px,4vw,24px)}
+.ssm .paper.sm .love{font-size:clamp(26px,5vw,32px)}
+.ssm .dnav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:26px}
+.ssm .dnav .btn{padding:8px 20px;font-size:17px}
+.ssm .dnav .btn[disabled]{opacity:.35;cursor:default}
+.ssm .dnav .btn[disabled]:hover{background:none}
+.ssm .dacts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:24px}
+.ssm .dacts .btn{padding:8px 24px;font-size:17px}
+
+@media (max-width:900px){.ssm .months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){
+.ssm .wkgrid{grid-template-columns:minmax(0,1fr);max-width:560px}
+.ssm .wd{flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 16px;border-left:0;border-top:1px solid #3c5d70;text-align:left}
+.ssm .wd:first-child{border-top:0}
+.ssm .wd .wname{width:44px}
+.ssm .wd .wnum{width:44px;font-size:26px}
+.ssm .wd .wtheme{flex:1;min-height:0;justify-content:flex-start;text-align:left}
+.ssm .wd .wnote{text-align:right}
+.ssm .board{padding:56px 12px 40px}
+.ssm .paper{padding:40px 22px 14px}
+.ssm .paper.sm{padding:22px 18px 12px}
+.ssm .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ssm .wrap{padding-left:14px;padding-right:14px}
+}
+
+/* Silvermoon shared header and footer */
+.sm-head,.sm-foot{font:500 15px/1.5 Raleway,Arial,sans-serif;color:#ded8ee;background:#211c38}
+.sm-head *,.sm-foot *{box-sizing:border-box}
+.sm-head a,.sm-foot a{color:inherit;text-decoration:none}
+.sm-head a:hover,.sm-foot a:hover{color:#ecd9a0}
+.sm-head a:focus-visible,.sm-head summary:focus-visible,.sm-foot a:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.sm-head{position:sticky;top:0;z-index:50;border-bottom:1px solid #3c3254}
+.sm-bar{position:relative;max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sm-logo{font:400 22px/1.3 "Cinzel Decorative",Georgia,serif;color:#f3efff;white-space:nowrap}
+.sm-row{display:flex;align-items:center;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.sm-row a{padding:0 16px;border-left:1px solid #594a78}
+.sm-row a:first-child{border-left:0}
+.sm-row a:last-child{padding-right:0;color:#ecd9a0}
+.sm-menu{display:none}
+.sm-menu summary{list-style:none;cursor:pointer;font-size:30px;line-height:1;padding:4px 8px;color:#f3efff}
+.sm-menu summary::-webkit-details-marker{display:none}
+.sm-panel{position:absolute;right:14px;top:100%;width:min(270px,calc(100% - 28px));background:#2b2340;border:1px solid #a395bd;padding:6px 0;text-align:left}
+.sm-panel a,.sm-panel details summary{display:block;padding:10px 20px;font-size:16px;line-height:1.5;font-weight:500;color:#ded8ee}
+.sm-panel details summary{cursor:pointer}
+.sm-panel .sm-sub a{padding:7px 20px 7px 38px;color:#cdc6e8}
+.sm-panel .sm-join{color:#ecd9a0}
+.sm-foot{position:relative;z-index:1;border-top:1px solid #3c3254;padding:40px 20px 26px;text-align:center}
+.sm-foot .sm-logo{display:block;margin:0 0 10px}
+.sm-foot p{margin:0 auto 22px;max-width:720px;font-size:17px}
+.sm-foot .sm-row{justify-content:center;flex-wrap:wrap}
+.sm-tools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:24px 0 8px;font-size:16px}
+.sm-tools svg{width:16px;height:18px;flex:none}
+.sm-connect{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin:18px 0 0}
+.sm-foot .sm-copy{margin:30px auto 0;font-size:14px;color:#b6adcc}
+@media (max-width:800px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
+@media (max-width:700px){.sm-foot .sm-row a{border-left:0;padding:6px 12px}.sm-foot .sm-row a:last-child{padding-right:12px}}
+</style>
+</head>
+<body>
+<div class="ssm" id="top">
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<header class="sm-head"><div class="sm-bar">
+<a class="sm-logo" href="/">Selena Silvermoon</a>
+<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
+<details class="sm-menu"><summary aria-label="Menu">&#9776;</summary><div class="sm-panel">
+<a href="/">Home</a>
+<details><summary>Explore &#9662;</summary><div class="sm-sub"><a href="/tarot/">Tarot</a><a href="/astrology/">Astrology</a><a href="/numerology/">Numerology</a><a href="/explore-your-human-design/">Human Design</a><a href="/silvermoon-grimoire/">Grimoire</a></div></details>
+<a href="/#about">About</a><a href="/#blog">Blog</a><a class="sm-join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a>
+</div></details>
+</div></header>
+
+<main>
+<section class="blk hero"><div class="wrap">
+<svg class="emblem" viewBox="-94 -94 188 188" role="img" aria-label="Two overlapping circles around a glowing center point, in gold"><defs><radialGradient id="gM"><stop offset="0" stop-color="#7a4f8e"/><stop offset=".45" stop-color="#3c3254"/><stop offset=".8" stop-color="#14404a"/><stop offset="1" stop-color="#17343f"/></radialGradient></defs><circle r="91" fill="url(#gM)" stroke="#e2cd8f" stroke-opacity=".7" stroke-width=".9"/><g fill="none" stroke="#f0d98f" stroke-width="5" stroke-opacity=".16" stroke-linejoin="round" stroke-linecap="round"><circle r="64"/><circle cx="-16" r="32"/><circle cx="16" r="32"/><circle r="4"/></g><g fill="none" stroke="#f6e3a6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><circle r="64"/><circle cx="-16" r="32"/><circle cx="16" r="32"/></g><circle r="4.5" fill="#f6e3a6"/></svg>
+<h1>Memos From Source</h1>
+<p class="tagline">For Bad MFs</p>
+<p class="explain">Source is your own inner guidance, in constant conversation with everything, because it's all one thing. It's been sending you messages this whole time. Here's the memo.</p>
+</div></section>
+
+<section class="blk board" aria-labelledby="todayH">
+<h2 class="sr" id="todayH">Today's memo</h2>
+<div id="todayHost"></div>
+<div class="acts">
+<button class="btn" type="button" id="todayCopy">Copy</button>
+<button class="btn" type="button" id="todayShare" hidden>Share</button>
+</div>
+<p class="hint">A new memo lands on the board at midnight.</p>
+<noscript><p class="hint">This page needs JavaScript to show today's memo.</p></noscript>
+</section>
+
+<section class="blk wk" aria-labelledby="wkH"><div class="wrap">
+<h2 id="wkH">This Week</h2>
+<p class="wkrange" id="wkRange"></p>
+<div class="wkgrid" id="wkGrid"></div>
+</div></section>
+
+<section class="blk arch" aria-labelledby="archH"><div class="wrap">
+<h2 id="archH">The Archive</h2>
+<p class="sub">Missed a day? Open a year, pick a month, and catch up.</p>
+<div id="archYears"></div>
+</div></section>
+
+<div class="banner">
+<h2>Want these in your inbox?</h2>
+<p>Join my email list. When enough of us are on it, I'll start sending Memos From Source every day.</p>
+<a class="join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a>
+</div>
+
+<section class="blk find" aria-labelledby="findH"><div class="wrap">
+<h2 id="findH">Find Me Elsewhere</h2>
+<p class="sub">New memos also go out on social media.</p>
+<div class="socials">
+<!-- To link TikTok or YouTube later: change the span to <a class="soc" href="YOUR LINK" target="_blank" rel="noopener noreferrer"> and the closing tag to </a> -->
+<a class="soc" href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a class="soc" href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer">Facebook</a>
+<span class="soc soon">TikTok</span>
+<span class="soc soon">YouTube</span>
+</div>
+</div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+<div class="dlg">
+<button class="dclose" type="button" id="dclose" aria-label="Close">&times;</button>
+<div id="dbody"></div>
+</div>
+</dialog>
+<p class="sr" id="live" aria-live="polite"></p>
+</div>
+
+<footer class="sm-foot">
+<a class="sm-logo" href="/">Selena Silvermoon</a>
+<p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>
+<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
+<div class="sm-tools"><a href="/tarot/">Tarot</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="/astrology/">Astrology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/numerology/">Numerology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="/explore-your-human-design/">Human Design</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/silvermoon-grimoire/">Grimoire</a></div>
+<div class="sm-connect"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer">Facebook</a><span>TikTok</span><span>YouTube</span></div>
+<p class="sm-copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</footer>
+
+<script src="messages.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* twinkling stars, same as the home page */
+(function(){
+  var s=$("stars"),h="",seed=11;
+  function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var i=0;i<80;i++){
+    var z=1+Math.floor(r()*3);
+    h+='<i style="left:'+(r()*100).toFixed(1)+'%;top:'+(r()*100).toFixed(1)+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+(r()*4).toFixed(1)+'s,-'+(r()*14).toFixed(1)+'s"></i>';
+  }
+  s.innerHTML=h;
+})();
+
+var D=window.MFS;
+if(!D||!D.themes){$("todayHost").innerHTML='<p class="hint">Today\'s memo could not load. Please refresh the page.</p>';return;}
+
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var SHORT=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DOWS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var PIN='<svg class="pin" viewBox="0 0 38 44" aria-hidden="true"><defs><radialGradient id="pg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fbefc4"/><stop offset=".55" stop-color="#e2c36e"/><stop offset="1" stop-color="#9a7a33"/></radialGradient></defs><ellipse cx="22" cy="25" rx="12" ry="10" fill="#000" opacity=".25"/><circle cx="19" cy="19" r="13" fill="url(#pg)" stroke="#7a5f26" stroke-width=".8"/><circle cx="14.5" cy="14.5" r="3.4" fill="#fff" opacity=".5"/></svg>';
+
+function pad(n){return n<10?"0"+n:""+n}
+function keyOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function fromKey(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function dayDiff(a,b){return Math.round((a-b)/864e5)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function niceDate(d){return DOW[d.getDay()]+", "+MONTHS[d.getMonth()]+" "+d.getDate()}
+function longDate(d){return niceDate(d)+", "+d.getFullYear()}
+
+var START=fromKey(D.start);
+function realToday(){
+  var m=/[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  if(m){var o=fromKey(m[1]);if(!isNaN(o.getTime()))return o;}
+  var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());
+}
+var TODAY=realToday();
+
+function msgFor(d){
+  var diff=dayDiff(d,START);
+  if(diff<0)return null;
+  var dow=d.getDay(),t=D.themes[dow],o=(dow-START.getDay()+7)%7,idx=(diff-o)/7,list=t.messages,m=list[idx%list.length];
+  return {key:keyOf(d),date:d,theme:t.name,text:m.t,label:m.l,ps:m.p,love:m.love,sent:m.sent};
+}
+function released(d){return dayDiff(d,START)>=0&&dayDiff(d,TODAY)<=0}
+function baseUrl(){return location.href.split("#")[0]}
+
+/* the printed email */
+function paperHtml(m,cls,pin){
+  return '<div class="paper'+(cls?" "+cls:"")+'">'+(pin?PIN:"")
+    +'<p class="hl"><b>From:</b> Source</p><p class="hl"><b>To:</b> You</p><p class="hl"><b>Date:</b> '+esc(longDate(m.date))+'</p>'
+    +'<p class="subjrow"><span class="slabel">Subject:</span> <span class="subj">'+esc(m.theme)+'</span></p><hr class="rule">'
+    +'<p class="msg">'+esc(m.text)+'</p>'
+    +'<p class="love">'+esc(m.love)+'</p>'
+    +'<p class="ps"><b>'+esc(m.label)+'</b> '+esc(m.ps)+'</p>'
+    +'<p class="sent">'+esc(m.sent)+'</p>'
+    +'<p class="pgn">1/1</p></div>';
+}
+
+/* today on the board */
+function renderToday(){
+  var m=msgFor(TODAY);
+  if(!m){
+    $("todayHost").innerHTML='<div class="paper">'+PIN+'<p class="hl"><b>From:</b> Source</p><p class="hl"><b>To:</b> You</p><p class="subjrow"><span class="slabel">Subject:</span> <span class="subj">Almost time</span></p><hr class="rule"><p class="msg">The first memo lands on the board on '+MONTHS[START.getMonth()]+' '+START.getDate()+'. Come back then.</p></div>';
+    $("todayCopy").hidden=true;$("todayShare").hidden=true;
+    return;
+  }
+  $("todayHost").innerHTML=paperHtml(m,"",true);
+  $("todayCopy").hidden=false;
+  $("todayShare").hidden=!navigator.share;
+}
+
+/* this week: always Sunday through Saturday */
+function renderWeek(){
+  var ws=addDays(TODAY,-TODAY.getDay()),we=addDays(ws,6),h="";
+  $("wkRange").textContent="Week of "+SHORT[ws.getMonth()]+" "+ws.getDate()+" to "+SHORT[we.getMonth()]+" "+we.getDate();
+  for(var i=0;i<7;i++){
+    var d=addDays(ws,i),m=msgFor(d),isToday=dayDiff(d,TODAY)===0,theme,note,open=false;
+    if(!m){theme="";note="Not yet"}
+    else if(dayDiff(d,TODAY)>0){var n=dayDiff(d,TODAY);theme=m.theme;note=n===1?"Opens tomorrow":"Opens in "+n+" days"}
+    else{theme=m.theme;note=isToday?"Today":"Read";open=true}
+    h+='<button type="button" class="wd'+(isToday?" today":"")+'"'+(open?' data-k="'+keyOf(d)+'"':' aria-disabled="true"')+'>'
+      +'<span class="wname">'+DOWS[d.getDay()]+'</span><span class="wnum">'+d.getDate()+'</span>'
+      +'<span class="wtheme">'+esc(theme)+'</span><span class="wnote">'+note+'</span></button>';
+  }
+  $("wkGrid").innerHTML=h;
+}
+
+/* archive: year button, then month buttons */
+function countIn(y,m){
+  var c=0,last=new Date(y,m+1,0).getDate();
+  for(var i=1;i<=last;i++){if(released(new Date(y,m,i)))c++}
+  return c;
+}
+function renderArchive(){
+  var y0=START.getFullYear(),y1=TODAY.getFullYear(),h="",open={};
+  var old=$("archYears").querySelectorAll(".yearbtn[aria-expanded=true]");
+  for(var k=0;k<old.length;k++)open[old[k].getAttribute("data-y")]=true;
+  for(var y=y1;y>=y0;y--){
+    var isOpen=!!open[y],mh="",from=(y===y0)?START.getMonth():0;
+    for(var m=from;m<12;m++){
+      var c=countIn(y,m);
+      if(c>0)mh+='<button type="button" class="mo" data-y="'+y+'" data-m="'+m+'">'+MONTHS[m]+'<small>'+c+' memo'+(c===1?"":"s")+'</small></button>';
+      else mh+='<button type="button" class="mo" aria-disabled="true">'+MONTHS[m]+'<small>Not yet</small></button>';
+    }
+    h+='<div class="yr"><button type="button" class="yearbtn" data-y="'+y+'" aria-expanded="'+isOpen+'" aria-controls="yp'+y+'">'+y+' <span aria-hidden="true">&#9662;</span></button>'
+      +'<div class="months" id="yp'+y+'"'+(isOpen?"":" hidden")+'>'+mh+'</div></div>';
+  }
+  $("archYears").innerHTML=h;
+}
+
+/* pop-up */
+var dlg=$("dlg"),dbody=$("dbody"),lastFocus=null;
+function openDlg(){
+  if(dlg.open||dlg.hasAttribute("open"))return;
+  lastFocus=document.activeElement;
+  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+  document.documentElement.classList.add("lock");
+}
+function afterClose(){
+  document.documentElement.classList.remove("lock");
+  try{if(/^#\d{4}-\d{2}-\d{2}$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(lastFocus&&lastFocus.focus){try{lastFocus.focus()}catch(e){}}
+}
+function closeDlg(){
+  if(typeof dlg.close==="function"&&dlg.open)dlg.close();
+  else if(dlg.hasAttribute("open")){dlg.removeAttribute("open");afterClose()}
+}
+dlg.addEventListener("close",afterClose);
+dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg()});
+$("dclose").addEventListener("click",closeDlg);
+
+function focusTitle(){var t=$("dtitle");if(t){t.setAttribute("tabindex","-1");t.focus()}}
+
+function openMonth(y,m){
+  var items=[],last=new Date(y,m+1,0).getDate();
+  for(var i=last;i>=1;i--){var d=new Date(y,m,i);if(released(d))items.push(msgFor(d))}
+  var h='<h2 class="dh" id="dtitle">'+MONTHS[m]+' '+y+'</h2><p class="dsub">'+items.length+' memo'+(items.length===1?"":"s")+'. Tap a day to read it.</p><ul class="dlist">';
+  for(var j=0;j<items.length;j++){
+    h+='<li><button type="button" class="drow" data-k="'+items[j].key+'"><span>'+DOWS[items[j].date.getDay()]+', '+SHORT[items[j].date.getMonth()]+' '+items[j].date.getDate()+'</span><span class="dt">'+esc(items[j].theme)+'</span></button></li>';
+  }
+  dbody.innerHTML=h+'</ul>';
+  try{if(/^#\d{4}-\d{2}-\d{2}$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  openDlg();focusTitle();
+}
+
+function openDay(k){
+  var d=fromKey(k);
+  if(isNaN(d.getTime())||!released(d))return;
+  var m=msgFor(d),prev=addDays(d,-1),next=addDays(d,1),hp=released(prev),hn=released(next);
+  var h='<h2 class="sr" id="dtitle">'+esc(niceDate(d))+'</h2>'
+    +paperHtml(m,"sm",false)
+    +'<div class="dacts"><button type="button" class="btn" data-copy="'+k+'">Copy</button>'+(navigator.share?'<button type="button" class="btn" data-share="'+k+'">Share</button>':'')+'</div>'
+    +'<div class="dnav"><button type="button" class="btn" '+(hp?'data-k="'+keyOf(prev)+'"':'disabled')+'>Earlier</button>'
+    +'<button type="button" class="btn" data-y="'+d.getFullYear()+'" data-m="'+d.getMonth()+'">All of '+MONTHS[d.getMonth()]+'</button>'
+    +'<button type="button" class="btn" '+(hn?'data-k="'+keyOf(next)+'"':'disabled')+'>Later</button></div>';
+  dbody.innerHTML=h;
+  try{history.replaceState(null,"","#"+k)}catch(e){}
+  openDlg();focusTitle();
+}
+
+/* copy and share */
+function shareText(m){return '"'+m.text+'"\n\n'+m.love+'\n'+m.sent+'\n\nMemos From Source, '+niceDate(m.date)+'\n'+baseUrl()+'#'+m.key}
+function flash(btn,label){
+  var o=btn.getAttribute("data-label")||btn.textContent;
+  btn.setAttribute("data-label",o);btn.textContent=label;
+  $("live").textContent=label;
+  setTimeout(function(){btn.textContent=o;$("live").textContent=""},1800);
+}
+function copyText(t,btn){
+  function fallback(){
+    var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";
+    document.body.appendChild(a);a.select();
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(a);flash(btn,ok?"Copied":"Press and hold to copy");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){flash(btn,"Copied")},fallback)}else fallback();
+}
+function doShare(m,btn){
+  if(navigator.share){navigator.share({title:"Memos From Source",text:'"'+m.text+'"',url:baseUrl()+"#"+m.key}).catch(function(){})}
+  else copyText(shareText(m),btn);
+}
+
+/* clicks */
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button"):null;
+  if(!t||t.getAttribute("aria-disabled")==="true"||t.disabled)return;
+  if(t.id==="todayCopy"){var m=msgFor(TODAY);if(m)copyText(shareText(m),t);return}
+  if(t.id==="todayShare"){var m2=msgFor(TODAY);if(m2)doShare(m2,t);return}
+  if(t.hasAttribute("data-copy")){var m3=msgFor(fromKey(t.getAttribute("data-copy")));if(m3)copyText(shareText(m3),t);return}
+  if(t.hasAttribute("data-share")){var m4=msgFor(fromKey(t.getAttribute("data-share")));if(m4)doShare(m4,t);return}
+  if(t.classList.contains("yearbtn")){
+    var p=$("yp"+t.getAttribute("data-y")),isOpen=t.getAttribute("aria-expanded")==="true";
+    t.setAttribute("aria-expanded",isOpen?"false":"true");p.hidden=isOpen;return;
+  }
+  if(t.hasAttribute("data-m")){openMonth(+t.getAttribute("data-y"),+t.getAttribute("data-m"));return}
+  if(t.hasAttribute("data-k")){openDay(t.getAttribute("data-k"));return}
+});
+
+function fromHash(){
+  var m=/^#(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+  if(m)openDay(m[1]);
+}
+window.addEventListener("hashchange",fromHash);
+
+function renderAll(){renderToday();renderWeek();renderArchive()}
+renderAll();
+fromHash();
+
+/* roll over to the next day if the page is left open past midnight */
+setInterval(function(){
+  var t=realToday();
+  if(keyOf(t)!==keyOf(TODAY)){TODAY=t;renderAll()}
+},30000);
+})();
+</script>
+</body>
+</html>
