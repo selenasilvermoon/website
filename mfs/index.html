@@ -35,7 +35,16 @@ body{margin:0;background:#09191f}
 .ssm .explain{max-width:600px;margin:0 auto;padding:0 14px;font-size:17px;line-height:1.7;color:#cdc6e8}
 
 /* cork board and printed email */
-.ssm .board{background-color:#5b4638;background-image:radial-gradient(circle at 20% 30%,rgba(255,224,176,.13) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.2) 0 2px,transparent 3px),radial-gradient(circle at 45% 80%,rgba(255,224,176,.1) 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 15%,rgba(0,0,0,.18) 0 1.5px,transparent 2.5px);background-size:37px 41px,53px 47px,29px 31px,61px 59px;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;box-shadow:inset 0 0 90px rgba(0,0,0,.5);padding:64px 14px 46px}
+.ssm .boardwrap{padding:46px 14px 10px}
+.ssm .frame{max-width:1100px;margin:0 auto;padding:16px;background:linear-gradient(135deg,#8d6641 0,#5c3e26 40%,#7b5636 70%,#4f3420 100%);border-radius:7px;box-shadow:0 22px 44px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,235,200,.18),inset 0 0 0 5px rgba(0,0,0,.18)}
+.ssm .board{position:relative;background-color:#5b4638;background-image:radial-gradient(circle at 20% 30%,rgba(255,224,176,.13) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.2) 0 2px,transparent 3px),radial-gradient(circle at 45% 80%,rgba(255,224,176,.1) 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 15%,rgba(0,0,0,.18) 0 1.5px,transparent 2.5px);background-size:37px 41px,53px 47px,29px 31px,61px 59px;box-shadow:inset 0 0 70px rgba(0,0,0,.55),inset 0 2px 6px rgba(0,0,0,.6);padding:66px 24px 58px}
+.ssm .notes{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:38px}
+.ssm .sn{position:relative;width:128px;padding:20px 12px 16px;font:600 20px/1.2 Caveat,"Segoe Print","Bradley Hand",cursive;color:#33284f;text-align:center;transform:rotate(var(--r,0deg));box-shadow:0 8px 14px -4px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.35)}
+.ssm .sn::before{content:"";position:absolute;left:50%;top:6px;width:11px;height:11px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd9de,#c25068 55%,#7d2a3e);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+@media (min-width:1080px){
+.ssm .notes{position:absolute;inset:0;display:block;margin:0;pointer-events:none}
+.ssm .sn{position:absolute;left:var(--l,auto);right:var(--rt,auto);top:var(--t,auto);width:148px;font-size:23px}
+}
 .ssm .paper{position:relative;max-width:620px;margin:0 auto;padding:46px 40px 18px;background:#f5f4f7;color:#2a2145;text-align:left;font:500 16px/1.6 Raleway,Arial,sans-serif;transform:rotate(-.7deg);box-shadow:0 2px 3px rgba(0,0,0,.35),0 20px 28px -8px rgba(0,0,0,.6)}
 .ssm .pin{position:absolute;left:50%;top:-18px;width:38px;height:44px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
 .ssm .paper .hl{margin:0;font-size:15px;line-height:1.7;color:#2a2145}
@@ -132,7 +141,9 @@ body{margin:0;background:#09191f}
 .ssm .wd .wnum{width:44px;font-size:26px}
 .ssm .wd .wtheme{flex:1;min-height:0;justify-content:flex-start;text-align:left}
 .ssm .wd .wnote{text-align:right}
-.ssm .board{padding:56px 12px 40px}
+.ssm .boardwrap{padding:40px 10px 6px}
+.ssm .frame{padding:10px}
+.ssm .board{padding:56px 12px 36px}
 .ssm .paper{padding:40px 22px 14px}
 .ssm .paper.sm{padding:22px 18px 12px}
 .ssm .months{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -194,14 +205,17 @@ body{margin:0;background:#09191f}
 <p class="explain">Source is your own inner guidance, in constant conversation with everything, because it's all one thing. It's been sending you messages this whole time. Here's the memo.</p>
 </div></section>
 
-<section class="blk board" aria-labelledby="todayH">
+<section class="blk boardwrap" aria-labelledby="todayH">
 <h2 class="sr" id="todayH">Today's memo</h2>
+<div class="frame"><div class="board">
 <div id="todayHost"></div>
+<div class="notes" id="notes"></div>
+</div></div>
 <div class="acts">
 <button class="btn" type="button" id="todayCopy">Copy</button>
 <button class="btn" type="button" id="todayShare" hidden>Share</button>
 </div>
-<p class="hint">A new memo lands on the board at midnight.</p>
+<p class="hint">A new memo lands on the board every morning at 5 AM Eastern.</p>
 <noscript><p class="hint">This page needs JavaScript to show today's memo.</p></noscript>
 </section>
 
@@ -290,10 +304,23 @@ function niceDate(d){return DOW[d.getDay()]+", "+MONTHS[d.getMonth()]+" "+d.getD
 function longDate(d){return niceDate(d)+", "+d.getFullYear()}
 
 var START=fromKey(D.start);
+/* A new memo day starts at 5 AM Eastern, for everyone. Before 5 AM Eastern it is still "yesterday". */
+function siteToday(){
+  try{
+    var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"});
+    var o={},ps=f.formatToParts(new Date());
+    for(var i=0;i<ps.length;i++)o[ps[i].type]=+ps[i].value;
+    var d=new Date(o.year,o.month-1,o.day);
+    if(o.hour<5)d=addDays(d,-1);
+    return d;
+  }catch(e){
+    var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  }
+}
 function realToday(){
   var m=/[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
   if(m){var o=fromKey(m[1]);if(!isNaN(o.getTime()))return o;}
-  var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  return siteToday();
 }
 var TODAY=realToday();
 
@@ -329,6 +356,24 @@ function renderToday(){
   $("todayHost").innerHTML=paperHtml(m,"",true);
   $("todayCopy").hidden=false;
   $("todayShare").hidden=!navigator.share;
+}
+
+/* the little sticky notes: three a day, different spots, rotating daily */
+var SLOTS=["--l:2%;--t:7%","--l:4%;--t:38%","--l:2%;--t:68%","--rt:2%;--t:6%","--rt:4%;--t:36%","--rt:2%;--t:66%"];
+var COLORS=["#d9c8f2","#f5c6d8","#c7ecd9","#fbd5b5","#c9def5"];
+function renderNotes(){
+  var host=$("notes"),pool=D.notes;
+  if(!host)return;
+  if(!pool||pool.length<3){host.innerHTML="";return}
+  var diff=Math.max(0,dayDiff(TODAY,START)),seed=(diff*7919+104729)%2147483647;
+  function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var order=[0,1,2,3,4,5],i,j,t,h="";
+  for(i=5;i>0;i--){j=Math.floor(r()*(i+1));t=order[i];order[i]=order[j];order[j]=t}
+  for(var k=0;k<3;k++){
+    var idx=(diff*3+k)%pool.length,ang=(r()*10-5).toFixed(1),col=COLORS[Math.floor(r()*COLORS.length)];
+    h+='<div class="sn" style="'+SLOTS[order[k]]+';--r:'+ang+'deg;background:'+col+'">'+esc(pool[idx])+'</div>';
+  }
+  host.innerHTML=h;
 }
 
 /* this week: always Sunday through Saturday */
@@ -464,7 +509,7 @@ function fromHash(){
 }
 window.addEventListener("hashchange",fromHash);
 
-function renderAll(){renderToday();renderWeek();renderArchive()}
+function renderAll(){renderToday();renderNotes();renderWeek();renderArchive()}
 renderAll();
 fromHash();
 
