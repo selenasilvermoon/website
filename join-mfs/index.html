@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Memos From Source | selenasilvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Permanent+Marker&family=Raleway:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color:#f3efff;background:#122c36 linear-gradient(180deg,#1e183e 0,#3c3254 45%,#173f52 75%,#122c36 100%)}
+.join{max-width:720px;margin:0 auto;padding:56px 20px 72px;text-align:center}
+.join h1{font:400 44px/1.25 "Cinzel Decorative",Georgia,serif;color:#f6e3a6;margin:0 0 18px}
+.join .big{font:400 92px/1.1 "Permanent Marker",cursive;color:#f6e3a6;text-shadow:0 0 24px rgba(246,227,166,.45)}
+.join h1.caps{font:800 30px/1.4 Raleway,Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#f4ecd6;margin:0 0 6px}
+.join .tag{font:400 28px/1.4 "Permanent Marker",cursive;color:#f6e3a6;margin:0 0 20px}
+.join .intro{margin:0 auto 34px;max-width:620px}
+.card{background:#fdfcf8;color:#2a2540;border-top:6px solid #d9c27a;border-radius:6px;padding:32px 28px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.card label{display:block;font-weight:800;color:#5a3fa0;margin:0 0 12px}
+.card input[type=email]{box-sizing:border-box;width:100%;font:500 20px Raleway,Arial,sans-serif;padding:14px;border:2px solid #a89cc2;border-radius:4px;background:#fff;color:#2a2540}
+.card button{margin-top:16px;width:100%;font:800 20px Raleway,Arial,sans-serif;padding:15px;border:0;border-radius:4px;background:#173f52;color:#fff;cursor:pointer}
+.card button:disabled{opacity:.6;cursor:default}
+.card input:focus-visible,.card button:focus-visible{outline:3px solid #d9c27a;outline-offset:2px}
+.card .small{font-size:16px;color:#6b5f94;margin:16px 0 0}
+.card .msg{margin:16px 0 0;font-weight:700}
+.card .msg:empty{display:none}
+.card .msg.good{background:#e6f3f3;color:#1f4d55;padding:12px}
+.card .msg.bad{background:#fbe9ee;color:#8a2442;padding:12px}
+.trap{position:absolute;left:-9999px}
+.sm-simple{padding:18px 20px;text-align:center;background:#211c38}
+.sm-simple a{font:400 22px "Cinzel Decorative",Georgia,serif;color:#f3efff;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="sm-simple"><a href="/">Selena Silvermoon</a></header>
+<main class="join">
+<div class="big">MFS</div>
+<h1 class="caps">Memos From Source</h1>
+<p class="tag">for Bad MFs like you.</p>
+<p class="intro">Source is everything, everywhere, all at once. Your own inner guidance is Source too, in constant conversation with everything else. It's been sending you messages this whole time. In case you didn't get it, here's the memo.</p>
+<form class="card" id="joinForm">
+<label for="email">Your email address</label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+<div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+<button type="submit">Send me the memos</button>
+<p class="msg" role="status" aria-live="polite"></p>
+<p class="small">You're signing up for Memos From Source, a daily email. Unsubscribe any time.</p>
+</form>
+</main>
+<script>
+(function () {
+  var WORKER_URL = "https://join.selenasilvermoon.workers.dev/";
+  var LIST = "mfs";
+  var form = document.getElementById("joinForm");
+  var msg = form.querySelector(".msg");
+  var button = form.querySelector("button");
 
+  function show(text, good) {
+    msg.textContent = text;
+    msg.className = "msg " + (good ? "good" : "bad");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    msg.textContent = "";
+    fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: form.email.value, website: form.website.value, list: LIST })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        show(d.message, d.ok);
+        if (d.ok) form.email.value = "";
+        button.disabled = false;
+      })
+      .catch(function () {
+        show("That didn't go through. Please try again in a bit.", false);
+        button.disabled = false;
+      });
+  });
+})();
+</script>
+<script>
+/* Copies the shared header and footer from the Memos From Source page, so they always match */
+fetch("/mfs/")
+  .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+  .then(function (html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var head = doc.querySelector(".sm-head");
+    var foot = doc.querySelector(".sm-foot");
+    var css = Array.prototype.map.call(doc.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
+    var start = css.indexOf("/* Silvermoon shared header and footer */");
+    if (!head || !foot || start < 0) return;
+    var style = document.createElement("style");
+    style.textContent = css.slice(start);
+    document.head.appendChild(style);
+    [head, foot].forEach(function (part) {
+      part.querySelectorAll("[aria-current]").forEach(function (a) { a.removeAttribute("aria-current"); });
+      part.querySelectorAll('a[href*="eo.page"]').forEach(function (a) {
+        a.setAttribute("href", "/join-the-list/");
+        a.removeAttribute("target");
+      });
+    });
+    document.querySelector(".sm-simple").replaceWith(document.importNode(head, true));
+    document.body.appendChild(document.importNode(foot, true));
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
