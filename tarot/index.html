@@ -5,192 +5,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draw Some Inspiration | Selena Silvermoon</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Raleway:wght@400;500&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#09191f}
-.ssm{position:relative;overflow:hidden;color:#ded8ee;font:500 20px/1.75 Raleway,Arial,sans-serif;text-align:center;background:linear-gradient(180deg,#211c38 0,#211c38 6%,#3c3254 20%,#25273f 34%,#122c36 52%,#0d222b 76%,#09191f 100%)}
+body{margin:0;background:#1c0f2f}
+.ssm{background:#1c0f2f;color:#cfc6de;font:20px/1.75 Raleway,Arial,sans-serif;text-align:center}
 .ssm *{box-sizing:border-box}
-.ssm h1,.ssm h2,.ssm h3,.ssm .logo{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.35}
-.ssm h1,.ssm h2,.ssm h3{margin:0 0 18px}
-.ssm h1{font-size:clamp(30px,7vw,60px);margin-bottom:6px}
-.ssm h2{font-size:clamp(28px,4.6vw,44px)}
-.ssm h3{font-size:28px;margin:14px 0 8px}
+.ssm h1,.ssm h2,.ssm h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:#faf7ff;line-height:1.2;margin:0 0 20px}
+.ssm h1{font-size:clamp(46px,8vw,86px)}
+.ssm h2{font-size:clamp(40px,6vw,58px)}
+.ssm h3{font-size:36px}
 .ssm p{margin:0 0 20px}
 .ssm a{color:inherit;text-decoration:none}
-.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
-.ssm .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.ssm .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite,drift 14s ease-in-out infinite}
-@keyframes tw{50%{opacity:.15}}
-@keyframes drift{50%{transform:translate(9px,-14px)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ssm .stars i{animation:none;opacity:.7}}
-.ssm header,.ssm section,.ssm footer,.ssm .banner{position:relative;z-index:1}
-.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-.ssm section{padding:64px 0;scroll-margin-top:70px}
-.ssm .hero{padding:36px 0 28px}
-.ssm .emblem{display:block;width:min(360px,86%);height:auto;margin:0 auto 18px}
-.ssm .tagline{color:#ecd9a0;font-size:22px}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #e8d3a8;outline-offset:3px}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.ssm header{position:sticky;top:0;z-index:5;background:#1b0d2e;border-bottom:1px solid #3d2860}
+.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.ssm .logo{font:30px "Cormorant Garamond",Georgia,serif;color:#e8d3a8;display:inline-block;text-align:left}
+.ssm header details{position:relative}
+.ssm header summary{list-style:none;cursor:pointer;font-size:34px;line-height:1;padding:6px 8px}
+.ssm header summary::-webkit-details-marker{display:none}
+.ssm header nav{position:absolute;right:0;top:56px;width:220px;background:#251540;border:1px solid #523a7a;border-radius:16px;padding:8px 0;text-align:left}
+.ssm header nav a{display:block;padding:10px 22px}
+.ssm section{padding:80px 0;scroll-margin-top:80px}
+.ssm .hero{padding:100px 0 120px;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%) 0 0/170px 190px,radial-gradient(1px 1px at 70% 60%,#d9ccff 50%,transparent 51%) 0 0/110px 130px,radial-gradient(ellipse at 15% 100%,#4a3a68 0,transparent 45%),radial-gradient(ellipse at 85% 92%,#3d3060 0,transparent 40%),linear-gradient(#2b2a4d,#32365c 40%,#1c0f2f)}
+.ssm .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:15px;color:#b99ad8}
+.ssm .gold{color:#c9a877}
 .ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
-.ssm .tools{padding:20px 0 70px}
-.ssm .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:960px;margin:0 auto}
-.ssm .tool{display:flex;flex-direction:column;padding:20px 22px 24px;border:1px solid transparent}
-.ssm .tool:nth-child(1){background:#594a78}.ssm .tool:nth-child(2){background:#40345b}.ssm .tool:nth-child(3){background:#173f52}.ssm .tool:nth-child(4){background:#0e2c38}
-.ssm .tool:hover{border-color:#ecd9a0}
-.ssm .tool p{font-size:18px;color:#e6e1f4}
-.ssm .tool .art{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
-.ssm .tool .go{color:#ecd9a0;margin:auto 0 0}
-.ssm .banner{background:#0e2c38;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;padding:34px 20px}
-.ssm .banner h2{font-size:clamp(23px,3.6vw,34px);margin-bottom:14px}
-.ssm .creds{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:center;gap:8px 44px;margin:0;padding:0;list-style:none;font-size:18px}
-.ssm .story{max-width:960px;text-align:left;display:flow-root}
-.ssm .story h2{text-align:center;margin-bottom:30px}
-.ssm .greeting{font-family:"Cinzel Decorative",Georgia,serif;font-size:28px;line-height:1.4;color:#c6bbe0;margin-bottom:12px}
-.ssm .sound{padding:30px 0 20px}
-.ssm .bowlart{display:block;width:100%;max-width:760px;height:auto;margin:10px auto 0}
-.ssm .hexgrid{display:block;width:150px;height:150px;margin:0 auto 20px}
-.ssm .join{display:inline-block;color:#ecd9a0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;padding:12px 28px;margin-top:6px}
-.ssm .join:hover{background:#173f52}
-.ssm .more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 44px;margin-top:30px;font-size:18px}
-
-.ssm .band{background:#f3ead8;color:#2a2046;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;padding:44px 0 54px;text-align:left}
-.ssm .tr-app{--ink:#2a2046;--purple:#594a78;--deep:#40345b;--teal:#173f52;--gold:#ecd9a0;--cream:#f3ead8;--line:#cdbfa3;max-width:960px;margin:0 auto;padding:0 20px;color:var(--ink);font:500 20px/1.7 Raleway,Arial,sans-serif}
-.ssm .tr-app [hidden]{display:none!important}
-.ssm .tr-app .tr-preview{text-align:center;color:#5a4d78;font-size:16px;margin:0 0 18px}
-.ssm .tr-app .tr-tabs{display:flex;gap:0;margin-bottom:20px}
-.ssm .tr-app .tr-tab{flex:1;padding:14px 10px;border:2px solid var(--purple);background:transparent;color:var(--purple);font:inherit;font-size:19px;cursor:pointer}
-.ssm .tr-app .tr-tab+.tr-tab{border-left:0}
-.ssm .tr-app .tr-tab[aria-pressed="true"]{background:var(--purple);color:#f3efff}
-.ssm .tr-app label{display:block;margin:16px 0 6px;color:var(--ink);font-size:18px}
-.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea{width:100%;padding:12px 14px;border:2px solid var(--purple);border-radius:0;background:#fffaf0;color:var(--ink);font:inherit;font-size:18px}
-.ssm .tr-app textarea{min-height:84px;resize:vertical}
-.ssm .tr-app .tr-manualrow{background:var(--deep);color:#ded8ee;padding:14px 16px;margin-top:12px}
-.ssm .tr-app .tr-manualrow label{color:#ded8ee}
-.ssm .tr-app .tr-rowlabel{color:var(--gold)}
-.ssm .tr-app .tr-check{display:flex;align-items:center;gap:10px;margin-top:10px}
-.ssm .tr-app .tr-check input{width:22px;height:22px}
-.ssm .tr-app button.tr-btn{display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:0;background:var(--purple);color:#f3efff;font:inherit;font-size:20px;cursor:pointer;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
-.ssm .tr-app button.tr-btn:hover,.ssm .tr-app button.tr-btn:focus{background:var(--deep)}
-.ssm .tr-app button.tr-btn.tr-ghost{background:transparent;color:var(--purple);border:2px solid var(--purple)}
-.ssm .tr-app button.tr-small{width:auto;display:inline-block;margin-top:12px;padding:10px 22px;font-size:18px}
-.ssm .tr-app .tr-error{color:#8c2f39;margin-top:12px;min-height:1.2em}
-.ssm .tr-app .tr-ritual{text-align:center;padding:30px 8px}
-.ssm .tr-app .tr-ritual p{font-family:"Cinzel Decorative",Georgia,serif;font-size:26px;margin:8px 0;color:var(--deep)}
-.ssm .tr-app .tr-count{font-family:"Cinzel Decorative",Georgia,serif;font-size:84px;color:var(--purple);margin:16px 0;line-height:1}
-.ssm .tr-app .tr-pausehead{font-family:"Cinzel Decorative",Georgia,serif;color:var(--deep);font-size:30px;text-align:center;margin:0 0 6px}
-.ssm .tr-app .tr-pausetext{text-align:center;color:var(--ink);max-width:720px;margin:0 auto 18px}
-.ssm .tr-app .tr-pausegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.ssm .tr-app .tr-pausecard{background:var(--deep);color:#ded8ee;padding:16px;text-align:center}
-.ssm .tr-app .tr-pausecard .tr-face{max-width:170px;margin:8px auto}
-.ssm .tr-app .tr-pos{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:15px}
-.ssm .tr-app .tr-face{width:100%;aspect-ratio:300/527;overflow:hidden;background:linear-gradient(160deg,#594a78,#173f52);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
-.ssm .tr-app .tr-face img{width:100%;height:100%;object-fit:cover;display:block}
-.ssm .tr-app .tr-rev img{transform:rotate(180deg)}
-.ssm .tr-app .tr-facetext{padding:10px;text-align:center;color:#f3efff}
-.ssm .tr-app .tr-suit{display:block;color:var(--gold);font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
-.ssm .tr-app .tr-cname{display:block;font-family:"Cinzel Decorative",Georgia,serif;font-size:19px;line-height:1.35}
-.ssm .tr-app .tr-badge{display:inline-block;margin-left:6px;padding:1px 8px;background:var(--gold);color:var(--ink);font:500 13px Raleway,Arial,sans-serif;vertical-align:middle}
-.ssm .tr-app .tr-chapter{display:grid;grid-template-columns:190px 1fr;gap:24px;background:var(--deep);color:#ded8ee;padding:22px;margin-top:20px;animation:trfade .6s ease both}
-@keyframes trfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.ssm .tr-app .tr-chapter h3{font-size:24px;color:#f3efff;margin:4px 0 8px}
-.ssm .tr-app .tr-line{margin:0 0 10px;font-size:20px;color:#f3efff}
-.ssm .tr-app .tr-themes{color:var(--gold);font-size:17px;margin:0 0 10px}
-.ssm .tr-app .tr-lookhead{color:var(--gold);margin:12px 0 4px}
-.ssm .tr-app .tr-chapter ul,.ssm .tr-app .tr-section ul{margin:0 0 10px 22px;padding:0}
-.ssm .tr-app .tr-chapter li,.ssm .tr-app .tr-section li{margin-bottom:5px}
-.ssm .tr-app .tr-first{background:var(--purple);color:#f3efff;padding:10px 14px;margin:10px 0}
-.ssm .tr-app .tr-stem{color:#f3efff;margin:12px 0 6px}
-.ssm .tr-app .tr-draft{color:#b6adcc;font-size:16px;margin-top:8px}
-.ssm .tr-app .tr-section{background:var(--teal);color:#e6e1f4;padding:22px;margin-top:20px}
-.ssm .tr-app .tr-section h3{color:var(--gold);margin:0 0 10px;font-size:24px}
-.ssm .tr-app .tr-section p{margin:0 0 12px}
-.ssm .tr-app .tr-section label{color:#e6e1f4}
-.ssm .tr-app .tr-section button.tr-ghost{color:#f3efff;border-color:var(--gold)}
-.ssm .tr-app .tr-section button.tr-ghost:hover{background:var(--deep)}
-.ssm .tr-app .tr-note{color:#c6bbe0;font-size:17px}
-.ssm .tr-app .tr-disclaimer{color:#5a4d78;font-size:15px;text-align:center;margin:26px 0 0}
-.ssm .tr-app .tr-clarrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-.ssm .tr-app .tr-grow{flex:1;min-width:220px}
-.ssm .tr-app .tr-clarresult{border-top:1px solid var(--purple);margin-top:14px;padding-top:12px}
-.ssm .tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
-/*CREDIT*/
-
-.ssm .tr-app .tr-clarbody{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-top:10px}
-.ssm .tr-app .tr-clarbody h4{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;font-size:20px;margin:2px 0 6px;color:#f3efff}
-.ssm .tr-app .tr-clarbody .tr-face{max-width:130px}
-@media (max-width:640px){.ssm .tr-app .tr-clarbody{grid-template-columns:1fr}.ssm .tr-app .tr-clarbody .tr-face{margin:0 auto}}
-.ssm .tr-app .tr-pausecard input[type="text"]{max-width:300px;display:block;margin:0 auto}
-.ssm .tr-app .tr-pausecard label{color:#f3efff;margin:12px 0 6px;font-size:17px}
-.ssm .tr-app .tr-pausecard .tr-cname{color:#f3efff}
-.ssm .tr-app .tr-back{display:block;width:120px;height:auto;margin:0 auto 14px;border:2px solid var(--gold)}
-.ssm .tr-app .tr-credit{color:#5a4d78;font-size:14px;line-height:1.6;text-align:center;margin:12px auto 0;max-width:760px}
-@media (max-width:640px){.ssm .tr-app{padding:0 14px;font-size:18px}.ssm .tr-app .tr-chapter{grid-template-columns:1fr}.ssm .tr-app .tr-chapter .tr-face{max-width:160px;margin:0 auto}.ssm .tr-app .tr-tab{font-size:17px}}
-@media (prefers-reduced-motion:reduce){.ssm .tr-app .tr-chapter{animation:none}}
-
-/* Silvermoon shared header and footer */
-.sm-head,.sm-foot{font:500 15px/1.5 Raleway,Arial,sans-serif;color:#ded8ee;background:#211c38}
-.sm-head *,.sm-foot *{box-sizing:border-box}
-.sm-head a,.sm-foot a{color:inherit;text-decoration:none}
-.sm-head a:hover,.sm-foot a:hover{color:#ecd9a0}
-.sm-head a:focus-visible,.sm-head summary:focus-visible,.sm-foot a:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
-.sm-head{position:sticky;top:0;z-index:50;border-bottom:1px solid #3c3254}
-.sm-bar{position:relative;max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.sm-logo{font:400 22px/1.3 "Cinzel Decorative",Georgia,serif;color:#f3efff;white-space:nowrap}
-.sm-row{display:flex;align-items:center;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-.sm-row a{white-space:nowrap;padding:0 13px;border-left:1px solid #594a78}
-.sm-row a:first-child{border-left:0}
-.sm-row a:last-child{padding-right:0;color:#ecd9a0}
-.sm-row a[aria-current=page],.sm-panel a[aria-current=page]{color:#f3efff;text-decoration:underline;text-decoration-color:#ecd9a0;text-underline-offset:6px}
-.sm-soc{position:relative;border-left:1px solid #594a78}
-.sm-soc summary{list-style:none;cursor:pointer;padding:0 13px;white-space:nowrap}
-.sm-soc summary::-webkit-details-marker{display:none}
-.sm-soc summary:hover,.sm-soc[open] summary{color:#ecd9a0}
-.sm-row .sm-dd{position:absolute;right:0;top:calc(100% + 18px);width:250px;background:#2b2340;border:1px solid #a395bd;padding:8px 0;letter-spacing:0;text-transform:none;font-size:16px;z-index:60}
-.sm-row .sm-dd .sm-ddh{display:block;padding:6px 20px 8px;font-size:13px;color:#b6adcc;border-bottom:1px solid #594a78;margin-bottom:4px}
-.sm-row .sm-dd a,.sm-panel .sm-sub a{display:flex;align-items:center;gap:12px;border:0;padding:9px 20px;color:#ded8ee}
-.sm-row .sm-dd svg,.sm-panel .sm-sub svg{width:18px;height:18px;fill:#ecd9a0;flex:none}
-.sm-row .sm-dd a:last-child{padding-right:20px;color:#ded8ee}
-.sm-panel .sm-sub a{padding:8px 20px 8px 38px}
-.sm-menu{display:none}
-.sm-menu summary{list-style:none;cursor:pointer;font-size:30px;line-height:1;padding:4px 8px;color:#f3efff}
-.sm-menu summary::-webkit-details-marker{display:none}
-.sm-panel{position:absolute;right:14px;top:100%;width:min(270px,calc(100% - 28px));background:#2b2340;border:1px solid #a395bd;padding:6px 0;text-align:left}
-.sm-panel a,.sm-panel details summary{display:block;padding:10px 20px;font-size:16px;line-height:1.5;font-weight:500;color:#ded8ee}
-.sm-panel details summary{cursor:pointer}
-.sm-panel .sm-sub a{padding:7px 20px 7px 38px;color:#cdc6e8}
-.sm-panel .sm-join{color:#ecd9a0}
-.sm-foot{position:relative;z-index:1;border-top:1px solid #3c3254;padding:40px 20px 26px;text-align:center}
-.sm-foot .sm-logo{display:block;margin:0 0 10px}
-.sm-foot p{margin:0 auto 22px;max-width:720px;font-size:17px}
-.sm-foot .sm-row{justify-content:center;flex-wrap:wrap}
-.sm-tools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:24px 0 8px;font-size:16px}
-.sm-tools svg{width:16px;height:18px;flex:none}
-.sm-social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 0}
-.sm-social a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #594a78;border-radius:50%}
-.sm-social a:hover{border-color:#ecd9a0}
-.sm-social svg{width:19px;height:19px;fill:#ecd9a0}
-.sm-foot .sm-copy{margin:30px auto 0;font-size:14px;color:#b6adcc}
-@media (max-width:960px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
-@media (max-width:700px){.sm-foot .sm-row a{border-left:0;padding:6px 12px}.sm-foot .sm-row a:last-child{padding-right:12px}}
+.ssm .btn{display:inline-block;border:1px solid #8b6aa9;border-radius:50px;padding:16px 42px;color:#faf7ff;margin:14px 6px 0}
+.ssm .solid{background:#8d6ca9;color:#12071f}
+.ssm .moons{display:flex;justify-content:center;gap:14%;padding:34px 0}
+.ssm .moons i{width:34px;height:34px;border-radius:50%;background:#8d6ca9}
+.ssm .moons i:nth-child(1){background:#3d2954}
+.ssm .moons i:nth-child(2){background:linear-gradient(90deg,transparent 50%,#62477d 50%)}
+.ssm .moons i:nth-child(4){background:linear-gradient(90deg,#62477d 50%,transparent 50%)}
+.ssm .sub{font:italic 27px/1.6 "Cormorant Garamond",Georgia,serif;color:#b8accb}
+.ssm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:44px;text-align:left}
+.ssm .card{border:1px solid #432c66;border-radius:30px;padding:40px 30px;background:#1d0f31}
+.ssm .card:hover{border-color:#8b6aa9;background:#241439}
+.ssm .icon{font-size:48px;color:#8d6ca9;margin-bottom:18px;line-height:1}
+.ssm .welcome{background:linear-gradient(#1c0f2f,#2c1b4d,#1c0f2f)}
+.ssm .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center;text-align:left}
+.ssm .photo{aspect-ratio:3/4;border:2px dashed #7a5c9c;border-radius:30px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#0e0818,#2a1d3a)}
+.ssm .circle{background:linear-gradient(#241532,#2d1b38)}
+.ssm .stack .btn{display:block;max-width:520px;margin:18px auto 0}
+.ssm footer{border-top:1px solid #3d2860;text-align:left;padding-bottom:30px}
+.ssm .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px}
+.ssm footer a,.ssm footer span.link{display:block;padding:4px 0}
+.ssm .copy{text-align:center;border-top:1px solid #35234f;margin-top:40px;padding-top:26px;font-size:16px;color:#9d8fb4}
 </style>
 </head>
 <body>
-<header class="sm-head"><div class="sm-bar">
-<a class="sm-logo" href="/">Selena Silvermoon</a>
-<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><details class="sm-soc"><summary>Find Me &#9662;</summary><div class="sm-dd"><span class="sm-ddh">Find me on social media</span><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div></details><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
-<details class="sm-menu"><summary aria-label="Menu">&#9776;</summary><div class="sm-panel">
-<a href="/">Home</a>
-<details><summary>Explore &#9662;</summary><div class="sm-sub"><a href="/tarot/">Tarot</a><a href="/astrology/">Astrology</a><a href="/numerology/">Numerology</a><a href="/explore-your-human-design/">Human Design</a><a href="/silvermoon-grimoire/">Grimoire</a></div></details>
-<a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><details><summary>Find Me On Social Media &#9662;</summary><div class="sm-sub"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div></details><a class="sm-join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a>
-</div></details>
-</div></header>
 <div class="ssm" id="home">
-<div class="stars" aria-hidden="true"><i style="left:37.0%;top:37.5%;width:1px;height:1px;animation-delay:-0.8s,-0.6s"></i><i style="left:24.7%;top:99.9%;width:1px;height:1px;animation-delay:-0.8s,-9.0s"></i><i style="left:48.7%;top:39.0%;width:2px;height:2px;animation-delay:-2.3s,-12.6s"></i><i style="left:9.0%;top:23.4%;width:2px;height:2px;animation-delay:-0.1s,-3.7s"></i><i style="left:47.4%;top:91.1%;width:2px;height:2px;animation-delay:-2.9s,-9.3s"></i><i style="left:99.2%;top:6.3%;width:1px;height:1px;animation-delay:-2.5s,-5.3s"></i><i style="left:33.8%;top:69.1%;width:1px;height:1px;animation-delay:-2.0s,-9.1s"></i><i style="left:58.2%;top:14.2%;width:1px;height:1px;animation-delay:-0.3s,-13.2s"></i><i style="left:70.2%;top:14.8%;width:2px;height:2px;animation-delay:-3.4s,-6.4s"></i><i style="left:88.1%;top:28.6%;width:3px;height:3px;animation-delay:-1.4s,-12.3s"></i><i style="left:15.8%;top:60.1%;width:1px;height:1px;animation-delay:-2.1s,-4.4s"></i><i style="left:95.0%;top:84.3%;width:2px;height:2px;animation-delay:-2.0s,-2.8s"></i><i style="left:35.6%;top:28.4%;width:1px;height:1px;animation-delay:-2.6s,-11.3s"></i><i style="left:91.3%;top:54.5%;width:3px;height:3px;animation-delay:-1.4s,-12.7s"></i><i style="left:34.3%;top:26.7%;width:2px;height:2px;animation-delay:-1.7s,-5.3s"></i><i style="left:17.5%;top:39.6%;width:2px;height:2px;animation-delay:-0.7s,-9.3s"></i><i style="left:20.2%;top:76.6%;width:1px;height:1px;animation-delay:-1.2s,-0.2s"></i><i style="left:34.2%;top:17.0%;width:2px;height:2px;animation-delay:-1.7s,-3.2s"></i><i style="left:56.4%;top:40.7%;width:2px;height:2px;animation-delay:-0.3s,-1.0s"></i><i style="left:3.4%;top:66.3%;width:1px;height:1px;animation-delay:-3.1s,-7.4s"></i><i style="left:80.8%;top:50.5%;width:1px;height:1px;animation-delay:-2.8s,-13.7s"></i><i style="left:19.0%;top:91.3%;width:1px;height:1px;animation-delay:-1.4s,-9.2s"></i><i style="left:74.4%;top:35.1%;width:1px;height:1px;animation-delay:-3.9s,-0.0s"></i><i style="left:21.0%;top:87.5%;width:2px;height:2px;animation-delay:-0.1s,-13.5s"></i><i style="left:17.2%;top:33.8%;width:3px;height:3px;animation-delay:-1.7s,-1.7s"></i><i style="left:60.5%;top:49.7%;width:1px;height:1px;animation-delay:-1.9s,-2.2s"></i><i style="left:10.8%;top:72.1%;width:1px;height:1px;animation-delay:-2.6s,-10.1s"></i><i style="left:72.6%;top:71.5%;width:3px;height:3px;animation-delay:-1.9s,-5.5s"></i><i style="left:45.5%;top:5.1%;width:2px;height:2px;animation-delay:-0.2s,-1.6s"></i><i style="left:72.5%;top:70.8%;width:1px;height:1px;animation-delay:-2.4s,-0.3s"></i><i style="left:82.9%;top:52.8%;width:2px;height:2px;animation-delay:-3.9s,-10.5s"></i><i style="left:50.3%;top:70.5%;width:3px;height:3px;animation-delay:-0.8s,-3.2s"></i><i style="left:38.4%;top:52.0%;width:3px;height:3px;animation-delay:-0.8s,-4.1s"></i><i style="left:90.9%;top:74.3%;width:2px;height:2px;animation-delay:-3.7s,-13.7s"></i><i style="left:63.2%;top:8.0%;width:1px;height:1px;animation-delay:-1.7s,-10.4s"></i><i style="left:51.6%;top:62.5%;width:2px;height:2px;animation-delay:-3.8s,-11.0s"></i><i style="left:65.1%;top:10.9%;width:2px;height:2px;animation-delay:-1.9s,-5.3s"></i><i style="left:84.7%;top:31.2%;width:3px;height:3px;animation-delay:-1.2s,-8.6s"></i><i style="left:93.6%;top:72.8%;width:3px;height:3px;animation-delay:-3.3s,-8.5s"></i><i style="left:67.3%;top:19.6%;width:2px;height:2px;animation-delay:-3.3s,-7.1s"></i><i style="left:26.9%;top:6.9%;width:1px;height:1px;animation-delay:-2.9s,-3.8s"></i><i style="left:78.0%;top:62.5%;width:2px;height:2px;animation-delay:-3.3s,-13.8s"></i><i style="left:80.4%;top:50.4%;width:2px;height:2px;animation-delay:-1.1s,-12.4s"></i><i style="left:24.5%;top:24.6%;width:2px;height:2px;animation-delay:-1.0s,-7.1s"></i><i style="left:25.0%;top:81.3%;width:2px;height:2px;animation-delay:-2.4s,-11.6s"></i><i style="left:49.7%;top:10.6%;width:2px;height:2px;animation-delay:-0.4s,-1.2s"></i><i style="left:78.0%;top:99.3%;width:1px;height:1px;animation-delay:-3.7s,-11.0s"></i><i style="left:2.2%;top:19.1%;width:1px;height:1px;animation-delay:-1.1s,-1.3s"></i><i style="left:86.9%;top:90.5%;width:2px;height:2px;animation-delay:-3.7s,-1.3s"></i><i style="left:35.8%;top:98.1%;width:3px;height:3px;animation-delay:-0.3s,-11.1s"></i><i style="left:85.9%;top:65.4%;width:1px;height:1px;animation-delay:-1.5s,-11.6s"></i><i style="left:72.5%;top:60.0%;width:1px;height:1px;animation-delay:-1.3s,-4.2s"></i><i style="left:96.7%;top:6.6%;width:2px;height:2px;animation-delay:-3.6s,-12.8s"></i><i style="left:34.8%;top:16.0%;width:3px;height:3px;animation-delay:-1.0s,-5.5s"></i><i style="left:72.8%;top:6.5%;width:2px;height:2px;animation-delay:-2.1s,-1.2s"></i><i style="left:33.7%;top:19.9%;width:1px;height:1px;animation-delay:-3.8s,-0.8s"></i><i style="left:82.5%;top:55.9%;width:1px;height:1px;animation-delay:-1.3s,-12.3s"></i><i style="left:47.9%;top:56.3%;width:3px;height:3px;animation-delay:-3.7s,-14.0s"></i><i style="left:22.5%;top:21.8%;width:1px;height:1px;animation-delay:-0.7s,-1.9s"></i><i style="left:6.1%;top:88.7%;width:2px;height:2px;animation-delay:-2.3s,-8.6s"></i><i style="left:81.4%;top:43.7%;width:2px;height:2px;animation-delay:-2.7s,-10.3s"></i><i style="left:69.2%;top:98.3%;width:2px;height:2px;animation-delay:-2.0s,-5.1s"></i><i style="left:18.7%;top:26.6%;width:3px;height:3px;animation-delay:-3.8s,-11.7s"></i><i style="left:50.0%;top:97.2%;width:2px;height:2px;animation-delay:-2.1s,-13.1s"></i><i style="left:80.7%;top:56.9%;width:2px;height:2px;animation-delay:-1.6s,-1.9s"></i><i style="left:64.7%;top:12.4%;width:2px;height:2px;animation-delay:-1.6s,-0.5s"></i><i style="left:50.7%;top:29.6%;width:2px;height:2px;animation-delay:-1.5s,-0.4s"></i><i style="left:83.0%;top:1.4%;width:1px;height:1px;animation-delay:-3.3s,-6.3s"></i><i style="left:76.8%;top:84.2%;width:1px;height:1px;animation-delay:-2.3s,-8.1s"></i><i style="left:37.3%;top:50.2%;width:1px;height:1px;animation-delay:-4.0s,-10.0s"></i><i style="left:98.6%;top:35.8%;width:2px;height:2px;animation-delay:-3.8s,-9.1s"></i><i style="left:84.3%;top:64.6%;width:2px;height:2px;animation-delay:-1.9s,-8.1s"></i><i style="left:75.3%;top:43.0%;width:2px;height:2px;animation-delay:-3.0s,-9.4s"></i><i style="left:92.9%;top:66.3%;width:1px;height:1px;animation-delay:-2.6s,-0.9s"></i><i style="left:51.0%;top:48.4%;width:1px;height:1px;animation-delay:-1.9s,-2.4s"></i><i style="left:64.7%;top:78.6%;width:1px;height:1px;animation-delay:-3.1s,-10.4s"></i><i style="left:68.4%;top:45.4%;width:3px;height:3px;animation-delay:-1.2s,-5.6s"></i><i style="left:44.7%;top:62.9%;width:2px;height:2px;animation-delay:-2.0s,-9.2s"></i><i style="left:13.6%;top:97.1%;width:2px;height:2px;animation-delay:-0.4s,-10.0s"></i><i style="left:36.2%;top:57.3%;width:2px;height:2px;animation-delay:-0.8s,-7.3s"></i><i style="left:17.4%;top:14.6%;width:3px;height:3px;animation-delay:-3.3s,-1.2s"></i><i style="left:21.8%;top:63.6%;width:2px;height:2px;animation-delay:-1.0s,-12.3s"></i><i style="left:95.6%;top:1.4%;width:1px;height:1px;animation-delay:-1.8s,-11.6s"></i><i style="left:31.4%;top:97.7%;width:2px;height:2px;animation-delay:-2.9s,-10.3s"></i><i style="left:30.2%;top:31.1%;width:3px;height:3px;animation-delay:-0.2s,-3.0s"></i><i style="left:85.5%;top:41.5%;width:2px;height:2px;animation-delay:-3.6s,-0.0s"></i><i style="left:51.6%;top:20.3%;width:1px;height:1px;animation-delay:-3.7s,-10.6s"></i><i style="left:90.6%;top:42.5%;width:2px;height:2px;animation-delay:-0.6s,-2.0s"></i><i style="left:93.6%;top:43.6%;width:2px;height:2px;animation-delay:-0.2s,-5.7s"></i><i style="left:99.0%;top:28.5%;width:1px;height:1px;animation-delay:-3.1s,-4.4s"></i></div>
-<section class="hero"><div class="wrap">
+<header><div class="wrap">
+<a class="logo" href="../#home">&#9790; Selena Silvermoon</a>
+<details><summary aria-label="Menu">&#9776;</summary><nav>
+<a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a>
+</nav></details>
+</div></header>
+<div class="hero pagehero"><div class="wrap">
+<p class="eyebrow">Tarot</p>
 <h1>Draw Some Inspiration</h1>
-<p class="tagline">You are the author of your own story.</p>
-<p class="narrow">Feeling stuck in the story of your life? Draw a few cards and let them hand you the questions. The cards are just prompts.</p>
-</div></section>
-<div class="band">
+<p class="narrow">Feeling stuck in the story of your life? Draw a few cards and let them hand you the questions. You are the author. The cards are just prompts.</p>
+</div></div>
+<main class="app">
+<style>
+.tr-app{--bg:#1c1530;--panel:#2a2046;--panel2:#3a2e60;--text:#f5f0ff;--muted:#d0c7ea;--gold:#ecd48f;--accent:#8a68d6;--danger:#ffb4b4;max-width:1000px;margin:0 auto;padding:30px 24px 36px;background:var(--bg);color:var(--text);border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:19px;line-height:1.6;box-sizing:border-box}
+.tr-app *{box-sizing:border-box}
+.tr-app [hidden]{display:none!important}
+.tr-app h2.tr-title{font-family:Georgia,"Times New Roman",serif;color:var(--gold);font-size:2.2rem;margin:0 0 6px;text-align:center;line-height:1.2}
+.tr-app .tr-sub{text-align:center;color:var(--muted);margin:0 auto 20px;max-width:720px}
+.tr-app .tr-preview{text-align:center;color:var(--muted);font-size:.85rem;font-style:italic;margin:0 0 16px}
+.tr-app .tr-tabs{display:flex;gap:10px;margin-bottom:18px}
+.tr-app .tr-tab{flex:1;padding:14px 10px;border:2px solid var(--panel2);background:var(--panel);color:var(--text);border-radius:12px;font-size:1.05rem;cursor:pointer}
+.tr-app .tr-tab[aria-pressed="true"]{border-color:var(--gold);background:var(--panel2);color:var(--gold);font-weight:600}
+.tr-app label{display:block;margin:14px 0 6px;color:var(--muted);font-size:1rem}
+.tr-app select,.tr-app input[type="text"],.tr-app textarea{width:100%;padding:13px;border-radius:12px;border:2px solid var(--panel2);background:#fff;color:#1c1530;font-size:1.05rem;font-family:inherit}
+.tr-app textarea{min-height:84px;resize:vertical}
+.tr-app .tr-manualrow{background:var(--panel);border-radius:12px;padding:12px 14px;margin-top:12px}
+.tr-app .tr-rowlabel{color:var(--gold);font-weight:600}
+.tr-app .tr-check{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--text)}
+.tr-app .tr-check input{width:22px;height:22px}
+.tr-app button.tr-btn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:1.15rem;font-weight:600;cursor:pointer}
+.tr-app button.tr-btn:hover,.tr-app button.tr-btn:focus{background:#9d7fe6}
+.tr-app button.tr-btn.tr-ghost{background:transparent;border:2px solid var(--accent);color:var(--text)}
+.tr-app button.tr-small{width:auto;display:inline-block;margin-top:12px;padding:12px 20px;font-size:1.05rem}
+.tr-app .tr-error{color:var(--danger);margin-top:12px;min-height:1.2em}
+.tr-app .tr-ritual{text-align:center;padding:30px 8px}
+.tr-app .tr-ritual p{font-family:Georgia,serif;font-size:1.4rem;margin:8px 0}
+.tr-app .tr-count{font-size:5rem;color:var(--gold);font-family:Georgia,serif;margin:16px 0;line-height:1}
+.tr-app .tr-pausehead{font-family:Georgia,serif;color:var(--gold);font-size:1.6rem;text-align:center;margin:0 0 6px}
+.tr-app .tr-pausetext{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 18px}
+.tr-app .tr-pausegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tr-app .tr-pausecard{background:var(--panel);border-radius:14px;padding:14px;text-align:center}
+.tr-app .tr-pausecard .tr-face{max-width:170px;margin:8px auto}
+.tr-app .tr-pos{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem}
+.tr-app .tr-face{width:100%;aspect-ratio:300/527;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#4b3a86,#241a42);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
+.tr-app .tr-face img{width:100%;height:100%;object-fit:cover;display:block}
+.tr-app .tr-rev img{transform:rotate(180deg)}
+.tr-app .tr-facetext{padding:10px;text-align:center}
+.tr-app .tr-suit{display:block;color:var(--gold);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.tr-app .tr-cname{display:block;font-family:Georgia,serif;font-size:1.25rem}
+.tr-app .tr-badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:var(--gold);color:#1c1530;font-size:.8rem;font-family:-apple-system,Arial,sans-serif;vertical-align:middle}
+.tr-app .tr-chapter{display:grid;grid-template-columns:190px 1fr;gap:22px;background:var(--panel);border-radius:16px;padding:20px;margin-top:18px;animation:trfade .6s ease both}
+@keyframes trfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tr-app .tr-chapter h3{font-family:Georgia,serif;font-size:1.5rem;margin:4px 0 8px}
+.tr-app .tr-line{margin:0 0 10px;font-size:1.1rem}
+.tr-app .tr-themes{color:var(--gold);font-size:.95rem;margin:0 0 10px}
+.tr-app .tr-lookhead{color:var(--gold);font-weight:600;margin:12px 0 4px}
+.tr-app .tr-chapter ul,.tr-app .tr-section ul{margin:0 0 10px 22px;padding:0}
+.tr-app .tr-chapter li,.tr-app .tr-section li{margin-bottom:5px}
+.tr-app .tr-first{background:var(--panel2);border-radius:10px;padding:10px 12px;margin:10px 0;font-style:italic}
+.tr-app .tr-stem{font-weight:600;margin:12px 0 6px}
+.tr-app .tr-draft{color:var(--muted);font-size:.85rem;font-style:italic;margin-top:8px}
+.tr-app .tr-section{background:var(--panel);border-radius:16px;padding:20px;margin-top:18px}
+.tr-app .tr-section h3{font-family:Georgia,serif;color:var(--gold);margin:0 0 10px;font-size:1.5rem}
+.tr-app .tr-section p{margin:0 0 12px}
+.tr-app .tr-note{color:var(--muted);font-size:.95rem;font-style:italic}
+.tr-app .tr-disclaimer{color:var(--muted);font-size:.85rem;text-align:center;margin:22px 0 0}
+.tr-app .tr-clarrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.tr-app .tr-grow{flex:1;min-width:220px}
+.tr-app .tr-clarresult{border-top:1px solid var(--panel2);margin-top:14px;padding-top:12px}
+.tr-app .tr-copied{color:var(--gold);margin-top:8px;min-height:1.2em}
+@media (max-width:640px){.tr-app{padding:22px 14px 28px;font-size:18px}.tr-app .tr-chapter{grid-template-columns:1fr}.tr-app .tr-chapter .tr-face{max-width:160px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.tr-app .tr-chapter{animation:none}}
+
+/* ---------- Selena Silvermoon colors, readable at 80% zoom ---------- */
+.ssm .tr-app{--bg:transparent;--panel:#1d0f31;--panel2:#432c66;--text:#faf7ff;--muted:#cfc3e0;--gold:#e8d3a8;--accent:#8d6ca9;text-align:left;font-family:Raleway,Arial,sans-serif;font-size:21px;padding:28px 16px 36px;border-radius:0}
+.ssm .tr-app .tr-cname,.ssm .tr-app .tr-chapter h3,.ssm .tr-app .tr-section h3,.ssm .tr-app .tr-pausehead,.ssm .tr-app .tr-ritual p,.ssm .tr-app .tr-count{font-family:"Cormorant Garamond",Georgia,serif}
+.ssm .tr-app .tr-cname{font-size:1.4rem}
+.ssm .tr-app .tr-chapter h3,.ssm .tr-app .tr-section h3{font-size:1.9rem}
+.ssm .tr-app .tr-pausehead{font-size:2rem}
+.ssm .tr-app .tr-tab{font-family:inherit;border-color:#432c66}
+.ssm .tr-app .tr-tab[aria-pressed="true"]{border-color:#e8d3a8}
+.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea{background:#faf7ff;color:#1c0f2f;border-color:#8b6aa9}
+.ssm .tr-app button.tr-btn{font-family:inherit;color:#12071f;border-radius:50px}
+.ssm .tr-app button.tr-btn:hover,.ssm .tr-app button.tr-btn:focus{background:#a784c3}
+.ssm .tr-app button.tr-btn.tr-ghost{background:transparent;color:#faf7ff}
+.ssm .tr-app button.tr-btn.tr-ghost:hover,.ssm .tr-app button.tr-btn.tr-ghost:focus{background:#432c66}
+.ssm .tr-app .tr-face{background:linear-gradient(160deg,#432c66,#150a25)}
+.ssm .tr-app .tr-badge{color:#12071f}
+.ssm .tr-app .tr-pausecard,.ssm .tr-app .tr-chapter,.ssm .tr-app .tr-section,.ssm .tr-app .tr-manualrow{border:1px solid #432c66}
+.ssm .tr-app #tr-pause,.ssm .tr-app #tr-result{scroll-margin-top:90px}
+.ssm .tr-app label{font-size:1em}
+.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea,.ssm .tr-app .tr-tab,.ssm .tr-app button.tr-btn,.ssm .tr-app .tr-line{font-size:1em}
+.ssm .tr-app .tr-themes,.ssm .tr-app .tr-note{font-size:.9em}
+.ssm .tr-app .tr-preview,.ssm .tr-app .tr-draft,.ssm .tr-app .tr-disclaimer,.ssm .tr-app .tr-suit,.ssm .tr-app .tr-pos{font-size:.82em}
+@media (max-width:640px){.ssm .tr-app{padding:20px 12px 28px;font-size:19px}.ssm .tr-app .tr-chapter,.ssm .tr-app .tr-section{padding:18px 14px}}
+</style>
 <div class="tr-app" id="tr-app-root">
   <p class="tr-preview" id="tr-preview" hidden></p>
 
@@ -226,7 +188,6 @@ body{margin:0;background:#09191f}
   </div>
 
   <div id="tr-ritual" class="tr-ritual" hidden>
-    <img class="tr-back" src="/Cards/CardBacks.jpg" alt="" onerror="this.style.display='none'">
     <p>Close your eyes.</p>
     <p>Picture the part of your story you're stuck on.</p>
     <p>Take a deep breath.</p>
@@ -238,31 +199,30 @@ body{margin:0;background:#09191f}
   <div id="tr-result" hidden></div>
 
   <p class="tr-disclaimer">For reflection and storytelling, not fortune telling. Not medical, legal, or financial advice.</p>
-  <p class="tr-credit">Card art: the original 1909 Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (public domain). Card back: the 1909 Roses and Lilies design, scanned by Saskia Jansen via Wikimedia Commons (public domain). Images cleaned and resized by LuciellaES (CC0).</p>
 </div>
+</main>
+<div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-
+<footer><div class="wrap">
+<div class="cols">
+<div><p class="logo">&#9790; Selena Silvermoon</p><p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology.</p></div>
+<div><p class="eyebrow">Explore</p><a href="../#home">Home</a><a href="../#services">Services</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../#contact">Contact</a></div>
+<div><p class="eyebrow">Connect</p><span class="link">Instagram</span><span class="link">Facebook</span><span class="link">YouTube</span></div>
 </div>
+<p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</div></footer>
 </div>
-<footer class="sm-foot">
-<a class="sm-logo" href="/">Selena Silvermoon</a>
-<p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>
-<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
-<div class="sm-tools"><a href="/tarot/">Tarot</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="/astrology/">Astrology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/numerology/">Numerology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="/explore-your-human-design/">Human Design</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/silvermoon-grimoire/">Grimoire</a></div>
-<div class="sm-social" aria-label="Follow Selena"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>
-<p class="sm-copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
-</footer>
 <script>
 (function () {
   var root = document.getElementById("tr-app-root");
   if (!root) { return; }
 
   /* ---------- SETTINGS YOU CAN CHANGE ---------- */
-  var IMAGE_BASE = "/Cards/";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
+  var IMAGE_BASE = "";          /* Example: "https://yoursite.com/wp-content/uploads/tarot/" (must end with a slash). Leave empty to show text cards. */
   var IMAGE_EXT = ".jpg";       /* File extension of your card images. */
   var REVERSED_CHANCE = 0.4;    /* Chance a drawn card is reversed. 0.5 is an even split. */
   var COUNTDOWN_SECONDS = 5;
-  var PREVIEW_ONLY_WRITTEN_CARDS = false;  /* true: Draw for me only picks cards that have full writing, so you can test the real format. Set to false to draw from all 78. */
+  var PREVIEW_ONLY_WRITTEN_CARDS = true;  /* true: Draw for me only picks cards that have full writing, so you can test the real format. Set to false to draw from all 78. */
   /* Image file names expected: m00 to m21 (Major Arcana), then w01 to w14 (Wands), c01 to c14 (Cups), s01 to s14 (Swords), p01 to p14 (Pentacles). 01 is the Ace, 11 Page, 12 Knight, 13 Queen, 14 King. */
 
 /* ---------- CARD DATA ---------- */
@@ -479,534 +439,6 @@ body{margin:0;background:#09191f}
       rev: { line: "Same longing for belonging, but the energy is shifting. It can show up as a gap between the picture you imagined and what's real, or as a quiet rebuilding of connection.",
         looks: ["a family or friend situation that doesn't match the ideal", "missing a closeness that used to be there", "slowly repairing a relationship that matters"],
         stem: "The picture of home I'm holding that doesn't match real life is..." }
-    },
-    m02: {
-      up: { line: "A chapter for listening to what you already know underneath the noise. Not everything needs to be explained or said out loud yet.",
-        looks: ["a gut feeling you can't fully explain", "a secret, or something you're keeping to yourself for now", "needing quiet to hear your own answer"],
-        stem: "Something I already know deep down, even though I haven't said it, is..." },
-      rev: { line: "Same inner knowing, but the signal is muddy. You may be talking yourself out of your gut, or keeping something buried, even from yourself.",
-        looks: ["talking yourself out of a feeling that keeps coming back", "too much noise from other people's opinions", "keeping something buried because looking at it feels like too much"],
-        stem: "The feeling I keep talking myself out of is..." }
-    },
-    m03: {
-      up: { line: "Nurturing, abundance, and creating. This chapter is about what grows when you give it care, including yourself.",
-        looks: ["a project, home, or relationship that is growing", "taking care of your body and your comfort on purpose", "creativity that feels like it is flowing"],
-        stem: "What I am nurturing right now, and what it needs from me, is..." },
-      rev: { line: "Same nurturing energy, but it's out of balance. You may be giving too much, smothering something, or forgetting to feed yourself.",
-        looks: ["pouring into everyone else and running on empty", "a creative project that has dried up", "finding it hard to receive care instead of giving it"],
-        stem: "Where I have been giving more than I get back is..." }
-    },
-    m04: {
-      up: { line: "Structure, boundaries, and taking charge of your own life. This chapter asks you to build something steady and stand behind it.",
-        looks: ["making a plan and sticking with it", "setting a boundary and holding it", "stepping into leadership or owning a decision"],
-        stem: "The structure or boundary my life needs more of right now is..." },
-      rev: { line: "Same need for structure, but it's tipping too far one way. It can look like rigid control, or like having no backbone at all.",
-        looks: ["controlling a situation because uncertainty feels unsafe", "someone else's rules running your life", "avoiding a decision that is yours to make"],
-        stem: "Where I am holding on too tightly, or not holding any line at all, is..." }
-    },
-    m05: {
-      up: { line: "Tradition, teaching, and the rules you were handed. This chapter asks which beliefs and guidance you are keeping on purpose.",
-        looks: ["learning from a teacher, class, or community", "family or cultural traditions that matter to you", "following a path because it feels right, not just expected"],
-        stem: "A belief or tradition I inherited and want to keep, because it still fits me, is..." },
-      rev: { line: "Same question about inherited rules, but the energy is pulling away. You may be outgrowing a belief or questioning what you were taught.",
-        looks: ["questioning a rule you never chose", "stepping away from a group or a way of doing things", "building your own way instead of following the script"],
-        stem: "A rule I was taught that I'm ready to question is..." }
-    },
-    m06: {
-      up: { line: "A choice that comes from your values, and a real connection. This chapter is about alignment, with another person and with yourself.",
-        looks: ["a relationship that feels honest and mutual", "a decision where your heart and your values need to match", "being fully yourself with someone"],
-        stem: "The choice in front of me that has to match what I actually value is..." },
-      rev: { line: "Same pull toward connection and choice, but something is out of alignment. A choice may be off-center, or a connection needs more honesty.",
-        looks: ["a relationship where you are shrinking to fit", "a decision that goes against your gut", "distance between what you say you want and what you do"],
-        stem: "Where my choices and my values are not lining up is..." }
-    },
-    m07: {
-      up: { line: "Drive, focus, and pulling opposing forces in the same direction. This chapter is about moving forward with determination.",
-        looks: ["pushing toward a goal with real momentum", "getting two competing parts of you on the same team", "taking control after a stretch of drifting"],
-        stem: "The direction I am willing to commit my full effort to is..." },
-      rev: { line: "Same drive, but the wheels are spinning or going too fast. Energy is scattered, or you are pushing hard without a clear direction.",
-        looks: ["working hard and not sure where it is going", "feeling pulled two ways and getting nowhere", "pushing so hard you've stopped checking the road"],
-        stem: "Where my effort is high but my direction is unclear is..." }
-    },
-    m08: {
-      up: { line: "Quiet, patient strength. This chapter is about courage that looks like compassion, with others and with yourself.",
-        looks: ["staying calm in a situation that would normally rattle you", "being gentle with a part of yourself you used to fight", "using patience instead of force"],
-        stem: "A place where gentle strength would work better than force is..." },
-      rev: { line: "Same inner strength, but confidence is shaky. You may be doubting yourself, or letting a fear or frustration run the show.",
-        looks: ["feeling like you don't have enough in you right now", "snapping at others when you are really stretched thin", "second-guessing a strength you have shown before"],
-        stem: "Where I have been doubting my own strength is..." }
-    },
-    m10: {
-      up: { line: "Cycles turning. This chapter is about change you can't fully control, and how you choose to meet it.",
-        looks: ["a sudden turn of luck, good or bad", "recognizing that a season of your life is shifting", "timing that finally lines up"],
-        stem: "The change I can feel turning in my life, and how I want to meet it, is..." },
-      rev: { line: "Same turning wheel, but the change feels like it's working against you. It can look like bad timing or a pattern repeating.",
-        looks: ["the same lesson showing up again", "feeling stuck while everything else moves", "resisting a change that is already underway"],
-        stem: "The pattern I keep ending up in, and what it might be showing me, is..." }
-    },
-    m11: {
-      up: { line: "Truth, fairness, and cause and effect. This chapter asks you to look at your choices honestly and make a clear decision.",
-        looks: ["a decision that needs facts, not feelings alone", "owning your part in how a situation unfolded", "a fair outcome finally arriving"],
-        stem: "The honest truth about my part in this situation is..." },
-      rev: { line: "Same call for honesty, but something is skewed. You may be dodging accountability, or feeling that things have not been fair.",
-        looks: ["blaming others to avoid looking at yourself", "being treated unfairly and not speaking up", "avoiding a decision because the truth is uncomfortable"],
-        stem: "The truth I have been avoiding looking at is..." }
-    },
-    m12: {
-      up: { line: "A pause, and a new angle. This chapter is about letting go of control long enough to see something differently.",
-        looks: ["a waiting period you can't rush", "a sacrifice that is worth it for the bigger picture", "seeing an old problem from a completely different side"],
-        stem: "If I stopped pushing for a moment, the new angle I might see is..." },
-      rev: { line: "Same pause, but it's dragging. You may be stalling, giving something up for nothing, or fighting a pause you actually need.",
-        looks: ["waiting for permission that is never coming", "giving something up and resenting it", "fighting a pause you actually need"],
-        stem: "Where I am stalling, or giving things up without a good reason, is..." }
-    },
-    m14: {
-      up: { line: "Balance and blending. This chapter is about patience, moderation, and finding the right mix.",
-        looks: ["finding a rhythm between work and rest", "blending two different parts of your life", "slow, steady progress that is working"],
-        stem: "The parts of my life that need a better balance are..." },
-      rev: { line: "Same search for balance, but the mix is off. You may be overdoing something, rushing a process, or swinging between extremes.",
-        looks: ["all-or-nothing swings", "rushing something that needs time", "ignoring one area of life while pouring into another"],
-        stem: "Where I swing between too much and too little is..." }
-    },
-    m15: {
-      up: { line: "Chains that are looser than they look. This chapter is about what you feel stuck to, and noticing that you may have a choice.",
-        looks: ["a habit, craving, or pattern that has a grip on you", "a relationship or job that feels hard to leave", "a belief that keeps you small"],
-        stem: "What I feel stuck to, even though I know it costs me, is..." },
-      rev: { line: "Same chains, but they are loosening. You may be noticing the hold, starting to break free, or fighting hard to deny it.",
-        looks: ["finally naming a habit or pattern out loud", "taking a first step away from something draining", "pretending something has no hold on you"],
-        stem: "The first small step I could take away from what is holding me is..." }
-    },
-    m20: {
-      up: { line: "A reckoning and a call. This chapter is about looking back honestly, forgiving, and answering something that is calling you forward.",
-        looks: ["a wake-up moment about where your life is headed", "forgiving yourself or someone else and moving on", "feeling called toward something new"],
-        stem: "The call I keep hearing, and have not fully answered, is..." },
-      rev: { line: "Same call, but doubt is loud. You may be harsh on yourself, or ignoring a wake-up call because of what it asks.",
-        looks: ["replaying old mistakes on a loop", "ignoring a nudge to change", "judging yourself harder than you would judge anyone else"],
-        stem: "The old mistake I'm still punishing myself for is..." }
-    },
-    m21: {
-      up: { line: "Completion. This chapter is about finishing something and feeling the whole arc of it before you turn the page.",
-        looks: ["finishing a big project, season, or goal", "feeling whole and at peace with how far you've come", "being ready for the next adventure"],
-        stem: "What I have completed that I haven't given myself credit for is..." },
-      rev: { line: "Same near-finish, but something is left undone. You may be close to the end and stuck, or afraid to close the chapter.",
-        looks: ["being ninety percent done and unable to finish", "avoiding the end because you don't know what comes after", "one last piece that keeps the chapter open"],
-        stem: "The last piece I need to close this chapter is..." }
-    },
-    w01: {
-      up: { line: "A spark. This chapter is about a burst of inspiration or energy, asking to be acted on.",
-        looks: ["a new idea that won't leave you alone", "sudden motivation after a flat stretch", "a project waiting for a first move"],
-        stem: "The spark I keep feeling, and what I could do with it today, is..." },
-      rev: { line: "Same spark, but it's flickering. The idea may be stalled, or the energy is there and the direction isn't.",
-        looks: ["a good idea that never leaves the planning stage", "starting strong and fizzling fast", "feeling uninspired and unsure how to restart"],
-        stem: "What is dimming my spark right now is..." }
-    },
-    w02: {
-      up: { line: "Planning and choosing a direction. You have some success, and now you're deciding what comes next.",
-        looks: ["weighing a bigger move beyond your comfort zone", "a plan with real potential in your hands", "standing at the edge of what you know, looking out"],
-        stem: "If I let myself think bigger, the next step beyond where I am is..." },
-      rev: { line: "Same crossroads, but the planning is stuck. Fear of the unknown or a lack of a clear plan is holding things in place.",
-        looks: ["knowing you want more and not committing", "playing small because the bigger plan feels risky", "a plan that keeps changing and never launches"],
-        stem: "What is keeping me inside my comfort zone is..." }
-    },
-    w03: {
-      up: { line: "Waiting for your efforts to arrive. You've set things in motion, and now you watch for what comes back.",
-        looks: ["a project out in the world, waiting for results", "looking ahead to growth or expansion", "trusting that earlier effort will pay off"],
-        stem: "What I have already set in motion, and am waiting to see, is..." },
-      rev: { line: "Same waiting, but it's frustrating. Delays, missed signals, or plans that need adjusting.",
-        looks: ["delays that test your patience", "results that aren't matching what you planned", "needing to rework a plan that is not landing"],
-        stem: "What I would change about my plan, if I admit it isn't working, is..." }
-    },
-    w04: {
-      up: { line: "A celebration and a sense of home. This chapter is about reaching a stable, joyful milestone.",
-        looks: ["a gathering or milestone worth marking", "a home or community that feels supportive", "finally relaxing after a lot of work"],
-        stem: "What I have built that is worth celebrating is..." },
-      rev: { line: "Same wish for stability, but it feels shaky. Tension at home, or a celebration that feels a little hollow.",
-        looks: ["tension in a place that is supposed to feel safe", "a milestone that doesn't feel as good as expected", "wanting to belong and not quite finding it"],
-        stem: "What would make me feel truly at home is..." }
-    },
-    w05: {
-      up: { line: "Friction and competing voices. This chapter is a scramble of opinions and egos, with everyone pushing.",
-        looks: ["a disagreement where everyone wants something different", "healthy competition that sharpens you", "a crowded, noisy situation at work or home"],
-        stem: "The conflict or competition I am in the middle of is..." },
-      rev: { line: "Same tension, but it may be settling, or going underground. Conflict is either resolving or being avoided.",
-        looks: ["a quiet standoff nobody is naming", "a fight finally winding down", "avoiding a necessary argument"],
-        stem: "The conversation I have been avoiding, and why, is..." }
-    },
-    w06: {
-      up: { line: "Recognition and a win. This chapter is about being seen for what you've done.",
-        looks: ["a success someone noticed", "finishing something and getting praise", "growing confidence from a hard-earned win"],
-        stem: "A win of mine I haven't let myself fully enjoy is..." },
-      rev: { line: "Same hope for recognition, but it's not landing. You may feel overlooked, or too reliant on other people's approval.",
-        looks: ["working hard and feeling unseen", "a win that feels hollow", "comparing yourself to someone else's success"],
-        stem: "Whose approval I am chasing, and what I would do if I stopped, is..." }
-    },
-    w07: {
-      up: { line: "Defending your ground. This chapter is about standing up for something you believe in, even when it's uphill.",
-        looks: ["holding your position under pressure", "defending a decision others question", "feeling outnumbered and standing firm anyway"],
-        stem: "What I am standing up for, even though it is tiring, is..." },
-      rev: { line: "Same defending, but you're worn out. You may be giving ground, or fighting battles that aren't yours.",
-        looks: ["feeling overwhelmed and ready to quit", "giving in to pressure you don't agree with", "fighting over something that doesn't matter much"],
-        stem: "A battle I could put down is..." }
-    },
-    w08: {
-      up: { line: "Fast movement. This chapter is about things speeding up, with messages, plans, and momentum arriving quickly.",
-        looks: ["a rush of news or opportunity", "a project picking up speed", "travel, messages, or events moving fast"],
-        stem: "What is moving quickly in my life right now, and how I want to meet it, is..." },
-      rev: { line: "Same speed, but it's snagged. Delays, crossed wires, or too much too fast.",
-        looks: ["plans hitting unexpected delays", "scattered energy and too many things at once", "a message that gets lost or misread"],
-        stem: "What I could slow down so it goes better is..." }
-    },
-    w09: {
-      up: { line: "Almost there, and weary. This chapter is about resilience when you're tired and nearly at the finish.",
-        looks: ["pushing through a final stretch", "guarding yourself after past hurts", "staying in the game even though you're worn out"],
-        stem: "What keeps me going when I'm this tired is..." },
-      rev: { line: "Same exhaustion, but it's tipping into burnout or stubbornness. You may be on guard when you could rest.",
-        looks: ["burnout and nothing left in the tank", "refusing help to prove you can do it alone", "expecting the worst because of old wounds"],
-        stem: "What I would do if I let myself rest and ask for help is..." }
-    },
-    w10: {
-      up: { line: "A heavy load. This chapter is about carrying too much, usually out of commitment, with the finish line in sight.",
-        looks: ["too many responsibilities piled on you", "taking on everything because no one else will", "a long project finally near its end"],
-        stem: "What I am carrying that I could set down or share is..." },
-      rev: { line: "Same burden, but it's shifting. You may be putting some of it down, or about to collapse under it.",
-        looks: ["finally delegating or saying no", "burning out under a load you never questioned", "dropping something and feeling relief"],
-        stem: "What I am ready to put down is..." }
-    },
-    w11: {
-      up: { line: "A curious beginner with a spark. This chapter is about trying something new with enthusiasm.",
-        looks: ["an exciting new interest or idea", "a message or news that gets you moving", "being a beginner again and enjoying it"],
-        stem: "The new thing I am curious about trying is..." },
-      rev: { line: "Same curiosity, but scattered. Enthusiasm may be fizzling, or you're hesitant to start.",
-        looks: ["starting many things and finishing none", "fear of being bad at something new", "big talk and no follow-through"],
-        stem: "What I keep starting and not finishing is..." }
-    },
-    w12: {
-      up: { line: "Bold, fast-moving energy. This chapter is about charging toward what excites you.",
-        looks: ["an adventure, trip, or big move", "passion for a project that has you fired up", "saying yes with your whole chest"],
-        stem: "What I would chase right now if I didn't hold back is..." },
-      rev: { line: "Same fire, but reckless or stalled. Impulsiveness, or a lot of talk without action.",
-        looks: ["rushing in and having to backtrack", "getting bored when the excitement fades", "burning hot and then burning out"],
-        stem: "Where I jump before I look is..." }
-    },
-    w13: {
-      up: { line: "Warm, confident, magnetic energy. This chapter is about owning who you are.",
-        looks: ["leading with confidence and warmth", "a role where you shine and inspire others", "being unapologetically yourself"],
-        stem: "Where I feel most confident and fully myself is..." },
-      rev: { line: "Same confidence, but it's shaky or sharp. You may be doubting yourself, or reacting out of jealousy or insecurity.",
-        looks: ["shrinking to avoid attention", "snapping when you feel threatened", "comparing yourself to others who shine"],
-        stem: "Where I dim my light so other people stay comfortable is..." }
-    },
-    w14: {
-      up: { line: "A visionary leader. This chapter is about big-picture thinking and inspiring others toward a goal.",
-        looks: ["leading a project or group with a clear vision", "turning a big idea into real action", "mentoring or motivating other people"],
-        stem: "The vision I would lead if I trusted myself is..." },
-      rev: { line: "Same leadership, but it's overbearing or unfocused. Big ideas may be running over other people, or going nowhere.",
-        looks: ["pushing your way and ignoring feedback", "big plans without follow-through", "a leader who takes up all the air"],
-        stem: "Where my drive steamrolls the people around me, or loses focus, is..." }
-    },
-    c01: {
-      up: { line: "An overflowing heart. This chapter is about a new emotional beginning, love, or a wave of feeling.",
-        looks: ["a new relationship or a deepened one", "a creative or spiritual opening", "an unexpected wave of gratitude"],
-        stem: "What my heart is open to right now is..." },
-      rev: { line: "Same emotional opening, but it's blocked or spilling. You may be holding feelings back, or feeling overwhelmed by them.",
-        looks: ["shutting down emotionally to stay safe", "feelings spilling out at the wrong time", "a gift of love you're not ready to receive"],
-        stem: "The feeling I have been holding back is..." }
-    },
-    c02: {
-      up: { line: "A meeting of two. This chapter is about mutual connection, partnership, and real give and take.",
-        looks: ["a relationship built on respect", "a new friendship or partnership clicking", "two sides finding common ground"],
-        stem: "What I want in a partnership, and what I offer, is..." },
-      rev: { line: "Same pull toward partnership, but it's out of balance. Miscommunication, one-sidedness, or a break.",
-        looks: ["one person giving more than the other", "a disagreement that isn't getting resolved", "distance growing between two people"],
-        stem: "Where a relationship in my life feels uneven is..." }
-    },
-    c03: {
-      up: { line: "Celebration with your people. This chapter is about friendship, community, and shared joy.",
-        looks: ["a reunion, party, or gathering", "friends who lift you up", "a win shared with others"],
-        stem: "The people who make me feel most like myself are..." },
-      rev: { line: "Same wish for connection, but it's strained. Gossip, overindulgence, or feeling left out.",
-        looks: ["feeling left out of the group", "too much partying and not enough substance", "friction among friends"],
-        stem: "Where I feel on the outside of a group I want to belong to is..." }
-    },
-    c05: {
-      up: { line: "Grief and what's been lost. This chapter is about looking at what's gone, while something still stands behind you.",
-        looks: ["mourning a loss or disappointment", "dwelling on what went wrong", "not yet noticing what remains"],
-        stem: "What I am grieving, and what I still have, is..." },
-      rev: { line: "Same grief, but it's starting to shift. You may be beginning to heal, or stuck replaying the loss.",
-        looks: ["finally turning toward what is left", "an old regret that won't release", "readiness to forgive and move on"],
-        stem: "What I am ready to let go of from this loss is..." }
-    },
-    c06: {
-      up: { line: "Memory and kindness. This chapter is about nostalgia, childhood, and simple gifts of the heart.",
-        looks: ["a memory from earlier in life that surfaces", "reconnecting with someone from your past", "a small kind gesture that means a lot"],
-        stem: "A memory that keeps following me around, and what it might be saying, is..." },
-      rev: { line: "Same pull to the past, but you may be stuck there. You could be living in what was, or ready to move on from it.",
-        looks: ["comparing today to a better yesterday", "an old relationship pulling you back", "moving past a childhood pattern"],
-        stem: "What from my past I keep holding up as better than now is..." }
-    },
-    c07: {
-      up: { line: "A lot of options and a lot of dreaming. This chapter is about imagination, and sorting wishes from reality.",
-        looks: ["too many choices in front of you", "daydreaming about a different life", "fantasies that need a closer look"],
-        stem: "Of all the options in my head, the one that is real is..." },
-      rev: { line: "Same pile of options, but clarity is arriving. You may be choosing at last, or lost in wishful thinking and avoiding a decision.",
-        looks: ["finally narrowing the field", "getting caught up in wishful thinking", "a choice that is overdue"],
-        stem: "The decision I keep putting off by dreaming instead is..." }
-    },
-    c08: {
-      up: { line: "Walking away. This chapter is about leaving something behind because it is no longer enough.",
-        looks: ["leaving a job or relationship that stopped fulfilling you", "searching for something deeper", "choosing to go, even when it is hard"],
-        stem: "What I am walking away from, and what I am looking for, is..." },
-      rev: { line: "Same urge to leave, but it's tangled. You may be avoiding the leaving, or running without knowing why.",
-        looks: ["staying out of fear, not love", "wandering without a direction", "going back and forth about leaving"],
-        stem: "What I am afraid will happen if I leave is..." }
-    },
-    c09: {
-      up: { line: "A wish granted. This chapter is about contentment and enjoying what you have earned.",
-        looks: ["a satisfying moment you worked for", "treating yourself and enjoying it", "feeling content with how things are"],
-        stem: "What I have right now that I would once have wished for is..." },
-      rev: { line: "Same wish for satisfaction, but it feels empty. You may be chasing more, or enjoying things without really feeling them.",
-        looks: ["getting what you wanted and still feeling flat", "indulging to cover a deeper need", "pride getting in the way of real satisfaction"],
-        stem: "What I am still looking for, even with everything I have, is..." }
-    },
-    c11: {
-      up: { line: "A tender message. This chapter is about a sweet, creative, or intuitive nudge.",
-        looks: ["a message or invitation that touches you", "a creative idea that arrives out of nowhere", "an open and curious heart"],
-        stem: "The soft, creative nudge I have been getting is..." },
-      rev: { line: "Same sensitivity, but it's bruised. You may be overly sensitive right now, or avoiding your feelings.",
-        looks: ["feeling hurt over something small", "avoiding an emotional conversation", "a creative idea that feels too fragile to share"],
-        stem: "What I am too sensitive to look at right now is..." }
-    },
-    c12: {
-      up: { line: "A romantic, idealistic energy. This chapter is about following the heart, with an offer or a sincere invitation.",
-        looks: ["a romantic gesture or invitation", "following a dream with sincerity", "an offer you want to consider carefully"],
-        stem: "What my heart is chasing, and whether it is true, is..." },
-      rev: { line: "Same romantic energy, but it's unrealistic or moody. Promises may not hold, or feelings are swinging.",
-        looks: ["big promises and little follow-through", "mood swings affecting your choices", "falling for an idea of someone, not the person"],
-        stem: "Where I am chasing an idea instead of what is real is..." }
-    },
-    c13: {
-      up: { line: "Deep emotional wisdom. This chapter is about compassion, intuition, and caring for others without losing yourself.",
-        looks: ["being a safe place for someone", "trusting your intuition about people", "creating from a feeling place"],
-        stem: "How I can care for others and stay steady myself is..." },
-      rev: { line: "Same emotional depth, but it's overwhelming or drained. You may be absorbing everyone's feelings, or shutting down to cope.",
-        looks: ["taking on everyone's problems", "emotional exhaustion", "closing off so you don't feel too much"],
-        stem: "Whose feelings I have been carrying that are not mine is..." }
-    },
-    c14: {
-      up: { line: "Calm and mature emotion. This chapter is about being steady in your feelings and kind in how you lead.",
-        looks: ["handling a hard conversation with grace", "staying calm while others are not", "balancing your heart with good judgment"],
-        stem: "A time I stayed calm and kind when it was hard, and what it showed me, is..." },
-      rev: { line: "Same emotional steadiness, but it's strained. You may be bottling feelings, or using silence or guilt to steer things.",
-        looks: ["holding it together on the outside while it falls apart inside", "using guilt or silence to control a situation", "a calm surface covering unspoken feelings"],
-        stem: "What I have been bottling up behind a calm face is..." }
-    },
-    s01: {
-      up: { line: "Clarity. This chapter is about a sharp, clear thought cutting through the confusion.",
-        looks: ["a moment of finally understanding", "speaking the plain truth", "a new idea with real power"],
-        stem: "The truth I finally see clearly, and what I will do with it, is..." },
-      rev: { line: "Same pull for clarity, but it's clouded. Confusion, harsh words, or a truth you're not ready to say.",
-        looks: ["foggy thinking and mixed signals", "words that cut harder than intended", "avoiding a truth because it will change things"],
-        stem: "What I am not ready to say plainly is..." }
-    },
-    s02: {
-      up: { line: "A stalemate. This chapter is about a hard choice, and shutting out information to avoid it.",
-        looks: ["a decision where both options feel hard", "keeping your guard up to avoid feeling", "a truce that needs a real answer"],
-        stem: "The decision I am avoiding by not looking closely at it is..." },
-      rev: { line: "Same stalemate, but it's cracking. The truth is coming out, or the confusion is growing.",
-        looks: ["finally taking the blindfold off", "anxiety about a choice getting louder", "making a decision under pressure"],
-        stem: "What I see now that I couldn't look at before is..." }
-    },
-    s04: {
-      up: { line: "Rest. This chapter is about pausing to recover before the next thing.",
-        looks: ["time off after a stressful stretch", "quiet meditation or recovery", "a needed break from mental overwork"],
-        stem: "What I need to rest from, and what that would look like, is..." },
-      rev: { line: "Same need for rest, but it's not happening. You may be restless, or going back to action too soon.",
-        looks: ["trying to rest while your mind won't stop", "burnout from refusing to pause", "getting back into action ready or not"],
-        stem: "What is keeping me from resting is..." }
-    },
-    s05: {
-      up: { line: "A win that costs something. This chapter is about conflict where the victory feels hollow.",
-        looks: ["winning an argument and losing something", "tension with no clear winner", "people walking away hurt"],
-        stem: "A fight I won, or lost, that I still think about is..." },
-      rev: { line: "Same conflict, but it's winding down or festering. You may be ready to make peace, or holding a grudge.",
-        looks: ["apologizing after a heated moment", "a grudge that won't die", "walking away from a pointless fight"],
-        stem: "What I am ready to make peace with is..." }
-    },
-    s06: {
-      up: { line: "Moving on gently. This chapter is about leaving rough waters for calmer ones, and carrying only what you must.",
-        looks: ["a transition to something better", "moving away from a hard chapter", "help from someone guiding you through"],
-        stem: "What I am leaving behind, and what I am bringing with me, is..." },
-      rev: { line: "Same transition, but it's slow or resisted. You may be stuck, or dragging the baggage along.",
-        looks: ["wanting to move forward and not being able to", "bringing old problems into a new place", "unresolved issues following you"],
-        stem: "What I keep carrying that I could leave behind is..." }
-    },
-    s07: {
-      up: { line: "Sneaky moves and going your own way. This chapter is about strategy, secrets, and getting away with something.",
-        looks: ["doing something quietly without telling anyone", "a plan that avoids a direct confrontation", "wondering if someone is not being fully honest"],
-        stem: "Where I have been sneaking around the honest route is..." },
-      rev: { line: "Same secrecy, but it's catching up. The truth may be coming out, or your conscience is weighing in.",
-        looks: ["a secret finally coming out", "coming clean about something", "feeling guilty for cutting a corner"],
-        stem: "What I need to come clean about, even if only to myself, is..." }
-    },
-    s09: {
-      up: { line: "Worry in the night. This chapter is about anxiety, overthinking, and fears that feel bigger in the dark.",
-        looks: ["lying awake replaying worries", "guilt or fear weighing on you", "stress with no clear way out"],
-        stem: "The worry that keeps me up, and what it is really about, is..." },
-      rev: { line: "Same worry, but it may be lifting, or going unspoken. You may be starting to reach out, or hiding how bad it feels.",
-        looks: ["finally telling someone how you feel", "fears loosening their grip", "hiding how much stress you are under"],
-        stem: "Who I could talk to about what is weighing on me is..." }
-    },
-    s10: {
-      up: { line: "A painful ending. This chapter is about hitting the bottom of something, with nowhere to go but up.",
-        looks: ["a situation that has fully fallen apart", "feeling betrayed or overwhelmed", "the end of a hard chapter"],
-        stem: "What has ended that I can finally stop fighting for is..." },
-      rev: { line: "Same ending, but it's lingering, or recovery is starting. You may be refusing to let it end, or beginning to rise.",
-        looks: ["slowly recovering after a hard blow", "clinging to something that is already over", "a new day after the worst one"],
-        stem: "What I am slowly starting to recover from is..." }
-    },
-    s11: {
-      up: { line: "Curious, sharp, and watchful. This chapter is about asking questions and seeking the truth.",
-        looks: ["learning something new with fresh eyes", "a message that needs a close read", "speaking up with a new idea"],
-        stem: "The question I most want an honest answer to is..." },
-      rev: { line: "Same sharp mind, but scattered or harsh. Gossip, a sharp tongue, or too much talk.",
-        looks: ["saying things before thinking", "gossip circulating", "using words to avoid feeling"],
-        stem: "Where my words get ahead of my honesty is..." }
-    },
-    s12: {
-      up: { line: "Fast and focused thinking. This chapter is about charging at a goal with sharp logic and blunt words.",
-        looks: ["moving quickly on a plan", "speaking directly without a filter", "dedicated, determined energy"],
-        stem: "The goal I am charging toward, and what I may be missing, is..." },
-      rev: { line: "Same speed, but reckless or scattered. Rushing, arguing, or acting without thinking.",
-        looks: ["rushing into a decision", "a quick temper", "big talk with nothing backing it up"],
-        stem: "Where I am rushing when I should listen is..." }
-    },
-    s13: {
-      up: { line: "Clear, honest, direct. This chapter is about wisdom from experience, and boundaries you state plainly.",
-        looks: ["telling it like it is, kindly", "drawing a firm boundary", "learning from a hard past"],
-        stem: "A boundary I could state clearly, with kindness, is..." },
-      rev: { line: "Same clarity, but it's turning cold or bitter. Harsh judgment, or old pain making you guarded.",
-        looks: ["pushing people away to protect yourself", "bitterness about past hurt", "being critical when you are really hurting"],
-        stem: "Where my guard has turned into a wall is..." }
-    },
-    s14: {
-      up: { line: "Mind over mood. This chapter is about fair, logical thinking and clear communication.",
-        looks: ["a decision made with reason and care", "explaining something with real clarity", "keeping your head in a messy situation"],
-        stem: "Where clear thinking would help me most is..." },
-      rev: { line: "Same authority, but it's cold or controlling. Too rational, or using words as weapons.",
-        looks: ["overruling others with logic", "being cold to avoid being vulnerable", "criticizing instead of listening"],
-        stem: "Where I use logic to avoid feeling something is..." }
-    },
-    p01: {
-      up: { line: "A seed of opportunity. This chapter is about something real and tangible being offered, like money, work, or health.",
-        looks: ["a new job, income, or opportunity", "a chance to build something that lasts", "a fresh start with your body or finances"],
-        stem: "The opportunity in front of me that I could plant and grow is..." },
-      rev: { line: "Same offering, but it's slipping. A missed chance, or a plan that is not grounded yet.",
-        looks: ["an opportunity you hesitated on", "money plans that aren't realistic", "a promising start with no follow-through"],
-        stem: "What is stopping me from planting this seed is..." }
-    },
-    p02: {
-      up: { line: "Juggling. This chapter is about balancing a lot at once, with flexibility.",
-        looks: ["balancing work, family, and money", "adapting to changing priorities", "keeping several things in the air"],
-        stem: "What I am juggling right now, and what I could set down, is..." },
-      rev: { line: "Same juggling, but things are dropping. Overwhelm, or priorities that need sorting.",
-        looks: ["too many demands, not enough time", "dropping a ball you can't afford to", "chaos where you wanted flow"],
-        stem: "Which priority I keep neglecting is..." }
-    },
-    p03: {
-      up: { line: "Teamwork and craft. This chapter is about building something with other people who bring different skills.",
-        looks: ["a project that needs collaboration", "getting recognition for good work", "learning from someone more experienced"],
-        stem: "Who I could build something with, and what we would make, is..." },
-      rev: { line: "Same team energy, but it's off. Poor teamwork, or work that isn't meeting the standard.",
-        looks: ["a group project that is falling apart", "feeling unappreciated for your work", "cutting corners on something that matters"],
-        stem: "Where collaboration isn't working, and what I would change, is..." }
-    },
-    p04: {
-      up: { line: "Holding on. This chapter is about security, saving, and protecting what you have.",
-        looks: ["building financial security", "keeping tight control of your resources", "feeling safe because you have a cushion"],
-        stem: "What I am protecting, and whether it still needs that, is..." },
-      rev: { line: "Same hold, but it's too tight or starting to loosen. Hoarding, fear of loss, or finally letting go.",
-        looks: ["holding on out of fear, not need", "spending to cope", "loosening your grip on money or control"],
-        stem: "What I am gripping that I could hold more loosely is..." }
-    },
-    p05: {
-      up: { line: "Hard times and feeling left out in the cold. This chapter is about scarcity, and help being closer than it seems.",
-        looks: ["a money, health, or work struggle", "feeling alone in a hard stretch", "help available that you haven't asked for"],
-        stem: "Where I am struggling, and who I could ask for help, is..." },
-      rev: { line: "Same hardship, but it's easing. Recovery is possible, or you're still not asking for support.",
-        looks: ["slowly recovering from a rough patch", "finally accepting help", "staying isolated to avoid asking"],
-        stem: "What helps me get back on my feet is..." }
-    },
-    p06: {
-      up: { line: "Giving and receiving. This chapter is about generosity, fairness, and balance in what moves between people.",
-        looks: ["helping someone, or being helped", "a fair exchange", "gratitude for a kindness"],
-        stem: "Where giving and receiving in my life feel balanced, or don't, is..." },
-      rev: { line: "Same exchange, but uneven. Strings attached, or one-sided giving.",
-        looks: ["generosity that comes with expectations", "always being the one who gives", "debt or obligation weighing on you"],
-        stem: "Where a gift or favor has strings attached is..." }
-    },
-    p07: {
-      up: { line: "Patience while something grows. This chapter is about checking in on your long-term efforts.",
-        looks: ["a long project that is still growing", "waiting for results", "deciding whether to keep investing"],
-        stem: "What I have been working on that needs more time is..." },
-      rev: { line: "Same waiting, but it's frustrating. Impatience, or effort that may not be paying off.",
-        looks: ["feeling like your work isn't paying off", "giving up right before a payoff", "time and energy poured into the wrong thing"],
-        stem: "Whether what I am working on is worth the wait is..." }
-    },
-    p09: {
-      up: { line: "Self-made comfort. This chapter is about independence and enjoying what your own work has built.",
-        looks: ["financial independence", "a peaceful, beautiful space you made", "enjoying the fruits of long effort"],
-        stem: "What I have built on my own that I am proud of is..." },
-      rev: { line: "Same independence, but it's shaky. Overworking to prove something, or being too isolated.",
-        looks: ["working nonstop to feel worthy", "money that doesn't feel stable", "being too alone in your success"],
-        stem: "What I am trying to prove with all my effort is..." }
-    },
-    p10: {
-      up: { line: "Legacy and family. This chapter is about long-term security and the people it's built for.",
-        looks: ["family support and shared history", "building something that outlasts you", "a sense of roots and belonging"],
-        stem: "What I want to build that lasts beyond me is..." },
-      rev: { line: "Same wish for a stable legacy, but there's friction. Family conflict, or money tied to old patterns.",
-        looks: ["conflict over money or inheritance", "family expectations weighing on you", "financial security that feels fragile"],
-        stem: "What I inherited, good or bad, that I am sorting through is..." }
-    },
-    p11: {
-      up: { line: "A student of the material world. This chapter is about a practical new interest or a down-to-earth goal.",
-        looks: ["learning a practical skill", "a financial or health goal", "a grounded, careful first step"],
-        stem: "The practical goal I am ready to start working on is..." },
-      rev: { line: "Same practical start, but unfocused. Procrastination, or ideas that aren't grounded yet.",
-        looks: ["putting off a practical task", "a plan with no follow-through", "distraction from a real goal"],
-        stem: "What I keep putting off that I know matters is..." }
-    },
-    p12: {
-      up: { line: "Slow and steady. This chapter is about reliability, hard work, and getting the job done.",
-        looks: ["consistent effort on a long-term plan", "being the dependable one", "a methodical approach to a goal"],
-        stem: "What I could do steadily, a little at a time, is..." },
-      rev: { line: "Same steady energy, but stuck. Boredom, stubbornness, or stagnation.",
-        looks: ["a rut you can't seem to leave", "refusing to change a method that isn't working", "working hard without progress"],
-        stem: "Where I keep doing the same thing and hoping for a different result is..." }
-    },
-    p13: {
-      up: { line: "Nurturing and practical. This chapter is about creating comfort, abundance, and care you can touch.",
-        looks: ["making a warm, welcoming home", "providing for yourself and others", "a balance of work and care"],
-        stem: "How I can take care of my home, body, and money at the same time is..." },
-      rev: { line: "Same care, but out of balance. Neglecting yourself, smothering others, or worrying about money.",
-        looks: ["putting everyone first until you are empty", "stress about money and home", "working too much to make time for care"],
-        stem: "Where I have neglected my own basic needs is..." }
-    },
-    p14: {
-      up: { line: "Abundance and stability. This chapter is about security earned through steady, wise decisions.",
-        looks: ["financial or career success", "being a generous provider", "enjoying the results of good choices"],
-        stem: "What I have built that other people can count on is..." },
-      rev: { line: "Same stability, but it's rigid or greedy. Materialism, stubbornness, or insecurity about money.",
-        looks: ["chasing money for a sense of worth", "refusing to adapt", "fear of losing what you have"],
-        stem: "What I think I need to have in order to feel secure is..." }
-    },
-    p08: {
-      up: { line: "Craft and skill. This chapter is about focus, practice, and getting better at something through effort.",
-        looks: ["learning a trade or skill", "dedicated, detailed work", "quality over speed"],
-        stem: "The skill I am building, and how it is going, is..." },
-      rev: { line: "Same work, but it's off. Perfectionism, boredom, or cutting corners.",
-        looks: ["perfectionism that never lets you finish", "a job that has gone dull", "sloppy work because you are burned out"],
-        stem: "Where perfectionism or boredom is slowing me down is..." }
     }
   };
   var WRITTEN_COUNT = Object.keys(STORY).length;
@@ -1137,39 +569,22 @@ body{margin:0;background:#09191f}
   }
 
   /* ---------- RENDERING ---------- */
-  var MAJOR_FILES = ["00-TheFool","01-TheMagician","02-TheHighPriestess","03-TheEmpress","04-TheEmperor","05-TheHierophant","06-TheLovers","07-TheChariot","08-Strength","09-TheHermit","10-WheelOfFortune","11-Justice","12-TheHangedMan","13-Death","14-Temperance","15-TheDevil","16-TheTower","17-TheStar","18-TheMoon","19-TheSun","20-Judgement","21-TheWorld"];
-  var SUIT_FILES = { w: "Wands", c: "Cups", s: "Swords", p: "Pentacles" };
-  function fileName(card) {
-    var id = card.id;
-    if (id.charAt(0) === "m") { return MAJOR_FILES[parseInt(id.slice(1), 10)]; }
-    return SUIT_FILES[id.charAt(0)] + id.slice(1);
-  }
-  function imgUrl(card) { return IMAGE_BASE ? IMAGE_BASE + fileName(card) + IMAGE_EXT : ""; }
+  function imgUrl(card) { return IMAGE_BASE ? IMAGE_BASE + card.id + IMAGE_EXT : ""; }
 
   function faceHtml(item) {
     var c = item.card;
     var url = imgUrl(c);
     var textFace = "<span class='tr-facetext'><span class='tr-suit'>" + esc(c.suit) + "</span><span class='tr-cname'>" + esc(c.name) + "</span></span>";
-    var inner = url ? "<img data-file='" + esc(fileName(c)) + "' src='" + esc(url) + "' alt='" + esc(c.name + (item.rev ? ", reversed" : "")) + "'>" : textFace;
+    var inner = url ? "<img src='" + esc(url) + "' alt='" + esc(c.name + (item.rev ? ", reversed" : "")) + "'>" : textFace;
     return "<div class='tr-face" + (item.rev ? " tr-rev" : "") + "' data-fallback='" + esc(textFace) + "'>" + inner + "</div>";
   }
 
-  var BASES = [IMAGE_BASE, "cards/", "Cards-jpg/", "Cards/Cards-jpg/", "cards/Cards-jpg/", "../Cards/", "../cards/"];
-  var goodBase = "";
   function wireImages(container) {
     var faces = container.querySelectorAll(".tr-face");
     Array.prototype.forEach.call(faces, function (f) {
       var img = f.querySelector("img");
       if (img) {
-        img.addEventListener("load", function () { goodBase = img.getAttribute("data-base") || goodBase; });
         img.addEventListener("error", function () {
-          var n = parseInt(img.getAttribute("data-try") || "0", 10) + 1;
-          if (n < BASES.length) {
-            img.setAttribute("data-try", String(n));
-            img.setAttribute("data-base", BASES[n]);
-            img.src = BASES[n] + img.getAttribute("data-file") + IMAGE_EXT;
-            return;
-          }
           f.innerHTML = f.getAttribute("data-fallback");
           f.className = "tr-face";
         });
@@ -1190,7 +605,7 @@ body{margin:0;background:#09191f}
   function showPause(spreadKey, items, topic, question) {
     var used = {};
     items.forEach(function (it) { used[it.card.id] = true; });
-    state = { spreadKey: spreadKey, items: items, used: used, topic: topic, question: question, first: [], stems: [], clar: [] };
+    state = { spreadKey: spreadKey, items: items, used: used, topic: topic, question: question, first: [], stems: [] };
     var spread = SPREADS[spreadKey];
     var html = "<h3 class='tr-pausehead'>Before you read anything</h3>";
     html += "<p class='tr-pausetext'>Look at each card. What is the first thing that comes to mind? Don't think about it. Just notice it, and type it if you like. Your first reaction is a good place to start.</p>";
@@ -1250,17 +665,11 @@ body{margin:0;background:#09191f}
     html += "<p class='tr-note'>Nothing here is saved. Copy it somewhere you want to keep it. Go at your own pace, and if this brings up more than you can hold alone, reach out to someone you trust or a professional.</p></div>";
 
     html += "<div class='tr-section'><h3>Did something not fit?</h3>";
-    html += "<p>Draw up to three more cards as nudges. Pick the card you want a different angle on each time.</p>";
-    html += "<div class='tr-clarrow' id='tr-clarrowbox'><div class='tr-grow'><label for='tr-clarsel'>Which card?</label><select id='tr-clarsel'>";
+    html += "<p>Draw one more card as a nudge. Pick the card you want a different angle on.</p>";
+    html += "<div class='tr-clarrow'><div class='tr-grow'><label for='tr-clarsel'>Which card?</label><select id='tr-clarsel'>";
     items.forEach(function (it, idx) { html += "<option value='" + idx + "'>" + esc(spread.positions[idx].name + ": " + it.card.name) + "</option>"; });
-    html += "</select></div><button type='button' class='tr-btn tr-small' id='tr-clarbtn'>Draw a clarifying card</button></div>";
-    html += "<p class='tr-note' id='tr-clarcount'>You have 3 clarifying cards available.</p>";
+    html += "</select></div><button type='button' class='tr-btn tr-small' id='tr-clarbtn'>Draw one more card</button></div>";
     html += "<div id='tr-clarout'></div></div>";
-
-    html += "<div class='tr-section'><h3>Keep your story</h3>";
-    html += "<p>Save it as a PDF to keep or print. Your answers stay on your device.</p>";
-    html += "<button type='button' class='tr-btn tr-small' id='tr-pdf'>Save as PDF</button>";
-    html += "<p class='tr-note'>A print window will open. Choose Save as PDF as the printer, or print it on paper.</p></div>";
 
     html += "<button type='button' class='tr-btn tr-ghost' id='tr-again'>Start over</button>";
 
@@ -1271,15 +680,12 @@ body{margin:0;background:#09191f}
     wireImages(out);
     $("tr-clarbtn").addEventListener("click", clarify);
     $("tr-copy").addEventListener("click", copyStory);
-    $("tr-pdf").addEventListener("click", savePdf);
     $("tr-again").addEventListener("click", reset);
     if (out.scrollIntoView) { out.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
 
-  var MAX_CLAR = 3;
   function clarify() {
     if (!state) { return; }
-    if (state.clar.length >= MAX_CLAR) { return; }
     var idx = parseInt($("tr-clarsel").value, 10);
     var target = state.items[idx];
     var extra = drawCards(1, state.used);
@@ -1287,132 +693,11 @@ body{margin:0;background:#09191f}
     var cl = extra[0];
     state.used[cl.card.id] = true;
     var ct = contentFor(cl);
-    var n = state.clar.length + 1;
-    state.clar.push({ target: idx, item: cl, stem: ct.stem, line: ct.line });
-    var html = "<div class='tr-clarresult'><div class='tr-lookhead'>Clarifying card " + n + " of " + MAX_CLAR + ": a nudge for " + esc(target.card.name) + "</div>";
-    html += "<div class='tr-clarbody'><div>" + faceHtml(cl) + "</div><div>";
-    html += "<h4>" + esc(cl.card.name) + (cl.rev ? " <span class='tr-badge'>Reversed</span>" : "") + "</h4>";
-    html += "<p>" + esc(ct.line) + "</p>";
-    html += "<p>Ask yourself: how does this change the way I read " + esc(target.card.name) + "?</p>";
-    html += "<p class='tr-stem'>" + esc(ct.stem) + "</p>";
-    html += "<textarea id='tr-clarans" + (n - 1) + "' placeholder='Write whatever comes, even if it is messy.'></textarea>";
-    html += "</div></div></div>";
+    var html = "<div class='tr-clarresult'><div class='tr-lookhead'>A nudge for " + esc(target.card.name) + ": " + esc(label(cl)) + "</div>" +
+      "<p>" + esc(ct.line) + "</p>" +
+      "<p>Ask yourself: how does this change the way I read " + esc(target.card.name) + "?</p>" +
+      "<p class='tr-stem'>" + esc(ct.stem) + "</p></div>";
     $("tr-clarout").insertAdjacentHTML("beforeend", html);
-    wireImages($("tr-clarout"));
-    var left = MAX_CLAR - state.clar.length;
-    if (left > 0) {
-      $("tr-clarcount").textContent = "You have " + left + " clarifying card" + (left === 1 ? "" : "s") + " left.";
-    } else {
-      $("tr-clarrowbox").hidden = true;
-      $("tr-clarcount").textContent = "That is your three. What are you noticing now? Take it into your next line above.";
-    }
-  }
-
-  /* ---------- PDF (uses the browser print window, no files are sent anywhere) ---------- */
-  var SPREAD_LABELS = { one: "One card", chap: "Three chapters: last, this, next", beats: "Story beats: the scene, the tension, the turning point" };
-  function nlToBr(s) { return esc(s).split(String.fromCharCode(10)).join("<br>"); }
-  function ensurePrintArea() {
-    var el = document.getElementById("tr-print");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "tr-print";
-      document.body.appendChild(el);
-      var st = document.createElement("style");
-      st.textContent = PRINT_CSS;
-      document.head.appendChild(st);
-    }
-    return el;
-  }
-  var PRINT_CSS = [
-    "#tr-print{display:none}",
-    "@media print{",
-    "@page{size:Letter;margin:0.55in}",
-    "html,body{background:#fff!important}",
-    "body *{visibility:hidden}",
-    "body>.ssm,.sm-head,.sm-foot{display:none!important}",
-    "#tr-print,#tr-print *{visibility:visible}",
-    "#tr-print{display:block;position:static;color:#2a2046;font:500 12px/1.55 Raleway,Arial,sans-serif;background:#fff}",
-    "}",
-    "#tr-print .pr-head{text-align:center;border-bottom:2px solid #594a78;padding-bottom:10px;margin-bottom:12px}",
-    "#tr-print .pr-brand{font-family:'Cinzel Decorative',Georgia,serif;color:#594a78;font-size:13px}",
-    "#tr-print h1{font-family:'Cinzel Decorative',Georgia,serif;font-weight:400;font-size:28px;margin:4px 0;color:#2a2046}",
-    "#tr-print .pr-sub{color:#594a78;font-size:12px}",
-    "#tr-print .pr-q{text-align:center;margin:0 0 12px}",
-    "#tr-print .pr-cols{display:flex;gap:12px;margin-bottom:6px}",
-    "#tr-print .pr-col{flex:1;border:1px solid #594a78;padding:10px;text-align:center;break-inside:avoid}",
-    "#tr-print .pr-pos{color:#594a78;text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:600}",
-    "#tr-print .tr-face{width:100px;aspect-ratio:300/527;margin:6px auto;border:1px solid #b79b4d;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px}",
-    "#tr-print .tr-face img{width:100%;height:100%;display:block}",
-    "#tr-print .tr-rev img{transform:rotate(180deg)}",
-    "#tr-print .tr-facetext{padding:6px;text-align:center}",
-    "#tr-print .tr-suit{display:block;font-size:9px;text-transform:uppercase}",
-    "#tr-print .tr-cname{display:block;font-size:11px}",
-    "#tr-print .pr-name{font-family:'Cinzel Decorative',Georgia,serif;font-size:13px}",
-    "#tr-print .pr-tag{display:inline-block;border:1px solid #594a78;font-size:9px;padding:0 6px;margin-left:4px}",
-    "#tr-print .pr-gut{margin-top:6px;text-align:left;font-size:11px;border-top:1px solid #cfc6e0;padding-top:5px}",
-    "#tr-print .pr-chap{border-left:4px solid #594a78;padding:4px 0 4px 12px;margin-top:12px;break-inside:avoid}",
-    "#tr-print .pr-chap h2,#tr-print .pr-sec h2{font-family:'Cinzel Decorative',Georgia,serif;font-weight:400;font-size:15px;margin:0 0 4px;color:#40345b}",
-    "#tr-print ul{margin:3px 0 6px 18px;padding:0}",
-    "#tr-print .pr-stem{font-weight:600;margin-top:4px}",
-    "#tr-print .pr-ans{border:1px solid #594a78;min-height:46px;padding:6px 9px;margin-top:4px}",
-    "#tr-print .pr-sec{margin-top:12px;border-top:1px solid #594a78;padding-top:8px;break-inside:avoid}",
-    "#tr-print .pr-clar{display:flex;gap:12px;margin-top:8px;break-inside:avoid}",
-    "#tr-print .pr-clar .tr-face{width:70px;margin:0}",
-    "#tr-print .pr-foot{margin-top:16px;border-top:2px solid #594a78;padding-top:8px;text-align:center;font-size:10px;color:#594a78;break-inside:avoid}"
-  ].join("");
-
-  function printFace(item, srcFace) {
-    var inner = srcFace ? srcFace.innerHTML : "";
-    return "<div class='tr-face" + (item.rev ? " tr-rev" : "") + "'>" + inner + "</div>";
-  }
-  function savePdf() {
-    if (!state) { return; }
-    var spread = SPREADS[state.spreadKey];
-    var area = ensurePrintArea();
-    var chapFaces = $("tr-result").querySelectorAll(".tr-chapter .tr-face");
-    var clarFaces = $("tr-result").querySelectorAll(".tr-clarresult .tr-face");
-    var h = "<div class='pr-head'><div class='pr-brand'>Selena Silvermoon</div><h1>Draw Some Inspiration</h1><div class='pr-sub'>" +
-      esc(SPREAD_LABELS[state.spreadKey] || "") + " | " + esc(new Date().toLocaleDateString()) + "</div></div>";
-    if (state.question) { h += "<p class='pr-q'><b>What I was stuck on:</b> " + esc(state.question) + "</p>"; }
-    h += "<div class='pr-cols'>";
-    state.items.forEach(function (it, idx) {
-      h += "<div class='pr-col'><div class='pr-pos'>" + esc(spread.positions[idx].name) + "</div>" + printFace(it, chapFaces[idx]) +
-        "<div class='pr-name'>" + esc(it.card.name) + (it.rev ? "<span class='pr-tag'>Reversed</span>" : "") + "</div>";
-      if (state.first[idx]) { h += "<div class='pr-gut'><b>First thing that came to mind</b><br>" + nlToBr(state.first[idx]) + "</div>"; }
-      h += "</div>";
-    });
-    h += "</div>";
-    state.items.forEach(function (it, idx) {
-      var ct = contentFor(it);
-      var ans = $("tr-ans" + idx) ? $("tr-ans" + idx).value.trim() : "";
-      h += "<div class='pr-chap'><h2>" + esc(spread.positions[idx].name) + ": " + esc(it.card.name) + (it.rev ? " (reversed)" : "") + "</h2><p>" + esc(ct.line) + "</p>";
-      if (ct.looks.length) {
-        h += "<div><b>In your story, this might look like:</b></div><ul>";
-        ct.looks.forEach(function (l) { h += "<li>" + esc(l) + "</li>"; });
-        h += "</ul>";
-      }
-      h += "<div class='pr-stem'>" + esc(ct.stem) + "</div><div class='pr-ans'>" + nlToBr(ans) + "</div></div>";
-    });
-    h += "<div class='pr-sec'><h2>How the chapters might connect</h2>";
-    buildConnect(state.spreadKey, state.items, state.topic, state.question).forEach(function (p) { h += "<p>" + p + "</p>"; });
-    h += "</div>";
-    var nx = $("tr-next") ? $("tr-next").value.trim() : "";
-    h += "<div class='pr-sec'><h2>My next line</h2><div class='pr-ans'>" + nlToBr(nx) + "</div></div>";
-    if (state.clar.length) {
-      h += "<div class='pr-sec'><h2>Clarifying cards</h2>";
-      state.clar.forEach(function (c, i) {
-        var ca = $("tr-clarans" + i) ? $("tr-clarans" + i).value.trim() : "";
-        h += "<div class='pr-clar'>" + printFace(c.item, clarFaces[i]) + "<div><div><b>Clarifying card " + (i + 1) + "</b> (a nudge for " + esc(state.items[c.target].card.name) + "): " +
-          esc(c.item.card.name) + (c.item.rev ? " (reversed)" : "") + "</div><p>" + esc(c.line) + "</p><div class='pr-stem'>" + esc(c.stem) + "</div><div class='pr-ans'>" + nlToBr(ca) + "</div></div></div>";
-      });
-      h += "</div>";
-    }
-    h += "<div class='pr-foot'>For reflection and storytelling, not fortune telling. Card art: the original 1909 Rider-Waite-Smith deck, illustrated by Pamela Colman Smith (public domain). Made at selenasilvermoon.com/tarot</div>";
-    area.innerHTML = h;
-    var oldTitle = document.title;
-    document.title = "My Draw Some Inspiration story";
-    if (window.print) { window.print(); }
-    document.title = oldTitle;
   }
 
   function copyStory() {
@@ -1429,11 +714,6 @@ body{margin:0;background:#09191f}
       lines.push("");
     });
     lines.push("My next line: " + $("tr-next").value.trim());
-    state.clar.forEach(function (c, i) {
-      lines.push("");
-      lines.push("Clarifying card " + (i + 1) + " (for " + state.items[c.target].card.name + "): " + label(c.item));
-      lines.push(c.stem + " " + ($("tr-clarans" + i) ? $("tr-clarans" + i).value.trim() : ""));
-    });
     var text = lines.join(NL);
     function done() { $("tr-copied").textContent = "Copied. Paste it somewhere you want to keep it."; }
     function fallback() {
@@ -1463,7 +743,7 @@ body{margin:0;background:#09191f}
   function renderManual() {
     var positions = SPREADS[$("tr-spread").value].positions;
     var html = "";
-    function opt(c) { return "<option value='" + c.id + "'>" + esc(c.name) + "</option>"; }
+    function opt(c) { return "<option value='" + c.id + "'>" + esc(c.name) + (STORY[c.id] ? " *" : "") + "</option>"; }
     positions.forEach(function (p, idx) {
       html += "<div class='tr-manualrow'><div class='tr-rowlabel'>" + esc(p.name) + "</div>" +
         "<label for='tr-card" + idx + "'>Card</label><select id='tr-card" + idx + "'><option value=''>Choose a card</option>";
