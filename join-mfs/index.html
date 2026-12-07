@@ -13,20 +13,21 @@ body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color
 .join h1.caps{font:800 30px/1.4 Raleway,Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#f4ecd6;margin:0 0 6px}
 .join .tag{font:400 28px/1.4 "Permanent Marker",cursive;color:#f6e3a6;margin:0 0 20px}
 .join .intro{margin:0 auto 34px;max-width:620px}
-.card{background:#fdfcf8;color:#2a2540;border-top:6px solid #d9c27a;border-radius:6px;padding:32px 28px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.card label{display:block;font-weight:800;color:#5a3fa0;margin:0 0 12px}
-.card .opt{font-weight:500;color:#6b5f94}
-.card input[type=text]+label,.card input[type=text]+label+input{margin-top:0}
-.card form>input,.card>input{margin-bottom:20px}
-.card>input[type=text],.card>input[type=email]{box-sizing:border-box;width:100%;font:500 20px Raleway,Arial,sans-serif;padding:14px;border:2px solid #a89cc2;border-radius:4px;background:#fff;color:#2a2540}
-.card button{margin-top:16px;width:100%;font:800 20px Raleway,Arial,sans-serif;padding:15px;border:0;border-radius:4px;background:#173f52;color:#fff;cursor:pointer}
+.card{max-width:420px;margin:0 auto;box-sizing:border-box;text-align:left;background:linear-gradient(160deg,#2b2150 0%,#5a438c 50%,#1d6070 100%);color:#f3efff;border:1px solid #7a6aa8;border-radius:16px;padding:20px 20px 18px;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.card label{display:block;font-weight:700;font-size:15px;color:#e4dcff;margin:0 0 4px}
+.card .row{display:flex;gap:10px}
+.card .row>div{flex:1;min-width:0}
+.card input[type=text],.card input[type=email]{box-sizing:border-box;width:100%;font:500 16px Raleway,Arial,sans-serif;padding:6px 11px;margin:0 0 12px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.12);color:#f3efff}
+.card input::placeholder{color:#d8d0f0}
+.card input:-webkit-autofill{-webkit-text-fill-color:#f3efff;-webkit-box-shadow:0 0 0 40px #463a6e inset}
+.card button{margin-top:4px;width:100%;font:800 17px Raleway,Arial,sans-serif;padding:9px;border:0;border-radius:10px;background:#f6e3a6;color:#2a2540;cursor:pointer}
 .card button:disabled{opacity:.6;cursor:default}
-.card input:focus-visible,.card button:focus-visible{outline:3px solid #d9c27a;outline-offset:2px}
-.card .small{font-size:16px;color:#6b5f94;margin:16px 0 0}
-.card .msg{margin:16px 0 0;font-weight:700}
+.card input:focus-visible,.card button:focus-visible{outline:2px solid #f6e3a6;outline-offset:2px}
+.card .small{text-align:center;font-size:14px;color:#e4e0f2;margin:14px 0 0}
+.card .msg{text-align:center;margin:12px 0 0;font-size:17px;font-weight:700;border-radius:10px}
 .card .msg:empty{display:none}
-.card .msg.good{background:#e6f3f3;color:#1f4d55;padding:12px}
-.card .msg.bad{background:#fbe9ee;color:#8a2442;padding:12px}
+.card .msg.good{background:#173f52;color:#e6f6f6;padding:10px 12px}
+.card .msg.bad{background:#5c2a48;color:#ffe3ec;padding:10px 12px}
 .trap{position:absolute;left:-9999px}
 .sm-simple{padding:18px 20px;text-align:center;background:#211c38}
 .sm-simple a{font:400 22px "Cinzel Decorative",Georgia,serif;color:#f3efff;text-decoration:none}
@@ -40,11 +41,17 @@ body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color
 <p class="tag">for Bad MFs like you.</p>
 <p class="intro">Source is everything, everywhere, all at once. Your own inner guidance is Source too, in constant conversation with everything else. It's been sending you messages this whole time. In case you didn't get it, here's the memo.</p>
 <form class="card" id="joinForm">
+<div class="row">
+<div>
 <label for="firstName">First name</label>
 <input type="text" id="firstName" name="firstName" autocomplete="given-name" maxlength="60" required>
-<label for="lastName">Last name <span class="opt">(optional)</span></label>
-<input type="text" id="lastName" name="lastName" autocomplete="family-name" maxlength="60">
-<label for="email">Your email address</label>
+</div>
+<div>
+<label for="lastName">Last name</label>
+<input type="text" id="lastName" name="lastName" autocomplete="family-name" maxlength="60" placeholder="Optional">
+</div>
+</div>
+<label for="email">Email address</label>
 <input type="email" id="email" name="email" autocomplete="email" required>
 <div class="trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit">Send me the memos</button>
