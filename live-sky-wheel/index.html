@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Sky Wheel | Selena Silvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#09191f}
+.ssm{position:relative;color:#ded8ee;font:500 20px/1.75 Raleway,Arial,sans-serif;text-align:center;background:linear-gradient(180deg,#211c38 0,#211c38 6%,#3c3254 20%,#25273f 34%,#122c36 52%,#0d222b 76%,#09191f 100%)}
+.ssm *{box-sizing:border-box}
+.ssm h1,.ssm h2,.ssm h3,.ssm .logo{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.35}
+.ssm h1,.ssm h2,.ssm h3{margin:0 0 18px}
+.ssm h1{font-size:clamp(30px,7vw,60px);margin-bottom:6px}
+.ssm h2{font-size:clamp(28px,4.6vw,44px)}
+.ssm h3{font-size:28px;margin:14px 0 8px}
+.ssm p{margin:0 0 20px}
+.ssm a{color:inherit;text-decoration:none}
+.ssm a:focus-visible,.ssm summary:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.ssm .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.ssm .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite,drift 14s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@keyframes drift{50%{transform:translate(9px,-14px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ssm .stars i{animation:none;opacity:.7}}
+.ssm .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+.ssm .join{display:inline-block;color:#ecd9a0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;padding:12px 28px;margin-top:6px}
+.ssm .join:hover{background:#173f52}
+@media (max-width:520px){.ssm .cats{font-size:15px;gap:5px}.ssm .cats .moon{width:13px;height:15px}.ssm .wrap{padding-left:14px;padding-right:14px}}
+@media (max-width:359px){.ssm .cats{font-size:13px;gap:3px}.ssm .cats .moon{width:11px;height:13px}}
+.ssm .app{max-width:1100px;margin:0 auto;padding:12px 12px 40px;text-align:left}
+.ssm .app h2{font-size:36px;margin:0 0 14px}
+.ssm .app h3{font-size:30px;margin:18px 0 8px}
+.ssm .app .card,.ssm .app section.card{border:1px solid #594a78;border-radius:22px;padding:22px 16px;margin:16px 0;background:#211c38;scroll-margin-top:90px}
+.ssm .app .card:hover{border-color:#594a78;background:#211c38}
+.ssm .app input,.ssm .app select,.ssm .app button{font:inherit;max-width:100%;padding:9px 14px;border-radius:4px;border:1px solid #a395bd;background:#fbf8f0;color:#211c38}
+.ssm .app button{background:transparent;color:#ecd9a0;border:1px solid #ecd9a0;border-radius:4px;padding:10px 24px;cursor:pointer}
+.ssm .app button:hover{background:#173f52}
+.ssm .app details{border-top:1px solid #594a78;padding:12px 0}
+.ssm .app summary{cursor:pointer;color:#faf7ff}
+.ssm .app summary span{color:#ecd9a0}
+.ssm .app .soft{color:#b8accb}
+.ssm .app b{color:#ecd9a0}
+.ssm .app .item{border-top:1px solid #594a78;padding:12px 0}
+.ssm .app .item:first-of-type{border-top:0}
+.ssm .app .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ssm .app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.ssm .app .grid label{display:block}
+.ssm .app .grid input{width:100%}
+.ssm .app .grid>*{min-width:0}
+.ssm .app .math{background:#17142a;border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.ssm .app .y{display:inline-block;margin:6px 14px 10px 0}
+.ssm .app .positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:28px}
+.ssm .app .pos{border-top:1px solid #594a78;padding:9px 0}
+.ssm .app #out{overflow-wrap:break-word}
+.ssm .app{font-size:20px}
+.ssm .app .center{text-align:center}
+.ssm .app .eyebrow{margin:34px 0 4px}
+.ssm .app .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.ssm .app .bar.small button{background:transparent;color:#faf7ff;font-size:.9em;padding:7px 18px}
+.ssm .app details.sec{border:1px solid #594a78;border-radius:22px;background:#211c38;margin:12px 0;padding:0;scroll-margin-top:90px}
+.ssm .app details.sec>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;list-style:none}
+.ssm .app details.sec>summary::-webkit-details-marker{display:none}
+.ssm .app details.sec>summary h2{margin:0;font-size:31px;line-height:1.2}
+.ssm .app details.sec>summary::after{content:"+";color:#ecd9a0;font-size:34px;line-height:1}
+.ssm .app details.sec[open]>summary::after{content:"\2212"}
+.ssm .app details.sec>.secbody{padding:0 18px 18px}
+.ssm .app .when{text-align:center}
+.ssm .app svg.wheel{display:block;width:100%;max-width:720px;margin:10px auto;font-family:Raleway,"Segoe UI Symbol","Noto Sans Symbols",sans-serif}
+.ssm .app .key{text-align:center}
+.ssm .app .key span{display:inline-block;margin:0 9px}
+.ssm .app .err{color:#ffb4b4}
+.ssm .app .check input{width:22px;height:22px;vertical-align:-3px}
+.ssm .app #bplace{flex:1;min-width:0;width:100%}
+.ssm .app input,.ssm .app select{min-width:0}
+.ssm .app .item.current{background:#40345b;border-radius:12px;padding:12px}
+.ssm .app [hidden]{display:none!important}
+.ssm .app .zone{border:2px solid var(--edge);border-top-width:10px;border-radius:24px;background:var(--zone);margin:44px 0;padding:6px 12px 18px}
+.ssm .app .z-chart{--zone:#33205a;--edge:#a98ad8}
+.ssm .app .z-prof{--zone:#4a1f43;--edge:#d98bb8}
+.ssm .app .z-sky{--zone:#162f52;--edge:#7fb0df}
+.ssm .app .z-dict{--zone:#123d3c;--edge:#77c2b4}
+.ssm .app .zone .grouphead{text-align:center;margin:0 0 14px;padding-top:18px;scroll-margin-top:90px}
+.ssm .app .zone .grouphead h2{font-size:46px;color:#ecd9a0;margin:0 0 8px;line-height:1.15}
+.ssm .app .zone .soft{color:#d6cce6}
+.ssm .app .controls{justify-content:center}
+.ssm .app .tapnote{text-align:center;font-size:1.15rem;font-weight:700;color:#ecd9a0;margin:14px 0 8px}
+.ssm .app .wheelwrap{position:relative}
+.ssm .app .wheel .tap{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.ssm .app .wheel .spot{fill:transparent;stroke:transparent;stroke-width:3}
+.ssm .app .wheel .tap:hover .spot,.ssm .app .wheel .tap:focus-visible .spot{stroke:#a395bd}
+.ssm .app .wheel .tap.on .spot{stroke:#ecd9a0}
+.ssm .app .wheeltip{position:absolute;z-index:5;box-sizing:border-box;width:min(330px,100%);background:#2b2340;border:2px solid #ecd9a0;border-radius:16px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.6);text-align:left;color:#faf7ff}
+.ssm .app .wheeltip h3{margin:0 40px 8px 0;font-size:1.35rem;color:#ecd9a0}
+.ssm .app .wheeltip p{margin:5px 0;font-size:1.05rem;line-height:1.45}
+.ssm .app .wheeltip .tipclose{position:absolute;top:6px;right:8px;width:40px;height:40px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#faf7ff;font-size:1.7rem;line-height:1;cursor:pointer}
+.ssm .app .wheeltip.sheet{position:fixed;left:10px;right:10px;width:auto;max-height:46vh;overflow:auto;z-index:1000}
+.ssm .app .wheeltip.attop{top:10px}
+.ssm .app .wheeltip.atbottom{bottom:10px}
+.ssm .app .wheel .slice .edge{fill:transparent;stroke:transparent;stroke-width:5;stroke-linejoin:round}
+.ssm .app .wheel .slice:hover .edge,.ssm .app .wheel .slice:focus-visible .edge{stroke:#b99ad8}
+.ssm .app .wheel .slice.on .edge{stroke:#fff}
+.ssm .app .wheeltip .more{font-weight:400}
+.ssm .app .wheeltip h4{margin:14px 0 4px;font-size:1.15rem;color:#ecd9a0}
+.ssm .app .wheeltip.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 20px));max-height:84vh;overflow:auto;z-index:1000;box-shadow:0 0 0 100vmax rgba(5,2,12,.6)}
+.ssm .app .wheeltip .agebtn{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;width:100%;box-sizing:border-box;margin:7px 0;padding:11px 14px;border:1px solid #a395bd;border-radius:12px;background:#211c38;color:#faf7ff;font:inherit;font-size:1rem;text-align:left;cursor:pointer}
+.ssm .app .wheeltip .agebtn span{flex:1 1 220px}
+.ssm .app .wheeltip .agebtn em{font-style:normal;color:#ecd9a0}
+.ssm .app .wheeltip .agebtn.isnow{border:2px solid #ecd9a0;background:#594a78}
+.ssm .app .wheeltip.modal .tipclose,.ssm .app .wheeltip.sheet .tipclose{position:sticky;top:0;float:right;margin:-8px -10px 0 8px;background:#594a78;z-index:2}
+.ssm .app .wheeltip.modal h3,.ssm .app .wheeltip.sheet h3{margin-right:0}
+.ssm .app .z-save{--zone:#3d2a14;--edge:#d9b672}
+.ssm .app fieldset.bdate{border:0;padding:0;margin:12px 0}
+.ssm .app fieldset.bdate legend{padding:0;font-weight:700}
+.ssm .app .dategrid{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:12px}
+.ssm .app .dategrid label{min-width:0}
+.ssm .app .dategrid select,.ssm .app .dategrid input{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:520px){.ssm .app .dategrid{grid-template-columns:1fr 1fr}.ssm .app .dategrid label:first-child{grid-column:1/-1}}
+#report{display:none}
+.ssm .darktop{position:relative;overflow:hidden;background:linear-gradient(180deg,#211c38,#3c3254)}
+.ssm .darktop .stars{position:absolute}
+.ssm .darktop>.hero,.ssm .darktop>.topbar{position:relative;z-index:1}
+.ssm .pagehero{padding:38px 0 8px}
+.ssm .pagehero .eyebrow{letter-spacing:.3em;text-transform:uppercase}
+.ssm .app.topbar{padding-top:4px;padding-bottom:26px}
+.ssm .midbg{position:relative;background:#f4ecdc}
+.ssm .app{font-variant-numeric:lining-nums}
+.ssm .app svg text{font-variant-numeric:lining-nums}
+.ssm .app h1,.ssm .app h2,.ssm .app h3{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400}
+.ssm .app h2{font-size:clamp(24px,4.4vw,34px);line-height:1.35}
+.ssm .app h3{font-size:clamp(21px,3.6vw,26px);line-height:1.35}
+.ssm .app details.sec{border-radius:6px;background:#211c38}
+.ssm .app details.sec>summary h2{font-size:clamp(21px,3.6vw,28px);line-height:1.35}
+.ssm .app .zone{border:0;border-radius:6px}
+.ssm .app .z-chart{--zone:#594a78}
+.ssm .app .z-prof{--zone:#40345b}
+.ssm .app .z-sky{--zone:#173f52}
+.ssm .app .z-save{--zone:#211c38;background:#211c38}
+.ssm .app .z-dict{--zone:#0e2c38}
+.ssm .app .zone .grouphead h2{font-size:clamp(27px,5.4vw,42px);color:#f3efff;line-height:1.3}
+.ssm .app .wheeltip,.ssm .app .wheeltip h3{line-height:1.5}
+.ssm .midbg .app>p.soft{color:#3c3254;text-align:center}
+.ssm .triplemoon svg{fill:#4a2f6b}
+@media print{@page{margin:.6in}
+html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+body.hasreport>*:not(#report){display:none !important}
+#report{display:block;color:#1c0f2f;font:11.5pt/1.5 Raleway,Arial,sans-serif;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#report h1,#report h2,#report h3{font-family:Georgia,serif;color:#594a78;line-height:1.25;break-after:avoid}
+#report h1{font-size:28pt;margin:.2em 0}
+#report .rcover{text-align:center;border-bottom:3px solid #8d6ca9;padding-bottom:12px;margin-bottom:12px}
+#report .rcover p{margin:2px 0}
+#report .rbrand,#report .rname{font-family:Georgia,serif;font-size:15pt;color:#594a78}
+#report .rmade{color:#5b4b73;font-size:10pt}
+#report .rpart+.rpart{break-before:page}
+#report h2{font-size:20pt;border-bottom:2px solid #8d6ca9;padding-bottom:4px;margin:0 0 10px}
+#report h3{font-size:15pt;margin:18px 0 6px}
+#report h4{font-size:12pt;color:#594a78;margin:10px 0 2px;break-after:avoid}
+#report p{margin:4px 0}
+#report .item,#report .math{break-inside:avoid;border-left:3px solid #b99ad8;padding:2px 0 2px 10px;margin:8px 0}
+#report .rsub,#report .rwheel,#report .pos{break-inside:avoid}
+#report .soft{color:#4b3a66}
+#report svg.wheel{display:block;width:100%;max-width:5.6in;height:auto;margin:8px auto;break-inside:avoid}
+#report .key{text-align:center;font-size:10pt}
+#report .key span{display:inline-block;margin:0 6px}
+}
+.ssm .triplemoon{padding:34px 12px}
+.ssm .triplemoon svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto}
+.ssm .app .playbar{display:flex;gap:16px;align-items:center;max-width:720px;margin:6px auto}
+.ssm .app .playbar input[type=range]{flex:1;min-width:0;width:100%;height:36px;accent-color:#ecd9a0;padding:0;background:transparent;border:0}
+.ssm .app #cityin{flex:1;min-width:0;width:100%}
+.ssm .app .when{text-align:center;margin:4px 0}
+.ssm .app .linkbtn{display:inline-block;color:#ecd9a0;border:1px solid #ecd9a0;border-radius:4px;padding:10px 24px;font:inherit}
+.ssm .app .linkbtn:hover{background:#173f52}
+.ssm .app #wkey{margin:6px 0}
+/* Silvermoon shared header and footer */
+.sm-head,.sm-foot{font:500 15px/1.5 Raleway,Arial,sans-serif;color:#ded8ee;background:#211c38}
+.sm-head *,.sm-foot *{box-sizing:border-box}
+.sm-head a,.sm-foot a{color:inherit;text-decoration:none}
+.sm-head a:hover,.sm-foot a:hover{color:#ecd9a0}
+.sm-head a:focus-visible,.sm-head summary:focus-visible,.sm-foot a:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.sm-head{position:sticky;top:0;z-index:50;border-bottom:1px solid #3c3254}
+.sm-bar{position:relative;max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sm-logo{font:400 22px/1.3 "Cinzel Decorative",Georgia,serif;color:#f3efff;white-space:nowrap}
+.sm-row{display:flex;align-items:center;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.sm-row a{white-space:nowrap;padding:0 13px;border-left:1px solid #594a78}
+.sm-row a:first-child{border-left:0}
+.sm-row a:last-child{padding-right:0;color:#ecd9a0}
+.sm-row a[aria-current=page],.sm-panel a[aria-current=page]{color:#f3efff;text-decoration:underline;text-decoration-color:#ecd9a0;text-underline-offset:6px}
+.sm-soc{position:relative;border-left:1px solid #594a78}
+.sm-soc summary{list-style:none;cursor:pointer;padding:0 13px;white-space:nowrap}
+.sm-soc summary::-webkit-details-marker{display:none}
+.sm-soc summary:hover,.sm-soc[open] summary{color:#ecd9a0}
+.sm-row .sm-dd{position:absolute;right:0;top:calc(100% + 18px);width:250px;background:#2b2340;border:1px solid #a395bd;padding:8px 0;letter-spacing:0;text-transform:none;font-size:16px;z-index:60}
+.sm-row .sm-dd .sm-ddh{display:block;padding:6px 20px 8px;font-size:13px;color:#b6adcc;border-bottom:1px solid #594a78;margin-bottom:4px}
+.sm-row .sm-dd a,.sm-panel .sm-sub a{display:flex;align-items:center;gap:12px;border:0;padding:9px 20px;color:#ded8ee}
+.sm-row .sm-dd svg,.sm-panel .sm-sub svg{width:18px;height:18px;fill:#ecd9a0;flex:none}
+.sm-row .sm-dd a:last-child{padding-right:20px;color:#ded8ee}
+.sm-panel .sm-sub a{padding:8px 20px 8px 38px}
+.sm-menu{display:none}
+.sm-menu summary{list-style:none;cursor:pointer;font-size:30px;line-height:1;padding:4px 8px;color:#f3efff}
+.sm-menu summary::-webkit-details-marker{display:none}
+.sm-panel{position:absolute;right:14px;top:100%;width:min(270px,calc(100% - 28px));background:#2b2340;border:1px solid #a395bd;padding:6px 0;text-align:left}
+.sm-panel a,.sm-panel details summary{display:block;padding:10px 20px;font-size:16px;line-height:1.5;font-weight:500;color:#ded8ee}
+.sm-panel details summary{cursor:pointer}
+.sm-panel .sm-sub a{padding:7px 20px 7px 38px;color:#cdc6e8}
+.sm-panel .sm-join{color:#ecd9a0}
+.sm-foot{position:relative;z-index:1;border-top:1px solid #3c3254;padding:40px 20px 26px;text-align:center}
+.sm-foot .sm-logo{display:block;margin:0 0 10px}
+.sm-foot p{margin:0 auto 22px;max-width:720px;font-size:17px}
+.sm-foot .sm-row{justify-content:center;flex-wrap:wrap}
+.sm-tools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:24px 0 8px;font-size:16px}
+.sm-tools svg{width:16px;height:18px;flex:none}
+.sm-social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 0}
+.sm-social a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #594a78;border-radius:50%}
+.sm-social a:hover{border-color:#ecd9a0}
+.sm-social svg{width:19px;height:19px;fill:#ecd9a0}
+.sm-foot .sm-copy{margin:30px auto 0;font-size:14px;color:#b6adcc}
+@media (max-width:960px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
+@media (max-width:700px){.sm-foot .sm-row a{border-left:0;padding:6px 12px}.sm-foot .sm-row a:last-child{padding-right:12px}}
+</style>
+</head>
+<body>
+<header class="sm-head"><div class="sm-bar">
+<a class="sm-logo" href="/">Selena Silvermoon</a>
+<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><details class="sm-soc"><summary>Find Me &#9662;</summary><div class="sm-dd"><span class="sm-ddh">Find me on social media</span><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div></details><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
+<details class="sm-menu"><summary aria-label="Menu">&#9776;</summary><div class="sm-panel">
+<a href="/">Home</a>
+<details><summary>Explore &#9662;</summary><div class="sm-sub"><a href="/tarot/">Tarot</a><a href="/astrology/">Astrology</a><a href="/numerology/">Numerology</a><a href="/explore-your-human-design/">Human Design</a><a href="/silvermoon-grimoire/">Grimoire</a></div></details>
+<a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><details><summary>Find Me On Social Media &#9662;</summary><div class="sm-sub"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div></details><a class="sm-join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a>
+</div></details>
+</div></header>
+
+<div class="ssm" id="home">
+
+<div class="darktop">
+<div class="stars" aria-hidden="true"><i style="left:37.0%;top:37.5%;width:1px;height:1px;animation-delay:-0.8s,-0.6s"></i><i style="left:24.7%;top:99.9%;width:1px;height:1px;animation-delay:-0.8s,-9.0s"></i><i style="left:48.7%;top:39.0%;width:2px;height:2px;animation-delay:-2.3s,-12.6s"></i><i style="left:9.0%;top:23.4%;width:2px;height:2px;animation-delay:-0.1s,-3.7s"></i><i style="left:47.4%;top:91.1%;width:2px;height:2px;animation-delay:-2.9s,-9.3s"></i><i style="left:99.2%;top:6.3%;width:1px;height:1px;animation-delay:-2.5s,-5.3s"></i><i style="left:33.8%;top:69.1%;width:1px;height:1px;animation-delay:-2.0s,-9.1s"></i><i style="left:58.2%;top:14.2%;width:1px;height:1px;animation-delay:-0.3s,-13.2s"></i><i style="left:70.2%;top:14.8%;width:2px;height:2px;animation-delay:-3.4s,-6.4s"></i><i style="left:88.1%;top:28.6%;width:3px;height:3px;animation-delay:-1.4s,-12.3s"></i><i style="left:15.8%;top:60.1%;width:1px;height:1px;animation-delay:-2.1s,-4.4s"></i><i style="left:95.0%;top:84.3%;width:2px;height:2px;animation-delay:-2.0s,-2.8s"></i><i style="left:35.6%;top:28.4%;width:1px;height:1px;animation-delay:-2.6s,-11.3s"></i><i style="left:91.3%;top:54.5%;width:3px;height:3px;animation-delay:-1.4s,-12.7s"></i><i style="left:34.3%;top:26.7%;width:2px;height:2px;animation-delay:-1.7s,-5.3s"></i><i style="left:17.5%;top:39.6%;width:2px;height:2px;animation-delay:-0.7s,-9.3s"></i><i style="left:20.2%;top:76.6%;width:1px;height:1px;animation-delay:-1.2s,-0.2s"></i><i style="left:34.2%;top:17.0%;width:2px;height:2px;animation-delay:-1.7s,-3.2s"></i><i style="left:56.4%;top:40.7%;width:2px;height:2px;animation-delay:-0.3s,-1.0s"></i><i style="left:3.4%;top:66.3%;width:1px;height:1px;animation-delay:-3.1s,-7.4s"></i><i style="left:80.8%;top:50.5%;width:1px;height:1px;animation-delay:-2.8s,-13.7s"></i><i style="left:19.0%;top:91.3%;width:1px;height:1px;animation-delay:-1.4s,-9.2s"></i><i style="left:74.4%;top:35.1%;width:1px;height:1px;animation-delay:-3.9s,-0.0s"></i><i style="left:21.0%;top:87.5%;width:2px;height:2px;animation-delay:-0.1s,-13.5s"></i><i style="left:17.2%;top:33.8%;width:3px;height:3px;animation-delay:-1.7s,-1.7s"></i><i style="left:60.5%;top:49.7%;width:1px;height:1px;animation-delay:-1.9s,-2.2s"></i><i style="left:10.8%;top:72.1%;width:1px;height:1px;animation-delay:-2.6s,-10.1s"></i><i style="left:72.6%;top:71.5%;width:3px;height:3px;animation-delay:-1.9s,-5.5s"></i><i style="left:45.5%;top:5.1%;width:2px;height:2px;animation-delay:-0.2s,-1.6s"></i><i style="left:72.5%;top:70.8%;width:1px;height:1px;animation-delay:-2.4s,-0.3s"></i><i style="left:82.9%;top:52.8%;width:2px;height:2px;animation-delay:-3.9s,-10.5s"></i><i style="left:50.3%;top:70.5%;width:3px;height:3px;animation-delay:-0.8s,-3.2s"></i><i style="left:38.4%;top:52.0%;width:3px;height:3px;animation-delay:-0.8s,-4.1s"></i><i style="left:90.9%;top:74.3%;width:2px;height:2px;animation-delay:-3.7s,-13.7s"></i><i style="left:63.2%;top:8.0%;width:1px;height:1px;animation-delay:-1.7s,-10.4s"></i><i style="left:51.6%;top:62.5%;width:2px;height:2px;animation-delay:-3.8s,-11.0s"></i><i style="left:65.1%;top:10.9%;width:2px;height:2px;animation-delay:-1.9s,-5.3s"></i><i style="left:84.7%;top:31.2%;width:3px;height:3px;animation-delay:-1.2s,-8.6s"></i><i style="left:93.6%;top:72.8%;width:3px;height:3px;animation-delay:-3.3s,-8.5s"></i><i style="left:67.3%;top:19.6%;width:2px;height:2px;animation-delay:-3.3s,-7.1s"></i><i style="left:26.9%;top:6.9%;width:1px;height:1px;animation-delay:-2.9s,-3.8s"></i><i style="left:78.0%;top:62.5%;width:2px;height:2px;animation-delay:-3.3s,-13.8s"></i><i style="left:80.4%;top:50.4%;width:2px;height:2px;animation-delay:-1.1s,-12.4s"></i><i style="left:24.5%;top:24.6%;width:2px;height:2px;animation-delay:-1.0s,-7.1s"></i><i style="left:25.0%;top:81.3%;width:2px;height:2px;animation-delay:-2.4s,-11.6s"></i><i style="left:49.7%;top:10.6%;width:2px;height:2px;animation-delay:-0.4s,-1.2s"></i><i style="left:78.0%;top:99.3%;width:1px;height:1px;animation-delay:-3.7s,-11.0s"></i><i style="left:2.2%;top:19.1%;width:1px;height:1px;animation-delay:-1.1s,-1.3s"></i><i style="left:86.9%;top:90.5%;width:2px;height:2px;animation-delay:-3.7s,-1.3s"></i><i style="left:35.8%;top:98.1%;width:3px;height:3px;animation-delay:-0.3s,-11.1s"></i><i style="left:85.9%;top:65.4%;width:1px;height:1px;animation-delay:-1.5s,-11.6s"></i><i style="left:72.5%;top:60.0%;width:1px;height:1px;animation-delay:-1.3s,-4.2s"></i><i style="left:96.7%;top:6.6%;width:2px;height:2px;animation-delay:-3.6s,-12.8s"></i><i style="left:34.8%;top:16.0%;width:3px;height:3px;animation-delay:-1.0s,-5.5s"></i><i style="left:72.8%;top:6.5%;width:2px;height:2px;animation-delay:-2.1s,-1.2s"></i><i style="left:33.7%;top:19.9%;width:1px;height:1px;animation-delay:-3.8s,-0.8s"></i><i style="left:82.5%;top:55.9%;width:1px;height:1px;animation-delay:-1.3s,-12.3s"></i><i style="left:47.9%;top:56.3%;width:3px;height:3px;animation-delay:-3.7s,-14.0s"></i><i style="left:22.5%;top:21.8%;width:1px;height:1px;animation-delay:-0.7s,-1.9s"></i><i style="left:6.1%;top:88.7%;width:2px;height:2px;animation-delay:-2.3s,-8.6s"></i><i style="left:81.4%;top:43.7%;width:2px;height:2px;animation-delay:-2.7s,-10.3s"></i><i style="left:69.2%;top:98.3%;width:2px;height:2px;animation-delay:-2.0s,-5.1s"></i><i style="left:18.7%;top:26.6%;width:3px;height:3px;animation-delay:-3.8s,-11.7s"></i><i style="left:50.0%;top:97.2%;width:2px;height:2px;animation-delay:-2.1s,-13.1s"></i><i style="left:80.7%;top:56.9%;width:2px;height:2px;animation-delay:-1.6s,-1.9s"></i><i style="left:64.7%;top:12.4%;width:2px;height:2px;animation-delay:-1.6s,-0.5s"></i><i style="left:50.7%;top:29.6%;width:2px;height:2px;animation-delay:-1.5s,-0.4s"></i><i style="left:83.0%;top:1.4%;width:1px;height:1px;animation-delay:-3.3s,-6.3s"></i><i style="left:76.8%;top:84.2%;width:1px;height:1px;animation-delay:-2.3s,-8.1s"></i><i style="left:37.3%;top:50.2%;width:1px;height:1px;animation-delay:-4.0s,-10.0s"></i><i style="left:98.6%;top:35.8%;width:2px;height:2px;animation-delay:-3.8s,-9.1s"></i><i style="left:84.3%;top:64.6%;width:2px;height:2px;animation-delay:-1.9s,-8.1s"></i><i style="left:75.3%;top:43.0%;width:2px;height:2px;animation-delay:-3.0s,-9.4s"></i><i style="left:92.9%;top:66.3%;width:1px;height:1px;animation-delay:-2.6s,-0.9s"></i><i style="left:51.0%;top:48.4%;width:1px;height:1px;animation-delay:-1.9s,-2.4s"></i><i style="left:64.7%;top:78.6%;width:1px;height:1px;animation-delay:-3.1s,-10.4s"></i><i style="left:68.4%;top:45.4%;width:3px;height:3px;animation-delay:-1.2s,-5.6s"></i><i style="left:44.7%;top:62.9%;width:2px;height:2px;animation-delay:-2.0s,-9.2s"></i><i style="left:13.6%;top:97.1%;width:2px;height:2px;animation-delay:-0.4s,-10.0s"></i><i style="left:36.2%;top:57.3%;width:2px;height:2px;animation-delay:-0.8s,-7.3s"></i><i style="left:17.4%;top:14.6%;width:3px;height:3px;animation-delay:-3.3s,-1.2s"></i><i style="left:21.8%;top:63.6%;width:2px;height:2px;animation-delay:-1.0s,-12.3s"></i><i style="left:95.6%;top:1.4%;width:1px;height:1px;animation-delay:-1.8s,-11.6s"></i><i style="left:31.4%;top:97.7%;width:2px;height:2px;animation-delay:-2.9s,-10.3s"></i><i style="left:30.2%;top:31.1%;width:3px;height:3px;animation-delay:-0.2s,-3.0s"></i><i style="left:85.5%;top:41.5%;width:2px;height:2px;animation-delay:-3.6s,-0.0s"></i><i style="left:51.6%;top:20.3%;width:1px;height:1px;animation-delay:-3.7s,-10.6s"></i><i style="left:90.6%;top:42.5%;width:2px;height:2px;animation-delay:-0.6s,-2.0s"></i><i style="left:93.6%;top:43.6%;width:2px;height:2px;animation-delay:-0.2s,-5.7s"></i><i style="left:99.0%;top:28.5%;width:1px;height:1px;animation-delay:-3.1s,-4.4s"></i></div>
+<div class="hero pagehero"><div class="wrap">
+<p class="eyebrow">Astrology</p>
+<h1>Live Sky Wheel</h1>
+<p class="narrow">Watch the houses stay in place while the zodiac turns around them. See the sky for right now, or play back a day, a week, a month or a year.</p>
+</div></div>
+<div class="app topbar">
+<div class="bar">
+<button type="button" data-jump="where">Where and When</button>
+<button type="button" data-jump="zwheel">The Wheel</button>
+<button type="button" data-jump="howto">How to Read It</button>
+<a class="linkbtn" href="/astrology/">My Astrology Page</a>
+</div>
+<div class="bar small">
+<button type="button" id="openall">Open all sections</button>
+<button type="button" id="closeall">Close all sections</button>
+</div>
+</div>
+</div>
+<div class="midbg"><main class="app">
+<p id="out" class="err" role="alert"></p>
+<div class="zone z-chart">
+<div class="grouphead" id="zwhere"><h2>Where and When</h2></div>
+<details class="sec" id="where" open><summary><h2>Choose a place and a moment</h2></summary><div class="secbody">
+<p id="locstatus" role="status"></p>
+<p><button type="button" id="usegeo">Use my exact location</button></p>
+<p class="soft center">Or search for any city:</p>
+<div class="controls"><input type="text" id="cityin" placeholder="City, State or Country" autocomplete="off"><button type="button" id="findplace">Find place</button></div>
+<p><select id="placepick" hidden aria-label="Matching places"></select></p>
+<p id="placemsg" class="soft center" role="status"></p>
+<fieldset class="bdate"><legend>Date at that place</legend><div class="dategrid">
+<label>Month <select id="vmonth"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+<label>Day <input type="text" id="vday" inputmode="numeric" maxlength="2" placeholder="Day" autocomplete="off"></label>
+<label>Year <input type="text" id="vyear" inputmode="numeric" maxlength="4" placeholder="Year" autocomplete="off"></label>
+</div></fieldset>
+<p><label>Time <input type="time" id="vtime"></label></p>
+<p class="soft">Enter the clock time at the place you chose.</p>
+<div class="bar"><button type="button" id="showmoment">Show this moment</button><button type="button" id="nowbtn">Back to live</button></div>
+<p id="momenterr" class="err" role="alert"></p>
+<p class="soft">This page does not save or send your location. If you tap Use my exact location, your device gives it to this page only. A city search sends the city name you type to Open-Meteo to find it.</p>
+</div></details>
+</div>
+
+<div class="zone z-sky">
+<div class="grouphead" id="zwheel"><h2>The Wheel</h2>
+<p id="moment" class="when" role="status"></p>
+<p id="place" class="when soft"></p></div>
+<div id="wheelbox"></div>
+<div class="playbar">
+<button type="button" id="playbtn">Play</button>
+<input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Move through time">
+</div>
+<p id="rangetext" class="soft center"></p>
+<div class="controls">
+<label>Play the <select id="win"><option value="day">24 hours</option><option value="week">7 days</option><option value="month">30 days</option><option value="year">1 year</option></select></label>
+<label><select id="dir" aria-label="Before or after the moment shown"><option value="before">before</option><option value="after">after</option></select> the moment shown</label>
+<label>Speed <select id="speed"><option value="2">Slow</option><option value="1" selected>Normal</option><option value="0.5">Fast</option></select></label>
+</div>
+<div id="readout"></div>
+<div class="controls">
+<label>House system <select id="hsys"><option value="placidus" selected>Placidus</option><option value="whole">Whole Sign</option></select></label>
+<label class="check"><input type="checkbox" id="showasp" checked> Lines between planets (aspects)</label>
+<label class="check"><input type="checkbox" id="extras" checked> Chiron, Lilith and lunar nodes</label>
+</div>
+<div id="wkey"></div>
+<details class="sec" id="details"><summary><h2>Details for this moment</h2></summary><div class="secbody" id="detailsbody"><p>Pause the wheel to see the details.</p></div></details>
+</div>
+
+<div class="zone z-prof">
+<div class="grouphead" id="zread"><h2>How to Read It</h2></div>
+<details class="sec" id="howto"><summary><h2>What you are looking at</h2></summary><div class="secbody">
+<h4>The houses stay put</h4>
+<p>The 12 numbered houses are fixed areas of life. House 1 is always on the left, and the numbers run counterclockwise.</p>
+<h4>The zodiac turns</h4>
+<p>The signs always stay in the same order, but the whole ring turns once a day as the Earth spins. About every 2 hours, a new sign comes up on the left. That sign is the rising sign, marked AC.</p>
+<h4>The Sun's daily path</h4>
+<p>The Sun rises at the AC on the left, climbs to the Midheaven (MC) at the top at midday, sets on the right and is at the bottom at midnight. The planets follow the same turning ring, and they drift slowly through the signs over days, months and years.</p>
+<h4>Why the place matters</h4>
+<p>The rising sign and the house sizes depend on where you are standing. A city far from the place shown can have a different rising sign at the same moment.</p>
+<h4>Placidus and Whole Sign</h4>
+<p>Placidus is the default. Its houses can be different sizes, and they stretch and shrink as the wheel turns. Whole Sign gives every house exactly one sign, so the ring moves in a step about every 2 hours. Placidus cannot be calculated very far north or south, so the page switches to Whole Sign there and tells you.</p>
+<h4>Lines between planets</h4>
+<p>A line joins two planets that form an aspect. <span style="color:#8fcf9f">Green</span> is a trine, <span style="color:#7fb8c9">blue</span> is a sextile, <span style="color:#e29a9a">red</span> is a square and <span style="color:#e2b07a">orange</span> is an opposition. Conjunctions are planets next to each other, so they have no line. You can turn the lines off.</p>
+<p>Tap any sign, house, planet or point on the wheel for what it means.</p>
+</div></details>
+</div>
+
+</main></div>
+<footer class="sm-foot">
+<a class="sm-logo" href="/">Selena Silvermoon</a>
+<p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>
+<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
+<div class="sm-tools"><a href="/tarot/">Tarot</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="/astrology/">Astrology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/numerology/">Numerology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="/explore-your-human-design/">Human Design</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/silvermoon-grimoire/">Grimoire</a></div>
+<div class="sm-social" aria-label="Follow Selena"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>
+<p class="sm-copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+
+if(!window.Astronomy){document.getElementById("out").textContent="The planet calculation library did not load. Check your connection and refresh the page.";}
+const A=window.Astronomy;
+const SIGNS=[
+["Aries","♈","Fire","Cardinal","courage, beginnings, direct action"],
+["Taurus","♉","Earth","Fixed","steadiness, the body, comfort, values"],
+["Gemini","♊","Air","Mutable","curiosity, words, learning, many options"],
+["Cancer","♋","Water","Cardinal","feelings, memory, home, protection"],
+["Leo","♌","Fire","Fixed","creativity, heart, play, being seen"],
+["Virgo","♍","Earth","Mutable","details, usefulness, health, refining"],
+["Libra","♎","Air","Cardinal","relationship, balance, fairness, beauty"],
+["Scorpio","♏","Water","Fixed","depth, truth, intensity, release"],
+["Sagittarius","♐","Fire","Mutable","meaning, freedom, belief, exploration"],
+["Capricorn","♑","Earth","Cardinal","structure, responsibility, long goals"],
+["Aquarius","♒","Air","Fixed","community, originality, the future"],
+["Pisces","♓","Water","Mutable","intuition, compassion, dreams, surrender"]];
+/* name: [symbol, what it rules, short theme, retrograde meaning] */
+const P={
+Sun:["☉","identity, vitality, purpose","your sense of self",""],
+Moon:["☽","emotions, needs, habits, memory","your feelings and habits",""],
+Mercury:["☿","thinking, talking, tech, travel","your mind and messages","Review, reread and rethink. Check messages, plans and tech twice."],
+Venus:["♀","love, values, money, beauty","love and what you value","Reconsider relationships, spending, taste and self-worth."],
+Mars:["♂","drive, anger, courage, action","your drive and temper","Energy turns inward. Rework your approach before pushing."],
+Jupiter:["♃","growth, luck, belief, wisdom","growth and belief","Growth happens inwardly. Revisit what you believe and where you are overextended."],
+Saturn:["♄","limits, discipline, time, responsibility","structure and responsibility","Review commitments, boundaries and the rules you hold yourself to."],
+Uranus:["♅","change, surprise, freedom, awakening","change and freedom","Change brews internally before it shows outside."],
+Neptune:["♆","dreams, intuition, spirit, illusion","dreams and intuition","The fog can thin. Look honestly at ideals and wishful thinking."],
+Pluto:["♇","power, endings, rebirth, the hidden","power and transformation","Deep inner clearing. Notice control, fear and what is ready to end."]};
+const ASPECTS=[
+["Conjunction","☌",0,8,"Two planets together. Their energies blend and amplify each other.","A blend of"],
+["Sextile","⚹",60,4,"A friendly opening. It helps most when you act on it.","An opening between"],
+["Square","□",90,6,"Friction and tension that push you to do something.","Friction between"],
+["Trine","△",120,6,"Easy flow. Support and natural talent, easy to take for granted.","Easy flow between"],
+["Opposition","☍",180,8,"Two sides facing off. It asks for awareness and balance, and often shows up through other people.","A tug-of-war between"]];
+const names=Object.keys(P), DAY=864e5, $=id=>document.getElementById(id);
+const lon=(b,d)=>A.Ecliptic(A.GeoVector(b,d,true)).elon;
+const diff=(a,b)=>((a-b+540)%360)-180;
+const speed=(b,d)=>diff(lon(b,new Date(+d+DAY/4)),lon(b,new Date(+d-DAY/4)))*2;
+const signOf=l=>Math.floor(l/30)%12;
+function pos(l){let m=Math.floor((l%30)*60);return Math.floor(m/60)+"° "+String(m%60).padStart(2,"0")+"′"}
+const fmt=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+const fmtT=d=>d.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+/* Search forward until test(date) changes, then narrow it down */
+function nextChange(d,test,step,max){
+ const start=test(d);
+ for(let t=+d+step;t<=+d+max;t+=step){
+  if(test(new Date(t))!==start){
+   let lo=t-step,hi=t;
+   while(hi-lo>6e4){const mid=(lo+hi)/2; test(new Date(mid))===start?lo=mid:hi=mid}
+   return new Date(hi);
+  }
+ }
+ return null;
+}
+function phase(d){
+ const a=A.MoonPhase(d);
+ const list=["New Moon","Waxing Crescent","First Quarter","Waxing Gibbous","Full Moon","Waning Gibbous","Last Quarter","Waning Crescent"];
+ const mean=["Beginnings. Set intentions.","Take first small steps.","Meet obstacles and decide.","Adjust and refine.","Culmination, clarity, big feelings.","Share and absorb what you learned.","Let go of what is not working.","Rest, clear and prepare."];
+ const i=Math.floor(((a+22.5)%360)/45);
+ return {name:list[i],mean:mean[i],lit:Math.round((1-Math.cos(a*Math.PI/180))*50)};
+}
+function aspects(d){
+ const out=[], later=new Date(+d+DAY/24);
+ const L={},N={};
+ names.forEach(n=>{L[n]=lon(n,d);N[n]=lon(n,later)});
+ for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
+  const a=names[i],b=names[j];
+  const sep=Math.abs(diff(L[a],L[b])), sep2=Math.abs(diff(N[a],N[b]));
+  for(const asp of ASPECTS){
+   const orb=Math.abs(sep-asp[2]);
+   if(orb<=asp[3]) out.push({a,b,asp,orb,applying:Math.abs(sep2-asp[2])<orb});
+  }
+ }
+ return out.sort((x,y)=>x.orb-y.orb);
+}
+
+/* ---------- extra points: Chiron and lunar nodes ---------- */
+const J2000=2451545;
+/* Chiron starting positions from NASA JPL Horizons (Sun centered, equatorial J2000, AU and AU per day) */
+const CHIRON_EPOCHS=[
+[2422324.5,18.67025180103277,1.659275842564366,1.687982962318937,-2.980401474938732e-4,2.967739804152703e-3,9.128881745576694e-4],
+[2429629.5,-3.307696673201593,10.03862494484166,2.944012592537079,-4.532441501806064e-3,-3.175653849895393e-3,-1.278621057447962e-3],
+[2436934.5,13.67887536845391,-8.709998284300646,-1.878805089985773,3.030560084249811e-3,2.172851702846972e-3,8.688362551752307e-4],
+[2444239.5,12.60923342273589,10.76696577272292,4.159029511851374,-3.100004380637982e-3,1.793095507832234e-3,3.683837999212748e-4],
+[2451544.5,-3.532082800158515,-8.673587566473985,-2.935491687582515,4.970678433214026e-3,-3.627773228369622e-3,-8.262541284877823e-4],
+[2458849.5,18.74979015362379,0.9060856546860300,1.445166327813159,-5.188250854659226e-5,2.988627503816386e-3,9.318734045501728e-4],
+[2466154.5,-1.878330141750106,10.99286849360305,3.325776671634062,-4.676386182360859e-3,-2.507129249365376e-3,-1.075315594353350e-3],
+[2473459.5,12.62354727650398,-9.393282860393686,-2.158836809284740,3.324110773316888e-3,1.964270100771349e-3,8.216053434901922e-4]];
+const chironCache=new Map();
+const ttTime=jd=>A.AstroTime.FromTerrestrialTime(jd-J2000);
+function stepSim(state,jd0,jd1){
+ const t0=ttTime(jd0);
+ const sim=new A.GravitySimulator(A.Body.Sun,t0,[new A.StateVector(state[0],state[1],state[2],state[3],state[4],state[5],t0)]);
+ const n=Math.max(1,Math.ceil(Math.abs(jd1-jd0)/5));
+ let s;
+ for(let i=1;i<=n;i++) s=sim.Update(ttTime(jd0+(jd1-jd0)*i/n))[0];
+ return [s.x,s.y,s.z,s.vx,s.vy,s.vz];
+}
+function chironLon(d){
+ const time=A.MakeTime(d), jd=time.tt+J2000;
+ let e=CHIRON_EPOCHS[0];
+ for(const x of CHIRON_EPOCHS) if(Math.abs(x[0]-jd)<Math.abs(e[0]-jd)) e=x;
+ const dir=jd>=e[0]?1:-1, steps=Math.floor(Math.abs(jd-e[0])/40);
+ let key=e[0]+":0", state=e.slice(1), at=e[0], k=steps;
+ while(k>0&&!chironCache.has(e[0]+":"+dir*k)) k--;
+ if(k>0){state=chironCache.get(e[0]+":"+dir*k);at=e[0]+dir*40*k}
+ for(let i=k+1;i<=steps;i++){state=stepSim(state,at,e[0]+dir*40*i);at=e[0]+dir*40*i;chironCache.set(e[0]+":"+dir*i,state)}
+ if(Math.abs(jd-at)>1e-6) state=stepSim(state,at,jd);
+ const earth=A.HelioVector(A.Body.Earth,time);
+ return A.Ecliptic(new A.Vector(state[0]-earth.x,state[1]-earth.y,state[2]-earth.z,time)).elon;
+}
+const chironOK=d=>d.getUTCFullYear()>=1900&&d.getUTCFullYear()<=2075;
+const norm=x=>((x%360)+360)%360;
+function nodeLon(d,type){
+ const time=A.MakeTime(d);
+ if(type==="mean"){const T=time.tt/36525;return norm(125.0445479-1934.1362891*T+0.0020754*T*T+T*T*T/467441-T*T*T*T/60616000)}
+ const m=A.GeoMoonState(time), rot=A.Rotation_EQJ_ECT(time);
+ const r=A.RotateVector(rot,new A.Vector(m.x,m.y,m.z,time)), v=A.RotateVector(rot,new A.Vector(m.vx,m.vy,m.vz,time));
+ const hx=r.y*v.z-r.z*v.y, hy=r.z*v.x-r.x*v.z;
+ return norm(Math.atan2(hx,-hy)*180/Math.PI);
+}
+/* Black Moon Lilith: the far point (apogee) of the Moon's orbit.
+   Mean = smoothed (Meeus formula, projected onto the ecliptic). True = the orbit's shape at that moment. */
+function lilithLon(d,type){
+ const time=A.MakeTime(d), rad=Math.PI/180;
+ if(type==="mean"){
+  const T=time.tt/36525, node=nodeLon(d,"mean");
+  const apo=83.3532465+4069.0137287*T-0.0103200*T*T-T*T*T/80053+T*T*T*T/18999000+180;
+  const u=(apo-node)*rad;
+  return norm(node+Math.atan2(Math.cos(5.145396*rad)*Math.sin(u),Math.cos(u))/rad);
+ }
+ const m=A.GeoMoonState(time), rot=A.Rotation_EQJ_ECT(time);
+ const p=A.RotateVector(rot,new A.Vector(m.x,m.y,m.z,time)), v=A.RotateVector(rot,new A.Vector(m.vx,m.vy,m.vz,time));
+ const mu=8.997011e-10, h={x:p.y*v.z-p.z*v.y,y:p.z*v.x-p.x*v.z,z:p.x*v.y-p.y*v.x}, r=Math.hypot(p.x,p.y,p.z);
+ const ex=(v.y*h.z-v.z*h.y)/mu-p.x/r, ey=(v.z*h.x-v.x*h.z)/mu-p.y/r; /* points to the near side */
+ return norm(Math.atan2(-ey,-ex)/rad);
+}
+function angles(d,lat,lng){
+ const time=A.MakeTime(d), rad=Math.PI/180;
+ const ramc=norm(A.SiderealTime(time)*15+lng)*rad, eps=A.e_tilt(time).tobl*rad;
+ const asc=norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(lat*rad)*Math.sin(eps)))/rad);
+ const mc=norm(Math.atan2(Math.sin(ramc),Math.cos(ramc)*Math.cos(eps))/rad);
+ return {asc,mc};
+}
+/* Placidus cusps: divide each point's own day and night arc into thirds. Not possible near the poles. */
+function placidus(d,lat,lng){
+ const time=A.MakeTime(d), rad=Math.PI/180, eps=A.e_tilt(time).tobl*rad;
+ if(Math.abs(lat)>=90-eps/rad) return null;
+ const ramc=norm(A.SiderealTime(time)*15+lng), {asc,mc}=angles(d,lat,lng);
+ const lonOfRA=ra=>norm(Math.atan2(Math.sin(ra*rad),Math.cos(ra*rad)*Math.cos(eps))/rad);
+ const cusp=(start,f)=>{
+  let ra=ramc+start;
+  for(let i=0;i<100;i++){
+   const dec=Math.asin(Math.sin(eps)*Math.sin(lonOfRA(ra)*rad));
+   const ad=Math.asin(Math.max(-1,Math.min(1,Math.tan(lat*rad)*Math.tan(dec))))/rad;
+   const next=ramc+f(ad);
+   if(Math.abs(next-ra)<1e-7) return lonOfRA(next);
+   ra=next;
+  }
+  return lonOfRA(ra);
+ };
+ const c11=cusp(30,ad=>(90+ad)/3), c12=cusp(60,ad=>2*(90+ad)/3);
+ const c2=cusp(120,ad=>180-2*(90-ad)/3), c3=cusp(150,ad=>180-(90-ad)/3);
+ const o=x=>norm(x+180);
+ return [asc,c2,c3,o(mc),o(c11),o(c12),o(asc),o(c2),o(c3),mc,c11,c12];
+}
+
+const POINTS={
+Lilith:["⚸","the untamed side: instinct, refusal and what you will not shrink","instinct and the refusal to shrink"],
+Chiron:["⚷","a tender spot, healing and hard-won wisdom","healing and old tender spots"],
+"North Node":["☊","growth you are reaching toward","growth and direction"],
+"South Node":["☋","what is familiar and ready to be used wisely or released","old familiar patterns"]};
+const info=n=>P[n]||POINTS[n];
+const YOUTH={
+Sun:"who you are, your energy and what makes you feel proud",Moon:"feelings, comfort, habits and memories",Mercury:"thinking, talking and learning",
+Venus:"friendship, kindness, art and what you enjoy",Mars:"energy, anger, courage and trying things",Jupiter:"growing, exploring and hope",
+Saturn:"rules, practice, patience and responsibility",Uranus:"change, surprises and being your own person",Neptune:"imagination, dreams and compassion",
+Pluto:"big changes, strong feelings and inner strength",Lilith:"your strong inner voice, saying no and being honest about big feelings",Chiron:"tender feelings and what you learn from them","North Node":"ways you are growing","South Node":"things that already feel familiar"};
+const YOUTH_SIGN=["courage, starting things, being direct","being steady, comfort, taking your time","curiosity, words, learning","feelings, memory, home, caring","creativity, warmth, being seen","details, being helpful, practicing","fairness, getting along, beauty","deep feelings, honesty, focus","adventure, big ideas, freedom","effort, patience, goals","friends, new ideas, being different","imagination, kindness, dreams"];
+const TRAD_RULER=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const MODERN={7:"Pluto",10:"Uranus",11:"Neptune"};
+const ORD=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
+const esc=s=>String(s).split("").map(c=>"<>\"'&".indexOf(c)>=0?String.fromCharCode(38)+"#"+c.charCodeAt(0)+";":c).join("");
+const G=g=>g+"︎";
+
+
+function polar(r,a){const t=a*Math.PI/180;return [(360+r*Math.cos(t)).toFixed(1),(360-r*Math.sin(t)).toFixed(1)]}
+function spread(list,gap){
+ const items=list.map(p=>({...p,at:p.l})).sort((a,b)=>a.at-b.at), n=items.length;
+ for(let pass=0;pass<600&&n>1;pass++){
+  let moved=false;
+  for(let i=0;i<n;i++){
+   const a=items[i],b=items[(i+1)%n], d=b.at-a.at+(i===n-1?360:0);
+   if(d<gap-0.05){const push=(gap-d)/2;a.at-=push;b.at+=push;moved=true}
+  }
+  if(!moved)break;
+ }
+ items.forEach(p=>{p.at=norm(p.at)});
+ return items;
+}
+const wheelData={};
+function wheelSVG(points,opt){
+ wheelData[opt.id]={points,opt};
+ const hit=(kind,key,label,spots,inner)=>`<g class="tap" tabindex="0" role="button" aria-label="${esc(label)}" data-wheel="${opt.id}" data-kind="${kind}" data-key="${key}">${spots.map(c=>{const p=polar(c[0],c[1]);return `<circle class="spot" cx="${p[0]}" cy="${p[1]}" r="${c[2]}"/>`}).join("")}${inner}</g>`;
+ const hasH=opt.asc!=null, cusps=opt.cusps, start=hasH?cusps[0]:0;
+ const A2=l=>180+norm(l-start);
+ const line=(r1,r2,a,c,w)=>{const p=polar(r1,a),q=polar(r2,a);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}"/>`};
+ const text=(r,a,s,size,color,extra)=>{const p=polar(r,a);return `<text x="${p[0]}" y="${p[1]}" font-size="${size}" fill="${color}" text-anchor="middle" dominant-baseline="central"${extra||""}>${s}</text>`};
+ let s=`<svg class="wheel" viewBox="0 0 720 720" role="group" aria-label="${esc(opt.label)}">`;
+ s+=`<circle cx="360" cy="360" r="350" fill="#150a25" stroke="#e8d3a8" stroke-width="2"/>`;
+ [296,168].forEach(r=>s+=`<circle cx="360" cy="360" r="${r}" fill="none" stroke="#8b6aa9" stroke-width="1.5"/>`);
+ for(let i=0;i<12;i++){
+  const a=A2(i*30);
+  s+=line(296,350,a,"#8b6aa9",1.5)+(hasH?"":line(168,296,a,"#432c66",1.5))+hit("sign",i,SIGNS[i][0],[[323,a+15,26]],text(323,a+15,G(SIGNS[i][1]),34,"#e8d3a8"));
+ }
+ if(hasH){
+  for(let h=0;h<12;h++){
+   const size=norm(cusps[(h+1)%12]-cusps[h]);
+   const mid=A2(norm(cusps[h]+size/2));
+   s+=line(168,296,A2(cusps[h]),"#5d4488",1.5)+hit("house",h,"House "+(h+1),[[188,mid,18]],text(188,mid,h+1,23,"#b8accb"));
+  }
+  const asc=A2(opt.asc), mc=A2(opt.mc);
+  s+=line(168,296,asc,"#faf7ff",4)+hit("angle","asc","Rising sign",[[143,asc,23]],text(143,asc,"AC",23,"#faf7ff"));
+  s+=line(168,296,mc,"#c9a877",3)+hit("angle","mc","Midheaven",[[143,mc,23]],text(143,mc,"MC",23,"#c9a877"));
+ }
+ /* aspect lines */
+ const colors={Conjunction:"#faf7ff",Sextile:"#7fb8c9",Square:"#e29a9a",Trine:"#8fcf9f",Opposition:"#e2b07a"};
+ (opt.aspects||[]).forEach(x=>{
+  const a=points.find(p=>p.n===x.a), b=points.find(p=>p.n===x.b);
+  if(!a||!b||x.asp[0]==="Conjunction")return;
+  const p=polar(hasH?122:165,A2(a.l)), q=polar(hasH?122:165,A2(b.l));
+  s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${colors[x.asp[0]]}" stroke-width="1.5" opacity=".75"/>`;
+ });
+ (opt.aspects||[]).length&&points.filter(p=>!p.node).forEach(p=>{const c=polar(hasH?122:165,A2(p.l));s+=`<circle cx="${c[0]}" cy="${c[1]}" r="3.5" fill="#b99ad8"/>`});
+ spread(points,11.5).forEach(p=>{
+  const real=A2(p.l), shown=A2(p.at), a=polar(296,real), b=polar(280,shown);
+  s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#b99ad8" stroke-width="1"/>`;
+  s+=hit("point",p.n,p.n,[[260,shown,22],[220,shown,20]],text(260,shown,G(info(p.n)[0]),34,"#faf7ff",' stroke="#150a25" stroke-width="7" paint-order="stroke"')+text(220,shown,Math.floor(p.l%30)+"°"+(p.retro?"℞":""),19,"#cfc3e0",' stroke="#150a25" stroke-width="6" paint-order="stroke"'));
+ });
+ const note=opt.id==="birth"?"Tap on each placement in your chart for more.":"Tap on each placement in the chart for more.";
+ return `<p class="tapnote">${note}</p><div class="wheelwrap">`+s+"</svg></div>";
+}
+
+
+function zoneOffset(ms,tz){ /* minutes ahead of UTC at that instant */
+ const f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",era:"short",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"});
+ const v={};f.formatToParts(new Date(ms)).forEach(p=>v[p.type]=p.value);
+ const wall=Date.UTC(+v.year,v.month-1,+v.day,(+v.hour)%24,+v.minute,+v.second);
+ return (wall-Math.floor(ms/1000)*1000)/60000;
+}
+function resolveLocal(wallMs,tz){
+ const offs=[...new Set([-36,-12,0,12,36].map(h=>zoneOffset(wallMs+h*36e5,tz)))];
+ const good=offs.filter(o=>Math.abs(zoneOffset(wallMs-o*60000,tz)-o)<0.01).sort((a,b)=>b-a);
+ if(good.length) return {offset:good[0],twice:good.length>1,other:good[1]};
+ return {offset:Math.min(...offs),skipped:true};
+}
+
+const HOUSE_ADULT=[
+["Self","your body, appearance, identity and how you start things"],
+["Money","income, spending, possessions and self-worth"],
+["Mind","communication, learning, siblings, neighbors, errands and short trips"],
+["Home","home, family, parents, roots and private life"],
+["Joy","creativity, play, pleasure, romance and children"],
+["Work and health","daily work, routines, health habits, chores and pets"],
+["Partners","committed partnership, close one-to-one bonds, contracts and open conflict"],
+["Deep change","shared money, debt, inheritance, trust, loss and deep change"],
+["Meaning","belief, higher learning, long travel, publishing and the bigger picture"],
+["Career","career, reputation, responsibility and public role"],
+["Community","friends, groups, networks, allies and hopes for the future"],
+["Retreat","rest, solitude, endings, hidden matters and the inner life"]];
+
+async function findPlace(){
+ const raw=$("cityin").value.trim(), msg=$("placemsg");
+ if(!raw){msg.textContent="Type a city name first.";return}
+ const parts=raw.split(",").map(x=>x.trim()).filter(Boolean);
+ msg.textContent="Searching..."; $("placepick").hidden=true; found=null;
+ try{
+  const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=20"+String.fromCharCode(38)+"language=en"+String.fromCharCode(38)+"format=json"+String.fromCharCode(38)+"name="+encodeURIComponent(parts[0]));
+  if(!r.ok) throw new Error(r.status);
+  places=((await r.json()).results||[]).filter(p=>p.timezone);
+  const states={al:"alabama",ak:"alaska",az:"arizona",ar:"arkansas",ca:"california",co:"colorado",ct:"connecticut",de:"delaware",fl:"florida",ga:"georgia",hi:"hawaii",id:"idaho",il:"illinois",in:"indiana",ia:"iowa",ks:"kansas",ky:"kentucky",la:"louisiana",me:"maine",md:"maryland",ma:"massachusetts",mi:"michigan",mn:"minnesota",ms:"mississippi",mo:"missouri",mt:"montana",ne:"nebraska",nv:"nevada",nh:"new hampshire",nj:"new jersey",nm:"new mexico",ny:"new york",nc:"north carolina",nd:"north dakota",oh:"ohio",ok:"oklahoma",or:"oregon",pa:"pennsylvania",ri:"rhode island",sc:"south carolina",sd:"south dakota",tn:"tennessee",tx:"texas",ut:"utah",vt:"vermont",va:"virginia",wa:"washington",wv:"west virginia",wi:"wisconsin",wy:"wyoming",dc:"district of columbia"};
+  const wants=parts.slice(1).map(x=>x.toLowerCase());
+  if(wants.length){
+   const score=p=>{const hay=[p.admin1,p.country,p.country_code].join("|").toLowerCase().split("|");return wants.filter(w=>hay.includes(w)||hay.includes(states[w])).length};
+   places.sort((a,b)=>score(b)-score(a));
+  }
+  places=places.slice(0,10);
+  if(!places.length){msg.textContent="No match. Try only the city name, a nearby larger town, or enter the location by hand below.";return}
+  $("placepick").innerHTML=places.map((p,i)=>`<option value="${i}">${esc([p.name,p.admin2,p.admin1,p.country].filter(Boolean).join(", "))}</option>`).join("");
+  $("placepick").hidden=false; found=places[0];
+  msg.textContent="Check that the right place is selected.";useFound();
+ }catch(e){msg.textContent="The place search did not work. Open \"Enter location by hand\" below."}
+}
+
+/* ===================== Live Sky Wheel ===================== */
+const pad=n=>String(n).padStart(2,"0");
+let found=null, places=[];
+
+/* ---------- where: a rough place from the device's time zone, then exact choices ---------- */
+const TZ={
+"America/New_York":[40.71,-74.01,"New York"],"America/Detroit":[42.33,-83.05,"Detroit"],"America/Indiana/Indianapolis":[39.77,-86.16,"Indianapolis"],"America/Toronto":[43.65,-79.38,"Toronto"],
+"America/Chicago":[41.88,-87.63,"Chicago"],"America/Winnipeg":[49.9,-97.14,"Winnipeg"],"America/Denver":[39.74,-104.99,"Denver"],"America/Edmonton":[53.55,-113.49,"Edmonton"],
+"America/Phoenix":[33.45,-112.07,"Phoenix"],"America/Los_Angeles":[34.05,-118.24,"Los Angeles"],"America/Vancouver":[49.28,-123.12,"Vancouver"],"America/Anchorage":[61.22,-149.9,"Anchorage"],
+"Pacific/Honolulu":[21.31,-157.86,"Honolulu"],"America/Halifax":[44.65,-63.57,"Halifax"],"America/St_Johns":[47.56,-52.71,"St. John's"],"America/Mexico_City":[19.43,-99.13,"Mexico City"],
+"America/Puerto_Rico":[18.47,-66.11,"San Juan"],"America/Havana":[23.11,-82.37,"Havana"],"America/Jamaica":[18.0,-76.8,"Kingston"],"America/Panama":[8.98,-79.52,"Panama City"],
+"America/Guatemala":[14.63,-90.51,"Guatemala City"],"America/Bogota":[4.71,-74.07,"Bogota"],"America/Caracas":[10.48,-66.9,"Caracas"],"America/Lima":[-12.05,-77.04,"Lima"],
+"America/Santiago":[-33.45,-70.67,"Santiago"],"America/Sao_Paulo":[-23.55,-46.63,"Sao Paulo"],"America/Argentina/Buenos_Aires":[-34.6,-58.38,"Buenos Aires"],
+"Atlantic/Reykjavik":[64.15,-21.94,"Reykjavik"],"Europe/London":[51.51,-0.13,"London"],"Europe/Dublin":[53.35,-6.26,"Dublin"],"Europe/Lisbon":[38.72,-9.14,"Lisbon"],"Europe/Paris":[48.86,2.35,"Paris"],
+"Europe/Madrid":[40.42,-3.7,"Madrid"],"Europe/Berlin":[52.52,13.4,"Berlin"],"Europe/Rome":[41.9,12.5,"Rome"],"Europe/Amsterdam":[52.37,4.9,"Amsterdam"],"Europe/Brussels":[50.85,4.35,"Brussels"],
+"Europe/Zurich":[47.38,8.54,"Zurich"],"Europe/Vienna":[48.21,16.37,"Vienna"],"Europe/Stockholm":[59.33,18.07,"Stockholm"],"Europe/Oslo":[59.91,10.75,"Oslo"],"Europe/Copenhagen":[55.68,12.57,"Copenhagen"],
+"Europe/Helsinki":[60.17,24.94,"Helsinki"],"Europe/Warsaw":[52.23,21.01,"Warsaw"],"Europe/Prague":[50.08,14.44,"Prague"],"Europe/Athens":[37.98,23.73,"Athens"],"Europe/Istanbul":[41.01,28.98,"Istanbul"],
+"Europe/Kyiv":[50.45,30.52,"Kyiv"],"Europe/Moscow":[55.76,37.62,"Moscow"],"Africa/Casablanca":[33.57,-7.59,"Casablanca"],"Africa/Lagos":[6.52,3.38,"Lagos"],"Africa/Cairo":[30.04,31.24,"Cairo"],
+"Africa/Nairobi":[-1.29,36.82,"Nairobi"],"Africa/Johannesburg":[-26.2,28.05,"Johannesburg"],"Asia/Jerusalem":[31.77,35.22,"Jerusalem"],"Asia/Riyadh":[24.71,46.68,"Riyadh"],"Asia/Dubai":[25.2,55.27,"Dubai"],
+"Asia/Tehran":[35.69,51.39,"Tehran"],"Asia/Karachi":[24.86,67.0,"Karachi"],"Asia/Kolkata":[28.61,77.21,"Delhi"],"Asia/Dhaka":[23.81,90.41,"Dhaka"],"Asia/Bangkok":[13.76,100.5,"Bangkok"],
+"Asia/Jakarta":[-6.2,106.85,"Jakarta"],"Asia/Singapore":[1.35,103.82,"Singapore"],"Asia/Kuala_Lumpur":[3.14,101.69,"Kuala Lumpur"],"Asia/Manila":[14.6,120.98,"Manila"],"Asia/Hong_Kong":[22.32,114.17,"Hong Kong"],
+"Asia/Shanghai":[31.23,121.47,"Shanghai"],"Asia/Taipei":[25.03,121.57,"Taipei"],"Asia/Seoul":[37.57,126.98,"Seoul"],"Asia/Tokyo":[35.68,139.69,"Tokyo"],"Australia/Perth":[-31.95,115.86,"Perth"],
+"Australia/Adelaide":[-34.93,138.6,"Adelaide"],"Australia/Darwin":[-12.46,130.84,"Darwin"],"Australia/Brisbane":[-27.47,153.03,"Brisbane"],"Australia/Sydney":[-33.87,151.21,"Sydney"],
+"Australia/Melbourne":[-37.81,144.96,"Melbourne"],"Pacific/Auckland":[-36.85,174.76,"Auckland"],"Pacific/Fiji":[-18.14,178.44,"Suva"]};
+const TZALIAS={"Asia/Calcutta":"Asia/Kolkata","America/Buenos_Aires":"America/Argentina/Buenos_Aires","Europe/Kiev":"Europe/Kyiv","America/Indianapolis":"America/Indiana/Indianapolis",
+"US/Eastern":"America/New_York","US/Central":"America/Chicago","US/Mountain":"America/Denver","US/Pacific":"America/Los_Angeles","US/Alaska":"America/Anchorage","US/Hawaii":"Pacific/Honolulu","US/Arizona":"America/Phoenix",
+"America/Montreal":"America/Toronto","America/Kentucky/Louisville":"America/New_York","America/Boise":"America/Denver","America/Nassau":"America/New_York"};
+function deviceTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"}catch(e){return "UTC"}}
+function approxPlace(){
+ const tz=deviceTz(), row=TZ[TZALIAS[tz]||tz];
+ if(row) return {latitude:row[0],longitude:row[1],timezone:tz,name:row[2]+" area",kind:"tz"};
+ let off=0; try{off=zoneOffset(Date.now(),tz)/60}catch(e){}
+ return {latitude:35,longitude:Math.max(-180,Math.min(180,off*15)),timezone:tz,name:"your time zone",kind:"tz"};
+}
+let loc=approxPlace();
+
+/* ---------- the moment ---------- */
+const SPAN={day:864e5,week:7*864e5,month:30*864e5,year:365*864e5};
+const BASEDUR={day:12000,week:16000,month:18000,year:20000};
+let t=Date.now(), anchor=t, live=true, playing=false, raf=0, prog=1, lastDraw=0, lastTs=0, cur=null, tickTimer=0;
+const reduceMotion=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fmtMoment(ms){
+ try{return new Intl.DateTimeFormat("en-US",{timeZone:loc.timezone,weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(ms))}
+ catch(e){return new Date(ms).toLocaleString("en-US")}
+}
+function range(){const w=SPAN[$("win").value];return $("dir").value==="before"?[anchor-w,anchor]:[anchor,anchor+w]}
+function syncScrub(){$("scrub").value=Math.round(prog*1000)}
+function setAnchor(ms){anchor=ms;t=ms;prog=$("dir").value==="before"?1:0;syncScrub()}
+function fillFields(ms){
+ try{
+  const v={};new Intl.DateTimeFormat("en-US",{timeZone:loc.timezone,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date(ms)).forEach(p=>v[p.type]=p.value);
+  $("vmonth").value=String(+v.month);$("vday").value=String(+v.day);$("vyear").value=v.year;$("vtime").value=pad((+v.hour)%24)+":"+pad(+v.minute);
+ }catch(e){}
+}
+
+/* ---------- the sky for one moment ---------- */
+function moment(ms){
+ const d=new Date(ms), lat=loc.latitude, lng=loc.longitude, ang=angles(d,lat,lng);
+ const want=$("hsys").value; let cusps=want==="placidus"?placidus(d,lat,lng):null, sys="placidus", note="";
+ if(!cusps){
+  if(want==="placidus") note="Placidus houses cannot be calculated this close to the poles, so Whole Sign houses are shown.";
+  sys="whole"; const first=Math.floor(ang.asc/30)*30; cusps=Array.from({length:12},(_,k)=>norm(first+30*k));
+ }
+ const houseOf=l=>{for(let k=0;k<12;k++){if(norm(l-cusps[k])<norm(cusps[(k+1)%12]-cusps[k]))return k+1}return 12};
+ const pts=names.map(n=>({n,l:lon(n,d),retro:n==="Sun"||n==="Moon"?false:speed(n,d)<0}));
+ if($("extras").checked){
+  if(chironOK(d)) pts.push({n:"Chiron",l:chironLon(d),retro:diff(chironLon(new Date(+d+DAY)),chironLon(new Date(+d-DAY)))<0});
+  pts.push({n:"Lilith",l:lilithLon(d,"mean"),node:true});
+  const node=nodeLon(d,"true"); pts.push({n:"North Node",l:node,node:true},{n:"South Node",l:norm(node+180),node:true});
+ }
+ return {d,ang,cusps,sys,note,houseOf,pts};
+}
+function liveAspects(pts){
+ const L=pts.filter(p=>!p.node), out=[];
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
+  const sep=Math.abs(diff(L[i].l,L[j].l)), tight=L[i].n==="Chiron"||L[j].n==="Chiron";
+  for(const asp of ASPECTS){const orb=Math.abs(sep-asp[2]);if(orb<=(tight?Math.min(3,asp[3]):asp[3]))out.push({a:L[i].n,b:L[j].n,asp,orb})}
+ }
+ return out.sort((x,y)=>x.orb-y.orb);
+}
+const placeText=l=>`${SIGNS[signOf(l)][1]} ${SIGNS[signOf(l)][0]} ${pos(l)}`;
+const houseName=n=>`${ORD(n)} house: ${HOUSE_ADULT[n-1][0]}`;
+
+function draw(full){
+ cur=moment(t);
+ const asp=$("showasp").checked?liveAspects(cur.pts):[];
+ $("wheelbox").innerHTML=wheelSVG(cur.pts,{id:"live",label:"Live sky wheel",asc:cur.ang.asc,mc:cur.ang.mc,cusps:cur.cusps,aspects:asp});
+ $("moment").textContent=fmtMoment(t)+(live?" (live)":"");
+ $("place").textContent=loc.kind==="tz"?`Place: ${loc.name}, estimated from your device's time zone`:`Place: ${loc.name}`;
+ const ph=phase(cur.d), sun=cur.pts.find(p=>p.n==="Sun");
+ $("readout").innerHTML=`<p class="center"><b>Rising sign (AC):</b> ${placeText(cur.ang.asc)} &nbsp; <b>Midheaven (MC):</b> ${placeText(cur.ang.mc)}</p>
+<p class="center"><b>Sun:</b> ${placeText(sun.l)}, in house ${cur.houseOf(sun.l)} &nbsp; <b>Moon:</b> ${ph.name}, ${ph.lit}% lit</p>
+<p class="center soft">${SYSNAME[cur.sys]} houses.${cur.note?" "+cur.note:""}</p>`;
+ $("wkey").innerHTML=`<p class="soft key">${cur.pts.map(p=>`<span>${G(info(p.n)[0])} ${p.n}</span>`).join("")}</p>`+($("showasp").checked?`<p class="soft key"><span style="color:#8fcf9f">━ Trine</span><span style="color:#7fb8c9">━ Sextile</span><span style="color:#e29a9a">━ Square</span><span style="color:#e2b07a">━ Opposition</span></p>`:"");
+ const [s,e]=range(), lab=ms=>new Intl.DateTimeFormat("en-US",{timeZone:loc.timezone,month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(ms));
+ try{$("rangetext").textContent=`The slider covers ${lab(s)} to ${lab(e)}.`}catch(x){}
+ if(full) details(asp);
+}
+const SYSNAME={placidus:"Placidus",whole:"Whole Sign"};
+function details(asp){
+ const c=cur; let h="<h4>Planets by house</h4>";
+ for(let k=0;k<12;k++){
+  const inside=c.pts.filter(p=>c.houseOf(p.l)===k+1).map(p=>`${G(info(p.n)[0])} ${p.n}`);
+  h+=`<div class="item"><b>${houseName(k+1)}</b> <span class="soft">starts at ${placeText(c.cusps[k])}</span><div>${inside.length?inside.join(", "):"<span class=\"soft\">Empty. Read it through its sign.</span>"}</div></div>`;
+ }
+ h+="<h4>Aspects</h4>";
+ const list=liveAspects(c.pts);
+ h+=list.length?list.map(x=>`<div class="item">${G(info(x.a)[0])} ${x.a} ${x.asp[1]} ${x.asp[0]} ${G(info(x.b)[0])} ${x.b} <span class="soft">orb ${x.orb.toFixed(1)}°</span></div>`).join(""):"<p>None within orb.</p>";
+ $("detailsbody").innerHTML=h;
+}
+
+/* ---------- tap for details ---------- */
+function tipContent(kind,key){
+ const {points}=wheelData.live, c=cur;
+ const here=list=>list.length?"Here: "+list.map(p=>p.n).join(", ")+".":"No planets or points here right now.";
+ if(kind==="point"){
+  const p=points.find(x=>x.n===key), lines=[placeText(p.l),houseName(c.houseOf(p.l))];
+  if(!p.node) lines.push(p.retro?"℞ Retrograde":"Direct");
+  return {title:`${G(info(p.n)[0])} ${p.n}`,lines,about:`About ${info(p.n)[1]}.`};
+ }
+ if(kind==="angle"){
+  const rising=key==="asc", l=c.ang[key];
+  return {title:rising?"AC: Rising sign":"MC: Midheaven",lines:[placeText(l)],about:rising?"The sign coming up over the eastern horizon right now. It begins the 1st house and describes how you meet the world and begin things.":"The point where the zodiac crosses the overhead line right now. It is read for career and public direction."};
+ }
+ if(kind==="sign"){
+  const i=+key, s=SIGNS[i];
+  return {title:`${G(s[1])} ${s[0]}`,lines:[`${s[2]} element, ${s[3]} modality`,here(points.filter(p=>signOf(p.l)===i))],about:`About ${s[4]}.`};
+ }
+ const k=+key;
+ return {title:houseName(k+1),lines:[c.sys==="placidus"?"Starts at "+placeText(c.cusps[k]):`${SIGNS[signOf(c.cusps[k])][1]} ${SIGNS[signOf(c.cusps[k])][0]}`,here(points.filter(p=>c.houseOf(p.l)===k+1))],about:`This house covers ${HOUSE_ADULT[k][1]}.`};
+}
+function closeTip(){
+ document.querySelectorAll(".wheeltip").forEach(x=>x.remove());
+ document.querySelectorAll(".wheel .tap.on").forEach(x=>x.classList.remove("on"));
+}
+function showTip(g){
+ const was=g.classList.contains("on"); closeTip(); if(was)return;
+ if(playing) pause();
+ const c=tipContent(g.dataset.kind,g.dataset.key);
+ const wrap=g.closest(".wheelwrap"), tip=document.createElement("div");
+ tip.className="wheeltip"; tip.setAttribute("role","status");
+ tip.innerHTML=`<button type="button" class="tipclose" aria-label="Close">×</button><h3>${c.title}</h3>${c.lines.map(x=>`<p><b>${x}</b></p>`).join("")}<p>${c.about}</p>`;
+ g.classList.add("on"); wrap.appendChild(tip);
+ const w=wrap.getBoundingClientRect(), r=g.querySelector(".spot").getBoundingClientRect();
+ if(window.innerWidth<700){tip.classList.add("sheet");tip.classList.add(r.top+r.height/2>window.innerHeight/2?"attop":"atbottom");return}
+ const x=r.left+r.width/2-w.left, y=r.top-w.top;
+ tip.style.left=Math.max(0,Math.min(x-tip.offsetWidth/2,w.width-tip.offsetWidth))+"px";
+ tip.style.top=(y<w.height/2?y+r.height+10:y-tip.offsetHeight-10)+"px";
+}
+document.addEventListener("click",e=>{
+ const g=e.target.closest&&e.target.closest(".wheel .tap");
+ if(g){showTip(g);return}
+ if(e.target.closest&&e.target.closest(".wheeltip")&&!e.target.closest(".tipclose"))return;
+ closeTip();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeTip();
+ const g=e.target.closest&&e.target.closest(".wheel .tap");
+ if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showTip(g)}
+});
+window.addEventListener("resize",closeTip);
+
+/* ---------- play, pause and the slider ---------- */
+function pause(){
+ if(!playing)return;
+ playing=false; cancelAnimationFrame(raf); $("playbtn").textContent="Play"; draw(true);
+}
+function step(ts){
+ if(!playing)return;
+ const dt=Math.min(ts-lastTs,100); lastTs=ts;
+ const dur=BASEDUR[$("win").value]*(+$("speed").value);
+ prog=Math.min(1,prog+dt/dur);
+ const [s,e]=range(); t=s+(e-s)*prog; syncScrub();
+ if(ts-lastDraw>=(reduceMotion()?500:33)||prog>=1){draw(false);lastDraw=ts}
+ if(prog>=1){pause();return}
+ raf=requestAnimationFrame(step);
+}
+function play(){
+ if(playing){pause();return}
+ closeTip(); live=false;
+ if(prog>=0.999)prog=0;
+ playing=true; $("playbtn").textContent="Pause"; lastTs=performance.now(); lastDraw=0;
+ raf=requestAnimationFrame(step);
+}
+$("playbtn").onclick=play;
+$("scrub").oninput=()=>{
+ if(playing)pause(); closeTip(); live=false;
+ const [s,e]=range(); prog=$("scrub").value/1000; t=s+(e-s)*prog; draw(true);
+};
+["win","dir"].forEach(id=>$(id).onchange=()=>{if(playing)pause();closeTip();setAnchor(anchor);t=anchor;draw(true)});
+["hsys","showasp","extras"].forEach(id=>$(id).onchange=()=>{if(playing)return;closeTip();draw(true)});
+$("speed").onchange=()=>{};
+
+/* ---------- live mode ---------- */
+function goLive(){
+ if(playing)pause(); closeTip(); live=true; setAnchor(Date.now()); fillFields(t); $("momenterr").textContent=""; draw(true);
+}
+function tick(){
+ if(!live||playing||document.hidden||document.querySelector(".wheeltip"))return;
+ setAnchor(Date.now()); draw(false);
+}
+tickTimer=setInterval(tick,20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&live&&!playing){setAnchor(Date.now());draw(true)}});
+$("nowbtn").onclick=goLive;
+
+/* ---------- choose a moment ---------- */
+function readMoment(){
+ const m=$("vmonth").value, ds=$("vday").value.trim(), ys=$("vyear").value.trim(), tm=$("vtime").value;
+ if(!m||!ds||!ys) return {error:"Enter the month, day and year."};
+ if(!/^\d{1,2}$/.test(ds)) return {error:"Enter the day as a number."};
+ if(!/^\d{4}$/.test(ys)) return {error:"Enter the year with all 4 numbers."};
+ const y=+ys, d=+ds, test=new Date(Date.UTC(y,+m-1,d));
+ if(y<1800||y>2200) return {error:"Choose a year from 1800 to 2200."};
+ if(d<1||test.getUTCMonth()!==+m-1) return {error:`${$("vmonth").selectedOptions[0].text} ${d}, ${y} is not a real date. Check the day and year.`};
+ if(!tm) return {error:"Enter a time. Use 12:00 for noon."};
+ const [hh,mi]=tm.split(":").map(Number), wall=Date.UTC(y,+m-1,d,hh,mi), r=resolveLocal(wall,loc.timezone);
+ return {ms:wall-r.offset*60000,twice:r.twice,skipped:r.skipped};
+}
+$("showmoment").onclick=()=>{
+ const r=readMoment(), err=$("momenterr");
+ if(r.error){err.textContent=r.error;return}
+ err.textContent=r.twice?"That clock time happens twice on that day because the clocks went back. The first one is shown.":r.skipped?"That clock time was skipped when the clocks moved forward. The nearest time is shown.":"";
+ if(playing)pause(); closeTip(); live=false; setAnchor(r.ms); draw(true);
+};
+
+/* ---------- place ---------- */
+function setLoc(p){
+ if(playing)pause(); closeTip(); loc=p;
+ if(live){setAnchor(Date.now());fillFields(t)}else{
+  /* keep the same instant, only the place changes */
+  fillFields(t);
+ }
+ $("locstatus").textContent=p.kind==="tz"?`Showing a rough place based on your device's time zone: ${p.name}. For an exact rising sign, use your exact location or search for a city.`:p.kind==="geo"?"Showing your exact location. It is not saved or sent anywhere.":`Showing ${p.name}.`;
+ draw(true);
+}
+function useFound(){
+ if(!found)return;
+ setLoc({latitude:found.latitude,longitude:found.longitude,timezone:found.timezone,name:[found.name,found.admin1,found.country].filter(Boolean).join(", "),kind:"city"});
+}
+$("findplace").onclick=findPlace;
+$("cityin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findPlace()}});
+$("placepick").onchange=()=>{found=places[+$("placepick").value];useFound()};
+$("usegeo").onclick=()=>{
+ const msg=$("placemsg");
+ if(!navigator.geolocation){msg.textContent="This browser cannot share your location. Search for a city instead.";return}
+ msg.textContent="Asking your device for your location...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  msg.textContent="";
+  setLoc({latitude:pos.coords.latitude,longitude:pos.coords.longitude,timezone:deviceTz(),name:"your location",kind:"geo"});
+ },err=>{
+  msg.textContent=err&&err.code===1?"Location was not shared, so the wheel keeps its rough place from your time zone. You can search for a city instead.":"Your device could not find its location. Search for a city instead.";
+ },{timeout:12000,maximumAge:600000});
+};
+
+/* ---------- jump buttons ---------- */
+function openAndShow(id){const el=$(id);if(!el)return;if(el.tagName==="DETAILS")el.open=true;el.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"})}
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>openAndShow(b.getAttribute("data-jump")));
+$("openall").onclick=()=>document.querySelectorAll("details.sec").forEach(d=>d.open=true);
+$("closeall").onclick=()=>document.querySelectorAll("details.sec").forEach(d=>d.open=false);
+
+/* ---------- start ---------- */
+if(window.Astronomy){
+ $("locstatus").textContent=`Showing a rough place based on your device's time zone: ${loc.name}. For an exact rising sign, use your exact location or search for a city.`;
+ fillFields(t); draw(true);
+}
+</script>
+</body>
+</html>
