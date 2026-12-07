@@ -173,6 +173,11 @@ body.hasreport>*:not(#report){display:none !important}
 .ssm .app .linkbtn{display:inline-block;color:#ecd9a0;border:1px solid #ecd9a0;border-radius:4px;padding:10px 24px;font:inherit}
 .ssm .app .linkbtn:hover{background:#173f52}
 .ssm .app #wkey{margin:6px 0}
+.ssm .app .readfirst{border:1px solid #ecd9a0;background:#0e2c38;padding:14px 22px;margin:14px auto;max-width:720px;text-align:left}
+.ssm .app .readfirst h3{margin:0 0 8px;font-size:1.25rem;color:#ecd9a0}
+.ssm .app .readfirst p,.ssm .app .readfirst li{margin:6px 0}
+.ssm .app .readfirst ul{margin:6px 0 0;padding-left:22px}
+.ssm .app #clock{max-width:100%}
 /* Silvermoon shared header and footer */
 .sm-head,.sm-foot{font:500 15px/1.5 Raleway,Arial,sans-serif;color:#ded8ee;background:#211c38}
 .sm-head *,.sm-foot *{box-sizing:border-box}
@@ -264,6 +269,9 @@ body.hasreport>*:not(#report){display:none !important}
 <div class="controls"><input type="text" id="cityin" placeholder="City, State or Country" autocomplete="off"><button type="button" id="findplace">Find place</button></div>
 <p><select id="placepick" hidden aria-label="Matching places"></select></p>
 <p id="placemsg" class="soft center" role="status"></p>
+<div class="readfirst"><h3>Read this first for birth times</h3>
+<p>For the right rising sign, the clock rule matters. The page uses the clock that was legally in use at that place on that date, including daylight saving time. Some birth records, and some charting sites, use standard time instead, even for a summer birth.</p>
+<ul><li>Enter the time exactly as it was written down.</li><li>If the rising sign here does not match a chart you trust, switch the clock rule below. You will see both answers side by side.</li><li>Already know your rising sign? Pick the clock rule that matches it.</li></ul></div>
 <fieldset class="bdate"><legend>Date at that place</legend><div class="dategrid">
 <label>Month <select id="vmonth"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
 <label>Day <input type="text" id="vday" inputmode="numeric" maxlength="2" placeholder="Day" autocomplete="off"></label>
@@ -271,6 +279,7 @@ body.hasreport>*:not(#report){display:none !important}
 </div></fieldset>
 <p><label>Time <input type="time" id="vtime"></label></p>
 <p class="soft">Enter the clock time at the place you chose.</p>
+<p><label>Clock rule <select id="clock"><option value="auto">Daylight time when it was in effect (automatic)</option><option value="standard">Standard time only</option></select></label></p>
 <div class="bar"><button type="button" id="showmoment">Show this moment</button><button type="button" id="nowbtn">Back to live</button></div>
 <p id="momenterr" class="err" role="alert"></p>
 <p class="soft">This page does not save or send your location. If you tap Use my exact location, your device gives it to this page only. A city search sends the city name you type to Open-Meteo to find it.</p>
@@ -293,6 +302,7 @@ body.hasreport>*:not(#report){display:none !important}
 <label>Speed <select id="speed"><option value="2">Slow</option><option value="1" selected>Normal</option><option value="0.5">Fast</option></select></label>
 </div>
 <div id="readout"></div>
+<div id="clocknote" role="status"></div>
 <div class="controls">
 <label>House system <select id="hsys"><option value="placidus" selected>Placidus</option><option value="whole">Whole Sign</option></select></label>
 <label class="check"><input type="checkbox" id="showasp" checked> Lines between planets (aspects)</label>
@@ -317,6 +327,10 @@ body.hasreport>*:not(#report){display:none !important}
 <p>Placidus is the default. Its houses can be different sizes, and they stretch and shrink as the wheel turns. Whole Sign gives every house exactly one sign, so the ring moves in a step about every 2 hours. Placidus cannot be calculated very far north or south, so the page switches to Whole Sign there and tells you.</p>
 <h4>Lines between planets</h4>
 <p>A line joins two planets that form an aspect. <span style="color:#8fcf9f">Green</span> is a trine, <span style="color:#7fb8c9">blue</span> is a sextile, <span style="color:#e29a9a">red</span> is a square and <span style="color:#e2b07a">orange</span> is an opposition. Conjunctions are planets next to each other, so they have no line. You can turn the lines off.</p>
+<h4>The four angles</h4>
+<p>AC (rising) and DC (descendant) are the eastern and western horizon. AC is where signs come up, and DC is exactly opposite, where they set. MC (Midheaven) is the top of the sky and IC is the bottom, exactly opposite. Together they make the cross through the middle of the wheel.</p>
+<h4>The clock rule</h4>
+<p>The wheel uses the clock that was legally in use at the place and date you enter. Daylight saving time moves the clock one hour, which moves the rising sign about 15 degrees. If a birth time was written down in standard time, choose Standard time only. When the two rules give different answers, the page shows both.</p>
 <p>Tap any sign, house, planet or point on the wheel for what it means.</p>
 </div></details>
 </div>
@@ -557,6 +571,9 @@ function wheelSVG(points,opt){
   const asc=A2(opt.asc), mc=A2(opt.mc);
   s+=line(168,296,asc,"#faf7ff",4)+hit("angle","asc","Rising sign",[[143,asc,23]],text(143,asc,"AC",23,"#faf7ff"));
   s+=line(168,296,mc,"#c9a877",3)+hit("angle","mc","Midheaven",[[143,mc,23]],text(143,mc,"MC",23,"#c9a877"));
+  const dc=A2(norm(opt.asc+180)), ic=A2(norm(opt.mc+180));
+  s+=line(168,296,dc,"#faf7ff",3)+hit("angle","dc","Descendant",[[143,dc,23]],text(143,dc,"DC",23,"#faf7ff"));
+  s+=line(168,296,ic,"#c9a877",2.5)+hit("angle","ic","Imum Coeli",[[143,ic,23]],text(143,ic,"IC",23,"#c9a877"));
  }
  /* aspect lines */
  const colors={Conjunction:"#faf7ff",Sextile:"#7fb8c9",Square:"#e29a9a",Trine:"#8fcf9f",Opposition:"#e2b07a"};
@@ -668,7 +685,17 @@ const SPAN={day:864e5,week:7*864e5,month:30*864e5,year:365*864e5};
 const BASEDUR={day:12000,week:16000,month:18000,year:20000};
 let t=Date.now(), anchor=t, live=true, playing=false, raf=0, prog=1, lastDraw=0, lastTs=0, cur=null, tickTimer=0;
 const reduceMotion=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stdOffset(ms){const y=new Date(ms).getUTCFullYear();return Math.min(zoneOffset(Date.UTC(y,0,1),loc.timezone),zoneOffset(Date.UTC(y,6,1),loc.timezone))}
+const clockStd=()=>!live&&$("clock").value==="standard";
+function offLabel(m){const s=m<0?"-":"+",h=Math.floor(Math.abs(m)/60),mm=Math.abs(m)%60;return "UTC"+s+h+(mm?":"+pad(mm):"")}
+function wallFormat(ms,opt){
+ try{
+  if(clockStd()){const o=stdOffset(ms);return new Intl.DateTimeFormat("en-US",Object.assign({timeZone:"UTC"},opt)).format(new Date(ms+o*60000))}
+  return new Intl.DateTimeFormat("en-US",Object.assign({timeZone:loc.timezone},opt)).format(new Date(ms));
+ }catch(e){return new Date(ms).toLocaleString("en-US")}
+}
 function fmtMoment(ms){
+ if(clockStd())return wallFormat(ms,{weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" standard time ("+offLabel(stdOffset(ms))+")";
  try{return new Intl.DateTimeFormat("en-US",{timeZone:loc.timezone,weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date(ms))}
  catch(e){return new Date(ms).toLocaleString("en-US")}
 }
@@ -677,7 +704,9 @@ function syncScrub(){$("scrub").value=Math.round(prog*1000)}
 function setAnchor(ms){anchor=ms;t=ms;prog=$("dir").value==="before"?1:0;syncScrub()}
 function fillFields(ms){
  try{
-  const v={};new Intl.DateTimeFormat("en-US",{timeZone:loc.timezone,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date(ms)).forEach(p=>v[p.type]=p.value);
+  const v={};
+  const f=new Intl.DateTimeFormat("en-US",{timeZone:clockStd()?"UTC":loc.timezone,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"});
+  f.formatToParts(new Date(clockStd()?ms+stdOffset(ms)*60000:ms)).forEach(p=>v[p.type]=p.value);
   $("vmonth").value=String(+v.month);$("vday").value=String(+v.day);$("vyear").value=v.year;$("vtime").value=pad((+v.hour)%24)+":"+pad(+v.minute);
  }catch(e){}
 }
@@ -717,13 +746,26 @@ function draw(full){
  $("moment").textContent=fmtMoment(t)+(live?" (live)":"");
  $("place").textContent=loc.kind==="tz"?`Place: ${loc.name}, estimated from your device's time zone`:`Place: ${loc.name}`;
  const ph=phase(cur.d), sun=cur.pts.find(p=>p.n==="Sun");
- $("readout").innerHTML=`<p class="center"><b>Rising sign (AC):</b> ${placeText(cur.ang.asc)} &nbsp; <b>Midheaven (MC):</b> ${placeText(cur.ang.mc)}</p>
+ $("readout").innerHTML=`<p class="center"><b>Rising sign (AC):</b> ${placeText(cur.ang.asc)} &nbsp; <b>Descendant (DC):</b> ${placeText(norm(cur.ang.asc+180))}</p>
+<p class="center"><b>Midheaven (MC):</b> ${placeText(cur.ang.mc)} &nbsp; <b>IC:</b> ${placeText(norm(cur.ang.mc+180))}</p>
 <p class="center"><b>Sun:</b> ${placeText(sun.l)}, in house ${cur.houseOf(sun.l)} &nbsp; <b>Moon:</b> ${ph.name}, ${ph.lit}% lit</p>
 <p class="center soft">${SYSNAME[cur.sys]} houses.${cur.note?" "+cur.note:""}</p>`;
  $("wkey").innerHTML=`<p class="soft key">${cur.pts.map(p=>`<span>${G(info(p.n)[0])} ${p.n}</span>`).join("")}</p>`+($("showasp").checked?`<p class="soft key"><span style="color:#8fcf9f">━ Trine</span><span style="color:#7fb8c9">━ Sextile</span><span style="color:#e29a9a">━ Square</span><span style="color:#e2b07a">━ Opposition</span></p>`:"");
- const [s,e]=range(), lab=ms=>new Intl.DateTimeFormat("en-US",{timeZone:loc.timezone,month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(ms));
+ const [s,e]=range(), lab=ms=>wallFormat(ms,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
  try{$("rangetext").textContent=`The slider covers ${lab(s)} to ${lab(e)}.`}catch(x){}
- if(full) details(asp);
+ if(full){details(asp);clockCheck()}
+}
+function clockCheck(){
+ const box=$("clocknote");box.innerHTML="";
+ if(live||playing)return;
+ const oa=zoneOffset(t,loc.timezone), os=stdOffset(t);
+ if(oa===os)return;
+ const wall=clockStd()?t+os*60000:t+oa*60000;
+ const dst=angles(new Date(wall-oa*60000),loc.latitude,loc.longitude).asc, std=angles(new Date(wall-os*60000),loc.latitude,loc.longitude).asc;
+ box.innerHTML=`<div class="readfirst"><h3>Clock check for this time</h3>
+<p><b>Daylight time</b> (the clock in use on that date): ${placeText(dst)} rising.</p>
+<p><b>Standard time</b> (some records and charting sites use this): ${placeText(std)} rising.</p>
+<p>The houses differ too. Already know your rising sign? Choose the clock rule above that matches it. ${clockStd()?"You are viewing standard time.":"You are viewing daylight time."}</p></div>`;
 }
 const SYSNAME={placidus:"Placidus",whole:"Whole Sign"};
 function details(asp){
@@ -748,8 +790,12 @@ function tipContent(kind,key){
   return {title:`${G(info(p.n)[0])} ${p.n}`,lines,about:`About ${info(p.n)[1]}.`};
  }
  if(kind==="angle"){
-  const rising=key==="asc", l=c.ang[key];
-  return {title:rising?"AC: Rising sign":"MC: Midheaven",lines:[placeText(l)],about:rising?"The sign coming up over the eastern horizon right now. It begins the 1st house and describes how you meet the world and begin things.":"The point where the zodiac crosses the overhead line right now. It is read for career and public direction."};
+  const l=key==="dc"?norm(c.ang.asc+180):key==="ic"?norm(c.ang.mc+180):c.ang[key];
+  const T={asc:["AC: Rising sign","The sign coming up over the eastern horizon right now. It begins the 1st house and describes how you meet the world and begin things."],
+   mc:["MC: Midheaven","The point where the zodiac crosses the overhead line right now. It is read for career and public direction."],
+   dc:["DC: Descendant","The sign going down over the western horizon right now, exactly opposite the AC. It begins the 7th house and is read for close partnerships and the people you meet face to face."],
+   ic:["IC: Imum Coeli","The bottom of the sky, exactly opposite the MC. It is read for home, family, roots and your private life."]}[key];
+  return {title:T[0],lines:[placeText(l)],about:T[1]};
  }
  if(kind==="sign"){
   const i=+key, s=SIGNS[i];
@@ -806,7 +852,7 @@ function step(ts){
 }
 function play(){
  if(playing){pause();return}
- closeTip(); live=false;
+ closeTip(); live=false; $("clocknote").innerHTML="";
  if(prog>=0.999)prog=0;
  playing=true; $("playbtn").textContent="Pause"; lastTs=performance.now(); lastDraw=0;
  raf=requestAnimationFrame(step);
@@ -842,7 +888,9 @@ function readMoment(){
  if(y<1800||y>2200) return {error:"Choose a year from 1800 to 2200."};
  if(d<1||test.getUTCMonth()!==+m-1) return {error:`${$("vmonth").selectedOptions[0].text} ${d}, ${y} is not a real date. Check the day and year.`};
  if(!tm) return {error:"Enter a time. Use 12:00 for noon."};
- const [hh,mi]=tm.split(":").map(Number), wall=Date.UTC(y,+m-1,d,hh,mi), r=resolveLocal(wall,loc.timezone);
+ const [hh,mi]=tm.split(":").map(Number), wall=Date.UTC(y,+m-1,d,hh,mi);
+ if($("clock").value==="standard"){return {ms:wall-stdOffset(wall)*60000}}
+ const r=resolveLocal(wall,loc.timezone);
  return {ms:wall-r.offset*60000,twice:r.twice,skipped:r.skipped};
 }
 $("showmoment").onclick=()=>{
@@ -850,6 +898,11 @@ $("showmoment").onclick=()=>{
  if(r.error){err.textContent=r.error;return}
  err.textContent=r.twice?"That clock time happens twice on that day because the clocks went back. The first one is shown.":r.skipped?"That clock time was skipped when the clocks moved forward. The nearest time is shown.":"";
  if(playing)pause(); closeTip(); live=false; setAnchor(r.ms); draw(true);
+};
+
+$("clock").onchange=()=>{
+ if(live){$("momenterr").textContent="The clock rule applies to dates you enter. The live view always uses the real clock. Enter a date and press Show this moment.";return}
+ $("showmoment").click();
 };
 
 /* ---------- place ---------- */
