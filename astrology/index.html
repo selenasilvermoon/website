@@ -23,28 +23,10 @@ body{margin:0;background:#09191f}
 @keyframes tw{50%{opacity:.15}}
 @keyframes drift{50%{transform:translate(9px,-14px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ssm .stars i{animation:none;opacity:.7}}
-.ssm header{position:sticky;top:0;z-index:5;background:#211c38;border-bottom:1px solid #3c3254}
-.ssm header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
 .ssm .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-.ssm .logo{font-size:22px;margin:0}
-.ssm footer p.logo{margin-bottom:12px}
-.ssm header details{position:relative}
-.ssm header summary{list-style:none;cursor:pointer;font-size:32px;line-height:1;padding:4px 8px}
-.ssm header summary::-webkit-details-marker{display:none}
-.ssm header nav{position:absolute;right:0;top:50px;width:210px;background:#2b2340;border:1px solid #a395bd;text-align:left;padding:6px 0}
-.ssm header nav a{display:block;padding:9px 20px}
 .ssm .narrow{max-width:760px;margin-left:auto;margin-right:auto}
 .ssm .join{display:inline-block;color:#ecd9a0;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;padding:12px 28px;margin-top:6px}
 .ssm .join:hover{background:#173f52}
-.ssm footer{background:#211c38;padding:44px 0 26px}
-.ssm .cats{display:flex;justify-content:center;align-items:center;gap:10px;white-space:nowrap;margin:26px 0}
-.ssm .cats a:hover{color:#ecd9a0}
-.ssm .moon{width:18px;height:20px;flex:none}
-.ssm .connect{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px}
-.ssm .signup{margin:30px auto 0;padding-top:30px;border-top:1px solid #594a78;max-width:760px;font-size:18px}
-.ssm .signup h3{font-size:23px;margin-top:0}
-.ssm .eyebrow{color:#ecd9a0;font-size:16px;margin-bottom:8px}
-.ssm .copy{margin:34px 0 0;font-size:16px;color:#b6adcc}
 @media (max-width:520px){.ssm .cats{font-size:15px;gap:5px}.ssm .cats .moon{width:13px;height:15px}.ssm .wrap{padding-left:14px;padding-right:14px}}
 @media (max-width:359px){.ssm .cats{font-size:13px;gap:3px}.ssm .cats .moon{width:11px;height:13px}}
 .ssm .app{max-width:1100px;margin:0 auto;padding:12px 12px 40px;text-align:left}
@@ -136,9 +118,6 @@ body{margin:0;background:#09191f}
 .ssm .app .dategrid select,.ssm .app .dategrid input{width:100%;min-width:0;box-sizing:border-box}
 @media(max-width:520px){.ssm .app .dategrid{grid-template-columns:1fr 1fr}.ssm .app .dategrid label:first-child{grid-column:1/-1}}
 #report{display:none}
-.ssm header{position:sticky;top:0;z-index:5}
-.ssm header details summary{color:#ded8ee}
-.ssm header nav{line-height:1.5}
 .ssm .darktop{position:relative;overflow:hidden;background:linear-gradient(180deg,#211c38,#3c3254)}
 .ssm .darktop .stars{position:absolute}
 .ssm .darktop>.hero,.ssm .darktop>.topbar{position:relative;z-index:1}
@@ -190,13 +169,18 @@ body.hasreport>*:not(#report){display:none !important}
 </style>
 </head>
 <body>
-<div class="ssm" id="home">
-<header><div class="wrap">
-<a class="logo" href="../#home">Selena Silvermoon</a>
-<details><summary aria-label="Menu">&#9776;</summary><nav>
-<a href="../#home">Home</a><a href="../#services">Explore</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a>
-</nav></details>
+<header class="sm-head"><div class="sm-bar">
+<a class="sm-logo" href="/">Selena Silvermoon</a>
+<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><details class="sm-soc"><summary>Find Me &#9662;</summary><div class="sm-dd"><span class="sm-ddh">Find me on social media</span><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div></details><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
+<details class="sm-menu"><summary aria-label="Menu">&#9776;</summary><div class="sm-panel">
+<a href="/">Home</a>
+<details><summary>Explore &#9662;</summary><div class="sm-sub"><a href="/tarot/">Tarot</a><a href="/astrology/">Astrology</a><a href="/numerology/">Numerology</a><a href="/explore-your-human-design/">Human Design</a><a href="/silvermoon-grimoire/">Grimoire</a></div></details>
+<a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><details><summary>Find Me On Social Media &#9662;</summary><div class="sm-sub"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div></details><a class="sm-join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a>
+</div></details>
 </div></header>
+
+<div class="ssm" id="home">
+
 <div class="darktop">
 <div class="stars" aria-hidden="true"><i style="left:37.0%;top:37.5%;width:1px;height:1px;animation-delay:-0.8s,-0.6s"></i><i style="left:24.7%;top:99.9%;width:1px;height:1px;animation-delay:-0.8s,-9.0s"></i><i style="left:48.7%;top:39.0%;width:2px;height:2px;animation-delay:-2.3s,-12.6s"></i><i style="left:9.0%;top:23.4%;width:2px;height:2px;animation-delay:-0.1s,-3.7s"></i><i style="left:47.4%;top:91.1%;width:2px;height:2px;animation-delay:-2.9s,-9.3s"></i><i style="left:99.2%;top:6.3%;width:1px;height:1px;animation-delay:-2.5s,-5.3s"></i><i style="left:33.8%;top:69.1%;width:1px;height:1px;animation-delay:-2.0s,-9.1s"></i><i style="left:58.2%;top:14.2%;width:1px;height:1px;animation-delay:-0.3s,-13.2s"></i><i style="left:70.2%;top:14.8%;width:2px;height:2px;animation-delay:-3.4s,-6.4s"></i><i style="left:88.1%;top:28.6%;width:3px;height:3px;animation-delay:-1.4s,-12.3s"></i><i style="left:15.8%;top:60.1%;width:1px;height:1px;animation-delay:-2.1s,-4.4s"></i><i style="left:95.0%;top:84.3%;width:2px;height:2px;animation-delay:-2.0s,-2.8s"></i><i style="left:35.6%;top:28.4%;width:1px;height:1px;animation-delay:-2.6s,-11.3s"></i><i style="left:91.3%;top:54.5%;width:3px;height:3px;animation-delay:-1.4s,-12.7s"></i><i style="left:34.3%;top:26.7%;width:2px;height:2px;animation-delay:-1.7s,-5.3s"></i><i style="left:17.5%;top:39.6%;width:2px;height:2px;animation-delay:-0.7s,-9.3s"></i><i style="left:20.2%;top:76.6%;width:1px;height:1px;animation-delay:-1.2s,-0.2s"></i><i style="left:34.2%;top:17.0%;width:2px;height:2px;animation-delay:-1.7s,-3.2s"></i><i style="left:56.4%;top:40.7%;width:2px;height:2px;animation-delay:-0.3s,-1.0s"></i><i style="left:3.4%;top:66.3%;width:1px;height:1px;animation-delay:-3.1s,-7.4s"></i><i style="left:80.8%;top:50.5%;width:1px;height:1px;animation-delay:-2.8s,-13.7s"></i><i style="left:19.0%;top:91.3%;width:1px;height:1px;animation-delay:-1.4s,-9.2s"></i><i style="left:74.4%;top:35.1%;width:1px;height:1px;animation-delay:-3.9s,-0.0s"></i><i style="left:21.0%;top:87.5%;width:2px;height:2px;animation-delay:-0.1s,-13.5s"></i><i style="left:17.2%;top:33.8%;width:3px;height:3px;animation-delay:-1.7s,-1.7s"></i><i style="left:60.5%;top:49.7%;width:1px;height:1px;animation-delay:-1.9s,-2.2s"></i><i style="left:10.8%;top:72.1%;width:1px;height:1px;animation-delay:-2.6s,-10.1s"></i><i style="left:72.6%;top:71.5%;width:3px;height:3px;animation-delay:-1.9s,-5.5s"></i><i style="left:45.5%;top:5.1%;width:2px;height:2px;animation-delay:-0.2s,-1.6s"></i><i style="left:72.5%;top:70.8%;width:1px;height:1px;animation-delay:-2.4s,-0.3s"></i><i style="left:82.9%;top:52.8%;width:2px;height:2px;animation-delay:-3.9s,-10.5s"></i><i style="left:50.3%;top:70.5%;width:3px;height:3px;animation-delay:-0.8s,-3.2s"></i><i style="left:38.4%;top:52.0%;width:3px;height:3px;animation-delay:-0.8s,-4.1s"></i><i style="left:90.9%;top:74.3%;width:2px;height:2px;animation-delay:-3.7s,-13.7s"></i><i style="left:63.2%;top:8.0%;width:1px;height:1px;animation-delay:-1.7s,-10.4s"></i><i style="left:51.6%;top:62.5%;width:2px;height:2px;animation-delay:-3.8s,-11.0s"></i><i style="left:65.1%;top:10.9%;width:2px;height:2px;animation-delay:-1.9s,-5.3s"></i><i style="left:84.7%;top:31.2%;width:3px;height:3px;animation-delay:-1.2s,-8.6s"></i><i style="left:93.6%;top:72.8%;width:3px;height:3px;animation-delay:-3.3s,-8.5s"></i><i style="left:67.3%;top:19.6%;width:2px;height:2px;animation-delay:-3.3s,-7.1s"></i><i style="left:26.9%;top:6.9%;width:1px;height:1px;animation-delay:-2.9s,-3.8s"></i><i style="left:78.0%;top:62.5%;width:2px;height:2px;animation-delay:-3.3s,-13.8s"></i><i style="left:80.4%;top:50.4%;width:2px;height:2px;animation-delay:-1.1s,-12.4s"></i><i style="left:24.5%;top:24.6%;width:2px;height:2px;animation-delay:-1.0s,-7.1s"></i><i style="left:25.0%;top:81.3%;width:2px;height:2px;animation-delay:-2.4s,-11.6s"></i><i style="left:49.7%;top:10.6%;width:2px;height:2px;animation-delay:-0.4s,-1.2s"></i><i style="left:78.0%;top:99.3%;width:1px;height:1px;animation-delay:-3.7s,-11.0s"></i><i style="left:2.2%;top:19.1%;width:1px;height:1px;animation-delay:-1.1s,-1.3s"></i><i style="left:86.9%;top:90.5%;width:2px;height:2px;animation-delay:-3.7s,-1.3s"></i><i style="left:35.8%;top:98.1%;width:3px;height:3px;animation-delay:-0.3s,-11.1s"></i><i style="left:85.9%;top:65.4%;width:1px;height:1px;animation-delay:-1.5s,-11.6s"></i><i style="left:72.5%;top:60.0%;width:1px;height:1px;animation-delay:-1.3s,-4.2s"></i><i style="left:96.7%;top:6.6%;width:2px;height:2px;animation-delay:-3.6s,-12.8s"></i><i style="left:34.8%;top:16.0%;width:3px;height:3px;animation-delay:-1.0s,-5.5s"></i><i style="left:72.8%;top:6.5%;width:2px;height:2px;animation-delay:-2.1s,-1.2s"></i><i style="left:33.7%;top:19.9%;width:1px;height:1px;animation-delay:-3.8s,-0.8s"></i><i style="left:82.5%;top:55.9%;width:1px;height:1px;animation-delay:-1.3s,-12.3s"></i><i style="left:47.9%;top:56.3%;width:3px;height:3px;animation-delay:-3.7s,-14.0s"></i><i style="left:22.5%;top:21.8%;width:1px;height:1px;animation-delay:-0.7s,-1.9s"></i><i style="left:6.1%;top:88.7%;width:2px;height:2px;animation-delay:-2.3s,-8.6s"></i><i style="left:81.4%;top:43.7%;width:2px;height:2px;animation-delay:-2.7s,-10.3s"></i><i style="left:69.2%;top:98.3%;width:2px;height:2px;animation-delay:-2.0s,-5.1s"></i><i style="left:18.7%;top:26.6%;width:3px;height:3px;animation-delay:-3.8s,-11.7s"></i><i style="left:50.0%;top:97.2%;width:2px;height:2px;animation-delay:-2.1s,-13.1s"></i><i style="left:80.7%;top:56.9%;width:2px;height:2px;animation-delay:-1.6s,-1.9s"></i><i style="left:64.7%;top:12.4%;width:2px;height:2px;animation-delay:-1.6s,-0.5s"></i><i style="left:50.7%;top:29.6%;width:2px;height:2px;animation-delay:-1.5s,-0.4s"></i><i style="left:83.0%;top:1.4%;width:1px;height:1px;animation-delay:-3.3s,-6.3s"></i><i style="left:76.8%;top:84.2%;width:1px;height:1px;animation-delay:-2.3s,-8.1s"></i><i style="left:37.3%;top:50.2%;width:1px;height:1px;animation-delay:-4.0s,-10.0s"></i><i style="left:98.6%;top:35.8%;width:2px;height:2px;animation-delay:-3.8s,-9.1s"></i><i style="left:84.3%;top:64.6%;width:2px;height:2px;animation-delay:-1.9s,-8.1s"></i><i style="left:75.3%;top:43.0%;width:2px;height:2px;animation-delay:-3.0s,-9.4s"></i><i style="left:92.9%;top:66.3%;width:1px;height:1px;animation-delay:-2.6s,-0.9s"></i><i style="left:51.0%;top:48.4%;width:1px;height:1px;animation-delay:-1.9s,-2.4s"></i><i style="left:64.7%;top:78.6%;width:1px;height:1px;animation-delay:-3.1s,-10.4s"></i><i style="left:68.4%;top:45.4%;width:3px;height:3px;animation-delay:-1.2s,-5.6s"></i><i style="left:44.7%;top:62.9%;width:2px;height:2px;animation-delay:-2.0s,-9.2s"></i><i style="left:13.6%;top:97.1%;width:2px;height:2px;animation-delay:-0.4s,-10.0s"></i><i style="left:36.2%;top:57.3%;width:2px;height:2px;animation-delay:-0.8s,-7.3s"></i><i style="left:17.4%;top:14.6%;width:3px;height:3px;animation-delay:-3.3s,-1.2s"></i><i style="left:21.8%;top:63.6%;width:2px;height:2px;animation-delay:-1.0s,-12.3s"></i><i style="left:95.6%;top:1.4%;width:1px;height:1px;animation-delay:-1.8s,-11.6s"></i><i style="left:31.4%;top:97.7%;width:2px;height:2px;animation-delay:-2.9s,-10.3s"></i><i style="left:30.2%;top:31.1%;width:3px;height:3px;animation-delay:-0.2s,-3.0s"></i><i style="left:85.5%;top:41.5%;width:2px;height:2px;animation-delay:-3.6s,-0.0s"></i><i style="left:51.6%;top:20.3%;width:1px;height:1px;animation-delay:-3.7s,-10.6s"></i><i style="left:90.6%;top:42.5%;width:2px;height:2px;animation-delay:-0.6s,-2.0s"></i><i style="left:93.6%;top:43.6%;width:2px;height:2px;animation-delay:-0.2s,-5.7s"></i><i style="left:99.0%;top:28.5%;width:1px;height:1px;animation-delay:-3.1s,-4.4s"></i></div>
 <div class="hero pagehero"><div class="wrap">
@@ -282,6 +266,7 @@ body.hasreport>*:not(#report){display:none !important}
 <div class="bar">
 <button type="button" id="choosedate">Choose another date</button>
 <button type="button" id="backtoday" hidden>Back to today</button>
+<a class="linkbtn" href="/live-sky-wheel/">Live Sky Wheel</a>
 </div>
 <div id="pickbox" hidden>
 <div class="controls">
@@ -321,18 +306,14 @@ body.hasreport>*:not(#report){display:none !important}
 </main>
 <div class="triplemoon" aria-hidden="true"><svg viewBox="0 0 150 50" fill="#8d6ca9"><path d="M17 3C39 3 49 14 49 25C49 36 39 47 17 47C29 40 34 33 34 25C34 17 29 10 17 3Z"/><circle cx="75" cy="25" r="21"/><path d="M133 3C111 3 101 14 101 25C101 36 111 47 133 47C121 40 116 33 116 25C116 17 121 10 133 3Z"/></svg></div></div>
 
-<footer><div class="wrap">
-<p class="logo">Selena Silvermoon</p>
-<p class="narrow">Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>
-<div class="cats"><a href="../tarot/">Tarot</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="../astrology/">Astrology</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="../numerology/">Numerology</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="../silvermoon-grimoire/">Grimoire</a></div>
-<p class="eyebrow">Connect</p>
-<div class="connect"><span>Instagram</span><span>Facebook</span><span>YouTube</span></div>
-<div class="signup"><h3>Join Me on My Journey</h3>
-<p>Although I've been practicing for 20+ years, I'm just getting started on sharing my journey online. I'm always working on new apps to help fellow witches. I create tools that I want and need, and I feel like they could be helpful to others too.</p>
-<p>Join my email list to get updates on new tools, news, and other offerings as they become available.</p>
-<a class="join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a></div>
-<p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
-</div></footer>
+<footer class="sm-foot">
+<a class="sm-logo" href="/">Selena Silvermoon</a>
+<p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>
+<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join List</a></nav>
+<div class="sm-tools"><a href="/tarot/">Tarot</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="/astrology/">Astrology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/numerology/">Numerology</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="/explore-your-human-design/">Human Design</a><svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="/silvermoon-grimoire/">Grimoire</a></div>
+<div class="sm-social" aria-label="Follow Selena"><a href="https://www.instagram.com/selenasilvermoon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.threads.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a href="https://www.facebook.com/memosfromsource/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.tiktok.com/@selenasilvermoon" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></div>
+<p class="sm-copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>
+</footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
@@ -370,32 +351,6 @@ const ASPECTS=[
 ["Square","□",90,6,"Friction and tension that push you to do something.","Friction between"],
 ["Trine","△",120,6,"Easy flow. Support and natural talent, easy to take for granted.","Easy flow between"],
 ["Opposition","☍",180,8,"Two sides facing off. It asks for awareness and balance, and often shows up through other people.","A tug-of-war between"]];
-const TERMS=[
-["Transit","Where the planets are moving in the sky now."],
-["Natal chart","The map of the sky at the moment and place of your birth."],
-["Rising sign (Ascendant)","The sign coming up over the eastern horizon at your birth. It needs an accurate birth time and place."],
-["Midheaven (MC)","The point where the zodiac crosses the upper meridian. It is read for career and public life."],
-["House","One of 12 areas of life. Planets say what, signs say how, houses say where."],
-["Whole Sign houses","The whole rising sign is your 1st house, the next sign is your 2nd, and so on. It is one of the two choices on this page."],
-["Placidus houses","A house system based on birth time and place, so houses can be different sizes. It is the default on this page."],
-["Lunar nodes (☊ ☋)","The two points where the Moon's path crosses the Sun's path. The North Node is read as growth you are reaching toward. The South Node is read as what is familiar. Mean is a smoothed position. True includes the wobble."],
-["Black Moon Lilith (⚸)","A calculated point, the far point of the Moon's orbit. It is read as the untamed, instinctive part of you, including what has been shamed or pushed down. Its hard side is read as rage, shutting people out, or hiding that part. Mean is smoothed. True follows the orbit's wobble, and the two can land far apart. The asteroid Lilith is a different thing and is not shown."],
-["Chiron (⚷)","A small body orbiting between Saturn and Uranus. It is read as a tender spot that can become a source of wisdom."],
-["Annual profection","A timing method where each year of life activates one house. Age 0 is the 1st house, and it repeats every 12 years."],
-["Year ruler","The planet that rules the sign of your profection house. It is read as the guide for that year."],
-["UTC offset","How many hours local clock time was ahead of or behind Universal Time. A wrong offset can change the rising sign."],
-["Sign","One of 12 sections of 30° each. It describes the style a planet is expressing."],
-["Degree","A planet's position within a sign, from 0° to 29°."],
-["Aspect","A meaningful angle between two planets."],
-["Orb","How far an aspect is from exact. A smaller orb is read as stronger."],
-["Applying","The aspect is getting closer to exact, so it is read as building."],
-["Separating","The aspect has moved past exact, so it is read as fading."],
-["Retrograde (℞)","A planet appears to move backward as seen from Earth. Its themes are read as turning inward or up for review."],
-["Station","The point where a planet appears to pause and change direction."],
-["Ingress","A planet entering a new sign."],
-["Element","Fire is spark, Earth is practical, Air is mental, Water is emotional."],
-["Modality","Cardinal signs start things, Fixed signs sustain them, Mutable signs adapt."],
-["Waxing and waning","A waxing Moon is growing (build). A waning Moon is shrinking (release)."]];
 const names=Object.keys(P), DAY=864e5, $=id=>document.getElementById(id);
 const lon=(b,d)=>A.Ecliptic(A.GeoVector(b,d,true)).elon;
 const diff=(a,b)=>((a-b+540)%360)-180;
@@ -639,6 +594,278 @@ const MORE_YOUTH=[
  "Where can I be myself? Who is kind to me?"],
 ["This house is about quiet time. It can be about rest, time alone, imagination, worries and things coming to an end. Worries get lighter with help.",
  "What helps me rest? Who can I tell when something worries me?"]];
+/* ---------- dictionary ----------
+   [title, {is, about, read:[], ex, ask, know}]  Short entries leave out the parts they do not need. */
+const DICT=[
+/* chart basics */
+["Natal chart",{
+is:"Natal means birth. Your natal chart is a map of the sky for the moment and place you were born. You may also hear it called a birth chart.",
+about:"It is read as your starting pattern: your strengths, needs, challenges and room to grow.",
+read:["<b>Planets</b> are the what: the part of you or your life.","<b>Signs</b> are the how: the style it takes.","<b>Houses</b> are the where: the area of life.","<b>Aspects</b> show how the parts connect."],
+ex:"Mars in Gemini in the 3rd house: drive (Mars) that works through words and curiosity (Gemini), in everyday talking and learning (3rd house).",
+ask:"Which part of my chart sounds most like me, and which part surprises me?",
+know:"Your natal chart stays the same for life. A full one with houses needs your birth time and place."}],
+["Sign",{
+is:"The zodiac is a circle divided into 12 equal signs of 30 degrees each, from Aries through Pisces.",
+about:"A sign describes the style or flavor of whatever is in it.",
+ex:"The Moon in Taurus is read as feelings that settle through comfort and steadiness. The Moon in Aries is read as feelings that come fast and want action.",
+know:"You have more than one sign. When people ask \"What's your sign?\" they usually mean your Sun sign. Your chart has a sign for every planet and point."}],
+["Degree",{
+is:"A way of measuring position. Each sign has 30 degrees, numbered 0 through 29. Each degree has 60 smaller parts called minutes, marked with ′.",
+ex:"Capricorn 12°45′ means 12 degrees and 45 minutes into Capricorn.",
+know:"These minutes measure distance in the sky, so they have nothing to do with the time on a clock."}],
+["Element",{
+is:"The 12 signs are sorted into four elements, with three signs in each.",
+read:["<b>Fire</b> (Aries, Leo, Sagittarius): spark, action, enthusiasm.","<b>Earth</b> (Taurus, Virgo, Capricorn): practical, steady, hands-on.","<b>Air</b> (Gemini, Libra, Aquarius): thinking, talking, ideas.","<b>Water</b> (Cancer, Scorpio, Pisces): feeling, intuition, connection."],
+ex:"Several planets in Earth signs are read as a practical streak: wanting to see real results.",
+ask:"Which element feels most natural to me, and which one do I have to work at?"}],
+["Modality",{
+is:"The 12 signs are also sorted into three modalities, which describe how a sign moves into action. There are four signs in each.",
+read:["<b>Cardinal</b> (Aries, Cancer, Libra, Capricorn): starts things.","<b>Fixed</b> (Taurus, Leo, Scorpio, Aquarius): keeps things going.","<b>Mutable</b> (Gemini, Virgo, Sagittarius, Pisces): adjusts and adapts."],
+ex:"A strong Fixed pattern is read as staying power. Its harder side can be having trouble changing course.",
+ask:"Am I most comfortable starting, continuing or adjusting?"}],
+/* angles */
+["Rising sign (Ascendant, AC)",{
+is:"The sign that was coming up over the eastern horizon when you were born. The exact degree is called the Ascendant, marked AC.",
+about:"How you meet the world: your approach to new things, your first impression and the way you begin.",
+read:["<b>Its sign</b> describes your style when you walk into something new.","<b>The planet that rules that sign</b> is read as important to your whole chart.","<b>Planets close to it</b> are read as showing strongly in who you are."],
+ex:"Aries rising is read as direct, quick to start and willing to go first. The harder side can be rushing in or running out of patience.",
+ask:"How do I act when everything is new to me? What do people notice about me first?",
+know:"The rising sign changes about every two hours on average, so it needs an accurate birth time and place. It sets where your houses begin."}],
+["Descendant (DC)",{
+is:"The point directly opposite your rising degree. It was on the western horizon when you were born.",
+about:"One-on-one connections of many kinds, such as close friends, study or work partners and people who challenge you. It is also read for qualities you notice in others that you may be learning to see in yourself.",
+read:["<b>Its sign</b> is always the one opposite your rising sign.","<b>Planets close to it</b> are read as themes that often come to you through other people."],
+ex:"With Aries rising, the Descendant is in Libra. It is read as learning about fairness, cooperation and balance through other people.",
+ask:"What do I admire or react strongly to in others? Do I feel respected and free to say no?",
+know:"Feeling drawn to someone does not make them good for you. No placement is a reason to say yes to a person or to stay where you are being hurt, pressured or controlled. The chart on this page does not label the DC. It sits straight across from AC."}],
+["Midheaven (MC)",{
+is:"MC is short for Medium Coeli, Latin for \"middle of the sky.\" It marks the point where the zodiac crossed the overhead north-south line when you were born. It is usually at or near the top of your chart.",
+about:"Your direction in life and what you are building toward. It is read for career, calling, reputation, achievements and the way the wider world sees you.",
+read:["<b>Its sign</b> describes the style you bring to your goals and what you may want to be known for.","<b>Its house</b> shows the area of life it is tied to. In Placidus, it always begins the 10th house. In Whole Sign, it can land in a different house.","<b>Planets close to it</b> are read as standing out strongly in your public life."],
+ex:"A Capricorn Midheaven is read as wanting to build something solid, earn respect through effort and be known as reliable. The harder side can be tying your worth to what you accomplish.",
+ask:"What do I want people to trust me for? What am I willing to work at over time?",
+know:"It depends on your birth time and place, so a wrong time can change it."}],
+["IC (Imum Coeli)",{
+is:"IC is short for Imum Coeli, Latin for \"bottom of the sky.\" It is the point directly opposite the Midheaven.",
+about:"Your roots and your private foundation: home, family background, where you come from and what helps you feel steady.",
+read:["<b>Its sign</b> is always the one opposite your Midheaven sign.","<b>Its house</b> begins the 4th house in Placidus. In Whole Sign, it can land in a different house.","<b>Planets close to it</b> are read as strong themes in your inner and home life."],
+ex:"With a Capricorn Midheaven, the IC is in Cancer. It is read as needing emotional safety and a place to belong underneath the public goals.",
+ask:"What helps me feel grounded? What do I want home to feel like?",
+know:"The chart on this page does not label the IC. It sits straight across from MC."}],
+/* houses */
+["House",{
+is:"Your chart is divided into 12 sections called houses.",
+about:"Each house is an area of life, such as money, learning, home, work or friendship.",
+read:["<b>The sign</b> on a house describes your style in that area.","<b>Planets inside it</b> show which parts of you are busy there.","<b>An empty house</b> still counts. Read it through its sign and that sign's ruling planet. With 12 houses, empty ones are normal."],
+ex:"Venus in the 2nd house links what you love and value with money, belongings and self-worth.",
+ask:"Which areas of my chart are crowded, and do those areas take a lot of my attention?",
+know:"Houses depend on birth time and place. Different house systems can put the same planet in different houses."}],
+["House cusp",{
+is:"The cusp is the line where a house begins.",
+about:"The sign on a cusp is read as the sign of that house.",
+ex:"If your 10th house cusp is at 12° Capricorn, your 10th house is read as a Capricorn house.",
+know:"\"Born on the cusp\" usually means something else: a birthday near the day the Sun changes signs. Your Sun is still in one sign, and an accurate chart shows which."}],
+["Placidus houses",{
+is:"A widely used house system, and the default on this page. It divides the chart using your birth time and location, based on how long points in the sky take to rise and set.",
+about:"Houses can be different sizes. The AC begins the 1st house and the MC begins the 10th.",
+ex:"One house may take up much more than 30 degrees while another takes up less. Sometimes a whole sign sits inside one house.",
+know:"It needs an accurate birth time. It gets distorted far north or south, and it cannot be calculated in some polar locations."}],
+["Whole Sign houses",{
+is:"A very old house system. Your whole rising sign is the 1st house, the next sign is the 2nd, and so on around the circle.",
+about:"Each house is exactly one sign, so all houses are the same size.",
+ex:"With Aries rising at any degree, all of Aries is the 1st house, all of Taurus is the 2nd, and all of Capricorn is the 10th.",
+know:"The Midheaven moves on its own and can land outside the 10th house. You can switch between Whole Sign and Placidus on this page to compare."}],
+/* planets */
+["Sun (☉)",{
+is:"The star at the center of our solar system. Astrology calls it a planet to keep the language simple.",
+about:"Your core self, vitality, purpose and what helps you feel alive.",
+read:["<b>Sign:</b> how you shine and express who you are.","<b>House:</b> where you want to put your energy and be yourself."],
+ex:"A Leo Sun is read as warm and creative, with a wish to be seen. The harder side can be needing applause to feel secure.",
+ask:"When do I feel most like myself?",
+know:"It spends about a month in each sign. This is the sign most people know as theirs."}],
+["Moon (☽)",{
+is:"Earth's Moon, counted as a planet in astrology.",
+about:"Emotions, needs, habits, memory and what comforts you.",
+read:["<b>Sign:</b> how you feel and what helps you calm down.","<b>House:</b> where your feelings are strongly involved."],
+ex:"A Virgo Moon is read as feeling better when things are useful and in order. The harder side can be worrying or criticizing yourself.",
+ask:"What do I need when I'm upset or worn out?",
+know:"It changes signs about every two and a half days, so birth time matters if it changed signs on your birthday."}],
+["Mercury (☿)",{
+is:"The planet closest to the Sun.",
+about:"Thinking, learning, talking, writing, technology and short trips.",
+read:["<b>Sign:</b> how you think and communicate.","<b>House:</b> where your mind stays busy."],
+ex:"Mercury in Sagittarius is read as big-picture thinking and frank talk. The harder side can be skipping details or being blunt.",
+ask:"How do I learn best? How do I like people to talk with me?",
+know:"It stays fairly close to the Sun, so it is in your Sun sign or one near it. It goes retrograde about three or four times a year."}],
+["Venus (♀)",{
+is:"The second planet from the Sun.",
+about:"What you love and value: enjoyment, beauty, friendship, affection, money and self-worth.",
+read:["<b>Sign:</b> what you enjoy and how you show care.","<b>House:</b> where you look for beauty, connection and pleasure."],
+ex:"Venus in Taurus is read as valuing comfort, loyalty and things that last. The harder side can be holding on after something has stopped being good for you.",
+ask:"What do I truly value? Do my friendships and relationships respect that?",
+know:"Healthy care respects your boundaries and your no. A Venus placement or transit is never a reason to accept pressure or mistreatment."}],
+["Mars (♂)",{
+is:"The fourth planet from the Sun, known as the red planet.",
+about:"Drive, action, courage, anger and how you go after what you want or protect yourself.",
+read:["<b>Sign:</b> how you act and handle frustration.","<b>House:</b> where you put effort and may run into conflict."],
+ex:"Mars in Libra is read as acting through discussion and fairness. The harder side can be putting off a direct stand to keep the peace.",
+ask:"What do I do with my anger? What gets me moving?",
+know:"It usually takes about two years to travel through all 12 signs."}],
+["Jupiter (♃)",{
+is:"The largest planet in our solar system.",
+about:"Growth, opportunity, luck, belief, wisdom and generosity.",
+read:["<b>Sign:</b> how you grow and what builds your confidence.","<b>House:</b> where doors are read as opening and life wants to expand."],
+ex:"Jupiter in the 9th house is read as growth through study, travel and exploring beliefs.",
+ask:"What helps me feel hopeful? Where might I be taking on too much?",
+know:"It spends about a year in each sign and takes about 12 years to circle the chart. Its harder side is excess."}],
+["Saturn (♄)",{
+is:"The ringed planet, and the farthest one easily seen without a telescope.",
+about:"Limits, discipline, responsibility, time, patience and mastery.",
+read:["<b>Sign:</b> how you handle rules and hard work.","<b>House:</b> where you may feel tested and can build lasting strength."],
+ex:"Saturn in the 3rd house is read as taking words and learning seriously. It may start as self-doubt and grow into skill.",
+ask:"What am I willing to practice? Which rules help me, and which ones need another look?",
+know:"It takes about 29 and a half years to circle the chart. Its return to its birth position, near ages 29 and 58, is called a Saturn return."}],
+["Uranus (♅)",{
+is:"The seventh planet from the Sun.",
+about:"Change, surprise, freedom, invention and being your own person.",
+read:["<b>Sign:</b> a style of change shared by people born in the same several years.","<b>House:</b> where you personally need room to do things differently."],
+ex:"Uranus in the 10th house is read as an unusual career path or a need for freedom in your work.",
+ask:"Where do I need more room to be different?",
+know:"It spends about seven years in each sign, so its house and aspects say more about you personally than its sign."}],
+["Neptune (♆)",{
+is:"The eighth planet from the Sun.",
+about:"Dreams, imagination, intuition, spirit and compassion. Its harder side is confusion, illusion and wishful thinking.",
+read:["<b>Sign:</b> a dream shared by a generation.","<b>House:</b> where you feel inspired and may need to check the facts."],
+ex:"Neptune in the 2nd house is read as having ideals around money and worth. It is also read as a reason to keep clear records.",
+ask:"What inspires me? Where do I see what I hope for instead of what is there?",
+know:"It spends about 14 years in each sign."}],
+["Pluto (♇)",{
+is:"A dwarf planet far out in the solar system. Astrology still counts it as a major planet.",
+about:"Deep change, power, endings, renewal and what is hidden.",
+read:["<b>Sign:</b> a theme of change shared by a generation.","<b>House:</b> where you may go through deep change and grow stronger."],
+ex:"Pluto in the 4th house is read as deep change around home, family or roots.",
+ask:"What am I ready to be honest with myself about? Where do I want to take my power back?",
+know:"Its orbit is uneven, so its time in a sign ranges from about 11 years to more than 30."}],
+/* special points */
+["Lunar nodes (☊ ☋)",{
+is:"The two points where the Moon's path crosses the Sun's path. They are calculated points, always opposite each other.",
+about:"A line of growth. The North Node is read as what you are reaching toward. The South Node is read as what is familiar and comes easily.",
+read:["<b>North Node ☊:</b> its sign and house show qualities to practice, even if they feel awkward.","<b>South Node ☋:</b> its sign and house show skills and habits you may fall back on.","<b>Use both.</b> The South Node's strengths can support North Node growth."],
+ex:"A North Node in Libra with a South Node in Aries is read as learning cooperation while keeping the courage you already have.",
+ask:"What comes so easily that I lean on it? What feels unfamiliar but worth practicing?",
+know:"The nodes move backward through the zodiac, circling in about 18 and a half years. This page lets you choose True, which includes the wobble, or Mean, which is a smoothed position."}],
+["Black Moon Lilith (⚸)",{
+is:"A calculated point marking the far point of the Moon's orbit. There is no object there.",
+about:"The untamed, instinctive part of you, including what has been shamed or pushed down.",
+read:["<b>Sign:</b> how that part of you wants to express itself.","<b>House:</b> where you may feel it most strongly.","<b>Harder side:</b> rage, shutting people out or hiding that part of yourself."],
+ex:"Lilith in Gemini is read as a voice that may have been hushed and wants to speak freely.",
+ask:"What part of myself have I been told to tone down? How can I express it in a way I respect?",
+know:"This page offers Mean, which is smoothed, and True, which follows the orbit's wobble. The two can land far apart. The asteroid Lilith is a different thing and is not shown."}],
+["Chiron (⚷)",{
+is:"A small body that orbits mainly between Saturn and Uranus. It is named for a wise healer in Greek myth who had a wound he could not heal.",
+about:"A tender spot that can become a source of wisdom, including wisdom you can share with others.",
+read:["<b>Sign:</b> what the tender spot feels like.","<b>House:</b> the area of life where it tends to show up."],
+ex:"Chiron in the 3rd house is read as tenderness around speaking or learning, which can grow into patience for others who struggle with the same thing.",
+ask:"Where do I feel sensitive? What has it taught me, and what support would help?",
+know:"It takes about 50 years to circle the chart. Its return to its birth position, around age 50, is called the Chiron return."}],
+/* aspects */
+["Aspect",{
+is:"A meaningful angle between two points in a chart.",
+about:"It shows how two parts of you, or two energies in the sky, work together.",
+read:["Look at <b>which two planets</b> are involved.","Then look at <b>which aspect</b> connects them.","Then check the <b>orb</b> to see how close it is."],
+ex:"Mercury square Saturn is read as friction between your thoughts and your sense of limits, such as second-guessing what you want to say.",
+ask:"Where do I notice these two parts of me working together or pulling apart?",
+know:"This page shows five major aspects: conjunction, sextile, square, trine and opposition."}],
+["☌ Conjunction (0°)",{
+is:"Two points close together in the sky or chart.",
+about:"Their energies blend and strengthen each other. It can feel supportive or intense, depending on the planets.",
+ex:"Sun conjunct Mercury is read as identity and thinking closely linked.",
+ask:"Can I tell these two parts of me apart? How do they help or crowd each other?"}],
+["⚹ Sextile (60°)",{
+is:"Two points about 60 degrees apart, often two signs apart.",
+about:"A friendly opening. It helps most when you act on it.",
+ex:"Mercury sextile Mars is read as a chance to turn ideas into action.",
+ask:"What opening can I make use of?"}],
+["□ Square (90°)",{
+is:"Two points about 90 degrees apart, often three signs apart.",
+about:"Friction and tension that push you to do something. It can build real strength.",
+ex:"Moon square Mars is read as feelings and temper setting each other off. The growth is in learning to pause and choose a response.",
+ask:"What is this tension asking me to change or practice?"}],
+["△ Trine (120°)",{
+is:"Two points about 120 degrees apart, often in signs of the same element.",
+about:"Easy flow, support and natural talent. It can be easy to take for granted.",
+ex:"Venus trine Neptune is read as a natural feel for art, music or imagination.",
+ask:"What comes naturally to me that I could use on purpose?"}],
+["☍ Opposition (180°)",{
+is:"Two points about 180 degrees apart, across from each other.",
+about:"Two sides pulling different ways. It asks for awareness and balance, and often shows up through other people.",
+ex:"Sun opposite Moon, which happens at a Full Moon, is read as what you want to do and what you need to feel pulling in different directions.",
+ask:"What does each side need? Is there room for both?"}],
+["Orb",{
+is:"How far an aspect is from exact. An aspect does not need to be perfect to count.",
+about:"A smaller orb is read as stronger.",
+ex:"A square is exactly 90 degrees. Planets 93 degrees apart make a square with a 3 degree orb.",
+know:"Astrologers use different orb limits. This page allows up to 8 degrees for conjunctions and oppositions, 6 for squares and trines, and 4 for sextiles. Chiron is limited to 3."}],
+["Applying",{
+is:"The two points in an aspect are moving closer to exact.",
+about:"It is read as building.",
+ex:"A transit that is 3 degrees from exact today and 1 degree away later is applying."}],
+["Separating",{
+is:"The two points in an aspect have moved past exact and are getting farther from it.",
+about:"It is read as fading.",
+ex:"After a transit reaches exact and begins to pull away, it is separating."}],
+/* movement and timing */
+["Transit",{
+is:"The movement of the planets in the sky now, or on any date you choose.",
+about:"It is read as the current weather. When a moving planet connects with your birth chart, that part of your chart is read as activated.",
+read:["<b>The moving planet</b> shows the kind of energy arriving.","<b>What it touches in your chart</b> shows which part of you it reaches.","<b>Slow planets</b> mark longer chapters. <b>Fast ones</b>, especially the Moon, pass quickly."],
+ex:"Transiting Saturn crossing your Midheaven is read as a serious season for career, responsibility and what you are known for.",
+ask:"What is already happening in the part of life this transit points to?",
+know:"A transit is read as a theme or season. Your choices still shape what you do with it."}],
+["Retrograde (℞)",{
+is:"A planet appears to move backward through the zodiac as seen from Earth. It is a change in our view; the planet keeps traveling forward in its orbit.",
+about:"The planet's themes are read as turning inward or coming up for review.",
+ex:"Mercury retrograde is read as a time to reread, double-check plans and revisit unfinished conversations.",
+ask:"What needs a second look?",
+know:"The Sun and Moon never go retrograde. If a planet was retrograde when you were born, its themes are read as working in a more inward way."}],
+["Station",{
+is:"The point where a planet appears to pause before changing direction.",
+about:"The planet's themes are read as especially strong around this time.",
+ex:"A planet stations retrograde when it is about to appear to move backward. It stations direct when it is about to move forward again."}],
+["Ingress",{
+is:"The moment a planet enters a new sign.",
+about:"The planet's style is read as changing.",
+ex:"When the Moon moves from Cancer into Leo, the mood is read as shifting from protective and private toward expressive and playful."}],
+["Waxing and waning",{
+is:"The two halves of the Moon's cycle. A waxing Moon's lit area is growing, from New Moon to Full Moon. A waning Moon's lit area is shrinking, from Full Moon back to New Moon.",
+about:"Waxing is read as a time to build. Waning is read as a time to release.",
+ex:"You might start a habit while the Moon is waxing and clear out a closet while it is waning.",
+know:"The full cycle takes about 29 and a half days."}],
+["Annual profection",{
+is:"An old timing method where each year of your life highlights one house.",
+about:"It shows which area of life is read as in focus from one birthday to the next.",
+read:["Age 0 is the 1st house. Move one house for each year.","After the 12th house, it starts again at the 1st, so ages 12, 24, 36 and 48 are all 1st house years.","The sign on that house tells you the year ruler."],
+ex:"With Aries rising, age 1 highlights the 2nd house, which is Taurus, so Venus rules that year.",
+ask:"How is this year's house showing up in my life so far?",
+know:"This page counts profections by whole signs from your rising sign, even when your birth chart is set to Placidus."}],
+["Year ruler",{
+is:"The planet that rules the sign of your profection house.",
+about:"It is read as the guide for that year.",
+read:["Look at <b>where that planet is in your birth chart</b>.","Then watch <b>what it is doing in the sky</b> during the year."],
+ex:"In a Taurus year, Venus is the ruler, so Venus themes and your natal Venus get extra attention.",
+ask:"Where is my year ruler in my chart, and what might it be asking me to notice?",
+know:"Profections use the traditional rulers: Mars rules Scorpio, Saturn rules Aquarius and Jupiter rules Pisces."}],
+["UTC offset",{
+is:"UTC is Coordinated Universal Time, the world's reference clock. The offset is how many hours local clock time was ahead of or behind it.",
+about:"The page needs it to turn your birth clock time into an exact moment.",
+ex:"Louisiana is UTC-6 on Central Standard Time and UTC-5 on Central Daylight Time.",
+know:"A one hour mistake can change your rising sign and houses. For older births, check which clock time was used when the birth was recorded."}]
+];
+const defHTML=d=>{
+ const part=(h,t)=>t?`<h4>${h}</h4><p>${t}</p>`:"";
+ return part("What it is",d.is)+part("What it's about",d.about)+(d.read?`<h4>How to read it</h4><ul>${d.read.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+part("Example",d.ex)+part("Ask yourself",d.ask)+part("Good to know",d.know);
+};
 /* ---------- extra points: Chiron and lunar nodes ---------- */
 const J2000=2451545;
 /* Chiron starting positions from NASA JPL Horizons (Sun centered, equatorial J2000, AU and AU per day) */
@@ -1321,7 +1548,7 @@ function readBirthDate(){
 
 /* ---------- start up ---------- */
 $("pdfgo").onclick=savePDF;
-$("dictbody").innerHTML=TERMS.map(t=>`<details><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join("")+ASPECTS.map(a=>`<details><summary>${a[1]} ${a[0]} (${a[2]}°)</summary><p>${a[4]}</p></details>`).join("");
+$("dictbody").innerHTML=DICT.map(t=>`<details><summary>${t[0]}</summary><div class="def">${defHTML(t[1])}</div></details>`).join("");
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const t=b.getAttribute("data-jump");openAndShow(t==="prof-help"&&$("prof-now")?"prof-now":t)});
 const setAll=v=>document.querySelectorAll("main details.sec").forEach(d=>{d.open=v;openState[d.id]=v});
 $("openall").onclick=()=>setAll(true);
@@ -1349,5 +1576,63 @@ $("go").onclick=fromInputs;
 $("now").onclick=()=>{skyDate=new Date();setInputs(skyDate);render(skyDate)};
 if(A){$("now").onclick()}else{$("go").disabled=true;$("now").disabled=true;$("birthgo").disabled=true}
 </script>
-</body>
+<style>
+.ssm .app details:not(.sec)>summary{list-style:none;position:relative;padding-left:26px}
+.ssm .app details:not(.sec)>summary::-webkit-details-marker{display:none}
+.ssm .app details:not(.sec)>summary::before{content:"";position:absolute;left:5px;top:50%;margin-top:-6px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #c9a45c}
+.ssm .app details:not(.sec)[open]>summary::before{margin-top:-4px;left:3px;border-width:9px 6px 0;border-color:#c9a45c transparent transparent}
+.ssm .def{padding:2px 4px 14px}
+.ssm .def h4{margin:16px 0 4px;color:#ecd9a0;font-size:18px;letter-spacing:.04em}
+.ssm .def p{margin:0}
+.ssm .def ul{margin:4px 0 0;padding-left:22px}
+.ssm .def li{margin:5px 0}
+#report .def h4{color:#6b4a12;break-after:avoid}
+.ssm .app .linkbtn{display:inline-block;color:#ecd9a0;border:1px solid #ecd9a0;border-radius:4px;padding:10px 24px;font:inherit;text-decoration:none}
+.ssm .app .linkbtn:hover{background:#173f52}
+/* Silvermoon shared header and footer */
+.sm-head,.sm-foot{font:500 15px/1.5 Raleway,Arial,sans-serif;color:#ded8ee;background:#211c38}
+.sm-head *,.sm-foot *{box-sizing:border-box}
+.sm-head a,.sm-foot a{color:inherit;text-decoration:none}
+.sm-head a:hover,.sm-foot a:hover{color:#ecd9a0}
+.sm-head a:focus-visible,.sm-head summary:focus-visible,.sm-foot a:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.sm-head{position:sticky;top:0;z-index:50;border-bottom:1px solid #3c3254}
+.sm-bar{position:relative;max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sm-logo{font:400 22px/1.3 "Cinzel Decorative",Georgia,serif;color:#f3efff;white-space:nowrap}
+.sm-row{display:flex;align-items:center;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.sm-row a{white-space:nowrap;padding:0 13px;border-left:1px solid #594a78}
+.sm-row a:first-child{border-left:0}
+.sm-row a:last-child{padding-right:0;color:#ecd9a0}
+.sm-row a[aria-current=page],.sm-panel a[aria-current=page]{color:#f3efff;text-decoration:underline;text-decoration-color:#ecd9a0;text-underline-offset:6px}
+.sm-soc{position:relative;border-left:1px solid #594a78}
+.sm-soc summary{list-style:none;cursor:pointer;padding:0 13px;white-space:nowrap}
+.sm-soc summary::-webkit-details-marker{display:none}
+.sm-soc summary:hover,.sm-soc[open] summary{color:#ecd9a0}
+.sm-row .sm-dd{position:absolute;right:0;top:calc(100% + 18px);width:250px;background:#2b2340;border:1px solid #a395bd;padding:8px 0;letter-spacing:0;text-transform:none;font-size:16px;z-index:60}
+.sm-row .sm-dd .sm-ddh{display:block;padding:6px 20px 8px;font-size:13px;color:#b6adcc;border-bottom:1px solid #594a78;margin-bottom:4px}
+.sm-row .sm-dd a,.sm-panel .sm-sub a{display:flex;align-items:center;gap:12px;border:0;padding:9px 20px;color:#ded8ee}
+.sm-row .sm-dd svg,.sm-panel .sm-sub svg{width:18px;height:18px;fill:#ecd9a0;flex:none}
+.sm-row .sm-dd a:last-child{padding-right:20px;color:#ded8ee}
+.sm-panel .sm-sub a{padding:8px 20px 8px 38px}
+.sm-menu{display:none}
+.sm-menu summary{list-style:none;cursor:pointer;font-size:30px;line-height:1;padding:4px 8px;color:#f3efff}
+.sm-menu summary::-webkit-details-marker{display:none}
+.sm-panel{position:absolute;right:14px;top:100%;width:min(270px,calc(100% - 28px));background:#2b2340;border:1px solid #a395bd;padding:6px 0;text-align:left}
+.sm-panel a,.sm-panel details summary{display:block;padding:10px 20px;font-size:16px;line-height:1.5;font-weight:500;color:#ded8ee}
+.sm-panel details summary{cursor:pointer}
+.sm-panel .sm-sub a{padding:7px 20px 7px 38px;color:#cdc6e8}
+.sm-panel .sm-join{color:#ecd9a0}
+.sm-foot{position:relative;z-index:1;border-top:1px solid #3c3254;padding:40px 20px 26px;text-align:center}
+.sm-foot .sm-logo{display:block;margin:0 0 10px}
+.sm-foot p{margin:0 auto 22px;max-width:720px;font-size:17px}
+.sm-foot .sm-row{justify-content:center;flex-wrap:wrap}
+.sm-tools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:24px 0 8px;font-size:16px}
+.sm-tools svg{width:16px;height:18px;flex:none}
+.sm-social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px 0 0}
+.sm-social a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #594a78;border-radius:50%}
+.sm-social a:hover{border-color:#ecd9a0}
+.sm-social svg{width:19px;height:19px;fill:#ecd9a0}
+.sm-foot .sm-copy{margin:30px auto 0;font-size:14px;color:#b6adcc}
+@media (max-width:960px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
+@media (max-width:700px){.sm-foot .sm-row a{border-left:0;padding:6px 12px}.sm-foot .sm-row a:last-child{padding-right:12px}}
+</style></body>
 </html>
