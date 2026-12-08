@@ -867,6 +867,342 @@ const defHTML=d=>{
  const part=(h,t)=>t?`<h4>${h}</h4><p>${t}</p>`:"";
  return part("What it is",d.is)+part("What it's about",d.about)+(d.read?`<h4>How to read it</h4><ul>${d.read.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+part("Example",d.ex)+part("Ask yourself",d.ask)+part("Good to know",d.know);
 };
+/* ---------- plain-language readings: placements, house rulers, aspects ---------- */
+const RD_SIGN={
+Sun:["You shine through courage and going first. You might feel most alive when you are starting something or standing up for yourself.",
+"You shine through steadiness. You might feel most like yourself when life is calm, comfortable and moving at your own pace.",
+"You shine through curiosity and words. You might feel most alive when you are learning, talking or juggling a few interests.",
+"You shine through caring. You might feel most like yourself when you are looking after people and have a safe place to come home to.",
+"You shine through warmth and self-expression. You might feel most alive when you are creating, being seen and sharing joy.",
+"You shine through helping and getting the details right. You might feel most like yourself when you are useful and improving things.",
+"You shine through fairness and connection. You might feel most alive when things are balanced, beautiful and shared with someone.",
+"You shine through depth and honesty. You might feel most like yourself when you go beneath the surface and face what is real.",
+"You shine through adventure and big ideas. You might feel most alive when you are exploring, learning and have room to roam.",
+"You shine through effort and goals. You might feel most like yourself when you are building something and making steady progress.",
+"You shine through originality. You might feel most alive when you can be different, think for yourself and help the group.",
+"You shine through imagination and compassion. You might feel most like yourself when you are creating, dreaming or caring for others."],
+Moon:["You feel things fast and direct. You might need to move, act or say it plainly to feel better, and then calm down quickly.",
+"You need comfort and calm. You might feel better with good food, soft things and a steady routine, and dislike being rushed.",
+"You work through feelings by talking and thinking. You might need to put it into words or give your mind something to do.",
+"You feel deeply and need to feel safe. You might need home, familiar people and time to retreat when things get hard.",
+"You need to feel appreciated. You might be warm and generous, and feel hurt when you are overlooked.",
+"You settle yourself by being useful. You might feel calmer when things are organized, and worry when they are not.",
+"You need harmony. You might feel upset by conflict and calmer when things feel fair and peaceful around you.",
+"You feel intensely and keep a lot private. You might need time alone and trust before you let people in.",
+"You need freedom and hope. You might feel better with fresh air, a plan to look forward to and honest company.",
+"You keep your feelings under control. You might handle things quietly and carry a lot, and need permission to rest.",
+"You need space to feel. You might step back to understand your emotions, and feel safest with friends who accept you as you are.",
+"You feel everything and absorb the mood around you. You might need quiet, music or time near water to reset."],
+Saturn:["You learn patience with your own drive. You might feel unsure about going first, and grow into steady courage over time.",
+"You learn about security. You might worry about having enough, and build lasting stability slowly.",
+"You learn to trust your voice. You might doubt how you speak or learn, and grow into someone precise and thoughtful.",
+"You learn about emotional safety. You might carry responsibility for the feelings at home, and grow into someone who can make a safe space.",
+"You learn to be seen on your own terms. You might hold back your spark for fear of being judged, and grow into confident self-expression you have earned.",
+"You learn to ease up on perfection. You might be hard on yourself about details, and grow into someone skilled and dependable.",
+"You learn about commitment and fairness. You might take relationships seriously and open up slowly, and grow into loyal, balanced bonds.",
+"You learn to face hard feelings. You might guard yourself against being hurt, and grow into someone with deep resilience.",
+"You learn to hold beliefs with care. You might doubt big ideas or feel hemmed in, and grow into wisdom you have earned.",
+"You learn responsibility early. You might feel you have to do everything right, and grow into real authority and endurance.",
+"You learn to be yourself in a group. You might feel like an outsider, and grow into steady, original thinking.",
+"You learn to ground your dreams. You might fear what you cannot control, and grow into compassion that has boundaries."]};
+const RD_HOUSE={
+Sun:[["Your identity is front and center, and people often notice you first.","At work and in new groups, you tend to be noticed right away."],
+["You find yourself through what you value and what you build.","Money and what you own might tie closely to your sense of self-worth."],
+["You find yourself through talking, learning and curiosity.","You might be the one who explains, writes or keeps everyone in the loop."],
+["Home and family are the center of who you are.","You might do your best work from home, or feel a strong pull to create a space that is yours."],
+["You shine through play, creating and having fun.","Hobbies, romance and time with kids might be where you feel most like yourself."],
+["You feel most like yourself when you are useful and keeping a good routine.","Work and daily habits might shape your identity, and you may be the dependable one on the job."],
+["You find yourself through other people and close one-on-one bonds.","Partners and close friends might show you who you are, and you might measure yourself against them."],
+["You are drawn to what is deep, hidden and changing.","Shared money, intimacy and big life changes might feel like turning points for who you are."],
+["You find yourself through exploring, learning and big questions.","Travel, school or a belief system might shape your identity, and you might feel restless without growth."],
+["You want to make your mark and be known for something.","Your career and public reputation might matter a lot to your sense of self."],
+["You find yourself through friends and shared hopes.","Groups, communities and long-term dreams might be where you feel most at home."],
+["Your identity is quiet, private and sensitive, and you might need time alone to recharge.","You might do best behind the scenes, and feel pulled toward rest, spirituality or helping from the sidelines."]],
+Moon:[["Your feelings show on the surface, and people often read your mood right away.","You might wear your heart on your sleeve at work and in new situations."],
+["You feel safest when you have what you need and the things you value.","Money and belongings might affect your mood, and you might shop or save to feel secure."],
+["You feel better when you talk, write or learn.","You might text, journal or call someone to process, and feel unsettled when you cannot."],
+["Home and family hold your feelings, and you need a safe place to be yourself.","Your living space might strongly affect your mood, and family might be a big emotional theme."],
+["You feel best when you are playing and creating.","Hobbies, fun and time with kids or a partner might refill your energy."],
+["Routines settle you, and you might feel calmer when your day is in order.","Work stress can show up in your body or mood, and cleaning or organizing might be how you cope."],
+["You need close connection, and other people affect your mood a lot.","You might feel safest in a partnership and unsettled when a close relationship is strained."],
+["Your feelings run deep and you might keep them private. You need trust.","Intimacy and shared resources might bring up big emotions, and you might feel changes strongly."],
+["You feel better when you are exploring, learning or have something to believe in.","Travel, school or faith might lift your mood, and being stuck in routine might drag it down."],
+["Your feelings tie to your goals and how you are seen.","You might feel emotionally invested in your career, and your mood might follow how work is going."],
+["You feel nourished by friends and groups.","Community, friends and a sense of belonging might matter a lot to your mood."],
+["You feel a lot beneath the surface and need quiet time alone.","You might need solitude to recharge and sometimes feel emotions you cannot explain, so rest matters."]],
+Saturn:[["You might feel serious or guarded when you first meet people, and grow into someone steady and self-reliant.","You might have felt older than your age, and gain real confidence as you get older."],
+["You might worry about having enough and learn to build security slowly.","Money might feel tight or heavy at times, and you might become very careful and good at saving or budgeting."],
+["You might doubt how you speak or learn, and become precise and thoughtful with words.","You might worry about saying the wrong thing, and do well at writing, studying and careful work."],
+["Home might have felt serious or strict, and you can grow into someone who builds a steady, safe space.","Family responsibility might have fallen on you, and you might build a secure home on your own terms."],
+["You might take play and creating seriously and fear it is not good enough. Over time, your creativity gets stronger.","You might hesitate to relax, or feel like you have to finish your tasks before you have earned any fun."],
+["You might be hard on yourself about doing things right, and become reliable and skilled.","Work and health routines might be a heavy theme, and you might be the dependable one who handles it all."],
+["You might take close bonds seriously and be careful about trust. Over time, you build loyal ones.","Commitment might feel heavy, and you might be slow to start but steadfast once you do."],
+["You might guard deep feelings and learn to trust slowly.","Shared money and intimacy might bring up fear, and you can grow into someone with real emotional strength."],
+["You might question big beliefs or feel unsure about the future, and grow into wisdom you have earned.","School, travel or belief might feel like hard work, and you might trust only what you have tested yourself."],
+["You might feel pressure to succeed and want to build something lasting.","Career might be heavy or slow to start, and you might rise through steady effort and earned authority."],
+["You might feel like an outsider in groups and become a loyal, thoughtful friend.","You might be picky about friends, and slowly build a few close, lasting bonds."],
+["You might carry quiet worries and need to learn to rest.","Fears can hide below the surface, and quiet time and good support might help you let them go."]]};
+const RD_RETRO={
+Mercury:"Mercury was retrograde when you were born, so your thinking might turn inward. You may rethink things before you speak and work best at your own pace.",
+Venus:"Venus was retrograde when you were born, so you might take your time with what you love and keep rethinking what you value.",
+Mars:"Mars was retrograde when you were born, so your drive might build quietly inside before it shows.",
+Jupiter:"Jupiter was retrograde when you were born, so your growth might come from within and from your own beliefs more than other people's.",
+Saturn:"Saturn was retrograde when you were born, so you might hold yourself to a strict inner standard and find your own way of building structure.",
+Uranus:"Uranus was retrograde when you were born, so your need for freedom might be more private than loud.",
+Neptune:"Neptune was retrograde when you were born, so your imagination might run mostly inside, and you might sense a lot you do not say.",
+Pluto:"Pluto was retrograde when you were born, so your biggest changes might happen quietly and deeply.",
+Chiron:"Chiron was retrograde when you were born, so healing might be an inward, personal process."};
+const RD_PAIR={
+"Sun|Moon":"Who you are and what you need can line up or pull apart. You might notice it when what you want to do and what you feel like doing do not match.",
+"Sun|Mercury":"How you think and talk is tied closely to your sense of self. You might feel most like yourself when you are explaining, writing or figuring things out.",
+"Sun|Venus":"Your identity and what you love are connected. You might shine most when you are enjoying yourself or feeling appreciated.",
+"Sun|Mars":"Your drive is wired into your sense of self. You might find it hard to sit still when something matters, or to hold back when you are annoyed.",
+"Sun|Jupiter":"Confidence and optimism meet your core self. You might lean toward big plans, generosity and believing it will work out, sometimes more than the facts support.",
+"Sun|Saturn":"Your sense of self meets your inner rule-keeper. You might feel you have to prove yourself first, or that being seen comes with pressure.",
+"Sun|Uranus":"Your identity wants freedom. You might feel an urge to do things your own way, or feel restless when life gets too predictable.",
+"Sun|Neptune":"Your sense of self blurs at the edges with imagination and sensitivity. You might soak up other people's moods, or struggle to say exactly who you are.",
+"Sun|Pluto":"Your identity goes through deep changes. You might feel intense about being yourself, and go through times when you rebuild who you are from the ground up.",
+"Moon|Mercury":"Your feelings and your thinking talk to each other. You might need to say it out loud or write it down to know how you feel.",
+"Moon|Venus":"Your feelings are tied to comfort and affection. You might soothe yourself with beauty, kindness or good company.",
+"Moon|Mars":"Your feelings can move fast and show up as action. You might snap when you are tired or hurt, or push through emotions by staying busy.",
+"Moon|Jupiter":"Your emotions run big and generous. You might feel better around people, laughing or learning, and overdo comfort now and then.",
+"Moon|Saturn":"Your emotional needs meet your inner critic. You might feel you have to hold it together before you let yourself rest, or that comfort has to be earned.",
+"Moon|Uranus":"Your feelings can shift suddenly. You might need space and independence to feel safe, and feel unsettled by too much routine or too much closeness.",
+"Moon|Neptune":"You feel everything in the room. You might pick up on other people's moods, need quiet time to recover, and daydream when stressed.",
+"Moon|Pluto":"Your feelings run deep and intense. You might hold things in until they build, and feel strongly about trust and control.",
+"Mercury|Venus":"Your words and your charm travel together. You might be good at saying the kind thing, or at making ideas look beautiful.",
+"Mercury|Mars":"Your mind and your drive move quickly. You might think fast, argue fast and speak before you have fully softened it.",
+"Mercury|Jupiter":"Your mind goes big. You might love big ideas, learning and teaching, and sometimes take on more than you can finish.",
+"Mercury|Saturn":"Your thinking is careful and serious. You might double-check what you say, or worry about saying it wrong, and you often end up precise.",
+"Mercury|Uranus":"Your mind is quick and unusual. You might get sudden ideas, think outside the usual lines and get bored with slow explanations.",
+"Mercury|Neptune":"Your mind works in images and impressions. You might be creative and intuitive, and sometimes foggy on details.",
+"Mercury|Pluto":"Your thinking digs deep. You might want the truth under the surface, and be intense in how you ask questions or argue.",
+"Venus|Mars":"What you like and how you go after it work together. You might chase what you want with passion and feel strongly in friendship and love.",
+"Venus|Jupiter":"Affection and generosity meet. You might be warm, giving and hopeful about people, and treat yourself a little too well.",
+"Venus|Saturn":"Affection meets caution. You might take time to trust, take commitments seriously and feel your worth has to be earned.",
+"Venus|Uranus":"Affection meets freedom. You might want relationships that do not fit the usual mold, or crave space as much as closeness.",
+"Venus|Neptune":"Affection meets imagination. You might idealize people, be moved by music and beauty, and need to check what is real.",
+"Venus|Pluto":"What you love runs deep. You might feel strongly about people, in an all-or-nothing way, and care a lot about loyalty.",
+"Mars|Jupiter":"Drive meets confidence. You might act big and bold, take chances and keep going when others stop.",
+"Mars|Saturn":"Drive meets restraint. You might feel like you are pressing the gas and the brake at the same time, and build great stamina over time.",
+"Mars|Uranus":"Drive meets sudden energy. You might act on impulse, dislike being told what to do and move in bursts.",
+"Mars|Neptune":"Drive meets dreaminess. You might have energy that comes and goes, and do your best work when it feels meaningful.",
+"Mars|Pluto":"Drive meets intensity. You might have huge stamina and strong willpower, and feel anger or ambition deeply.",
+"Jupiter|Saturn":"Hope meets realism. You might swing between big plans and caution, and do well when you grow things step by step.",
+"Jupiter|Uranus":"Hope meets change. You might feel lucky breaks and sudden opportunities, and love trying new things.",
+"Jupiter|Neptune":"Hope meets imagination. You might be generous and idealistic, and need to check the plan against the facts.",
+"Jupiter|Pluto":"Hope meets power. You might have a big drive to grow and make things better, and feel strongly about what you believe.",
+"Saturn|Uranus":"Rules meet change. You might feel pulled between keeping things stable and breaking free, and be good at building something new on solid ground.",
+"Saturn|Neptune":"Structure meets dreams. You might find it hard to make your ideals real, and learn to build what you imagine one step at a time.",
+"Saturn|Pluto":"Control meets deep change. You might have strong willpower and take on hard things, and learn that pressure can build strength.",
+"Uranus|Neptune":"These two move slowly, so people born around the same years share this aspect. It is more of a generation theme than a personal one.",
+"Uranus|Pluto":"These two move slowly, so people born around the same years share this aspect. It is more of a generation theme than a personal one.",
+"Neptune|Pluto":"These two move slowly, so people born around the same years share this aspect. It is more of a generation theme than a personal one."};
+const RD_TYPE={
+Conjunction:["Blended","Because they sit together, these two work as one unit, so it can be hard to feel one without the other."],
+Sextile:["Easy opening","They get along and offer you an easy opening. It tends to help most when you reach for it on purpose."],
+Square:["Takes some work","They want different things, which can feel like friction or pressure. That tension often becomes the push that gets you moving."],
+Trine:["Easy flow","They flow together, so this often comes naturally. The risk is taking it for granted, so it helps to use it on purpose."],
+Opposition:["Push and pull","They sit across from each other, so you might swing between the two sides. The work is making room for both."]};
+const NAT_RULER=[["Aries","Mars"],["Taurus","Venus"],["Gemini","Mercury"],["Cancer","Moon"],["Leo","Sun"],["Virgo","Mercury"],["Libra","Venus"],["Scorpio","Mars"],["Sagittarius","Jupiter"],["Capricorn","Saturn"],["Aquarius","Saturn"],["Pisces","Jupiter"]];
+const closeWord=o=>o<1?"very close":o<3?"close":"wide";
+
+const RD_Q={
+Sun:["Do you lead with who you are, or with who you think people want? What would change if you stopped managing first impressions?",
+"What do you believe you are worth without earning it? Where do you tie your value to what you own or produce?",
+"Where do you talk yourself out of what you really think? What do you keep explaining instead of doing?",
+"What did home teach you about who you were allowed to be? What are you still doing to keep the peace there?",
+"What would you make or do just for the joy of it? Who told you play was a waste of time?",
+"Where does being useful become the only way you feel worth something? What would you do if you were not helping anyone?",
+"Do you know who you are when you are not in a relationship? Where do you lose yourself to keep the peace?",
+"What are you afraid to look at? Where do you hold back so no one sees how much you feel?",
+"What do you believe because you were told to? What would you explore if you were not afraid of getting it wrong?",
+"Who are you without your job title? Whose approval are you still working for?",
+"Where do you hide in a group, or perform for it? Which of your hopes did you drop because no one shared them?",
+"When did you learn to hide? What do you do to avoid being alone with your own thoughts?"],
+Moon:["Do you show feelings fast and regret it, or hide them to look fine? What do you wish people noticed sooner?",
+"What do you reach for when you are upset: food, shopping, or staying put? What would real comfort look like?",
+"What happens when you cannot talk about how you feel? Do you think your way around a feeling instead of feeling it?",
+"What did home teach you about feelings? Whose feelings did you learn to take care of first?",
+"Do you need to be praised to feel okay? What would it feel like to enjoy yourself with no audience?",
+"Do you clean or fix things when you are really upset? What feeling are you avoiding by staying busy?",
+"How much of your mood depends on someone else's? What do you need that you have not asked for?",
+"What do you keep to yourself because trusting is hard? What would it cost you to let one person in?",
+"Do you leave or look ahead when things get uncomfortable? What would you feel if you stayed put?",
+"Do you put your feelings away to look capable? Who would you be if you let people see you struggle?",
+"Do you feel more at home with friends than with family? What feeling do you keep at a distance so no one gets too close?",
+"What feelings do you carry that you cannot explain? What helps you reset, and do you let yourself have it?"],
+Saturn:["Where do you act tougher or more together than you feel? What would you do if you trusted yourself to handle it?",
+"Where does fear of not having enough run your decisions? What would feeling secure look like for you?",
+"What do you stay quiet about because you are afraid of saying it wrong? What would you say if it did not have to be perfect?",
+"What did you have to take on at home that was not yours? What would a safe home feel like to you?",
+"Who taught you that joy has to be earned? What would you make or do if no one could see it?",
+"Where do you hold yourself to a standard you would never put on a friend? What happens if something is just good enough?",
+"Where do you hold back from trusting? What would you need in order to feel safe committing?",
+"What are you protecting by keeping people at a distance? What would you risk by trusting one person?",
+"What rules about life did you pick up that you never questioned? What do you believe because you tested it yourself?",
+"Whose standards are you trying to meet? What would success look like if no one was watching?",
+"Where do you feel like you do not belong? Which friendships are real and which are just habit?",
+"What do you worry about that you never say out loud? What would rest feel like if you let yourself have it?"]};
+const RD_EN={
+Sun:{Fire:"The Sun powers your sense of self, and fire adds heat, so you tend to need to act, express and be noticed to feel alive.",
+Earth:"The Sun powers your sense of self, and earth keeps it steady, so you tend to feel most like yourself when things are real, practical and settled.",
+Air:"The Sun powers your sense of self, and air keeps it moving, so you tend to feel most like yourself when you are thinking, talking and connecting.",
+Water:"The Sun powers your sense of self, and water makes it sensitive, so you tend to feel most like yourself when you are in touch with feelings and people."},
+Moon:{Fire:"The Moon sets your emotional needs, and fire makes them quick and warm, so you tend to feel big and move on fast.",
+Earth:"The Moon sets your emotional needs, and earth makes them physical, so you tend to settle through your body, your routines and your surroundings.",
+Air:"The Moon sets your emotional needs, and air makes them mental, so you tend to work through feelings by talking, writing or thinking them out.",
+Water:"The Moon sets your emotional needs, and water makes them deep, so you tend to feel everything and need time to process."},
+Saturn:{Fire:"Saturn slows things down and tightens them, and fire is warm and expressive, so you have plenty of energy and creativity that you keep on a short leash until you feel safe.",
+Earth:"Saturn slows things down and tightens them, and earth is already practical, so you tend to be responsible and hard-working, and can get stuck being too serious or too careful.",
+Air:"Saturn slows things down and tightens them, and air is quick and mental, so you tend to overthink and hold back what you say until you are sure.",
+Water:"Saturn slows things down and tightens them, and water is emotional, so you tend to guard your feelings and let people in slowly."}};
+const EL_DESC={Fire:"warm, expressive and quick to act",Earth:"steady, practical and grounded",Air:"mental, social and curious",Water:"emotional, intuitive and deep-feeling"};
+const MODE_DESC={Cardinal:"start things",Fixed:"keep going once they start and resist change",Mutable:"adapt and change easily"};
+const EL_CHAKRA={Earth:0,Water:1,Fire:2,Air:3};
+const CHAKRAS=[["root","safety and support"],["sacral","feelings, pleasure and creativity"],["solar plexus","confidence and personal power"],["heart","love and connection"],["throat","speaking up and being heard"],["third eye","intuition and seeing clearly"],["crown","meaning and connection to something bigger"]];
+const PLANET_CHAKRA={Saturn:0,Pluto:0,Moon:1,Sun:2,Mars:2,Venus:3,Chiron:3,Mercury:4,Uranus:5,Jupiter:6,Neptune:6};
+const dn=n=>(n==="Sun"||n==="Moon")?"the "+n:n, cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function placementReading(p,c,youth,houses,signText,planetText){
+ const i=signOf(p.l), hs=c.ang?c.houseOf(p.l):0, sg=SIGNS[i], el=sg[2], mode=sg[3];
+ const s=RD_SIGN[p.n]&&RD_SIGN[p.n][i], h=hs&&RD_HOUSE[p.n]&&RD_HOUSE[p.n][hs-1], q=hs&&RD_Q[p.n]&&RD_Q[p.n][hs-1];
+ const custom=!youth&&s&&(hs||!c.ang);
+ const sec=(t,x)=>`<p class="mean"><b>${t}</b> ${x}</p>`;
+ let out="";
+ if(custom){
+  out+=sec("The pattern:",s);
+  if(h) out+=sec("How it can show up:",`In your ${ORD(hs)} house (${houses[hs-1][1]}): ${h[0]} ${h[1]}`);
+  if(q) out+=sec("What to look at:",q);
+ } else {
+  out+=`<p><b>What:</b> ${planetText(p.n)}.<br><b>How:</b> ${signText(i)}.${hs?`<br><b>Where:</b> ${houses[hs-1][1]}.`:""}</p>`;
+ }
+ if(!youth){
+  let en=`${sg[0]} is ${/^[aeiou]/i.test(el)?"an":"a"} ${el.toLowerCase()} sign, which means ${EL_DESC[el]}, and ${mode.toLowerCase()} signs ${MODE_DESC[mode]}.`;
+  const e=RD_EN[p.n]&&RD_EN[p.n][el]; if(e) en+=" "+e;
+  const pc=PLANET_CHAKRA[p.n], ec=EL_CHAKRA[el];
+  if(pc!==undefined){
+   if(pc===ec) en+=` ${cap(dn(p.n))} and ${el.toLowerCase()} both point to the ${CHAKRAS[pc][0]} chakra (${CHAKRAS[pc][1]}), so that area gets extra emphasis.`;
+   else en+=` ${cap(dn(p.n))} is linked with the ${CHAKRAS[pc][0]} chakra (${CHAKRAS[pc][1]}) and ${el.toLowerCase()} with the ${CHAKRAS[ec][0]} chakra (${CHAKRAS[ec][1]}), so it often comes down to ${CHAKRAS[pc][1]} on one side and ${CHAKRAS[ec][1]} on the other.`;
+  }
+  out+=sec("The energy behind it:",en);
+  const R=TRAD_RULER[i], rp=c.pts.find(x=>x.n===R);
+  if(R===p.n) out+=sec("What to tend to:",`${cap(dn(p.n))} rules ${sg[0]}, so it works on its own terms here. That is a comfortable spot for it, so it tends to work in a straightforward way.`);
+  else if(rp){
+   const rs=SIGNS[signOf(rp.l)], rh=c.ang?c.houseOf(rp.l):0;
+   out+=sec("What to tend to:",`${p.n} in ${sg[0]} is ruled by ${dn(R)}. Your ${R} is in ${rs[0]}${rh?` in your ${ORD(rh)} house`:""}, so the way through runs through ${rh?`your ${ORD(rh)} house (${houses[rh-1][1]}) and `:""}the ${rs[0]} side of you (${signText(signOf(rp.l))}). When that area is steady, this placement tends to feel easier.`);
+  }
+ }
+ if(p.retro&&!p.node&&RD_RETRO[p.n]) out+=sec("Retrograde at birth:",RD_RETRO[p.n]);
+ return out;
+}
+function houseRulerHTML(k,sg,c,youth,houses,signText,planetText){
+ const nat=NAT_RULER[k], R=TRAD_RULER[sg], rp=c.pts.find(p=>p.n===R), rh=rp&&c.houseOf(rp.l), M=MODERN[sg], mp=M&&c.pts.find(p=>p.n===M), mh=mp&&c.houseOf(mp.l);
+ const natText=youth?YOUTH[nat[1]]:info(nat[1])[2];
+ let h=`<p><b>What rules this house:</b> The natural ruler of the ${ORD(k+1)} house is ${nat[0]}, ruled by ${nat[1]}. ${nat[1]} is about ${natText}, which is why this house is about ${houses[k][1]}.</p>`;
+ h+=`<p><b>In your chart:</b> ${SIGNS[sg][0]} is on this house, so ${signText(sg)} color it. ${SIGNS[sg][0]} is ruled by ${R}${M?` (and by ${M} in modern astrology)`:""}, so ${R} runs this area of your life.`;
+ if(rp&&rh){
+  h+=` ${R} sits in ${SIGNS[signOf(rp.l)][0]} in your ${ORD(rh)} house, so your ${ORD(k+1)} house (${houses[k][0].toLowerCase()}) is tied to your ${ORD(rh)} house (${houses[rh-1][0].toLowerCase()}).`;
+  h+=rh===k+1?" It sits in its own house, so this area can feel self-contained and familiar.":` ${youth?YOUTH[R]:info(R)[2]} can show up in how you handle ${houses[k][0].toLowerCase()}.`;
+ }
+ if(mp&&mh) h+=` ${M} sits in your ${ORD(mh)} house.`;
+ return h+"</p>";
+}
+function aspectReadingHTML(x,opt){
+ const [name,sym,angle,,mean,verb]=x.asp, youth=opt&&opt.youth;
+ const ia=names.indexOf(x.a), ib=names.indexOf(x.b);
+ const word=n=>youth?YOUTH[n]:info(n)[2];
+ let line=null;
+ if(ia>=0&&ib>=0){const key=ia<ib?x.a+"|"+x.b:x.b+"|"+x.a; line=RD_PAIR[key]; if(youth&&(x.a==="Venus"||x.b==="Venus"))line=null}
+ if(!line) line=`${verb} ${word(x.a)} on one side and ${word(x.b)} on the other.`;
+ const t=RD_TYPE[name];
+ return `<details class="aspbox"><summary><b>${info(x.a)[0]} ${x.a} ${sym} ${name} ${info(x.b)[0]} ${x.b}</b> <span>${t[0]} · ${closeWord(x.orb)}</span></summary>
+ <p><b>In plain words:</b> ${line}</p><p>${t[1]}</p>
+ <p class="soft">${name} = about ${angle}°. Orb ${x.orb.toFixed(1)}° (${closeWord(x.orb)}). The closer the angle, the stronger it tends to feel.</p></details>`;
+}
+const ASPECT_GUIDE=`<p class="soft"><b>How to read these:</b> An aspect is the angle between two planets. It shows how two parts of you talk to each other. Trines and sextiles tend to flow easily. Squares and oppositions take more work, and they often push growth. A conjunction blends two planets into one. The smaller the orb, the stronger it tends to feel. These describe what can happen, not what will.</p>`;
+
+/* ---------- Happening now: stations, sign changes, new and full moons ---------- */
+const RD_DIRECT={
+Mercury:"Messages, plans and tech start to flow again, and decisions that were on hold get easier to make.",
+Venus:"What you were rethinking about love, money and what you value starts to settle, and you can move forward with it.",
+Mars:"Your drive comes back online, and projects or plans that stalled can start moving.",
+Jupiter:"Growth and opportunity that felt on hold start moving outward again.",
+Saturn:"The pressure and review of the past months eases, and you can start building on what you figured out.",
+Uranus:"Changes that were building under the surface start to show up on the outside.",
+Neptune:"The fog starts to thin, and what is real gets easier to see.",
+Pluto:"Deep changes that were being worked through quietly start to move forward."};
+const RD_FLAVOR=["bold, direct and quick","slow, steady and sensory","curious, chatty and changeable","protective, emotional and home-focused","warm, dramatic and proud","careful, practical and detail-minded","fair-minded, social and balanced","intense, private and all-or-nothing","adventurous, honest and restless","serious, disciplined and goal-driven","detached, original and independent","dreamy, sensitive and boundary-less"];
+const RD_NOWQ=["What would you start, or change about how you show up, if you trusted yourself?",
+"What do you value, and does how you spend your time and money show it?",
+"What conversation or piece of learning have you been putting off?",
+"What does home, or your own sense of safety, need from you right now?",
+"What would you do just for the joy of it this week?",
+"Which daily habit is helping, and which one is wearing you down?",
+"Where do your closest relationships need more honesty or a clearer agreement?",
+"What are you holding onto that is ready to be released or shared?",
+"What belief or plan do you want to look at again?",
+"What do you want your work or public life to be building toward?",
+"Which friends or groups give you energy, and which ones drain it?",
+"What do you need to rest from, or let go of quietly?"];
+function rdChanges(fn,from,to,step){
+ const out=[]; let t0=+from, v0=fn(new Date(t0));
+ for(let t=t0+step;t<=+to;t+=step){
+  const v=fn(new Date(t));
+  if(v!==v0){let a=t-step,b=t;for(let k=0;k<14;k++){const m=(a+b)/2;if(fn(new Date(m))===v0)a=m;else b=m}out.push({when:new Date(b),from:v0,to:v});v0=v}
+ }
+ return out;
+}
+function rdWhenText(w,now){
+ const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()), dd=Math.round((day(w)-day(now))/864e5);
+ if(dd===0) return w<now?"earlier today":"later today";
+ return dd===1?"tomorrow":dd===-1?"yesterday":dd>0?`in ${dd} days`:`${-dd} days ago`;
+}
+function nowEvents(now){
+ const ev=[];
+ [["Jupiter",30],["Saturn",30],["Uranus",30],["Neptune",30],["Pluto",30],["Mercury",10],["Venus",10],["Mars",10]].forEach(([n,days])=>{
+  const from=new Date(+now-days*DAY), to=new Date(+now+days*DAY), step=days>10?DAY/4:DAY/8;
+  rdChanges(t=>speed(n,t)<0,from,to,step).forEach(c=>ev.push({kind:"station",n,when:c.when,retro:c.to}));
+  rdChanges(t=>signOf(lon(n,t)),from,to,step).forEach(c=>ev.push({kind:"ingress",n,when:c.when,sign:c.to}));
+ });
+ [[0,"new"],[180,"full"]].forEach(([deg,type])=>{
+  const r=A.SearchMoonPhase(deg,new Date(+now-3*DAY),6.5);
+  if(r&&Math.abs(+r.date-+now)<=3*DAY) ev.push({kind:"moon",type,when:r.date,sign:signOf(lon("Moon",r.date))});
+ });
+ return ev.sort((a,b)=>Math.abs(a.when-now)-Math.abs(b.when-now));
+}
+function nowSection(chart,youth,signText){
+ const now=new Date(), houses=youth?HOUSE_YOUTH:HOUSE_ADULT, mine=chart&&chart.ang?chart:null;
+ const dateTxt=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric"});
+ const items=nowEvents(now).map(e=>{
+  const past=e.when<now, rel=rdWhenText(e.when,now), when=`${dateTxt(e.when)} (${rel})`;
+  let title, happening, means, l;
+  if(e.kind==="moon"){
+   const S=SIGNS[e.sign], tm=e.when.toLocaleString("en-US",{hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+   title=`${e.type==="new"?"New":"Full"} moon in ${S[0]}, ${rel}`;
+   happening=`A ${e.type} moon ${past?"happened":"happens"} on ${dateTxt(e.when)} at ${tm}.`;
+   means=(e.type==="new"?"A new moon is a fresh start, a good time to set an intention.":"A full moon is when things come to a head and become visible, so it can bring clarity or big feelings.")+` In ${S[0]}, the focus is ${signText(e.sign)}.`;
+   l=lon("Moon",e.when);
+  } else if(e.kind==="ingress"){
+   const S=SIGNS[e.sign], theme=youth?YOUTH[e.n]:info(e.n)[2];
+   title=`${e.n} ${past?"entered":"enters"} ${S[0]}, ${rel}`;
+   happening=`${e.n} is about ${theme}. It ${past?"moved into":"moves into"} ${S[0]} on ${when}.`;
+   means=`While ${e.n} is in ${S[0]}, ${theme} tend to feel ${RD_FLAVOR[e.sign]}.`;
+   l=lon(e.n,e.when);
+  } else {
+   const theme=youth?YOUTH[e.n]:info(e.n)[2];
+   title=`${e.n} ${past?"turned":"turns"} ${e.retro?"retrograde":"direct"}, ${rel}`;
+   happening=`${e.n} is about ${theme}. It ${past?"turned":"turns"} ${e.retro?"retrograde":"direct"} on ${when}.`;
+   means=e.retro?`Retrograde means ${e.n} appears to move backward in the sky as seen from Earth. Astrologers read this as a time to slow down, review and redo before pushing ahead. ${P[e.n][3]}`:`Direct means ${e.n} appears to move forward again after a stretch of moving backward. ${RD_DIRECT[e.n]}`;
+   l=lon(e.n,e.when);
+  }
+  let you;
+  if(mine){const h=mine.houseOf(l); you=`This lands in your ${ORD(h)} house, which covers ${houses[h-1][1]}. A question to ask yourself: ${RD_NOWQ[h-1]}`}
+  else you="Enter your birth details above to see which part of your own life this touches.";
+  return `<details><summary>${title}</summary><p><b>What is happening:</b> ${happening}</p><p><b>What it means:</b> ${means}</p><p><b>For you:</b> ${you}</p></details>`;
+ });
+ const asOf=now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+ return sec("now-box","Happening now",`<p class="soft">As of ${asOf}. Tap an item to read what it means. Retrograde means a planet appears to move backward as seen from Earth. Direct means it is moving forward again.</p>`+(items.length?items.join(""):`<p>Nothing major right now. This box lists planets turning retrograde or direct and changing signs within a few weeks, and new and full moons within 3 days.</p>`));
+}
 /* ---------- extra points: Chiron and lunar nodes ---------- */
 const J2000=2451545;
 /* Chiron starting positions from NASA JPL Horizons (Sun centered, equatorial J2000, AU and AU per day) */
@@ -989,7 +1325,7 @@ const esc=s=>String(s).split("").map(c=>"<>\"'&".indexOf(c)>=0?String.fromCharCo
 const G=g=>g+"︎";
 
 /* ---------- collapsible sections ---------- */
-const openState={"birth-form":true,"birth-summary":true,"prof-now":true};
+const openState={"birth-form":true,"birth-summary":true,"prof-now":true,"now-box":true};
 function sec(id,title,body){
  return `<details class="sec" id="${id}"${openState[id]?" open":""}><summary><h2>${title}</h2></summary><div class="secbody">${body}</div></details>`;
 }
@@ -1193,6 +1529,7 @@ function render(d){
  const signText=i=>youth?YOUTH_SIGN[i]:SIGNS[i][4];
  const myHouse=l=>mine?` · your ${ORD(mine.houseOf(l))} house`:"";
  let h="";
+ h+=nowSection(chart,youth,signText);
  h+=sec("moon","The mood: Moon in "+ms[0],
   `<p>${ms[1]} The Moon (${youth?YOUTH.Moon:P.Moon[1]}) is moving through ${ms[0]}, so feelings are colored by <b>${signText(signOf(moon.l))}</b>.</p>
   <p><b>${ph.name}</b>, about ${ph.lit}% lit. ${ph.mean}</p>
@@ -1369,15 +1706,15 @@ function renderNatal(){
  h+=sec("birth-wheel","Birth chart wheel",`<p class="soft">${c.ang?SYSNAME[c.sys]+" houses. Your 1st house starts on the left. Houses and signs run counterclockwise. AC is your rising degree and MC is your Midheaven.":"Without a birth time and place there are no houses, so Aries starts at the left."}</p>`
   +wheelSVG(c.pts,{id:"birth",asc:c.ang?c.ang.asc:null,mc:c.ang?c.ang.mc:null,cusps:c.cusps,aspects:planetAsp,label:"Birth chart wheel"})+wheelKey(c.pts));
  h+=sec("birth-positions","Birth positions"+(c.ang?" and houses":""),'<div class="positions">'+c.pts.map(p=>posLine(p,c.ang?` · ${ORD(c.houseOf(p.l))} house`:"")).join("")+"</div>");
- h+=sec("birth-meaning","What your placements mean",c.pts.map(p=>{
+ h+=sec("birth-meaning","What your placements mean",`<p class="soft">Tap a placement to read what it can mean for you. These are possibilities, not promises.</p>`+c.pts.map(p=>{
   const i=signOf(p.l), hs=c.houseOf(p.l);
   return `<details><summary>${p.n} in ${SIGNS[i][0]}${hs?", "+ORD(hs)+" house":""}</summary>
-  <p><b>What:</b> ${planetText(p.n)}.<br><b>How:</b> ${signText(i)}.${hs?`<br><b>Where:</b> ${houses[hs-1][1]}.`:""}</p></details>`}).join(""));
+  ${placementReading(p,c,youth,houses,signText,planetText)}</details>`}).join(""));
  if(c.ang) h+=sec("birth-houses","Your 12 houses",`<p class="soft">${SYSNAME[c.sys]} houses.</p>`+houses.map((x,k)=>{
   const cusp=c.cusps[k], sg=signOf(cusp), inside=c.pts.filter(p=>c.houseOf(p.l)===k+1);
   const starts=c.sys==="placidus"?`Starts at ${SIGNS[sg][1]} ${SIGNS[sg][0]} ${pos(cusp)}`:`${SIGNS[sg][1]} ${SIGNS[sg][0]}`;
-  return `<details><summary>${ORD(k+1)} house: ${x[0]} <span>${starts}</span></summary><p>This house covers ${x[1]}.</p>${houseMore(k,youth)}<p>${SIGNS[sg][0]} brings ${signText(sg)}. Its ruler is ${TRAD_RULER[sg]}.</p><p class="soft">${inside.length?"Here at birth: "+inside.map(p=>p.n).join(", ")+".":"No planets here at birth. The house is still active through its ruler."}</p></details>`}).join(""));
- h+=sec("birth-aspects",`Birth chart aspects (${planetAsp.length})`,(c.noTime?`<p class="soft">Moon aspects are left out without a birth time.</p>`:"")+(planetAsp.map(x=>aspectHTML(x,{youth,natal:true})).join("")||"<p>None within orb.</p>"));
+  return `<details><summary>${ORD(k+1)} house: ${x[0]} <span>${starts}</span></summary><p>This house covers ${x[1]}.</p>${houseMore(k,youth)}${houseRulerHTML(k,sg,c,youth,houses,signText,planetText)}<p class="soft">${inside.length?"Here at birth: "+inside.map(p=>p.n).join(", ")+".":"No planets here at birth. The house is still active through its ruler."}</p></details>`}).join(""));
+ h+=sec("birth-aspects",`Birth chart aspects (${planetAsp.length})`,ASPECT_GUIDE+(c.noTime?`<p class="soft">Moon aspects are left out without a birth time.</p>`:"")+(planetAsp.map(x=>aspectReadingHTML(x,{youth})).join("")||"<p>None within orb.</p>"));
  $("natal").innerHTML=h;
 }
 
@@ -1590,6 +1927,16 @@ if(A){$("now").onclick()}else{$("go").disabled=true;$("now").disabled=true;$("bi
 #report .def h4{color:#6b4a12;break-after:avoid}
 .ssm .app .linkbtn{display:inline-block;color:#ecd9a0;border:1px solid #ecd9a0;border-radius:4px;padding:10px 24px;font:inherit;text-decoration:none}
 .ssm .app .linkbtn:hover{background:#173f52}
+@media print{
+#report{font:11.5pt/1.5 Arial,Helvetica,sans-serif}
+#report h1,#report h2,#report h3,#report h4,#report .rbrand,#report .rname{font-family:"Cinzel Decorative",Georgia,serif}
+#report .rsub{border:1px solid #8d6ca9;border-radius:6px;padding:8px 12px;margin:8px 0;break-inside:avoid}
+#report .rsub h4{margin:0 0 4px}
+#report .rsub h4 span{font:10pt Arial,Helvetica,sans-serif;color:#4b3a66}
+#report .mean{margin:6px 0}
+}
+.ssm .app .aspbox summary span{font-size:.8em;color:#b8accb;margin-left:6px}
+.ssm .app .mean{margin:8px 0}
 /* Silvermoon shared header and footer */
 .sm-head,.sm-foot{font:500 15px/1.5 Raleway,Arial,sans-serif;color:#ded8ee;background:#211c38}
 .sm-head *,.sm-foot *{box-sizing:border-box}
