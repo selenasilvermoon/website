@@ -61,14 +61,14 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-tab+.tr-tab{border-left:0}
 .ssm .tr-app .tr-tab[aria-pressed="true"]{background:var(--purple);color:#f3efff}
 .ssm .tr-app label{display:block;margin:16px 0 6px;color:var(--ink);font-size:18px}
-.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea{width:100%;padding:12px 14px;border:2px solid var(--purple);border-radius:0;background:#fffaf0;color:var(--ink);font:inherit;font-size:18px}
+.ssm .tr-app select,.ssm .tr-app input[type="text"],.ssm .tr-app textarea{width:100%;padding:12px 14px;border:2px solid var(--purple);border-radius:12px;background:#fffaf0;color:var(--ink);font:inherit;font-size:18px}
 .ssm .tr-app textarea{min-height:84px;resize:vertical}
-.ssm .tr-app .tr-manualrow{background:var(--deep);color:#ded8ee;padding:14px 16px;margin-top:12px}
+.ssm .tr-app .tr-manualrow{border-radius:12px;background:var(--deep);color:#ded8ee;padding:14px 16px;margin-top:12px}
 .ssm .tr-app .tr-manualrow label{color:#ded8ee}
 .ssm .tr-app .tr-rowlabel{color:var(--gold)}
 .ssm .tr-app .tr-check{display:flex;align-items:center;gap:10px;margin-top:10px}
 .ssm .tr-app .tr-check input{width:22px;height:22px}
-.ssm .tr-app button.tr-btn{display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:0;background:var(--purple);color:#f3efff;font:inherit;font-size:20px;cursor:pointer;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.ssm .tr-app button.tr-btn{display:block;width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:var(--purple);color:#f3efff;font:inherit;font-size:20px;cursor:pointer;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
 .ssm .tr-app button.tr-btn:hover,.ssm .tr-app button.tr-btn:focus{background:var(--deep)}
 .ssm .tr-app button.tr-btn.tr-ghost{background:transparent;color:var(--purple);border:2px solid var(--purple)}
 .ssm .tr-app button.tr-small{width:auto;display:inline-block;margin-top:12px;padding:10px 22px;font-size:18px}
@@ -79,7 +79,7 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-pausehead{font-family:"Cinzel Decorative",Georgia,serif;color:var(--deep);font-size:30px;text-align:center;margin:0 0 6px}
 .ssm .tr-app .tr-pausetext{text-align:center;color:var(--ink);max-width:720px;margin:0 auto 18px}
 .ssm .tr-app .tr-pausegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.ssm .tr-app .tr-pausecard{background:var(--deep);color:#ded8ee;padding:16px;text-align:center}
+.ssm .tr-app .tr-pausecard{border-radius:16px;background:var(--deep);color:#ded8ee;padding:16px;text-align:center}
 .ssm .tr-app .tr-pausecard .tr-face{max-width:170px;margin:8px auto}
 .ssm .tr-app .tr-pos{color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:15px}
 .ssm .tr-app .tr-face{width:100%;aspect-ratio:300/527;overflow:hidden;background:linear-gradient(160deg,#594a78,#173f52);display:flex;align-items:center;justify-content:center;border:2px solid var(--gold)}
@@ -89,7 +89,7 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-suit{display:block;color:var(--gold);font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
 .ssm .tr-app .tr-cname{display:block;font-family:"Cinzel Decorative",Georgia,serif;font-size:19px;line-height:1.35}
 .ssm .tr-app .tr-badge{display:inline-block;margin-left:6px;padding:1px 8px;background:var(--gold);color:var(--ink);font:500 13px Raleway,Arial,sans-serif;vertical-align:middle}
-.ssm .tr-app .tr-chapter{display:grid;grid-template-columns:190px 1fr;gap:24px;background:var(--deep);color:#ded8ee;padding:22px;margin-top:20px;animation:trfade .6s ease both}
+.ssm .tr-app .tr-chapter{border-radius:16px;display:grid;grid-template-columns:190px 1fr;gap:24px;background:var(--deep);color:#ded8ee;padding:22px;margin-top:20px;animation:trfade .6s ease both}
 @keyframes trfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .ssm .tr-app .tr-chapter h3{font-size:24px;color:#f3efff;margin:4px 0 8px}
 .ssm .tr-app .tr-line{margin:0 0 10px;font-size:20px;color:#f3efff}
@@ -97,12 +97,23 @@ body{margin:0;background:#09191f}
 .ssm .tr-app .tr-lookhead{color:var(--gold);margin:12px 0 4px}
 .ssm .tr-app .tr-chapter ul,.ssm .tr-app .tr-section ul{margin:0 0 10px 22px;padding:0}
 .ssm .tr-app .tr-chapter li,.ssm .tr-app .tr-section li{margin-bottom:5px}
-.ssm .tr-app .tr-first{background:var(--purple);color:#f3efff;padding:10px 14px;margin:10px 0}
+.ssm .tr-app .tr-first{border-radius:12px;background:var(--purple);color:#f3efff;padding:10px 14px;margin:10px 0}
 .ssm .tr-app .tr-stem{color:#f3efff;margin:12px 0 6px}
 .ssm .tr-app .tr-draft{color:#b6adcc;font-size:16px;margin-top:8px}
-.ssm .tr-app .tr-section{background:var(--teal);color:#e6e1f4;padding:22px;margin-top:20px}
+.ssm .tr-app .tr-section{border-radius:16px;background:var(--teal);color:#e6e1f4;padding:22px;margin-top:20px}
 .ssm .tr-app .tr-section h3{color:var(--gold);margin:0 0 10px;font-size:24px}
 .ssm .tr-app .tr-section p{margin:0 0 12px}
+.ssm .tr-app .tr-connect{border:2px solid var(--gold);padding:26px 24px}
+.ssm .tr-app .tr-connect h3{font-size:34px;line-height:1.2;margin-bottom:14px}
+.ssm .tr-app .tr-connect ul{margin:0 0 4px 0;padding-left:26px;list-style:disc}
+.ssm .tr-app .tr-connect li{margin-bottom:18px;padding-left:4px;font-size:19px;line-height:1.65}
+.ssm .tr-app .tr-connect li::marker{color:var(--gold);font-size:1.3em}
+.ssm .tr-app .tr-connect li strong{color:#fff}
+.ssm .tr-app .tr-nextline{border:2px solid var(--gold);padding:26px 24px}
+.ssm .tr-app .tr-nextline h3{font-size:34px;line-height:1.2;margin-bottom:10px}
+.ssm .tr-app .tr-yourturn{display:inline-block;background:var(--gold);color:#1c1530;border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.ssm .tr-app .tr-nextline .tr-ask{font-size:21px;color:#fff}
+.ssm .tr-app .tr-nextline textarea#tr-next{min-height:130px;border:3px solid var(--gold);font-size:19px}
 .ssm .tr-app .tr-section label{color:#e6e1f4}
 .ssm .tr-app .tr-section button.tr-ghost{color:#f3efff;border-color:var(--gold)}
 .ssm .tr-app .tr-section button.tr-ghost:hover{background:var(--deep)}
@@ -1086,9 +1097,23 @@ body{margin:0;background:#09191f}
   }
 
   /* ---------- HOW THE CHAPTERS CONNECT (as questions) ---------- */
+  var ARROW = String.fromCharCode(8594);
+  var LQ = String.fromCharCode(8220);
+  var RQ = String.fromCharCode(8221);
+  function titleCase(t) {
+    return String(t).split(" ").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
+  function cname(item) { return item.card.name + (item.rev ? ", reversed" : ""); }
+  function qpos(pos) { return LQ + esc(titleCase(pos.name)) + RQ; }
+  function themes(item) { var k = kw(item); return k[0] + " and " + k[1]; }
+  function endPunct(t) {
+    var last = t.charAt(t.length - 1);
+    return (last === "." || last === "?" || last === "!") ? t : t + ".";
+  }
   function transitionQ(a, b, pa, pb) {
     var d = en(b) - en(a);
-    var base = "From " + pa + " to " + pb + ", the story moves from " + lead(a) + " to " + lead(b) + ". ";
+    var head = "<strong>" + qpos(pa) + " (" + esc(cname(a)) + ") " + ARROW + " " + qpos(pb) + " (" + esc(cname(b)) + ")</strong><br>";
+    var base = head + "The themes shift from " + esc(themes(a)) + " to " + esc(themes(b)) + ". ";
     if (d >= 2) { return base + "That's a lift. What helped it get lighter?"; }
     if (d === 1) { return base + "Something eases a little. What do you think shifted?"; }
     if (d <= -2) { return base + "That's a drop in energy. What happens in between that makes it harder?"; }
@@ -1099,7 +1124,7 @@ body{margin:0;background:#09191f}
   function buildConnect(spreadKey, items, topic, question) {
     var out = [];
     var pos = SPREADS[spreadKey].positions;
-    if (question) { out.push("You came in with this question: " + esc(question) + " Keep it in mind as you read."); }
+    if (question) { out.push("You came in with this question: " + LQ + esc(endPunct(question.trim())) + RQ + " Keep it in mind as you read."); }
     if (TOPICS[topic]) { out.push("You are looking at " + TOPICS[topic] + " in your story. Let that be the lens."); }
     if (items.length === 1) {
       out.push("One card is a small nudge, not the whole story. What page are you on right now, and does this card fit it, or push against it?");
@@ -1112,11 +1137,11 @@ body{margin:0;background:#09191f}
     else if (trend <= -2) { out.push("Your story seems to be moving toward something heavier. Is there a part you can change before it gets there?"); }
     else if (avg >= 1) { out.push("This set leans hopeful. Does that match how it feels, or does some part of you disagree?"); }
     else if (avg <= -1) { out.push("This set leans heavy, and that is okay to look at. What would make the next page a little softer?"); }
-    else { out.push("This set is mixed. Which card pulled you in the most, and which one did you skip past?"); }
+    else { out.push("This set is mixed. Which card intrigues you the most, and which one leaves you with the most questions? That one may be worth a clarifying card."); }
 
-    out.push(esc(transitionQ(a, b, pos[0].low, pos[1].low)));
-    out.push(esc(transitionQ(b, c, pos[1].low, pos[2].low)));
-    out.push("The middle card, " + esc(label(b)) + ", is where the story turns. What is one thing about it you could look at differently?");
+    out.push(transitionQ(a, b, pos[0], pos[1]));
+    out.push(transitionQ(b, c, pos[1], pos[2]));
+    out.push("The middle card, " + qpos(pos[1]) + " (" + esc(cname(b)) + "), is where the story turns. What is one thing about it you could look at differently?");
 
     var majors = items.filter(function (it) { return it.card.suit === "Major Arcana"; });
     if (majors.length >= 2) {
@@ -1129,9 +1154,15 @@ body{margin:0;background:#09191f}
     Object.keys(counts).forEach(function (s) {
       if (counts[s] >= 2) { out.push("Several " + s + " cards showed up, which puts the spotlight on " + SUIT_THEME[s] + ". Is that where your attention has been?"); }
     });
-    var revs = items.filter(function (it) { return it.rev; });
-    if (revs.length > 0) {
-      out.push((revs.length === 1 ? "1 of these cards is reversed. That means its theme is" : revs.length + " of these cards are reversed. That means those themes are") + " shifting, slowing, or turning inward. Where in your story is something in motion right now?");
+    var revIdx = [];
+    items.forEach(function (it, i) { if (it.rev) { revIdx.push(i); } });
+    if (revIdx.length > 0) {
+      var rh = "<strong>" + (revIdx.length === 1 ? "1 card is reversed." : revIdx.length + " cards are reversed.") + "</strong> A reversed card is the same theme, shifting, slowing, or turning inward.";
+      revIdx.forEach(function (i) {
+        rh += "<br>" + qpos(pos[i]) + " (" + esc(cname(items[i])) + "): " + esc(contentFor(items[i]).line);
+      });
+      rh += "<br>Where in your story is something in motion right now? It might be growing, slowing down, or turning inward. Think of one place you have noticed it this week. What is it, and which way is it moving?";
+      out.push(rh);
     }
     return out;
   }
@@ -1238,13 +1269,13 @@ body{margin:0;background:#09191f}
       html += "</div></div>";
     });
 
-    html += "<div class='tr-section'><h3>How the chapters might connect</h3>";
-    html += "<p class='tr-note'>These are questions, not answers. You are the author, so change anything that does not fit.</p>";
-    buildConnect(state.spreadKey, items, state.topic, state.question).forEach(function (p) { html += "<p>" + p + "</p>"; });
-    html += "</div>";
+    html += "<div class='tr-section tr-connect'><h3>How the chapters might connect</h3>";
+    html += "<p class='tr-note'>These are questions, not answers. You are the author, so change anything that does not fit.</p><ul>";
+    buildConnect(state.spreadKey, items, state.topic, state.question).forEach(function (p) { html += "<li>" + p + "</li>"; });
+    html += "</ul></div>";
 
-    html += "<div class='tr-section'><h3>Write your next line</h3>";
-    html += "<p>If you are the author, what is one line you want to write on the next page?</p>";
+    html += "<div class='tr-section tr-nextline'><span class='tr-yourturn'>Your turn</span><h3>Write your next line</h3>";
+    html += "<p class='tr-ask'>If you are the author, what is one line you want to write on the next page? Type it in the box below.</p>";
     html += "<textarea id='tr-next' placeholder='Start with: Next, I will...'></textarea>";
     html += "<button type='button' class='tr-btn tr-small' id='tr-copy'>Copy my story</button><div class='tr-copied' id='tr-copied'></div>";
     html += "<p class='tr-note'>Nothing here is saved. Copy it somewhere you want to keep it. Go at your own pace, and if this brings up more than you can hold alone, reach out to someone you trust or a professional.</p></div>";
