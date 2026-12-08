@@ -33,7 +33,7 @@ canvas.pad{display:block;width:100%;max-width:600px;aspect-ratio:3/2;background:
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px;margin:14px 0}
 .pics button{position:relative;padding:0;border:4px solid transparent;border-radius:10px;background:none;cursor:pointer}
 .pics button.hit{border-color:#9fe0d0}.pics button.mine{border-color:#ecd9a0}
-.pics svg,.big svg{display:block;width:100%;border-radius:8px}
+img.target{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
 .badge{position:absolute;left:8px;top:8px;background:#211c38;color:#ecd9a0;font:700 18px Raleway,sans-serif;padding:4px 11px;border-radius:4px}
 .big{max-width:520px;margin:14px 0}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:620px;margin:16px 0}
@@ -43,6 +43,10 @@ canvas.pad{display:block;width:100%;max-width:600px;aspect-ratio:3/2;background:
 .sky{display:block;width:100%;max-width:640px;background:#09191f;border-radius:8px;margin:14px 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2px}
 .stat{background:#0e2c38;padding:18px}.stat b{display:block;font-size:34px;color:#ecd9a0}
+.how{background:#594a78;border-left:6px solid #ecd9a0}
+.how .wrap{padding-top:18px;padding-bottom:18px}
+#app .how h3{margin:0 0 8px}
+.how ol{margin:0;padding-left:26px}.how li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -51,6 +55,7 @@ canvas.pad{display:block;width:100%;max-width:600px;aspect-ratio:3/2;background:
 <main id="app">
 <div class="wrap hero"><svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Psi symbol" style="display:block;margin:0 auto 14px"><defs><radialGradient id="pg"><stop offset="0" stop-color="#7a63a8"/><stop offset=".7" stop-color="#173f52"/><stop offset="1" stop-color="#173f52" stop-opacity="0"/></radialGradient></defs><circle cx="75" cy="75" r="74" fill="url(#pg)"/><circle cx="75" cy="75" r="56" fill="none" stroke="#f6e3a6" stroke-width="1.5"/><path d="M45 48Q53 46 52 58Q50 94 75 94Q100 94 98 58Q97 46 105 48M75 36V116M63 116H87M67 36H83" fill="none" stroke="#f6e3a6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px #f6e3a6)"/></svg><h1>PATH</h1><p style="color:#ecd9a0;letter-spacing:.14em;text-transform:uppercase;margin:0">Psi Abilities Tuning Hub</p><p style="max-width:640px;margin:18px auto">Recalibrate your compass so you can learn to trust your intuition again. Everything you need is already inside of you. This is about remembering.</p><p class="small" id="moonline"></p></div>
 <nav class="tabs" id="tabs" aria-label="Practices"></nav>
+<div id="how"></div>
 <section id="view" aria-live="polite"></section>
 </main>
 
@@ -108,38 +113,13 @@ function reflect(entry){
   on('home',()=>go('today'));
 }
 
-/* ---------- original target art ---------- */
-const S=(bg,body)=>'<svg viewBox="0 0 120 80" role="img"><rect width="120" height="80" fill="'+bg+'"/>'+body+'</svg>';
-const P=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>';
-const L=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(w||3)+'" stroke-linecap="round"/>';
-const C=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
-const R=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>';
-const ART=[
-['Snowy mountain',S('#9fcbea',P('M5 80 55 12 105 80Z','#56627a')+P('M55 12 40 33 50 29 57 36 63 29 70 33Z','#fff')+C(100,16,8,'#ffe08a'))],
-['Lighthouse by the sea',S('#25365c',P('M50 70 55 22H67L72 70Z','#f2efe6')+R(53,42,16,9,'#c8443c')+R(54,13,14,9,'#ffd75e')+P('M54 17 5 5V30Z','#ffd75e66')+R(0,66,120,14,'#1d6c86'))],
-['Sailboat',S('#ffd2a8',R(0,55,120,25,'#2a7f9e')+P('M30 56H92L80 68H42Z','#6b3f2a')+P('M60 10V52H32Z','#fff')+P('M64 18V52H88Z','#e4574a'))],
-['Great tree',S('#cfe8c8',R(55,42,10,30,'#7a4a28')+C(60,30,22,'#2f7d46')+C(42,39,14,'#3b9455')+C(78,39,14,'#3b9455')+R(0,70,120,10,'#6f9c46'))],
-['Stone bridge',S('#c9dcee',R(0,56,120,24,'#3a7fa5')+P('M0 34H120V70H104A16 22 0 0 0 72 70H48A16 22 0 0 0 16 70H0Z','#9a8c7c')+L('M0 28H120','#6e6256',4))],
-['Volcano',S('#3a1f35',P('M12 80 47 30H73L108 80Z','#4c3b39')+P('M47 30H73L66 42 62 36 56 52 52 36Z','#ff6a2b')+C(55,18,9,'#a99a9f')+C(68,11,11,'#8d7f86'))],
-['Desert cactus',S('#ffc66b',C(95,20,12,'#fff0b0')+R(0,62,120,18,'#d9974e')+L('M55 70V22','#2c7a4b',11)+L('M55 50H38V32','#2c7a4b',8)+L('M55 42H73V26','#2c7a4b',8))],
-['Waterfall',S('#3f6b45',R(40,0,40,64,'#bfe8f5')+L('M50 4V60M62 8V62M72 2V58','#fff',2)+R(0,0,40,64,'#5a5048')+R(80,0,40,64,'#5a5048')+R(0,62,120,18,'#3d97b8'))],
-['Campfire',S('#101a33',C(20,14,2,'#fff')+C(95,22,2,'#fff')+C(70,9,1.5,'#fff')+P('M60 22C82 44 76 62 60 64C44 62 40 46 52 36C52 46 58 46 58 40C58 34 56 30 60 22Z','#ff8a2a')+P('M60 42C70 52 68 62 60 63C52 62 50 52 60 42Z','#ffe36b')+L('M40 70 80 62M40 62 80 70','#8a5a34',6))],
-['Windmill',S('#b9e0f2',P('M48 76 53 34H67L72 76Z','#d9c9b0')+L('M60 34 32 8M60 34 88 8M60 34 32 60M60 34 88 60','#7b4b32',5)+C(60,34,5,'#3b2a22')+R(0,72,120,8,'#7bb35a'))],
-['City at night',S('#171233',R(8,34,20,46,'#4a4a78')+R(32,16,18,64,'#5d5d92')+R(54,44,22,36,'#44446c')+R(80,24,16,56,'#6a6aa2')+R(100,48,14,32,'#4a4a78')+L('M13 42H23M13 54H23M37 26H45M37 40H45M37 54H45M85 34H91M85 48H91M60 54H70','#ffd75e',4))],
-['Hot air balloon',S('#aee0f5',C(60,30,24,'#e2574c')+P('M52 8Q40 30 52 52H68Q80 30 68 8Q60 4 52 8Z','#ffd75e')+L('M44 46 54 64M76 46 66 64','#6b4a2e',2)+R(53,63,14,10,'#8a5a34'))],
-['Fish underwater',S('#0f5873',P('M30 40Q55 14 85 40Q55 66 30 40Z','#ff9a3c')+P('M32 40 14 25V55Z','#ff7a2c')+C(70,35,4,'#111')+C(98,22,4,'#bfe8f5')+C(104,10,3,'#bfe8f5')+L('M12 80Q20 66 12 56M106 80Q98 64 108 54','#3fae73',4))],
-['Pyramids',S('#f4a261',C(26,20,11,'#e76f51')+P('M20 66 58 18 96 66Z','#e9c46a')+P('M58 18 96 66H66Z','#c99a3f')+P('M74 66 96 38 118 66Z','#d9b35a')+R(0,66,120,14,'#b9854b'))],
-['Spiral shell',S('#f6dfcf',L('M60 42a5 5 0 0 1 9 3a11 11 0 0 1-19 5a18 18 0 0 1 6-30a26 26 0 0 1 32 26a32 32 0 0 1-48 22','#a8584a',6))],
-['Ferris wheel',S('#2b2350','<circle cx="60" cy="36" r="28" fill="none" stroke="#f3efff" stroke-width="3"/>'+L('M60 8V64M32 36H88M40 16 80 56M80 16 40 56','#cdc6e8',2)+C(60,8,5,'#ff6b6b')+C(88,36,5,'#ffd75e')+C(60,64,5,'#6bd6a8')+C(32,36,5,'#6bb8ff')+L('M60 36 44 78M60 36 76 78','#f3efff',3))],
-['Mushroom',S('#2f4a39',P('M20 42Q26 8 60 8Q94 8 100 42Z','#d3453d')+C(42,25,6,'#fff')+C(66,18,5,'#fff')+C(80,33,6,'#fff')+P('M50 42H70L74 72H46Z','#f1e6d0'))],
-['Palm island',S('#8fd8f0',R(0,56,120,24,'#1f8fb0')+P('M25 66Q60 38 95 66Z','#efd494')+L('M60 54Q66 34 58 20','#7a5230',5)+L('M58 20Q40 10 30 26M58 20Q48 2 34 8M58 20Q74 2 88 14M58 20Q80 16 86 32','#2f8a45',5))],
-['Umbrella in rain',S('#6d7f99',P('M25 40Q30 10 60 10Q90 10 95 40Q83 32 72 40Q60 32 48 40Q37 32 25 40Z','#e9c23f')+L('M60 40V64Q60 72 52 68','#3b2a22',3)+L('M12 12 8 22M20 52 16 62M104 14 100 24M96 54 92 64M80 56 76 66','#d6ecff',2))],
-['Rocket',S('#0b1030',P('M60 6Q76 22 72 52H48Q44 22 60 6Z','#eef1f8')+C(60,28,7,'#4aa8e0')+P('M48 40 36 60 49 54ZM72 40 84 60 71 54Z','#d9483f')+P('M52 52 60 76 68 52Z','#ffb02e')+C(18,18,2,'#fff')+C(100,40,2,'#fff'))],
-['Old key',S('#3d2f2a','<circle cx="34" cy="40" r="15" fill="none" stroke="#e0b64e" stroke-width="8"/>'+L('M50 40H100M86 40V54M98 40V58','#e0b64e',8))],
-['Bell',S('#7d3b55',P('M60 12C40 12 42 42 30 58H90C78 42 80 12 60 12Z','#e9b949')+C(60,64,7,'#c8922c')+L('M60 12V5','#e9b949',5))],
-['Spider web',S('#1b2430',L('M60 40 60 2M60 40 98 12M60 40 112 46M60 40 90 76M60 40 34 76M60 40 8 48M60 40 22 12','#c8d4e0',1)+L('M60 20 78 28 84 44 72 56 48 58 36 44 42 28ZM60 8 90 18 102 45 82 68 40 70 18 46 30 18Z','#c8d4e0',1))],
-['Butterfly',S('#e6f2d8',P('M60 40C40 4 10 12 24 36C8 48 26 76 58 46Z','#7d5fc0')+P('M60 40C80 4 110 12 96 36C112 48 94 76 62 46Z','#7d5fc0')+C(34,28,6,'#ffd75e')+C(86,28,6,'#ffd75e')+L('M60 24V60M60 26 50 12M60 26 70 12','#2a1f3d',3))]
-];
+/* ---------- target photos (files sit next to this page) ---------- */
+const PHOTOS=['waterfall','ocean-wave','glacier','rainy-window','snowy-forest','canoe-on-lake','mountain','desert-dunes','volcano','lightning','full-moon','hot-air-balloons','lighthouse','stone-bridge','pyramids','ferris-wheel','old-key','spiral-staircase','campfire','butterfly','jellyfish','mushrooms','sunflowers','honeycomb'];
+const FRAME={'campfire':'object-position:50% 100%','jellyfish':'object-position:50% 15%','butterfly':'object-position:50% 30%','old-key':'object-fit:contain;background:#e4dde0'};
+const ART=PHOTOS.map(f=>{
+  const name=f.replace(/-/g,' ');
+  return [name.charAt(0).toUpperCase()+name.slice(1),'<img class="target" src="'+f+'.jpg" alt="Target image" style="'+(FRAME[f]||'')+'">'];
+});
 const SYM=[
 ['Moon','<path d="M34 6a25 25 0 1 0 0 48a30 30 0 0 1 0-48Z" fill="#f6e3a6"/>'],
 ['Sun','<circle cx="30" cy="30" r="12" fill="#f6e3a6"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8M12 12l6 6M42 42l6 6M48 12l-6 6M18 42l-6 6" stroke="#f6e3a6" stroke-width="3"/>'],
@@ -282,6 +262,7 @@ function sendView(){
 function copy(field,btn){field.select();(navigator.clipboard?navigator.clipboard.writeText(field.value):Promise.reject()).then(()=>btn.textContent='Copied',()=>btn.textContent='Press and hold the text to copy')}
 function receive(o){
   const order=[],ids=shuffle(o.ids);
+  showHow('receive');
   view.innerHTML=band('b1','<h2>Receive</h2><p>Someone is sending you an image. Close your eyes for a few breaths. Then tap all four in order, strongest pull first.</p><div class="pics">'+ids.map(i=>'<button data-i="'+i+'">'+ART[i][1]+'</button>').join('')+'</div><button class="btn soft" id="redo">Start my ranking over</button><div id="out"></div>');
   const tiles=[...view.querySelectorAll('[data-i]')];
   on('redo',()=>{order.length=0;tiles.forEach(b=>{b.disabled=false;const s=b.querySelector('.badge');if(s)s.remove()})});
@@ -314,11 +295,24 @@ function journalView(){
   on('wipe',()=>{if(!armed){armed=true;$('#wipe').textContent='Tap again to erase everything';return}data={log:[],daily:{}};save();journalView()});
 }
 
+/* ---------- instructions that stay on screen ---------- */
+const HOW={
+glimpse:['Start a round. A hidden image is chosen for you.','Get quiet. Sketch any shapes and write colors, textures, temperature or movement.','When you are ready to reveal, pick which of four images fits your impressions best.','See the target, rate how close you felt, and jot a reflection.'],
+foresee:['Press Begin. There are 24 rounds.','Feel for the card that is about to be chosen, then tap it. The card is picked after you choose.','Tap Pass if nothing comes.','At the end, see your hits and jot a reflection.'],
+sway:['Choose Lift it up or Draw it down.','Hold that intention in your body while you watch the moon.','Let it run for about 30 seconds, then see how many steps went your way.'],
+send:['Draw an image to send.','Copy the link and send it to a friend.','Hold the image in your mind while your friend receives it.','Ask your friend to send you their result.'],
+receive:['Close your eyes and take a few breaths.','Notice any color, shape or feeling that comes.','Tap all four images in order, strongest pull first.','Copy your result and send it back to your friend.']
+};
+function showHow(name){
+  $('#how').innerHTML=HOW[name]?'<div class="how"><div class="wrap"><h3>How to play</h3><ol>'+HOW[name].map(t=>'<li>'+t+'</li>').join('')+'</ol></div></div>':'';
+}
+
 /* ---------- navigation ---------- */
 const VIEWS={today:todayView,glimpse:glimpseView,foresee:foreseeView,sway:swayView,send:sendView,journal:journalView};
 function go(name){
   clearInterval(swayTimer);
   $('#tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===name));
+  showHow(name);
   VIEWS[name]();
 }
 $('#tabs').innerHTML=Object.keys(VIEWS).map(k=>'<button data-v="'+k+'">'+k+'</button>').join('');
