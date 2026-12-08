@@ -231,18 +231,22 @@ function buildUrl(fadeOut){
   if(!sound.data)sound.data=makeLoop(sound);
   for(i=0;i<LENGTH;i++)if(Math.abs(sound.data[i])>peak)peak=Math.abs(sound.data[i]);
   var level=Math.min(volume/7,0.98/peak);
-  var buffer=new ArrayBuffer(44+LENGTH*2), view=new DataView(buffer);
+  /* Repeat the seamless clip into a 10 minute track so the restart is rare */
+  var copies=fadeOut?1:20, header=new ArrayBuffer(44), pcm=new ArrayBuffer(LENGTH*2),
+      view=new DataView(header), samples=new DataView(pcm);
   function text(at,str){for(var k=0;k<str.length;k++)view.setUint8(at+k,str.charCodeAt(k))}
-  text(0,"RIFF");view.setUint32(4,36+LENGTH*2,true);text(8,"WAVE");text(12,"fmt ");
+  text(0,"RIFF");view.setUint32(4,36+LENGTH*2*copies,true);text(8,"WAVE");text(12,"fmt ");
   view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
   view.setUint32(24,RATE,true);view.setUint32(28,RATE*2,true);
   view.setUint16(32,2,true);view.setUint16(34,16,true);
-  text(36,"data");view.setUint32(40,LENGTH*2,true);
+  text(36,"data");view.setUint32(40,LENGTH*2*copies,true);
   for(i=0;i<LENGTH;i++){
     var fade=fadeOut?Math.pow(1-i/LENGTH,2):1;
-    view.setInt16(44+i*2,sound.data[i]*level*fade*32767,true);
+    samples.setInt16(i*2,sound.data[i]*level*fade*32767,true);
   }
-  return URL.createObjectURL(new Blob([buffer],{type:"audio/wav"}));
+  var parts=[header];
+  for(i=0;i<copies;i++)parts.push(pcm);
+  return URL.createObjectURL(new Blob(parts,{type:"audio/wav"}));
 }
 function load(fadeOut){
   var old=currentUrl;
