@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Machine | selenasilvermoon</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 16px/1.4 Raleway,Arial,sans-serif;text-align:center;color:#2b2340;background:#09191f linear-gradient(180deg,#211c38 0,#3c3254 30%,#122c36 70%,#09191f 100%)}
+.stars{position:fixed;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.stars i{animation:none;opacity:.7}}
+main{position:relative;max-width:440px;margin:0 auto;padding:14px 10px 40px}
+a{color:#ecd9a0;text-decoration:none}
+h1{font:400 clamp(34px,11vw,46px)/1.2 "Permanent Marker",cursive;color:#f6e3a6;margin:12px 0 14px;text-shadow:0 0 22px rgba(240,217,143,.45)}
+.machine{padding:28px 14px 38px;background:linear-gradient(170deg,#ddd5ec,#bfb3d8);border-radius:150px 150px 80px 80px;border-bottom:10px solid #8d7fae;box-shadow:0 18px 30px rgba(0,0,0,.5)}
+.speaker{width:190px;height:190px;margin:0 auto 20px;border-radius:50%;border:8px solid #a99bc6;background:radial-gradient(circle,#40345b 3px,transparent 3.5px) 0 0/13px 13px #cfc5e2}
+.sounds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #0e2c38;outline-offset:2px}
+.sound{padding:0;border:0;background:none;color:#2b2340;font-size:13px}
+.sound b{display:block;height:44px;margin-bottom:5px;border-radius:8px;background:#594a78;border-bottom:5px solid #2b2340}
+.sound:active b{transform:translateY(3px);border-bottom-width:2px}
+.sound[aria-pressed=true] b{background:#fff2b8;border-bottom-color:#c9a24a;box-shadow:0 0 12px 3px #e2b93f}
+.controls{display:flex;justify-content:space-between;align-items:flex-start;margin:22px 4px 0}
+.key{background:#1f5668;color:#f3efff;border:0;border-radius:9px;border-bottom:5px solid #0e2c38;padding:11px 14px;min-width:44px}
+.key:active,#power:active{transform:translateY(3px);border-bottom-width:2px}
+.small{font-size:12px;margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8d7fae;margin:0 9px 0 4px}
+.dot.lit{background:#fff2b8;box-shadow:0 0 8px 3px #e2b93f}
+#power{width:80px;height:80px;border-radius:50%;border:0;border-bottom:7px solid #2b2340;background:#594a78;color:#f3efff}
+#power[aria-pressed=true]{background:#40345b;color:#f6e3a6;box-shadow:0 0 14px 3px #e2b93f}
+#status{margin:18px 0 0;min-height:1.4em;font-size:14px}
+#test{background:none;border:0;color:#ecd9a0;text-decoration:underline;font-size:14px;margin-top:16px}
+.note{margin:12px 0 0;color:#ded8ee;background:#0e2c38;border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0;padding:12px 14px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<main>
+<a href="/">&larr; selenasilvermoon</a>
+<h1>Sound Machine</h1>
+<div class="machine">
+<div class="speaker" aria-hidden="true"></div>
+<div class="sounds" id="sounds"></div>
+<div class="controls">
+<div><button type="button" class="key" id="timer">Timer</button><div class="small">15<span class="dot" id="d15"></span>30<span class="dot" id="d30"></span>60<span class="dot" id="d60"></span></div></div>
+<button type="button" id="power" aria-pressed="false">On/Off</button>
+<div><button type="button" class="key" id="down" aria-label="Volume down">&minus;</button> <button type="button" class="key" id="up" aria-label="Volume up">+</button><div class="small" id="vol"></div></div>
+</div>
+<p id="status" role="status"></p>
+</div>
+<button type="button" id="test">Test the timer (1 minute)</button>
+<p class="note">Sound may stop playing when your phone locks. It depends on your phone and its settings.</p>
+<audio id="audio" playsinline></audio>
+</main>
+<script>
+(function(){
+var RATE=22050, LENGTH=RATE*30, TOTAL=LENGTH+RATE, FADE=30, SIZE=1048576;
+function byId(id){return document.getElementById(id)}
+var starBox=byId("stars");
+for(var s=0;s<60;s++){
+  var star=document.createElement("i");
+  star.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;animation-delay:-"+Math.random()*4+"s";
+  starBox.appendChild(star);
+}
+
+/* ---------- Building blocks ---------- */
+function rand(){return Math.random()*2-1}
+function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())}
+function noise(){var a=new Float32Array(TOTAL);for(var i=0;i<TOTAL;i++)a[i]=gauss();return a}
+function between(lo,hi){return lo+Math.random()*(hi-lo)}
+
+function fft(re,im,inverse){
+  var n=re.length,i,j,bit,len,t;
+  for(i=1,j=0;i<n;i++){
+    for(bit=n>>1;j&bit;bit>>=1)j^=bit;
+    j^=bit;
+    if(i<j){t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}
+  }
+  for(len=2;len<=n;len<<=1){
+    var half=len>>1, angle=(inverse?2:-2)*Math.PI/len, stepR=Math.cos(angle), stepI=Math.sin(angle), wr=1, wi=0;
+    for(j=0;j<half;j++){
+      for(i=j;i<n;i+=len){
+        var k=i+half, vr=re[k]*wr-im[k]*wi, vi=re[k]*wi+im[k]*wr;
+        re[k]=re[i]-vr;im[k]=im[i]-vi;re[i]+=vr;im[i]+=vi;
+      }
+      t=wr*stepR-wi*stepI;wi=wr*stepI+wi*stepR;wr=t;
+    }
+  }
+}
+/* Keep only the pitches between low and high, then even out the level */
+function shape(x,low,high,tilt){
+  var re=new Float64Array(SIZE), im=new Float64Array(SIZE), i;
+  for(i=0;i<SIZE;i++)re[i]=x[i%TOTAL];
+  fft(re,im,false);
+  for(i=0;i<SIZE;i++){
+    var q=Math.max(Math.min(i,SIZE-i)*RATE/SIZE,20);
+    var g=Math.pow(q/1000,tilt)/(1+Math.pow(low/q,4))/(1+Math.pow(q/high,4));
+    re[i]*=g;im[i]*=g;
+  }
+  fft(re,im,true);
+  var out=new Float32Array(TOTAL), sum=0;
+  for(i=0;i<TOTAL;i++){out[i]=re[i]/SIZE;sum+=out[i]*out[i]}
+  var scale=1/Math.sqrt(sum/TOTAL);
+  for(i=0;i<TOTAL;i++)out[i]*=scale;
+  return out;
+}
+
+/* ---------- Sounds ---------- */
+function fan(){
+  var a=new Float32Array(TOTAL),last=0;
+  for(var i=0;i<TOTAL;i++){last=(last+0.02*rand())/1.02;a[i]=last}
+  return a;
+}
+function water(o){
+  var rush=shape(noise(),o.low,o.high,o.tilt), b=new Float32Array(TOTAL), n=Math.round(TOTAL/RATE*o.bubbles);
+  for(var d=0;d<n;d++){
+    var start=Math.floor(Math.random()*(TOTAL-600)), len=Math.floor(between(90,450)), f=between(o.f1,o.f2);
+    var amp=Math.pow(Math.random(),o.power);
+    for(var i=0;i<len;i++){
+      var t=i/RATE, w=Math.sin(Math.PI*i/len);
+      b[start+i]+=Math.sin(2*Math.PI*(f*t+f*o.chirp*t*t))*w*w*amp;
+    }
+  }
+  var bubbles=shape(b,o.bLow,o.bHigh,0);
+  for(var j=0;j<TOTAL;j++)rush[j]=rush[j]*o.rushMix+bubbles[j]*o.bubbleMix;
+  return rush;
+}
+function fanTwo(){return water({low:250,high:2600,tilt:-0.45,bubbles:550,f1:350,f2:950,chirp:3,power:1,bLow:250,bHigh:1600,rushMix:0.6,bubbleMix:0.22})}
+function river(){return water({low:250,high:5500,tilt:-0.25,bubbles:900,f1:500,f2:2600,chirp:6,power:2,bLow:350,bHigh:5000,rushMix:0.85,bubbleMix:0.45})}
+function stream(){return water({low:300,high:3400,tilt:-0.4,bubbles:550,f1:500,f2:1500,chirp:6,power:2,bLow:350,bHigh:2600,rushMix:0.5,bubbleMix:0.34})}
+function rain(){
+  var bed=shape(noise(),300,4500,0), d=new Float32Array(TOTAL);
+  function drops(perSecond,f1,f2,len1,len2,level){
+    var n=Math.round(TOTAL/RATE*perSecond);
+    for(var k=0;k<n;k++){
+      var start=Math.floor(Math.random()*(TOTAL-1200)), len=Math.floor(RATE*between(len1,len2)), f=between(f1,f2);
+      var amp=Math.pow(Math.random(),3)*level;
+      for(var i=0;i<len;i++)d[start+i]+=(gauss()*0.6+Math.sin(2*Math.PI*f*i/RATE))*Math.exp(-5*i/len)*Math.min(1,i/8)*amp;
+    }
+  }
+  drops(600,1800,6000,0.002,0.008,1);
+  drops(25,700,2500,0.008,0.025,1.6);
+  d=shape(d,400,6500,0);
+  var step=Math.floor(RATE*0.7), from=between(0.75,1.2), to=between(0.75,1.2);
+  for(var i=0;i<TOTAL;i++){
+    if(i&&i%step===0){from=to;to=between(0.75,1.2)}
+    d[i]=(bed[i]*0.7+d[i]*0.75)*(from+(to-from)*(i%step)/step);
+  }
+  return d;
+}
+function waves(){
+  var a=new Float32Array(TOTAL),last=0,b0=0,b1=0,b2=0;
+  for(var i=0;i<TOTAL;i++){
+    var w=rand(),w2=rand();
+    last=(last+0.02*w)/1.02;
+    b0=0.99765*b0+w2*0.0990460;b1=0.963*b1+w2*0.2965164;b2=0.57*b2+w2*1.0526913;
+    var p=b0+b1+b2+w2*0.1848, t=(i%(RATE*10))/RATE;
+    var e=t<4?(1-Math.cos(Math.PI*t/4))/2:(1+Math.cos(Math.PI*(t-4)/6))/2;
+    a[i]=last*(0.3+0.42*e*e)+p*(0.008+0.032*e*e*e);
+  }
+  return a;
+}
+function brownNoise(){
+  var a=fan(),low=0;
+  for(var i=0;i<TOTAL;i++){low+=0.09*(a[i]-low);a[i]=low}
+  return a;
+}
+function greenNoise(){
+  var a=new Float32Array(TOTAL),x=0,y=0;
+  for(var i=0;i<TOTAL;i++){x+=0.2*(rand()-x);y+=0.04*(x-y);a[i]=x-y}
+  return a;
+}
+function pinkNoise(){
+  var a=new Float32Array(TOTAL),b0=0,b1=0,b2=0,low=0;
+  for(var i=0;i<TOTAL;i++){
+    var w=rand();
+    b0=0.99765*b0+w*0.099046;b1=0.963*b1+w*0.2965164;b2=0.57*b2+w*1.0526913;
+    low+=0.5*(b0+b1+b2+w*0.1848-low);a[i]=low;
+  }
+  return a;
+}
+function whiteNoise(){
+  var a=new Float32Array(TOTAL),low=0;
+  for(var i=0;i<TOTAL;i++){low+=0.4*(rand()-low);a[i]=low}
+  return a;
+}
+
+var SOUNDS=[
+  {name:"Fan",make:fan,loud:0.16},
+  {name:"Fan 2",make:fanTwo,loud:0.065},
+  {name:"Waves",make:waves,gain:1.668167216168532},
+  {name:"Rain",make:rain,loud:0.1},
+  {name:"River",make:river,loud:0.12},
+  {name:"Stream",make:stream,loud:0.075},
+  {name:"Brown",make:brownNoise,loud:0.17},
+  {name:"Green",make:greenNoise,loud:0.13},
+  {name:"Pink",make:pinkNoise,loud:0.11},
+  {name:"White",make:whiteNoise,loud:0.09}
+];
+
+/* Blend the end into the start so the loop is smooth, then set loudness */
+function makeLoop(sound){
+  var raw=sound.make(), out=raw.slice(0,LENGTH), i, sum=0;
+  for(i=0;i<RATE;i++){
+    var t=i/RATE;
+    out[i]=raw[i]*Math.sqrt(t)+raw[LENGTH+i]*Math.sqrt(1-t);
+  }
+  for(i=0;i<LENGTH;i++)sum+=out[i]*out[i];
+  var scale=sound.gain||sound.loud/Math.sqrt(sum/LENGTH);
+  for(i=0;i<LENGTH;i++)out[i]=Math.max(-0.6,Math.min(0.6,out[i]*scale));
+  return out;
+}
+
+var audio=byId("audio"), power=byId("power"),
+    current=0, volume=7, timer=0, playing=false, fading=false, endAt=0, currentUrl="";
+try{
+  var saved=JSON.parse(localStorage.getItem("ssmMachine2"));
+  if(saved){current=saved.current;volume=saved.volume;timer=saved.timer}
+}catch(e){}
+function save(){
+  try{localStorage.setItem("ssmMachine2",JSON.stringify({current:current,volume:volume,timer:timer===1?0:timer}))}catch(e){}
+}
+
+/* ---------- Turn the sound into an audio file ---------- */
+function buildUrl(fadeOut){
+  var sound=SOUNDS[current], i, peak=0;
+  if(!sound.data)sound.data=makeLoop(sound);
+  for(i=0;i<LENGTH;i++)if(Math.abs(sound.data[i])>peak)peak=Math.abs(sound.data[i]);
+  var level=Math.min(volume/7,0.98/peak);
+  var buffer=new ArrayBuffer(44+LENGTH*2), view=new DataView(buffer);
+  function text(at,str){for(var k=0;k<str.length;k++)view.setUint8(at+k,str.charCodeAt(k))}
+  text(0,"RIFF");view.setUint32(4,36+LENGTH*2,true);text(8,"WAVE");text(12,"fmt ");
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,RATE,true);view.setUint32(28,RATE*2,true);
+  view.setUint16(32,2,true);view.setUint16(34,16,true);
+  text(36,"data");view.setUint32(40,LENGTH*2,true);
+  for(i=0;i<LENGTH;i++){
+    var fade=fadeOut?Math.pow(1-i/LENGTH,2):1;
+    view.setInt16(44+i*2,sound.data[i]*level*fade*32767,true);
+  }
+  return URL.createObjectURL(new Blob([buffer],{type:"audio/wav"}));
+}
+function load(fadeOut){
+  var old=currentUrl;
+  currentUrl=buildUrl(fadeOut);
+  audio.loop=!fadeOut;
+  audio.src=currentUrl;
+  var attempt=audio.play();
+  if(attempt)attempt.catch(function(error){
+    if(error.name!=="AbortError")stop("Tap On/Off again");
+  });
+  if(old)URL.revokeObjectURL(old);
+}
+
+/* ---------- Buttons, lights, sleep timer ---------- */
+function show(message){
+  Array.prototype.forEach.call(byId("sounds").children,function(b,i){b.setAttribute("aria-pressed",i===current)});
+  power.setAttribute("aria-pressed",playing);
+  [15,30,60].forEach(function(m){byId("d"+m).className=timer===m?"dot lit":"dot"});
+  byId("vol").textContent="Volume "+volume;
+  var info=playing?"Playing "+SOUNDS[current].name:"Off";
+  if(playing&&endAt){
+    var left=Math.max(0,Math.ceil((endAt-Date.now())/1000)), sec=left%60;
+    info+=(fading?", fading ":", ")+Math.floor(left/60)+":"+(sec<10?"0":"")+sec;
+  }
+  byId("status").textContent=message||info;
+}
+function setEnd(){endAt=timer?Date.now()+timer*60000:0}
+function start(){playing=true;fading=false;setEnd();load(false);show()}
+function stop(message){
+  playing=false;fading=false;endAt=0;audio.pause();
+  if(timer===1)timer=0;
+  show(message);
+}
+function tick(){
+  if(!playing||!endAt)return;
+  var left=Math.ceil((endAt-Date.now())/1000);
+  if(left<=0){stop("Sweet dreams");return}
+  if(left<=FADE&&!fading){fading=true;load(true)}
+  show();
+}
+function reload(){if(playing){fading=false;load(false)}}
+function setTimer(minutes){
+  timer=minutes;save();
+  if(playing){setEnd();if(fading)reload()}
+  show();
+}
+
+SOUNDS.forEach(function(sound,index){
+  var button=document.createElement("button");
+  button.type="button";button.className="sound";
+  button.innerHTML="<b></b>"+sound.name;
+  button.addEventListener("click",function(){
+    current=index;save();
+    if(playing){reload();show()}else{start()}
+  });
+  byId("sounds").appendChild(button);
+});
+power.addEventListener("click",function(){playing?stop():start()});
+byId("timer").addEventListener("click",function(){
+  var steps=[0,15,30,60];
+  setTimer(steps[(steps.indexOf(timer)+1)%steps.length]);
+});
+byId("test").addEventListener("click",function(){timer=1;if(playing)setTimer(1);else start()});
+function changeVolume(step){
+  var next=Math.min(10,Math.max(1,volume+step));
+  if(next===volume)return;
+  volume=next;save();reload();show();
+}
+byId("down").addEventListener("click",function(){changeVolume(-1)});
+byId("up").addEventListener("click",function(){changeVolume(1)});
+setInterval(tick,500);
+audio.addEventListener("timeupdate",tick);
+audio.addEventListener("ended",function(){if(playing)stop("Sweet dreams")});
+audio.addEventListener("pause",function(){if(playing&&audio.paused&&!audio.ended)stop("Paused")});
+show();
+})();
+</script>
+</body>
+</html>
