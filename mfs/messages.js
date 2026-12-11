@@ -2,26 +2,25 @@
   MEMOS FROM SOURCE: the memo list.
 
   HOW THIS WORKS
-  - The page starts on the "start" date below and shows one memo per day.
-  - Each day of the week has its own theme. Sunday is first, Saturday is last.
-    Do not change the order of the seven themes. The page counts on it.
-  - Each theme has a list of memos. Week 1 uses the first memo in each list,
-    week 2 uses the second, and so on. When a list runs out, it starts over
-    from the top, so a day never goes blank.
-  - Each memo has five parts:
-      t     the main message
-      l     the label for the extra layer (P.S.  /  Circling back:  /  Per my last message:  /  Decoded:)
-      p     the extra layer: what it means, an example, and something to try
-      love  the handwritten sign-off ("Love, ...")
-      sent  the small "Sent from ..." line
-  - To add memos, copy one whole memo (from the { to the }) onto the end of the
-    right list, put a comma after the one before it, and change the words.
+  - Every memo has its own date. The page shows the memo whose date matches today
+    (the day changes at 5 AM Eastern). Nothing repeats and nothing loops.
+  - If a day has no memo yet, the page shows a short "next memo is on its way" note.
+  - Each memo has these parts:
+      date     the day it shows, written year-month-day
+      subject  the word after "Subject:" on the memo
+      t        the main message
+      sky      the sky detail and Universal Day number, shown in parentheses under the message
+      l        the label for the extra paragraph (P.S.  /  Circling back:  /  Per my last message:  /  Decoded:).
+               Leave it as "" for holidays and the paragraph shows with no label.
+      p        the extra paragraph
+      love     the handwritten sign-off ("Love, ...")
+      sent     the small "Sent from ..." line
+      foot     the line at the bottom ("Apply ___. Results may vary.")
+  - To add memos, copy one whole memo (from the { to the }) onto the end of the list,
+    put a comma after the one before it, and change the words and the date.
     Then replace this file on GitHub.
-  - Keep sign-offs and "Sent from" lines free of dates, because memos repeat.
 */
 window.MFS = {
-  start: "2026-12-06",
-
   /* THE LITTLE STICKY NOTES AROUND THE BOARD
      Three of these show on the board each day, in different spots, and they
      rotate daily. Add as many as you want. Keep each one short, with straight
@@ -58,237 +57,331 @@ window.MFS = {
     "Be nice to the person in the mirror.",
     "Walk around the block, or just the room.",
   ],
-  themes: [
+
+  memos: [
     {
-      name: "Rest",
-      messages: [
-        {
-          t: "Rest does not need to be earned. Lie down. Source already signed off.",
-          l: "P.S.",
-          p: "Rest is a basic need, and you do not have to finish your list or hit a breaking point to qualify for it. For example, canceling the one optional thing and lying down without scrolling. Try this: set a timer for ten minutes and do nothing on purpose.",
-          love: "Love, your nervous system",
-          sent: "Sent from the couch"
-        },
-        {
-          t: "You've done enough healing this week. Go be a mediocre person on the couch and let that be fine.",
-          l: "Per my last message:",
-          p: "Healing turns into another performance when you track it, grade it, and optimize it. For example, feeling guilty on a Sunday because you skipped journaling. Try this: skip one practice today on purpose and notice that nothing collapses.",
-          love: "Love, your tired self",
-          sent: "Sent from under a blanket"
-        },
-        {
-          t: "Lying on the floor counts as nervous system work. Stay there a minute.",
-          l: "Decoded:",
-          p: "Lying flat gives your body a chance to settle, because nothing is asking it to hold you up. For example, the floor after a long day, when even the couch feels like too much effort. Try this: lie down, put a hand on your belly, and take five slow breaths before you get up.",
-          love: "Love, your spine",
-          sent: "Sent from the floor"
-        },
-        {
-          t: "Take a day off from improving yourself. The self will still be there Monday.",
-          l: "P.S.",
-          p: "Constant self-improvement can become a way to avoid being a person who is already fine. For example, listening to a self-help podcast during your only free hour. Try this: spend one hour today on something with no purpose and no lesson.",
-          love: "Love, you",
-          sent: "Sent from your day off"
-        }
-      ]
+      date: "2026-12-06",
+      subject: "Rest",
+      t: "Rest does not need to be earned. Lie down. Source already signed off.",
+      sky: "Moon in Scorpio, thin crescent",
+      num: 1,
+      l: "P.S.",
+      p: "Rest is a basic need, and you do not have to finish your list or hit a breaking point to qualify for it. An example of this is canceling the one optional thing and lying down without scrolling. Try this: set a timer for ten minutes and do nothing on purpose.",
+      love: "Love, your nervous system",
+      sent: "Sent from the couch",
+      foot: "Apply liberally, when needed. Results may vary.",
     },
     {
-      name: "Do the Practice",
-      messages: [
-        {
-          t: "You know the practice. Today's message is to actually do the practice.",
-          l: "Circling back:",
-          p: "Knowing what helps and doing it are two separate skills, and only one of them changes your day. For example, you can explain breathwork in detail and still skip your three breaths. Try this: do the smallest version of your practice before you check your phone.",
-          love: "Love, your future self",
-          sent: "Sent from next week, where you did it"
-        },
-        {
-          t: "Nobody ever healed by understanding it harder.",
-          l: "Decoded:",
-          p: "Understanding is a start, and the body changes through repetition. For example, reading a fifth article on boundaries and still saying yes to something you want to refuse. Try this: say no to one small thing today and notice how it feels in your body.",
-          love: "Love, your body",
-          sent: "Sent from below the neck"
-        },
-        {
-          t: "Five minutes of the boring practice beats an hour of planning the perfect one.",
-          l: "P.S.",
-          p: "A short practice you actually do will teach you more than an elaborate one you keep postponing. For example, a perfect morning routine that exists only in your notes app. Try this: pick one practice and do it for five minutes, badly, today.",
-          love: "Love, Source",
-          sent: "Sent from the five minutes you have right now"
-        },
-        {
-          t: "Your altar is dusty and your excuses are freshly polished. Pick one to wipe down.",
-          l: "Per my last message:",
-          p: "Excuses stay shiny because you use them every day, and a practice gets dusty when you skip it. For example, telling yourself you will start when things calm down. Try this: wipe the actual altar today, then light one candle or say one sentence of intention.",
-          love: "Love, your altar",
-          sent: "Sent from a very dusty shelf"
-        }
-      ]
+      date: "2026-12-07",
+      subject: "Do the Practice",
+      t: "You know the practice. Today's message is to actually do the practice.",
+      sky: "Moon moves from Scorpio into Sagittarius, New Moon tomorrow night",
+      num: 2,
+      l: "Circling back:",
+      p: "Knowing what helps and doing it are two separate skills, and only one of them changes your day. An example of this is being able to explain breathwork in detail and still skipping your three breaths. Try this: do the smallest version of your practice before you check your phone.",
+      love: "Love, your future self",
+      sent: "Sent from next week, where you did it",
+      foot: "Apply liberally, when needed. Results may vary.",
     },
     {
-      name: "Shadow",
-      messages: [
-        {
-          t: "Your shadow has been running your life for years without a salary. Time for a meeting.",
-          l: "Decoded:",
-          p: "The shadow is the set of traits you learned to hide, and hidden traits still steer your choices from behind the scenes. For example, overreacting to someone loud because you were taught never to take up space. Try this: write down one trait you judge harshly in others and ask where it lives in you.",
-          love: "Love, the part you keep hiding",
-          sent: "Sent from behind the door you keep closing"
-        },
-        {
-          t: "If you say 'protecting my peace' every time someone tells you the truth, check whether it's peace or just a door you keep slamming.",
-          l: "Per my last message:",
-          p: "Protecting your peace is real, and it can also become a polite way to avoid feedback that stings. For example, blocking someone right after they name a pattern you already suspected. Try this: before you cut off a conversation, ask yourself which part of it was true.",
-          love: "Love, your own reflection",
-          sent: "Sent from the other side of the door"
-        },
-        {
-          t: "The thing that irritates you most about them is worth a closer look. Bring a flashlight and a snack.",
-          l: "P.S.",
-          p: "Strong irritation often points to something you have not made peace with in yourself. For example, finding a coworker's confidence unbearable because you were raised to be modest. Try this: list what bothers you about one person, then circle anything you secretly wish you could do.",
-          love: "Love, your shadow",
-          sent: "Sent from the basement, where the good snacks are"
-        },
-        {
-          t: "Shadow work includes the parts of you that are good. Go find the gold you keep hiding.",
-          l: "Decoded:",
-          p: "The golden shadow is made of the strengths you disown, usually because owning them once felt unsafe or boastful. For example, brushing off a compliment about your talent because it feels like bragging. Try this: say thank you to the next compliment and stop there.",
-          love: "Love, your golden shadow",
-          sent: "Sent from the gold you buried"
-        }
-      ]
+      date: "2026-12-08",
+      subject: "Shadow",
+      t: "Your shadow has been running your life for years without a salary. Time for a meeting.",
+      sky: "New Moon in Sagittarius tonight, Mercury opposite Uranus",
+      num: 3,
+      l: "Decoded:",
+      p: "The shadow is made of the traits you learned to hide, and hidden traits still steer your choices from behind the scenes. An example of this is not reacting when someone is unnecessarily mean to you, just because you were taught to never take up space. Try this: think of a time you stayed quiet when you wanted to speak up, and ask yourself what you were protecting.",
+      love: "Love, the part you keep hiding",
+      sent: "Sent from the back of your mind",
+      foot: "Apply liberally, when needed. Results may vary.",
     },
     {
-      name: "Ego Check",
-      messages: [
-        {
-          t: "Wanting to be the most spiritually evolved person in the room is a very unevolved thing to want.",
-          l: "Per my last message:",
-          p: "Chasing the title of most evolved is ego in a robe. For example, correcting someone's tarot reading in the group chat so everyone knows you know. Try this: next time you want to show what you know, ask a question instead.",
-          love: "Love, everyone else in the room",
-          sent: "Sent from the group chat"
-        },
-        {
-          t: "That sign you saw agreed with what you already wanted. Convenient. Ask it something you don't want the answer to.",
-          l: "Decoded:",
-          p: "Signs are easy to read in your favor, so the real test is a question where you would be disappointed by the answer. For example, seeing a feather and deciding it means the job offer is perfect while ignoring the red flags. Try this: write down your question and what you hope the answer is before you go looking for a sign.",
-          love: "Love, your inner skeptic",
-          sent: "Sent from the other side of the feather"
-        },
-        {
-          t: "Your boundaries might be a fancier way of avoiding a hard conversation. Check the receipts.",
-          l: "Per my last message:",
-          p: "A healthy boundary protects you, and an avoidant one keeps you from saying something uncomfortable. For example, announcing you are not available for that energy instead of telling your friend what hurt. Try this: say the hard thing directly once this week and see what happens.",
-          love: "Love, the conversation you're avoiding",
-          sent: "Sent from your drafts folder"
-        },
-        {
-          t: "Being right and being free are two different things. Pick one for today.",
-          l: "P.S.",
-          p: "Needing to be right keeps you tied to an argument long after it ends. For example, replaying a debate in the shower and rehearsing your win. Try this: let one thing go unsaid today, even though you could prove your point.",
-          love: "Love, Source",
-          sent: "Sent from the group chat, where nobody is keeping score"
-        }
-      ]
+      date: "2026-12-09",
+      subject: "Ego Check",
+      t: "Not every conversation is a competition. Today a lot of them might feel like one.",
+      sky: "Mercury square Mars",
+      num: 22,
+      l: "Per my last message:",
+      p: "Mercury is squaring off with Mars today, which might make people defensive and quick to snap, and defensiveness is often just your ego checking for threats. An example of this is getting irritated at a text before you've finished reading it. I do it too. Try this: before you reply to anything that annoys you today, wait ten minutes.",
+      love: "Love, the argument you didn't need",
+      sent: "Sent from the reply you didn't send",
+      foot: "Apply liberally, when needed. Results may vary.",
     },
     {
-      name: "Nervous System",
-      messages: [
-        {
-          t: "You can't think your way out of a body that believes it's in danger. Exhale slowly first. Then we'll talk.",
-          l: "Decoded:",
-          p: "When your body is in alarm mode, logic gets quieter, so calming the body often comes before solving the problem. For example, trying to reason with your own panic while your heart is pounding. Try this: breathe out longer than you breathe in for one minute, then look at the problem again.",
-          love: "Love, your vagus nerve",
-          sent: "Sent from your exhale"
-        },
-        {
-          t: "Your intuition might be anxiety in a nice cloak. Regulate, then ask again.",
-          l: "Circling back:",
-          p: "Intuition and anxiety can feel alike in the moment, which is why checking in after you settle helps. For example, a sudden gut feeling to cancel plans that fades after a walk. Try this: do two minutes of slow breathing, then ask the question again and compare the answers.",
-          love: "Love, your intuition (or your anxiety, hard to say)",
-          sent: "Sent from somewhere in your chest"
-        },
-        {
-          t: "Drink the water. Unclench the jaw. Drop the shoulders. Source can wait thirty seconds.",
-          l: "P.S.",
-          p: "Small body cues tell your nervous system whether it is safe to relax. For example, noticing your shoulders are touching your ears during a stressful email. Try this: take a sip of water, let your jaw hang slightly open, and drop your shoulders on an exhale.",
-          love: "Love, your jaw",
-          sent: "Sent from your shoulders, up by your ears"
-        },
-        {
-          t: "You keep calling it a busy season. Your nervous system calls it a lifestyle and it has questions.",
-          l: "Per my last message:",
-          p: "When busy never ends, the body treats it as the normal state and stops getting real recovery. For example, saying things will slow down soon for the third year in a row. Try this: put one real pause on your calendar this week and treat it like a meeting you cannot move.",
-          love: "Love, your nervous system",
-          sent: "Sent from your calendar, which is full"
-        }
-      ]
+      date: "2026-12-10",
+      subject: "Nervous System",
+      t: "You can't think your way out of a body that believes it's in danger. Exhale slowly first. Then we'll talk.",
+      sky: "Saturn turns direct tonight, Moon in Capricorn",
+      num: 5,
+      l: "Decoded:",
+      p: "When your body is in alarm mode, logic gets quieter. So settling the body should come first, before solving the problem. An example of this is trying to reason with your own panic while your heart is pounding. Try this: for one whole minute, practice taking a few deep breaths. Let your breaths out be longer than your breaths in. Seriously, a whole minute. Then look at the problem again.",
+      love: "Love, your vagus nerve",
+      sent: "Sent from your exhale",
+      foot: "Apply liberally, when needed. Results may vary.",
     },
     {
-      name: "Bypass Alert",
-      messages: [
-        {
-          t: "Spiritual bypassing is still bypassing, even with a crystal on it.",
-          l: "Decoded:",
-          p: "Spiritual bypassing means using spiritual ideas to skip a feeling instead of feeling it. For example, saying everything is energy when you are really furious at your sister. Try this: name the feeling out loud first, then reach for the practice.",
-          love: "Love, your actual feelings",
-          sent: "Sent from underneath the affirmation"
-        },
-        {
-          t: "'Everything happens for a reason' has never comforted anyone mid-crisis. Sit with them. Stop talking. Bring snacks.",
-          l: "Per my last message:",
-          p: "A quick explanation can make the speaker feel better while the other person feels unheard. For example, telling a grieving friend it is all part of the plan. Try this: ask what they need right now, then listen without fixing.",
-          love: "Love, anyone who needed a hug",
-          sent: "Sent from the group chat"
-        },
-        {
-          t: "Love and light is a lovely thing to say after you've been angry. Saying it first just skips the anger.",
-          l: "Decoded:",
-          p: "Positive language lands better once the hard feeling has had its turn. For example, posting good vibes only while you are still stewing about an argument. Try this: write the angry version first, then decide whether you still want to send the light one.",
-          love: "Love, your anger",
-          sent: "Sent from behind the good vibes"
-        },
-        {
-          t: "Gratitude is great. Gratitude used as a gag order on your own feelings is a problem.",
-          l: "Per my last message:",
-          p: "Gratitude and sadness can sit side by side, and forcing thanks too early can shut the hard feeling out. For example, telling yourself you should not be upset because other people have it worse. Try this: say out loud, I'm grateful for this, and I'm still sad about that.",
-          love: "Love, your feelings (all of them)",
-          sent: "Sent from the part of you that is allowed to be sad"
-        }
-      ]
+      date: "2026-12-11",
+      subject: "Bypass Alert",
+      t: "Peace that skips the feeling tends to come back later. Peace you felt your way to tends to stay.",
+      sky: "Saturn just turned direct, Moon in Capricorn",
+      num: 6,
+      l: "Decoded:",
+      p: "Spiritual bypassing uses a spiritual idea to get around a feeling instead of going through it. Sometimes it's hard to spot because it sounds wise, and the people around you might nod along. Lines like \"it's all divine timing\" or \"I'm over it\" can be true, and they can also be a way to skip the grief or anger underneath. Maybe you're telling everyone you've forgiven someone while your stomach still drops when you hear their name. Next time you catch yourself saying one of those lines, ask, \"What am I feeling right now that I'm trying to push deep down instead of feel?\" Process it, integrate it, and release it. Let that feeling have a turn first. You are capable.",
+      love: "Love, your actual feelings",
+      sent: "Sent from underneath the affirmation",
+      foot: "Apply liberally, when needed. Results may vary.",
     },
     {
-      name: "Integration",
-      messages: [
-        {
-          t: "Insight without change is just entertainment. You've had plenty of entertainment.",
-          l: "Circling back:",
-          p: "An insight only counts once it shows up in what you do. For example, explaining your attachment style perfectly and still texting the person who ghosted you. Try this: pick one behavior from your last big insight and do the opposite once today.",
-          love: "Love, your internal guidance system",
-          sent: "Sent from the part that already knows"
-        },
-        {
-          t: "Source is not impressed by your 40 saved reels on shadow work. Go feel the thing.",
-          l: "Decoded:",
-          p: "Collecting information can feel like progress while the real work waits. For example, saving ten posts about inner child healing and never opening them again. Try this: delete the saved posts you will not act on, and do one thing from the one you keep.",
-          love: "Love, your saved folder",
-          sent: "Sent from your saved folder"
-        },
-        {
-          t: "Pick one thing you learned this year and actually live it for a week. Just one. Yes, you.",
-          l: "P.S.",
-          p: "One lesson lived for a week teaches you more than ten lessons you only understand. For example, choosing rest is allowed and actually taking a break each afternoon. Try this: write your one thing on a sticky note and put it where you will see it every day.",
-          love: "Love, you",
-          sent: "Sent from a sticky note on your mirror"
-        },
-        {
-          t: "Close the course tab. Do the thing the last course told you to do.",
-          l: "Per my last message:",
-          p: "Another course can become a way to feel productive without changing anything. For example, buying a new program while the workbook from the last one is still blank. Try this: open the last course you bought and finish one exercise today.",
-          love: "Love, your unfinished workbook",
-          sent: "Sent from page one of the workbook"
-        }
-      ]
-    }
+      date: "2026-12-12",
+      subject: "Integration",
+      t: "A breakthrough feels amazing. A change is when your life looks different. Check which one you had.",
+      sky: "Jupiter turns retrograde tonight, Moon moves into Aquarius",
+      num: 7,
+      l: "Circling back:",
+      p: "An insight can feel huge in the moment and still fade by the weekend if nothing in your daily life shifts. It only counts once it shows up in what you do. An example of this is figuring out exactly why you say yes to everything, feeling great about it, and then saying yes again the next day. Try this: take the last big thing you realized about yourself and do one small thing today that goes against the old pattern.",
+      love: "Love, your internal guidance system",
+      sent: "Sent from the part that already knows",
+      foot: "Apply liberally, when needed. Results may vary.",
+    },
+    {
+      date: "2026-12-13",
+      subject: "Rest",
+      t: "You've done enough healing this week. Go be a mediocre person on the couch and let that be fine.",
+      sky: "Moon in Aquarius, thin crescent",
+      num: 8,
+      l: "Per my last message:",
+      p: "Rest is part of healing, not a break from it. Once you start tracking it and grading it, it turns into a test you can fail. An example of this is feeling guilty on a Sunday because you skipped journaling. Try this: intentionally let yourself off the hook for that one thing you skipped today, and notice that nothing collapses.",
+      love: "Love, your tired self",
+      sent: "Sent from under a blanket",
+      foot: "Apply liberally, when needed. Results may vary.",
+    },
+    {
+      date: "2026-12-14",
+      subject: "Do the Practice",
+      t: "Knowing why you do the thing doesn't stop you from doing the thing. Practice does.",
+      sky: "Moon moves from Aquarius into Pisces",
+      num: 9,
+      l: "Decoded:",
+      p: "Understanding where a pattern came from is a good start, but your body only changes through repetition. An example of this is reading five articles on boundaries and still saying yes to something you want to say no to. Try this: practice saying no to one small thing today and notice how it feels in your body.",
+      love: "Love, your body",
+      sent: "Sent from below the neck",
+      foot: "Apply liberally, when needed. Results may vary.",
+    },
+    {
+      date: "2026-12-15",
+      subject: "Shadow",
+      t: "That mood you've been wearing all day? Probably not yours. You borrowed it and never gave it back.",
+      sky: "Moon in Pisces",
+      num: 1,
+      l: "Decoded:",
+      p: "Moon in Pisces can make it easier to soak up other people's feelings without noticing, and shadow work starts with noticing. If you feel weirdly on edge after a phone call, the edge might have come from them. Ask yourself, \"Is this mine?\" and wait for your body to answer before you react.",
+      love: "Love, your inner sponge",
+      sent: "Sent from somewhere in the fog",
+      foot: "Apply gently. Results may vary.",
+    },
+    {
+      date: "2026-12-16",
+      subject: "Ego Check",
+      t: "Not everyone you're trying to save asked to be saved. Put the cape down.",
+      sky: "Moon in Pisces, Half Moon tonight",
+      num: 2,
+      l: "P.S.",
+      p: "Pisces Moon can make you want to soothe and fix everybody, and the ego quietly loves being the helpful one. Giving advice nobody asked for and then feeling needed is a common way it shows up. I do it too. Before you help today, ask, \"Do you want help, or do you want me to just listen?\"",
+      love: "Love, your inner rescuer",
+      sent: "Sent from the sidelines, where you're staying",
+      foot: "Apply with care. Results may vary.",
+    },
+    {
+      date: "2026-12-17",
+      subject: "Nervous System",
+      t: "A lot of things might feel urgent today. Most of them aren't. Breathe out slowly before you hit send.",
+      sky: "Half Moon just passed, Moon moves into Aries",
+      num: 3,
+      l: "Decoded:",
+      p: "Moon in Aries can speed up your reactions, so a little irritation can feel like a crisis. Typing a reply while your heart is pounding is a good moment to stop. Breathe out longer than you breathe in for five rounds before you answer anything.",
+      love: "Love, your heart rate",
+      sent: "Sent from that moment before you hit send",
+      foot: "Apply slowly. Results may vary.",
+    },
+    {
+      date: "2026-12-18",
+      subject: "Bypass Alert",
+      t: "Could be a lucky, expansive day. Great. Don't use it to dodge the thing you've been avoiding for two weeks.",
+      sky: "Sun trine Jupiter",
+      num: 22,
+      l: "Per my last message:",
+      p: "Sun trine Jupiter tends to lift your mood, and spiritual bypassing loves a good mood. This might look like saying, \"Everything happens for a reason,\" so you don't have to have the hard conversation. Try this: enjoy the good feeling and do the uncomfortable thing anyway (be cool).",
+      love: "Love, your good mood, with a to-do list",
+      sent: "Sent from the sunny side",
+      foot: "Apply honestly. Results may vary.",
+    },
+    {
+      date: "2026-12-19",
+      subject: "Integration",
+      t: "You learned something this week. Let it sink in before you turn it into a post.",
+      sky: "Moon moves from Aries into Taurus",
+      num: 5,
+      l: "Circling back:",
+      p: "Integration happens in the slow part, and a Taurus Moon this afternoon tends to favor slow, physical, simple things. Try taking a long walk in silence, or treat yourself to a slow, fancy dinner, even if it's at home. Whatever you choose, take your time, stay in the moment and be present. That's where the integration happens.",
+      love: "Love, your slow side",
+      sent: "Sent from the kitchen table",
+      foot: "Apply patiently. Results may vary.",
+    },
+    {
+      date: "2026-12-20",
+      subject: "Rest",
+      t: "Soft pants. Good food. Zero productivity. Taurus Moon approves, and so do I.",
+      sky: "Moon in Taurus",
+      num: 6,
+      l: "Decoded:",
+      p: "Taurus is all about comfort, so rest comes easier when it feels good. Get cozy on the sofa with a warm blanket, have a real, healthy home-cooked meal. Spend a day, or at least a few hours, with nowhere to be. Doing something for yourself, just because it feels nice, is healing. P.S. You don't have to explain it or justify it to anyone.",
+      love: "Love, your comfort-seeking self",
+      sent: "Sent from the softest spot in the house",
+      foot: "Apply liberally. Results may vary.",
+    },
+    {
+      date: "2026-12-21",
+      subject: "Yule",
+      t: "Yule is the longest night of the year. Stay in it a while. Light a candle, eat something good, and appreciate what's good right now, no matter how big or small it may be.",
+      sky: "Yule, the Winter Solstice, Sun enters Capricorn",
+      num: 7,
+      l: "",
+      p: "People have marked Yule for a very long time with candles or a fire, evergreens brought indoors, a good meal with the people they love, and sometimes a vigil to greet the sunrise. The point is to slow down and be there for the turn. Light a candle at sunset, eat slowly, and say out loud one thing you're grateful for and one thing you're ready to release. Take your time and be present for it.",
+      love: "Love, the returning light",
+      sent: "Sent from the longest night",
+      foot: "Apply by candlelight. Results may vary.",
+    },
+    {
+      date: "2026-12-22",
+      subject: "Shadow",
+      t: "What you say and what you actually think can be two different things. Today, notice the gap.",
+      sky: "Moon in Gemini, Full Moon tomorrow",
+      num: 8,
+      l: "Per my last message:",
+      p: "Gemini is the sign of the two-sided mind, and shadow work lives in that gap: the polite version you say out loud and the honest version you keep to yourself. With a Full Moon tomorrow, whatever you've been leaving unsaid tends to get louder. Saying \"I'm fine\" while your thoughts say something else is a good place to start noticing. I do it too. Write down one thing you said today that wasn't quite true.",
+      love: "Love, your other voice",
+      sent: "Sent from the liminal space between what you said and what you meant",
+      foot: "Apply curiously. Results may vary.",
+    },
+    {
+      date: "2026-12-23",
+      subject: "Ego Check",
+      t: "The Full Moon can turn every feeling up to eleven. If your feelings got hurt, check whether your ego is the one holding the receipt.",
+      sky: "Full Moon in Cancer",
+      num: 9,
+      l: "Decoded:",
+      p: "Full Moons are for releasing, and Cancer is all about feelings and belonging, so this one tends to bring up whatever you've been holding onto. Ego loves hiding inside \"I'm just sensitive\" when it really means \"I need to be right.\" If you've been replaying one comment all day, write down what stung, ask what story you're protecting, and let that story go.",
+      love: "Love, a very full moon",
+      sent: "Sent from the rooftop at 8:28 PM Eastern",
+      foot: "Apply lightly. Results may vary.",
+    },
+    {
+      date: "2026-12-24",
+      subject: "Nervous System",
+      t: "Family, food, noise and expectations. Your nervous system doesn't know it's a holiday. Go sit in a quiet room.",
+      sky: "Moon in Cancer, just past full",
+      num: 1,
+      l: "P.S.",
+      p: "Cancer Moon right after a Full Moon can keep feelings close to the surface, and holiday crowds add a lot of stimulation on top. You can love everyone in the room and still need to leave it. Step outside or into a quiet room for two minutes, breathe out slowly, and let whatever came up this week move through you.",
+      love: "Love, your overstimulated self",
+      sent: "Sent from the quiet room you needed",
+      foot: "Apply quietly. Results may vary.",
+    },
+    {
+      date: "2026-12-25",
+      subject: "Bypass Alert",
+      t: "You don't have to feel thankful on command today. If it's a heavy day, that doesn't make you ungrateful.",
+      sky: "Mercury enters Capricorn",
+      num: 2,
+      l: "",
+      p: "The holidays come with a lot of pressure to feel cheerful, and for plenty of people they bring up grief, loneliness or seasonal depression. Mercury moves into Capricorn today, which tends to favor plain, honest talk. If you're smiling through dinner and running through everything you should be grateful for while your chest feels heavy, you can stop performing. Pick one small thing you're actually thankful for, let the sad part sit right next to it, and don't argue with either one. If the heaviness sticks around, tell someone you trust.",
+      love: "Love, the quiet corner of the party",
+      sent: "Sent from the end of the table",
+      foot: "Apply gently. Results may vary.",
+    },
+    {
+      date: "2026-12-26",
+      subject: "Integration",
+      t: "Post-holiday crash is real. Give the week a minute to settle before you decide who you're going to be next year.",
+      sky: "Moon in Leo",
+      num: 3,
+      l: "Circling back:",
+      p: "Leo Moon rules the heart, so it's a good day to notice what you actually enjoyed this week, even the small moments, like the one that felt like you. Write down one thing you want more of next year and one thing you're done with.",
+      love: "Love, your tired heart",
+      sent: "Sent from the couch, buried in leftovers",
+      foot: "Apply kindly. Results may vary.",
+    },
+    {
+      date: "2026-12-27",
+      subject: "Rest",
+      t: "Today's rest might look like resetting your space. Virgo Moon moves in tonight, and tidying can actually feel good.",
+      sky: "Moon in Leo, moving into Virgo tonight",
+      num: 22,
+      l: "P.S.",
+      p: "Virgo loves order, and after a busy holiday week, putting things back in their place can feel like exhaling. Fold the blanket, clear the counter, reorganize one shelf if that sounds fun, and keep it slow and easy. If it starts feeling like work, stop and sit down. Rest counts when it feels good.",
+      love: "Love, your tidy corner",
+      sent: "Sent from a freshly cleared counter",
+      foot: "Apply at your own pace. Results may vary.",
+    },
+    {
+      date: "2026-12-28",
+      subject: "Do the Practice",
+      t: "Virgo Moon is great at spotting what doesn't work. Look at your routine and keep only what actually feeds you.",
+      sky: "Moon in Virgo",
+      num: 5,
+      l: "Decoded:",
+      p: "Virgo energy tends to favor refining and editing. Some of what we call a practice is really habit or obligation, and it can quietly drain us. Look at your routine this week and ask which parts feed you and which ones you do because you think you should. Keep the first group, loosen your grip on the second, and let your practice get simpler and deeper.",
+      love: "Love, your edited routine",
+      sent: "Sent from the practice that's actually yours",
+      foot: "Apply with intention. Results may vary.",
+    },
+    {
+      date: "2026-12-29",
+      subject: "Shadow",
+      t: "Your inner critic says it just has high standards. How's that going for you?",
+      sky: "Moon in Virgo, moving into Libra tonight",
+      num: 6,
+      l: "Decoded:",
+      p: "Virgo Moon notices everything that's out of place, and your inner critic loves that job. Standards can push you forward, and harshness mostly wears you out. Write down what your critic said about you today, then rewrite it the way you'd say it to a friend you respect.",
+      love: "Love, your inner critic, off the clock",
+      sent: "Sent from the part of you that's tired",
+      foot: "Apply lovingly. Results may vary.",
+    },
+    {
+      date: "2026-12-30",
+      subject: "Ego Check",
+      t: "Half Moon, shrinking. Time to let something go. Maybe the argument you've been winning in your head since March.",
+      sky: "Last Quarter Moon in Libra",
+      num: 7,
+      l: "Decoded:",
+      p: "The Last Quarter Moon is a release point, and Libra rules relationships and fairness. Ego tends to hold onto being right more than being at peace. If you've been replaying an old argument so you can finally win it, name the grudge or point you're ready to put down, and let it go.",
+      love: "Love, your lighter self",
+      sent: "Sent from the argument you're not having",
+      foot: "Apply freely. Results may vary.",
+    },
+    {
+      date: "2026-12-31",
+      subject: "Nervous System",
+      t: "You don't have to feel reborn at midnight. Drink some water, eat something, and go to bed when you want to.",
+      sky: "New Year's Eve, Mercury trine Mars",
+      num: 8,
+      l: "",
+      p: "Mercury and Mars line up today, which can help thoughts and action flow together. That helps, and it can also push you to overdo it on a night built around pressure. If you're drained, you don't owe anyone a big celebration. Decide on your exit time before the night starts.",
+      love: "Love, your nervous system",
+      sent: "Sent from before midnight",
+      foot: "Apply responsibly. Results may vary.",
+    },
+    {
+      date: "2027-01-01",
+      subject: "Bypass Alert",
+      t: "Today's a good day to look back. Be honest about the year you just had, and notice what it taught you.",
+      sky: "Sun meets Mercury, Moon enters Scorpio",
+      num: 4,
+      l: "",
+      p: "Sun meets Mercury today, which can clear your head enough to see the year for what it was. You don't have to turn into a new person because the calendar flipped. Write down three things from last year you're truly glad happened, one thing you're glad is over, and one thing you learned about yourself. Be honest about all of it.",
+      love: "Love, the year behind you",
+      sent: "Sent from the doorway between the years",
+      foot: "Apply honestly. Results may vary.",
+    },
   ]
 };
