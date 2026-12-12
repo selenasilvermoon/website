@@ -159,10 +159,10 @@
 .sm-social a:hover{border-color:#ecd9a0}
 .sm-social svg{width:19px;height:19px;fill:#ecd9a0}
 .sm-foot .sm-copy{margin:30px auto 0;font-size:14px;color:#b6adcc}
-@media (max-width:960px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
+@media (max-width:1060px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
 @media (max-width:700px){.sm-foot .sm-row a{border-left:0;padding:6px 12px}.sm-foot .sm-row a:last-child{padding-right:12px}}
 /* Silvermoon moon strip */
-.sm-moonbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:7px 14px;background:#1a1530;border-bottom:1px solid #3c3254;font:500 15px/1.4 Raleway,Arial,sans-serif;color:#ded8ee;text-align:center;text-decoration:none}
+.sm-moonbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:7px 14px;background:#1a1530;border-top:1px solid #3c3254;font:500 15px/1.4 Raleway,Arial,sans-serif;color:#ded8ee;text-align:center;text-decoration:none}
 .sm-moonbar *{box-sizing:border-box}
 .sm-moonbar:hover{color:#ecd9a0}
 .sm-moonbar:focus-visible{outline:2px solid #ecd9a0;outline-offset:-3px}
@@ -176,13 +176,13 @@
     /* ---------- header ---------- */
     var HEAD = '<header class="sm-head"><div class="sm-bar">\n'
       + '<a class="sm-logo" href="/">Selena Silvermoon</a>\n'
-      + '<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a>'
+      + '<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/my-page/">My Page</a>'
       + '<details class="sm-soc"><summary>Find Me &#9662;</summary><div class="sm-dd"><span class="sm-ddh">Find me on social media</span>' + socialLinks(true) + '</div></details>'
       + '<a href="/join-the-list/">Join List</a></nav>\n'
       + '<details class="sm-menu"><summary aria-label="Menu">&#9776;</summary><div class="sm-panel">\n'
       + '<a href="/">Home</a>\n'
       + '<details><summary>Explore &#9662;</summary><div class="sm-sub"><a href="/tarot/">Tarot</a><a href="/astrology/">Astrology</a><a href="/numerology/">Numerology</a><a href="/explore-your-human-design/">Human Design</a><a href="/silvermoon-grimoire/">Grimoire</a><a href="/moon-phases/">Moon Phases</a></div></details>\n'
-      + '<a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a>'
+      + '<a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/my-page/">My Page</a>'
       + '<details><summary>Find Me On Social Media &#9662;</summary><div class="sm-sub">' + socialLinks(true) + '</div></details>'
       + '<a class="sm-join" href="/join-the-list/">Join List</a>\n'
       + '</div></details>\n</div></header>';
@@ -194,7 +194,7 @@
     var FOOT = '<footer class="sm-foot">\n'
       + '<a class="sm-logo" href="/">Selena Silvermoon</a>\n'
       + '<p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>\n'
-      + '<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/join-the-list/">Join List</a></nav>\n'
+      + '<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/my-page/">My Page</a><a href="/join-the-list/">Join List</a></nav>\n'
       + '<div class="sm-tools"><a href="/tarot/">Tarot</a>' + CRESC_L + '<a href="/astrology/">Astrology</a>' + FULL + '<a href="/numerology/">Numerology</a>' + CRESC_R + '<a href="/explore-your-human-design/">Human Design</a>' + FULL + '<a href="/silvermoon-grimoire/">Grimoire</a>' + CRESC_L + '<a href="/moon-phases/">Moon Phases</a></div>\n'
       + '<div class="sm-social" aria-label="Follow Selena">' + socialLinks(false) + '</div>\n'
       + '<p class="sm-copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>\n'
@@ -261,7 +261,7 @@
           + '<span><b>' + m.name + '</b> in ' + m.signName + ' ' + SM.GLYPHS[m.sign] + '&#xFE0E;</span>'
           + '<span class="sm-mlit">' + pct + '% lit</span>'
           + '<span class="sm-mgo">Moon Phases &rarr;</span>';
-        h.parentNode.insertBefore(a, h.nextSibling);
+        h.appendChild(a);
       } catch (e) {}
     }
 
