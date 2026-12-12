@@ -30,12 +30,9 @@ body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color
 .card .msg.good{background:#173f52;color:#e6f6f6;padding:10px 12px}
 .card .msg.bad{background:#5c2a48;color:#ffe3ec;padding:10px 12px}
 .trap{position:absolute;left:-9999px}
-.sm-simple{padding:18px 20px;text-align:center;background:#211c38}
-.sm-simple a{font:400 22px "Cinzel Decorative",Georgia,serif;color:#f3efff;text-decoration:none}
 </style>
 </head>
 <body>
-<header class="sm-simple"><a href="/">Selena Silvermoon</a></header>
 <main class="join">
 <div class="big">MFS</div>
 <h1 class="caps">Memos From Source</h1>
@@ -94,32 +91,6 @@ body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color
       });
   });
 })();
-</script>
-<script>
-/* Copies the shared header and footer from the Memos From Source page, so they always match */
-fetch("/mfs/")
-  .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-  .then(function (html) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
-    var head = doc.querySelector(".sm-head");
-    var foot = doc.querySelector(".sm-foot");
-    var css = Array.prototype.map.call(doc.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
-    var start = css.indexOf("/* Silvermoon shared header and footer */");
-    if (!head || !foot || start < 0) return;
-    var style = document.createElement("style");
-    style.textContent = css.slice(start);
-    document.head.appendChild(style);
-    [head, foot].forEach(function (part) {
-      part.querySelectorAll("[aria-current]").forEach(function (a) { a.removeAttribute("aria-current"); });
-      part.querySelectorAll('a[href*="eo.page"]').forEach(function (a) {
-        a.setAttribute("href", "/join-the-list/");
-        a.removeAttribute("target");
-      });
-    });
-    document.querySelector(".sm-simple").replaceWith(document.importNode(head, true));
-    document.body.appendChild(document.importNode(foot, true));
-  })
-  .catch(function () {});
 </script>
 </body>
 </html>
