@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon Phases | Selena Silvermoon</title>
+<meta name="description" content="Today's moon phase and moon sign, a day-by-day moon calendar a month ahead, the next new and full moons, and what each of the eight moon phases is traditionally used for in magic.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#09191f}
+.mp{color:#ded8ee;font:500 20px/1.65 Raleway,Arial,sans-serif}
+.mp *{box-sizing:border-box}
+.mp h1,.mp h2,.mp h3{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.35;margin:0}
+.mp p{margin:0 0 16px}
+.mp button{font:inherit}
+.mp a{color:#ecd9a0}
+.mp a:focus-visible,.mp button:focus-visible,.mp summary:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;overflow:clip;background:linear-gradient(180deg,#211c38 0,#2c2547 55%,#3c3254 100%);text-align:center;padding:34px 0 44px}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+.stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite,drift 14s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@keyframes drift{50%{transform:translate(9px,-14px)}}
+.hero .wrap{position:relative;z-index:1}
+.emblem{display:block;margin:0 auto 10px;width:190px;height:auto;filter:drop-shadow(0 0 14px rgba(236,217,160,.35))}
+.hero h1{font-size:clamp(30px,6vw,52px);margin-bottom:10px}
+.now{font-size:21px;color:#ecd9a0;margin:0 0 6px}
+.yt{font-size:17px;color:#cdc6e8;margin:0}
+
+/* week carousel */
+.car{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;grid-template-areas:"prev row next" ". today .";gap:16px 12px;max-width:1000px;margin:26px auto 0;align-items:center}
+.car .prev{grid-area:prev}.car .next{grid-area:next}.car .row{grid-area:row}.car .todaybtn{grid-area:today;justify-self:center}
+.arrow{width:50px;height:50px;border:1px solid #a395bd;background:#2b2340;color:#ecd9a0;font-size:28px;line-height:1;cursor:pointer;padding:0}
+.arrow:hover:not(:disabled){border-color:#ecd9a0;background:#40345b}
+.arrow:disabled{opacity:.35;cursor:default}
+.todaybtn{border:1px solid #ecd9a0;background:transparent;color:#ecd9a0;padding:9px 22px;font-size:16px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
+.todaybtn:hover{background:rgba(236,217,160,.12)}
+.todaybtn.hide{display:none}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.9fr) repeat(3,minmax(0,1fr));gap:6px;align-items:end;touch-action:pan-y}
+.row.slide-l{animation:slidel .22s ease-out}
+.row.slide-r{animation:slider .22s ease-out}
+@keyframes slidel{from{opacity:.4;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes slider{from{opacity:.4;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.day{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid transparent;color:#ded8ee;cursor:pointer;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;width:100%}
+.day:hover{background:rgba(255,255,255,.05)}
+.day .dw{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#b6adcc;line-height:1.2}
+.day .dd{font-size:17px;color:#f3efff;line-height:1.2;white-space:nowrap}
+.day .sg{font-size:18px;color:#ecd9a0;line-height:1.2}
+.day .mo{display:block;width:100%;max-width:62px}
+.day .mo svg{display:block;width:100%;height:auto}
+.day.d1{opacity:.92}.day.d2{opacity:.78}.day.d3{opacity:.62}
+.day.today .dw{color:#ecd9a0}
+.day.c{border-color:#ecd9a0;background:rgba(236,217,160,.09);padding:14px 4px;box-shadow:0 0 30px rgba(236,217,160,.2);opacity:1}
+.day.c .mo{max-width:116px}
+.day.c .dd{font-size:21px}
+.day.c .dw{color:#ecd9a0}
+.cap{margin:22px 0 0;font-size:19px;color:#f3efff}
+.cap small{display:block;font-size:15px;color:#b6adcc;margin-top:2px}
+
+/* body blocks */
+.cream{background:#f4ecdc;padding:44px 0 40px}
+.blk{padding:32px 28px;margin:0 0 24px;color:#ded8ee}
+.b1{background:#594a78}.b2{background:#173f52}.b3{background:#40345b}.b4{background:#0e2c38}.b5{background:#211c38}
+.blk h2{font-size:clamp(24px,4vw,34px);margin-bottom:6px}
+.blk .lead{color:#cdc6e8;font-size:18px;margin-bottom:20px}
+.dhead{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.dhead .big svg{display:block;width:150px;height:150px;filter:drop-shadow(0 0 16px rgba(236,217,160,.28))}
+.dwhen{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#ecd9a0;margin:0 0 4px}
+.dhead h2{margin-bottom:4px}
+.dsign{font-size:22px;color:#f3efff;margin:0 0 12px}
+.dsign span{color:#ecd9a0}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{border:1px solid #a395bd;background:rgba(0,0,0,.2);padding:6px 14px;font-size:16px;line-height:1.4}
+.stat b{color:#ecd9a0;font-weight:600}
+.box{background:rgba(0,0,0,.22);border-left:4px solid #ecd9a0;padding:16px 20px;margin-top:18px}
+.box.lav{border-left-color:#a395bd}
+.box.teal{border-left-color:#7fc8c4}
+.box.warm{border-left-color:#f6e3a6;background:rgba(246,227,166,.1)}
+.box h3{font:600 14px/1.4 Raleway,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ecd9a0;margin:0 0 8px}
+.box.lav h3{color:#cdc6e8}.box.teal h3{color:#9fe0dc}
+.box p{margin:0 0 8px}.box p:last-child{margin-bottom:0}
+.box ul,.acc ul{list-style:none;margin:0;padding:0}
+.box li,.acc li{position:relative;padding-left:20px;margin:6px 0}
+.box li::before,.acc li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;background:#ecd9a0}
+.box.lav li::before{background:#a395bd}.box.teal li::before{background:#7fc8c4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+
+/* coming up */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{background:rgba(0,0,0,.24);border:1px solid #7fa7b0;padding:18px 14px;text-align:center}
+.card .mo svg{display:block;width:58px;height:58px;margin:0 auto 8px}
+.card h3{font:600 15px/1.4 Raleway,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9fe0dc;margin:0 0 4px}
+.card .cd{color:#f3efff;font-size:19px;line-height:1.4}
+.card .ct{color:#cdc6e8;font-size:17px}
+.card .cn{color:#ecd9a0;font-size:16px;margin-top:4px}
+.card .cx{color:#b6adcc;font-size:15px;margin-top:2px}
+
+/* accordions */
+details.acc{border:1px solid #7d6fa0;background:rgba(0,0,0,.2);margin:10px 0}
+details.acc.now{border-color:#ecd9a0}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 18px;font-size:20px;color:#f3efff}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:"";flex:none;border-left:9px solid #ecd9a0;border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}
+details.acc[open]>summary::before{transform:rotate(90deg)}
+details.acc>summary .mo svg{display:block;width:38px;height:38px}
+details.acc>summary .gl{font-size:26px;color:#ecd9a0;width:38px;text-align:center;flex:none}
+details.acc>summary .nm{flex:1;min-width:0}
+details.acc>summary .sub{display:block;font-size:15px;color:#b6adcc}
+details.acc>summary .tag{flex:none;border:1px solid #ecd9a0;color:#ecd9a0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:2px 9px}
+.acc .in{padding:2px 20px 20px}
+.acc .in h4{font:600 14px/1.4 Raleway,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ecd9a0;margin:16px 0 6px}
+.acc .in p{margin:0 0 8px}
+.acc .elem{display:inline-block;border:1px solid #a395bd;padding:2px 12px;font-size:15px;margin:0 8px 8px 0;color:#cdc6e8}
+
+.note{font-size:17px;color:#cdc6e8}
+.note p{margin:0 0 12px}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px;font-size:18px}
+
+@media (max-width:700px){
+  .mp{font-size:18px}
+  .wrap{padding:0 14px}
+  .hero{padding:26px 0 34px}
+  .emblem{width:160px}
+  .now{font-size:18px}.yt{font-size:15px}
+  .car{grid-template-columns:1fr auto 1fr;grid-template-areas:"row row row" "prev today next";gap:14px 8px;margin-top:20px}
+  .arrow{width:100%;height:46px}
+  .todaybtn{padding:9px 14px;font-size:14px}
+  .row{gap:3px}
+  .day{padding:6px 0}
+  .day .dw{font-size:11px;letter-spacing:.04em}
+  .day .dd{font-size:14px}
+  .day .sg{font-size:15px}
+  .day.c{padding:10px 2px}
+  .day.c .dd{font-size:17px}
+  .cap{font-size:17px}
+  .cream{padding:26px 0 24px}
+  .blk{padding:24px 16px;margin-bottom:16px}
+  .dhead{grid-template-columns:1fr;text-align:center;gap:14px;justify-items:center}
+  .dhead .big svg{width:130px;height:130px}
+  .stats{justify-content:center}
+  .two{grid-template-columns:1fr}
+  .box{padding:14px 14px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cards .card:last-child:nth-child(odd){grid-column:1/-1}
+  .card{padding:14px 8px}
+  details.acc>summary{padding:11px 12px;gap:10px;font-size:18px}
+  .acc .in{padding:2px 14px 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars i{animation:none;opacity:.7}.row.slide-l,.row.slide-r{animation:none}}
+</style>
+</head>
+<body>
+<main class="mp">
+
+<section class="hero" id="top">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div id="emblem" aria-hidden="true"></div>
+    <h1>The Moon Today</h1>
+    <p class="now" id="nowLine">Reading the sky...</p>
+    <p class="yt" id="ytLine"></p>
+
+    <div class="car" role="group" aria-label="Moon calendar, seven days at a time">
+      <button class="arrow prev" id="prev" type="button" aria-label="Previous day">&#8249;</button>
+      <div class="row" id="row" tabindex="0" aria-label="Seven day moon strip. Use the left and right arrow keys to move one day."></div>
+      <button class="arrow next" id="next" type="button" aria-label="Next day">&#8250;</button>
+      <button class="todaybtn hide" id="todayBtn" type="button">Back to today</button>
+    </div>
+    <p class="cap" id="cap" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="cream">
+  <div class="wrap">
+
+    <section class="blk b1" id="detail" aria-live="polite">
+      <div class="dhead">
+        <div class="big" id="bigMoon" aria-hidden="true"></div>
+        <div>
+          <p class="dwhen" id="dWhen"></p>
+          <h2 id="dName"></h2>
+          <p class="dsign" id="dSign"></p>
+          <div class="stats" id="dStats"></div>
+        </div>
+      </div>
+      <div class="box teal" id="dSky"></div>
+      <div class="two">
+        <div class="box" id="dUsed"></div>
+        <div class="box lav" id="dDown"></div>
+      </div>
+      <div class="box teal" id="dSignBox"></div>
+      <div class="box warm" id="dTogether"></div>
+    </section>
+
+    <section class="blk b2" id="coming">
+      <h2>Coming Up</h2>
+      <p class="lead">The next moments in the cycle, in your local time.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="blk b3" id="phases">
+      <h2>The Eight Moon Phases</h2>
+      <p class="lead">Tap a phase to open it. The one you are viewing is open and marked.</p>
+      <div id="phaseList"></div>
+    </section>
+
+    <section class="blk b4" id="signs">
+      <h2>The Moon in Each Sign</h2>
+      <p class="lead">The moon spends about two and a half days in each sign. The phase sets the rhythm and the sign sets the flavor.</p>
+      <div id="signList"></div>
+    </section>
+
+    <section class="blk b5 note" id="about">
+      <h2>How This Page Works</h2>
+      <p>Everything here is calculated in your browser from today's date and time. No location is needed and nothing is sent anywhere. Dates and times show in your own time zone.</p>
+      <p>Moons are drawn as seen from the Northern Hemisphere, where the lit side grows from the right and shrinks away on the left. In the Southern Hemisphere the same moon appears flipped.</p>
+      <p>The moon's sign uses the tropical zodiac, the same one used on the astrology page. Positions are accurate to a small fraction of a degree. The meanings come from traditional moon lore and astrology, written as common ways people work with each moon, not as rules.</p>
+      <div class="links"><a href="/silvermoon-grimoire/">Open the Grimoire</a><a href="/astrology/">Astrology</a><a href="/mfs/">Memos From Source</a></div>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<script>
+(function () {
+  var SM = window.SMMoon;
+  var row = document.getElementById("row");
+  if (!SM) { document.getElementById("nowLine").textContent = "The moon calculator could not load. Please refresh the page."; return; }
+
+  /* ---------- the writing ---------- */
+  var PHASES = [
+    { n: "New Moon", act: "Set intentions around",
+      sky: "The moon sits between Earth and the sun, so the side facing us is dark. It rises and sets with the sun and cannot be seen.",
+      energy: "A blank page. Quiet, inward and full of potential.",
+      used: ["Setting intentions for the cycle ahead", "Choosing a word, theme or goal to focus on", "Starting a journal, project or practice", "Seed and intention rituals", "Quiet reflection on what you want to call in"],
+      down: ["Pushing for fast results", "Big public launches (many wait for the crescent)", "Committing before you have listened inward"] },
+    { n: "Waxing Crescent", act: "Take first small steps on",
+      sky: "A thin crescent lit on the right appears low in the west after sunset and grows a little each night.",
+      energy: "Intentions begin to take shape. Hope, curiosity and first steps.",
+      used: ["Taking the first small step on an intention", "Gathering supplies, information and support", "Attraction and abundance workings", "Affirmations and visualization", "Making a plan you can actually follow"],
+      down: ["Judging progress too early", "Hasty big decisions", "Letting early doubt talk you out of it"] },
+    { n: "First Quarter", act: "Make decisions and push through obstacles around",
+      sky: "The right half of the moon is lit. It is up in the afternoon, highest around sunset, and sets near midnight.",
+      energy: "Action and decision. Intention meets resistance and has to choose.",
+      used: ["Making decisions and committing", "Moving through obstacles or resistance", "Courage, motivation and strength workings", "Protection and boundary workings", "Taking visible action"],
+      down: ["Waiting for perfect conditions", "Avoiding the decision in front of you", "Giving up when it first gets hard"] },
+    { n: "Waxing Gibbous", act: "Refine and build up",
+      sky: "More than half the moon is lit, with a bulge on the right. It rises in the afternoon, rules the evening sky and sets after midnight.",
+      energy: "Refinement and patience. Building toward the peak.",
+      used: ["Refining and adjusting your plan", "Practice, study and skill-building", "Growth, health and prosperity workings", "Nourishing what you have already started", "Steady, patient effort"],
+      down: ["Starting something entirely new (many wait for the next new moon)", "Over-correcting and second-guessing", "Quitting just before the peak"] },
+    { n: "Full Moon", act: "Celebrate, charge and bring to light",
+      sky: "The whole face is lit. The moon rises near sunset, is highest around midnight and sets near sunrise.",
+      energy: "Peak and illumination. Feelings, intuition and awareness run strong, and what was hidden tends to show.",
+      used: ["Charging crystals, tools and moon water", "Divination, tarot and scrying", "Gratitude and celebration", "Completing workings begun at the new moon", "Healing, love and psychic-ability workings", "Honoring ancestors, guides and deities"],
+      down: ["Starting arguments or high-stakes talks while feelings run high", "Overbooking (many people feel more stimulated)", "Looking away from what the light is showing you"] },
+    { n: "Waning Gibbous", act: "Share what you have learned about",
+      sky: "Just past full, with the left side still bulging. The moon rises after sunset and stays up into the morning.",
+      energy: "Gratitude, sharing and integration. The first gentle release.",
+      used: ["Gratitude and sharing what you have learned", "Teaching, mentoring and giving back", "Reflecting on what the full moon revealed", "Weaving insights into daily life", "Beginning to let go of what is finished"],
+      down: ["Taking on brand new commitments", "Holding tight to what has run its course", "Keeping your lessons to yourself"] },
+    { n: "Last Quarter", act: "Release and clear out",
+      sky: "The left half of the moon is lit. It rises around midnight and is highest in the sky at sunrise.",
+      energy: "Release, forgiveness and clearing. A time to reassess.",
+      used: ["Banishing and releasing workings", "Breaking habits and cutting cords", "Forgiveness, of others and of yourself", "Decluttering, both physical and emotional", "Reassessing what is working and what is not"],
+      down: ["Launching something new", "Forcing new growth", "Taking on extra obligations"] },
+    { n: "Waning Crescent", act: "Rest from and review",
+      sky: "A thin sliver lit on the left shows low in the east before sunrise, getting thinner each day.",
+      energy: "Rest, surrender and completion. The quiet before the next cycle begins.",
+      used: ["Rest, naps and quiet time", "Meditation, dreamwork and journaling", "Cleansing and clearing your space", "Reviewing the whole cycle and what it taught you", "Surrender and forgiveness", "Closing out loose ends"],
+      down: ["Big pushes or packed schedules", "Starting major projects", "Pushing past your own tiredness"] }
+  ];
+  var SIGNS = [
+    { n: "Aries", el: "Fire", mo: "Cardinal", focus: "courage, self-assertion and fresh starts", line: "Quick, direct and instinctive. Feelings arrive fast and want action.", sup: ["Starting things and taking the lead", "Courage and honest first reactions", "Physical movement and competition", "Standing up for yourself"], watch: ["Impatience", "Snapping or reacting before thinking", "Starting more than you finish"] },
+    { n: "Taurus", el: "Earth", mo: "Fixed", focus: "money, comfort, the body and steady growth", dig: "Exaltation: the moon is considered especially well placed in Taurus.", line: "Steady, sensory and comfort-seeking. Feelings want stability and good things to touch, taste and smell.", sup: ["Grounding and self-care", "Money, resources and practical matters", "Time in nature, cooking and gardening", "Slow, reliable progress"], watch: ["Stubbornness", "Resistance to change", "Comfort-eating or overspending"] },
+    { n: "Gemini", el: "Air", mo: "Mutable", focus: "communication, learning and ideas", line: "Curious, chatty and restless. Feelings get processed by talking and thinking.", sup: ["Writing, talking and sharing ideas", "Learning and research", "Short trips and errands", "Reaching out to friends and siblings"], watch: ["Scattered focus", "Overthinking feelings", "Nervous energy"] },
+    { n: "Cancer", el: "Water", mo: "Cardinal", focus: "home, family and emotional safety", dig: "Domicile: the moon rules Cancer, so its themes run strongest here.", line: "Home, family, memory and protection. Feelings run deep and want safety.", sup: ["Nurturing yourself and others", "Home blessings and family matters", "Ancestors and memory work", "Cooking, comfort and emotional honesty"], watch: ["Moodiness and withdrawing", "Taking things personally", "Clinging to the past"] },
+    { n: "Leo", el: "Fire", mo: "Fixed", focus: "creativity, joy and self-expression", line: "Warm, expressive and proud. Feelings want to be seen and to shine.", sup: ["Creative projects and performing", "Play, joy and romance", "Confidence and being visible", "Generosity and celebration"], watch: ["Needing constant appreciation", "Wounded pride", "Taking over the room"] },
+    { n: "Virgo", el: "Earth", mo: "Mutable", focus: "daily routines, health and details", line: "Practical, observant and service-minded. Feelings get sorted through useful action.", sup: ["Organizing, cleaning and editing", "Health routines and herbs", "Skill-building and practical planning", "Helping in small, concrete ways"], watch: ["Perfectionism", "Harsh criticism of yourself or others", "Worry loops"] },
+    { n: "Libra", el: "Air", mo: "Cardinal", focus: "relationships, balance and beauty", line: "Balanced, social and harmony-seeking. Feelings are shaped by the people around you.", sup: ["Partnerships and negotiation", "Beauty, art and tidy spaces", "Fairness and resolving conflict", "Social gatherings"], watch: ["Indecision", "People-pleasing", "Avoiding necessary conflict"] },
+    { n: "Scorpio", el: "Water", mo: "Fixed", focus: "deep feelings, shadow work and transformation", dig: "Fall: traditional astrology considers the moon least comfortable here, though it is a powerful placement for depth work.", line: "Intense, private and transformative. Feelings go beneath the surface and do not do small talk.", sup: ["Shadow work and honest self-examination", "Deep research and uncovering secrets", "Release and transformation", "Intimacy and emotional truth"], watch: ["Jealousy and secrecy", "Holding grudges", "All-or-nothing feelings"] },
+    { n: "Sagittarius", el: "Fire", mo: "Mutable", focus: "beliefs, adventure and big-picture goals", line: "Optimistic, adventurous and truth-seeking. Feelings want freedom and meaning.", sup: ["Travel, exploring and learning", "Philosophy, belief and big-picture planning", "Humor and optimism", "Teaching and sharing wisdom"], watch: ["Overpromising", "Bluntness", "Restlessness"] },
+    { n: "Capricorn", el: "Earth", mo: "Cardinal", focus: "career, structure and long-term goals", dig: "Detriment: the moon is considered less at ease here, since this sign values discipline over feeling.", line: "Disciplined, responsible and goal-focused. Feelings get managed and put to work.", sup: ["Career and long-term planning", "Structure, routines and boundaries", "Commitment and follow-through", "Practical problem solving"], watch: ["Overworking", "Emotional reserve or coldness", "Harshness toward yourself"] },
+    { n: "Aquarius", el: "Air", mo: "Fixed", focus: "community, innovation and independence", line: "Independent, inventive and community-minded. Feelings are processed from a little distance.", sup: ["Friends, groups and causes", "New ideas, technology and experiments", "Freedom and doing things your own way", "Looking at the bigger picture"], watch: ["Emotional distance", "Rebelling just to rebel", "Aloofness"] },
+    { n: "Pisces", el: "Water", mo: "Mutable", focus: "intuition, dreams and compassion", line: "Dreamy, empathic and boundary-soft. Feelings flow in from everywhere.", sup: ["Meditation, dreamwork and intuition", "Art, music and imagination", "Compassion and spiritual practice", "Rest and solitude"], watch: ["Overwhelm", "Escapism", "Absorbing other people's moods"] }
+  ];
+
+  /* ---------- helpers ---------- */
+  var DAY = 86400000, RANGE = 31, off = 0, uid = 0, todayKey = "";
+  function G(s) { return SM.GLYPHS[s] + "︎"; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function localNoon(o) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + o); return d; }
+  function localMidnight(o) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + o); return d; }
+  function momentFor(o) { return o === 0 ? Date.now() : localNoon(o).getTime(); }
+  function fmtShort(ms) { return new Date(ms).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); }
+  function fmtLong(ms) { return new Date(ms).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }); }
+  function fmtTime(ms) { return new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); }
+  function rel(o) {
+    if (o === 0) return "Today";
+    if (o === -1) return "Yesterday";
+    if (o === 1) return "Tomorrow";
+    return o < 0 ? Math.abs(o) + " days ago" : "In " + o + " days";
+  }
+  function until(ms) {
+    var h = (ms - Date.now()) / 3600000;
+    if (h < 1) return "in under an hour";
+    if (h < 24) return "in about " + Math.round(h) + (Math.round(h) === 1 ? " hour" : " hours");
+    var d = Math.round(h / 24);
+    return "in about " + d + (d === 1 ? " day" : " days");
+  }
+  function moonAt(e, size) { return SM.moonSVG(e, size, ++uid); }
+  function stageOf(p) { return p === 0 ? 0 : (p <= 3 ? 1 : (p === 4 ? 2 : 3)); }
+  function list(a) { var s = "<ul>"; for (var i = 0; i < a.length; i++) s += "<li>" + esc(a[i]) + "</li>"; return s + "</ul>"; }
+  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+  /* ---------- stars ---------- */
+  (function () {
+    var box = document.getElementById("stars"), h = "";
+    for (var i = 0; i < 46; i++) {
+      var sz = (i % 3 === 0) ? 2 : 1;
+      h += '<i style="left:' + ((i * 37.7) % 100).toFixed(1) + '%;top:' + ((i * 53.3 + 7) % 100).toFixed(1) + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:-' + ((i % 7) * 0.6).toFixed(1) + 's,-' + ((i % 11) * 1.3).toFixed(1) + 's"></i>';
+    }
+    box.innerHTML = h;
+  })();
+
+  /* ---------- hero lines (always about the real today) ---------- */
+  function renderHero() {
+    var n = SM.at(Date.now()), y = SM.at(localNoon(-1).getTime()), t = SM.at(localNoon(1).getTime());
+    document.getElementById("emblem").innerHTML = '<div class="emblem">' + SM.triple(stageOf(n.phase)).replace('viewBox="0 0 54 20"', 'viewBox="0 0 54 20" width="190" height="70"') + "</div>";
+    document.getElementById("nowLine").innerHTML = esc(n.name) + " &middot; Moon in " + esc(n.signName) + " " + G(n.sign) + " &middot; " + Math.round(n.lit * 100) + "% lit";
+    document.getElementById("ytLine").innerHTML = "Yesterday: " + esc(y.name) + " in " + esc(y.signName) + " &nbsp;&middot;&nbsp; Tomorrow: " + esc(t.name) + " in " + esc(t.signName);
+  }
+
+  /* ---------- carousel ---------- */
+  function renderRow(dir) {
+    var h = "";
+    for (var k = -3; k <= 3; k++) {
+      var o = off + k, ms = momentFor(o), m = SM.at(ms), d = new Date(localNoon(o));
+      var dw = d.toLocaleDateString(undefined, { weekday: "short" });
+      var dd = d.getDate() === 1 ? d.toLocaleDateString(undefined, { month: "short" }) + " 1" : String(d.getDate());
+      var cls = "day" + (k === 0 ? " c" : " d" + Math.abs(k)) + (o === 0 ? " today" : "");
+      var out = o < -RANGE || o > RANGE;
+      h += '<button type="button" class="' + cls + '" data-o="' + o + '" aria-label="' + esc(rel(o) + ", " + fmtShort(d.getTime()) + ": " + m.name + " in " + m.signName) + '"' + (k === 0 ? ' aria-current="true"' : "") + (out ? ' style="visibility:hidden" tabindex="-1" aria-hidden="true"' : "") + ">"
+        + '<span class="dw">' + dw + '</span><span class="dd">' + dd + '</span><span class="mo">' + moonAt(m.elong, 100) + '</span><span class="sg">' + G(m.sign) + "</span></button>";
+    }
+    row.innerHTML = h;
+    row.className = "row" + (dir ? (dir > 0 ? " slide-l" : " slide-r") : "");
+    document.getElementById("prev").disabled = off <= -RANGE;
+    document.getElementById("next").disabled = off >= RANGE;
+    document.getElementById("todayBtn").classList.toggle("hide", off === 0);
+  }
+
+  /* ---------- the selected day ---------- */
+  function renderDetail() {
+    var ms = momentFor(off), m = SM.at(ms), P = PHASES[m.phase], S = SIGNS[m.sign];
+    var pct = Math.round(m.lit * 100), age = (m.elong / 360 * 29.530588).toFixed(1);
+    document.getElementById("cap").innerHTML = esc(rel(off)) + " &middot; " + esc(fmtShort(ms)) + "<small>" + esc(m.name) + " in " + esc(m.signName) + "</small>";
+    document.getElementById("bigMoon").innerHTML = moonAt(m.elong, 150);
+    document.getElementById("dWhen").textContent = rel(off) + " · " + fmtLong(ms);
+    document.getElementById("dName").textContent = m.name;
+    document.getElementById("dSign").innerHTML = "Moon in <span>" + esc(m.signName) + " " + G(m.sign) + "</span>";
+    /* sign change inside this day? */
+    var start = localMidnight(off).getTime(), endMs = start + DAY - 60000;
+    var sA = SM.at(start).sign, sB = SM.at(endMs).sign, change = "";
+    if (sA !== sB) { var c = SM.nextSignChange(start); if (c) change = "Moves into " + SM.SIGNS[c.sign] + " " + G(c.sign) + " at " + fmtTime(c.ms); }
+    else change = "Stays in " + m.signName + " all day";
+    document.getElementById("dStats").innerHTML =
+      '<span class="stat"><b>' + pct + '%</b> lit</span>'
+      + '<span class="stat">Moon age <b>' + age + '</b> days</span>'
+      + '<span class="stat"><b>' + m.deg + '°</b> ' + esc(m.signName) + "</span>"
+      + '<span class="stat">' + esc(change) + "</span>";
+    document.getElementById("dSky").innerHTML = "<h3>In the sky</h3><p>" + esc(P.sky) + "</p><p>" + esc(P.energy) + "</p>";
+    document.getElementById("dUsed").innerHTML = "<h3>Often used for</h3>" + list(P.used);
+    document.getElementById("dDown").innerHTML = "<h3>Often set down or saved for later</h3>" + list(P.down);
+    document.getElementById("dSignBox").innerHTML = "<h3>Moon in " + esc(S.n) + "</h3><p>" + esc(S.line) + "</p>" + list(S.sup)
+      + (S.dig ? "<p style=\"margin-top:10px;color:#b6adcc;font-size:16px\">" + esc(S.dig) + "</p>" : "");
+    document.getElementById("dTogether").innerHTML = "<h3>Phase and sign together</h3><p>One traditional way to combine them: " + esc(lc(P.act)) + " " + esc(S.focus) + ".</p>";
+    markAccordions(m);
+  }
+
+  /* ---------- coming up ---------- */
+  function renderCards() {
+    var now = Date.now(), items = [
+      { n: "New Moon", e: 0, t: SM.nextAngle(now, 0) },
+      { n: "First Quarter", e: 90, t: SM.nextAngle(now, 90) },
+      { n: "Full Moon", e: 180, t: SM.nextAngle(now, 180) },
+      { n: "Last Quarter", e: 270, t: SM.nextAngle(now, 270) }
+    ].filter(function (x) { return x.t; }).sort(function (a, b) { return a.t - b.t; });
+    var FULLNAMES = ["Wolf Moon", "Snow Moon", "Worm Moon", "Pink Moon", "Flower Moon", "Strawberry Moon", "Buck Moon", "Sturgeon Moon", "Corn Moon", "Hunter's Moon", "Beaver Moon", "Cold Moon"];
+    var h = "";
+    for (var i = 0; i < items.length; i++) {
+      var x = items[i], extra = "";
+      if (x.e === 180) extra = '<div class="cx">' + FULLNAMES[new Date(x.t).getMonth()] + " (traditional name)</div>";
+      var c = SM.at(x.t);
+      h += '<div class="card"><div class="mo">' + moonAt(x.e, 100) + "</div><h3>" + x.n + '</h3><div class="cd">' + esc(fmtShort(x.t)) + '</div><div class="ct">' + esc(fmtTime(x.t)) + '</div><div class="cn">' + until(x.t) + '</div><div class="cx">Moon in ' + esc(c.signName) + " " + G(c.sign) + "</div>" + extra + "</div>";
+    }
+    var sc = SM.nextSignChange(now);
+    if (sc) h += '<div class="card"><div class="mo"><div class="gl" style="font-size:44px;color:#ecd9a0;line-height:58px;text-align:center">' + G(sc.sign) + '</div></div><h3>Moon Changes Sign</h3><div class="cd">Into ' + esc(SM.SIGNS[sc.sign]) + '</div><div class="ct">' + esc(fmtShort(sc.ms)) + " &middot; " + esc(fmtTime(sc.ms)) + '</div><div class="cn">' + until(sc.ms) + "</div></div>";
+    document.getElementById("cards").innerHTML = h;
+  }
+
+  /* ---------- accordions ---------- */
+  function buildAccordions() {
+    var h = "", i;
+    for (i = 0; i < PHASES.length; i++) {
+      var P = PHASES[i];
+      h += '<details class="acc" data-p="' + i + '"><summary><span class="mo">' + moonAt([0, 45, 90, 135, 180, 225, 270, 315][i], 60) + '</span><span class="nm">' + P.n + '</span><span class="tag" hidden>Viewing</span></summary><div class="in">'
+        + "<p>" + esc(P.sky) + "</p><p>" + esc(P.energy) + "</p><h4>Often used for</h4>" + list(P.used) + "<h4>Often set down or saved for later</h4>" + list(P.down) + "</div></details>";
+    }
+    document.getElementById("phaseList").innerHTML = h;
+    h = "";
+    for (i = 0; i < SIGNS.length; i++) {
+      var S = SIGNS[i];
+      h += '<details class="acc" data-s="' + i + '"><summary><span class="gl">' + G(i) + '</span><span class="nm">Moon in ' + S.n + '<span class="sub">' + S.el + " &middot; " + S.mo + '</span></span><span class="tag" hidden>Viewing</span></summary><div class="in">'
+        + "<p>" + esc(S.line) + "</p>" + (S.dig ? '<p style="color:#b6adcc;font-size:16px">' + esc(S.dig) + "</p>" : "")
+        + "<h4>Often supports</h4>" + list(S.sup) + "<h4>Watch for</h4>" + list(S.watch) + "<h4>Works with</h4><p>" + esc(S.focus.charAt(0).toUpperCase() + S.focus.slice(1)) + ".</p></div></details>";
+    }
+    document.getElementById("signList").innerHTML = h;
+  }
+  function markAccordions(m) {
+    var a = document.querySelectorAll("details.acc[data-p]"), i;
+    for (i = 0; i < a.length; i++) { var on = +a[i].getAttribute("data-p") === m.phase; a[i].open = on; a[i].classList.toggle("now", on); a[i].querySelector(".tag").hidden = !on; }
+    a = document.querySelectorAll("details.acc[data-s]");
+    for (i = 0; i < a.length; i++) { var on2 = +a[i].getAttribute("data-s") === m.sign; a[i].open = on2; a[i].classList.toggle("now", on2); a[i].querySelector(".tag").hidden = !on2; }
+  }
+
+  /* ---------- moving around ---------- */
+  function go(n, dir) {
+    if (n < -RANGE) n = -RANGE; if (n > RANGE) n = RANGE;
+    var d = dir || (n > off ? 1 : (n < off ? -1 : 0));
+    off = n; renderRow(d); renderDetail();
+  }
+  document.getElementById("prev").addEventListener("click", function () { go(off - 1, -1); });
+  document.getElementById("next").addEventListener("click", function () { go(off + 1, 1); });
+  document.getElementById("todayBtn").addEventListener("click", function () { go(0, off > 0 ? -1 : 1); });
+  row.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".day") : null;
+    if (b && b.hasAttribute("data-o")) go(+b.getAttribute("data-o"));
+  });
+  row.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(off - 1, -1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(off + 1, 1); }
+  });
+  var tx = null;
+  row.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  row.addEventListener("touchend", function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 45) go(off + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  /* ---------- start, and refresh if the page stays open past midnight ---------- */
+  function keyNow() { var d = new Date(); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
+  function renderAll() { renderHero(); renderRow(0); renderDetail(); renderCards(); }
+  buildAccordions();
+  todayKey = keyNow();
+  renderAll();
+  setInterval(function () { if (keyNow() !== todayKey) { todayKey = keyNow(); off = 0; renderAll(); } else { renderHero(); renderCards(); } }, 60000);
+})();
+</script>
+</body>
+</html>
