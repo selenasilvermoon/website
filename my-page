@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>My Page | Selena Silvermoon</title>
+<html lang="en"><head><script src="/site.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>My Page | Selena Silvermoon</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500;700&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09191f;font:500 19px/1.65 Raleway,Arial,sans-serif}
@@ -58,11 +58,13 @@ h1{font-size:clamp(34px,8vw,52px);margin:0 0 6px}h2{font-size:26px;margin:0 0 12
 ul{padding-left:22px}li{margin-bottom:8px}
 </style></head><body>
 <div class="ssm"><div class="stars" aria-hidden="true"><i style="left:7.7%;top:10.2%;width:2px;height:2px;animation-delay:-1.1s,-9.8s"></i><i style="left:7.4%;top:72.7%;width:2px;height:2px;animation-delay:-1.2s,-8.1s"></i><i style="left:67.8%;top:44.7%;width:3px;height:3px;animation-delay:-2.9s,-12.4s"></i><i style="left:35.0%;top:93.2%;width:1px;height:1px;animation-delay:-1.4s,-8.6s"></i><i style="left:49.4%;top:22.4%;width:1px;height:1px;animation-delay:-1.1s,-10.3s"></i><i style="left:40.0%;top:90.8%;width:1px;height:1px;animation-delay:-2.0s,-2.3s"></i><i style="left:40.4%;top:28.2%;width:2px;height:2px;animation-delay:-0.5s,-6.0s"></i><i style="left:54.9%;top:70.2%;width:1px;height:1px;animation-delay:-3.9s,-9.6s"></i><i style="left:38.3%;top:23.6%;width:2px;height:2px;animation-delay:-0.3s,-2.1s"></i><i style="left:65.5%;top:2.2%;width:1px;height:1px;animation-delay:-3.3s,-2.6s"></i><i style="left:28.6%;top:15.3%;width:1px;height:1px;animation-delay:-2.1s,-8.5s"></i><i style="left:32.2%;top:13.3%;width:3px;height:3px;animation-delay:-3.4s,-13.3s"></i><i style="left:65.2%;top:73.5%;width:3px;height:3px;animation-delay:-1.8s,-12.2s"></i><i style="left:94.3%;top:67.7%;width:1px;height:1px;animation-delay:-2.2s,-5.6s"></i><i style="left:39.6%;top:48.2%;width:2px;height:2px;animation-delay:-1.6s,-2.7s"></i><i style="left:97.5%;top:44.2%;width:1px;height:1px;animation-delay:-0.4s,-8.4s"></i><i style="left:11.0%;top:56.5%;width:3px;height:3px;animation-delay:-2.1s,-13.3s"></i><i style="left:61.1%;top:7.9%;width:1px;height:1px;animation-delay:-0.8s,-5.3s"></i><i style="left:63.2%;top:94.6%;width:1px;height:1px;animation-delay:-2.4s,-6.6s"></i><i style="left:12.3%;top:48.8%;width:2px;height:2px;animation-delay:-3.9s,-6.7s"></i><i style="left:31.6%;top:15.1%;width:1px;height:1px;animation-delay:-3.0s,-10.4s"></i><i style="left:47.9%;top:68.8%;width:3px;height:3px;animation-delay:-2.1s,-2.9s"></i><i style="left:94.3%;top:36.5%;width:1px;height:1px;animation-delay:-2.8s,-12.8s"></i><i style="left:75.3%;top:30.2%;width:2px;height:2px;animation-delay:-2.6s,-1.3s"></i><i style="left:83.9%;top:51.8%;width:1px;height:1px;animation-delay:-3.6s,-5.0s"></i><i style="left:22.8%;top:54.1%;width:2px;height:2px;animation-delay:-2.0s,-8.9s"></i><i style="left:61.1%;top:78.3%;width:2px;height:2px;animation-delay:-3.0s,-2.7s"></i><i style="left:24.5%;top:40.3%;width:3px;height:3px;animation-delay:-3.2s,-2.8s"></i><i style="left:49.3%;top:72.6%;width:2px;height:2px;animation-delay:-4.0s,-11.1s"></i><i style="left:47.3%;top:20.0%;width:1px;height:1px;animation-delay:-2.4s,-4.8s"></i><i style="left:80.2%;top:71.9%;width:2px;height:2px;animation-delay:-1.4s,-13.6s"></i><i style="left:8.9%;top:11.0%;width:2px;height:2px;animation-delay:-1.9s,-4.7s"></i><i style="left:48.3%;top:97.6%;width:1px;height:1px;animation-delay:-2.4s,-0.0s"></i><i style="left:90.1%;top:34.7%;width:2px;height:2px;animation-delay:-2.6s,-11.7s"></i><i style="left:12.8%;top:39.1%;width:2px;height:2px;animation-delay:-2.8s,-2.8s"></i><i style="left:88.1%;top:43.5%;width:1px;height:1px;animation-delay:-2.5s,-1.2s"></i><i style="left:93.7%;top:71.7%;width:1px;height:1px;animation-delay:-1.9s,-10.4s"></i><i style="left:9.3%;top:16.6%;width:1px;height:1px;animation-delay:-4.0s,-0.4s"></i><i style="left:58.9%;top:46.6%;width:2px;height:2px;animation-delay:-2.6s,-8.6s"></i><i style="left:59.4%;top:47.5%;width:3px;height:3px;animation-delay:-3.7s,-2.2s"></i><i style="left:54.7%;top:3.1%;width:3px;height:3px;animation-delay:-3.2s,-10.2s"></i><i style="left:11.1%;top:74.5%;width:2px;height:2px;animation-delay:-0.6s,-13.8s"></i><i style="left:20.1%;top:86.6%;width:3px;height:3px;animation-delay:-0.1s,-3.0s"></i><i style="left:50.1%;top:75.8%;width:3px;height:3px;animation-delay:-1.3s,-7.6s"></i><i style="left:82.8%;top:7.0%;width:2px;height:2px;animation-delay:-3.0s,-12.6s"></i><i style="left:65.9%;top:80.9%;width:2px;height:2px;animation-delay:-2.1s,-11.6s"></i><i style="left:87.1%;top:13.8%;width:2px;height:2px;animation-delay:-0.6s,-7.1s"></i><i style="left:86.5%;top:77.1%;width:2px;height:2px;animation-delay:-2.4s,-10.9s"></i><i style="left:15.7%;top:14.9%;width:2px;height:2px;animation-delay:-2.5s,-1.7s"></i><i style="left:7.1%;top:67.9%;width:1px;height:1px;animation-delay:-2.1s,-6.8s"></i><i style="left:77.1%;top:87.6%;width:2px;height:2px;animation-delay:-0.2s,-2.7s"></i><i style="left:5.1%;top:10.6%;width:3px;height:3px;animation-delay:-1.8s,-0.4s"></i><i style="left:88.6%;top:7.2%;width:2px;height:2px;animation-delay:-1.3s,-13.6s"></i><i style="left:60.4%;top:20.5%;width:3px;height:3px;animation-delay:-1.1s,-7.1s"></i><i style="left:80.1%;top:50.8%;width:2px;height:2px;animation-delay:-1.0s,-7.3s"></i><i style="left:86.8%;top:91.9%;width:1px;height:1px;animation-delay:-3.7s,-12.5s"></i><i style="left:20.9%;top:44.9%;width:1px;height:1px;animation-delay:-1.7s,-5.5s"></i><i style="left:32.0%;top:66.8%;width:3px;height:3px;animation-delay:-1.7s,-3.0s"></i><i style="left:30.7%;top:13.0%;width:2px;height:2px;animation-delay:-3.1s,-13.2s"></i><i style="left:64.1%;top:36.9%;width:2px;height:2px;animation-delay:-1.0s,-1.9s"></i><i style="left:46.8%;top:74.2%;width:2px;height:2px;animation-delay:-0.4s,-12.4s"></i><i style="left:17.0%;top:66.4%;width:3px;height:3px;animation-delay:-0.9s,-9.9s"></i><i style="left:98.4%;top:40.6%;width:3px;height:3px;animation-delay:-1.7s,-5.0s"></i><i style="left:10.0%;top:36.9%;width:1px;height:1px;animation-delay:-1.4s,-6.4s"></i><i style="left:69.9%;top:38.7%;width:1px;height:1px;animation-delay:-2.1s,-4.1s"></i><i style="left:95.2%;top:12.1%;width:2px;height:2px;animation-delay:-3.7s,-3.2s"></i><i style="left:86.9%;top:9.2%;width:2px;height:2px;animation-delay:-1.1s,-12.7s"></i><i style="left:18.8%;top:75.1%;width:2px;height:2px;animation-delay:-3.3s,-11.9s"></i><i style="left:67.2%;top:93.7%;width:3px;height:3px;animation-delay:-1.6s,-7.5s"></i><i style="left:51.4%;top:49.5%;width:3px;height:3px;animation-delay:-1.3s,-3.9s"></i></div>
-<header class="site"><div class="wrap"><a class="logo" href="../">Selena Silvermoon</a><details id="menu"><summary aria-label="Menu">&#9776;</summary><nav><a href="../">Home</a><a href="../#services">Explore</a><a href="../#about">About</a><a href="../#blog">Blog</a><a href="../my-page/" aria-current="page">My Page</a><a href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a></nav></details></div></header>
+
 <main>
 <div class="intro"><h1>My Page</h1><p>The things you save, in one place.</p></div>
-<section class="band saves"><div class="in"><h2>Your saved items</h2><div id="list"></div><p class="soft">Saving works with Explore Your Human Design for now. Your Grimoire, astrology and other apps are not connected yet.</p></div></section>
-<section class="band backup"><div class="in"><h2>Backup and restore</h2><p id="status"></p>
+<section class="band saves"><div class="in"><h2>Charts and maps</h2><div id="list"></div><p class="soft">Astrology, tarot and numerology do not save yet.</p></div></section>
+<section class="band saves"><div class="in"><h2>Your Grimoire</h2><div id="grim"></div></div></section>
+<section class="band know"><div class="in"><h2>Your P.A.T.H. journal</h2><div id="pathlist"></div></div></section>
+<section class="band backup"><div class="in"><h2>Backup and restore</h2><p><b>This backup covers your charts and maps only.</b> Back up spells from the Grimoire, and download your journal from P.A.T.H.</p><p id="status"></p>
 <div class="acts"><button type="button" class="btn" id="backup">Download backup</button><button type="button" class="btn plain" id="restore">Restore from backup</button></div>
 <input type="file" id="file" accept=".json,application/json" hidden><p id="msg" role="status"></p>
 <p>Restoring adds to what is here. It does not erase anything. If the same save is in both places, the newer one is kept. Something you deleted can come back if it is in the backup.</p>
@@ -76,7 +78,7 @@ ul{padding-left:22px}li{margin-bottom:8px}
 </ul></div></section>
 </main>
 <footer class="site"><div class="wrap"><p class="logo">Selena Silvermoon</p><p class="narrow">Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p><div class="cats"><a href="../tarot/">Tarot</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg><a href="../astrology/">Astrology</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg><a href="../numerology/">Numerology</a><svg class="moon" viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg><a href="../silvermoon-grimoire/">Grimoire</a></div><p class="eyebrow">Connect</p><div class="connect"><span>Instagram</span><span>Facebook</span><span>YouTube</span></div><div class="signup"><h3>Join Me on My Journey</h3><p>Although I've been practicing for 20+ years, I'm just getting started on sharing my journey online. I'm always working on new apps to help fellow witches. I create tools that I want and need, and I feel like they could be helpful to others too.</p><p>Join my email list to get updates on new tools, news, and other offerings as they become available.</p><a class="join" href="https://selenasilvermoon.eo.page/d3ww6" target="_blank" rel="noopener noreferrer">Join My Email List</a></div><p class="copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p></div></footer></div>
-<script>document.addEventListener("click",function(e){var m=document.getElementById("menu");if(m.open&&(!m.contains(e.target)||e.target.closest("a")))m.open=false});</script>
+
 <script>var SM=(function(){
 var KEY="silvermoon.mypage.v1";
 function read(){var raw=localStorage.getItem(KEY);if(!raw)return {version:1,items:[],lastBackup:null};var d=JSON.parse(raw);if(!d||d.version!==1||!Array.isArray(d.items))throw new Error("unreadable");return d}
@@ -98,14 +100,14 @@ return {KEY:KEY,read:read,write:write,save:save,get:get,remove:remove,merge:merg
 </script>
 <script>(function(){
 function $(i){return document.getElementById(i)}
-var APPS={"human-design":{name:"Human Design",path:"../explore-your-human-design/"}};
+var APPS={"human-design":{name:"Human Design",path:"../explore-your-human-design/"},"astrocartography":{name:"Astrocartography",path:"../astrocartography/"}};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function day(ms){return new Date(ms).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
 function button(t,c,f){var b=el("button","btn "+c,t);b.type="button";b.onclick=f;return b}
 var asking=null,broken=false;
 function draw(){var box=$("list");box.textContent="";var d;
 try{d=SM.read();broken=false}catch(e){broken=true;box.appendChild(el("p","empty","This browser would not let My Page read your saves, or the saved data is damaged. Nothing has been erased."));$("status").textContent="Backup is not available right now.";$("backup").disabled=$("restore").disabled=true;return}
-if(!d.items.length){var em=el("p","empty","Nothing is saved in this browser yet. ");var a=el("a","","Make a Human Design chart, then tap Save to My Page.");a.href=APPS["human-design"].path;em.appendChild(a);box.appendChild(em)}
+if(!d.items.length){var em=el("p","empty","Nothing is saved in this browser yet. Save from: ");["human-design","astrocartography"].forEach(function(k,i){if(i)em.appendChild(document.createTextNode(" or "));var a=el("a","",APPS[k].name);a.href=APPS[k].path;em.appendChild(a)});box.appendChild(em)}
 var groups={};d.items.forEach(function(x){(groups[x.app]=groups[x.app]||[]).push(x)});
 Object.keys(groups).forEach(function(k){var g=el("div","group"),app=APPS.hasOwnProperty(k)?APPS[k]:null;g.appendChild(el("h3","",app?app.name:"Other saves"));
 groups[k].sort(function(a,b){return b.updatedAt-a.updatedAt}).forEach(function(x){var it=el("div","item");it.appendChild(el("strong","",x.title));if(typeof x.detail==="string")it.appendChild(el("div","",x.detail));it.appendChild(el("div","when","Last saved "+day(x.updatedAt)));
@@ -128,5 +130,37 @@ var r=new FileReader();r.onload=function(){try{var n=SM.merge(JSON.parse(r.resul
 r.onerror=function(){$("msg").textContent="That file could not be read."};r.readAsText(f)};
 window.addEventListener("storage",draw);window.addEventListener("pageshow",draw);
 draw();
+})();</script>
+<script>(function(){
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function day(ms){return new Date(ms).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
+function load(k){var raw=localStorage.getItem(k);return raw?JSON.parse(raw):null}
+function list(v){return Array.isArray(v)?v:[]}
+function link(text,href){var a=el("a","btn",text);a.href=href;var w=el("div","acts");w.appendChild(a);return w}
+function item(title,lines){var it=el("div","item");it.appendChild(el("strong","",title));lines.forEach(function(x){if(x)it.appendChild(el("div","",x))});return it}
+function grimoire(){
+ var box=document.getElementById("grim");box.textContent="";
+ try{
+  var d=load("silvermoon_grimoire_v1")||{},spells=list(d.spells).filter(function(x){return x&&typeof x.title==="string"}),favs=list(d.favs).filter(function(x){return typeof x==="string"}),dates=list(d.dates).filter(function(x){return x&&typeof x.title==="string"&&typeof x.date==="string"});
+  if(!spells.length&&!favs.length&&!dates.length)box.appendChild(el("p","empty","No spells, favorites or calendar dates saved in this browser yet."));
+  if(spells.length){box.appendChild(el("h3","","Spells"));spells.forEach(function(x){box.appendChild(item(x.title,[x.id>1e11?"Saved "+day(x.id):"",x.who?"For "+x.who:""]))})}
+  if(favs.length){box.appendChild(el("h3","","Favorites"));box.appendChild(el("p","",favs.join(", ")))}
+  if(dates.length){box.appendChild(el("h3","","Calendar dates"));dates.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(x){var p=x.date.split("-");box.appendChild(item(x.title,[day(new Date(+p[0],p[1]-1,+p[2]).getTime())+(x.yearly?", every year":""),typeof x.note==="string"?x.note:""]))})}
+  box.appendChild(link("Open my Grimoire","../silvermoon-grimoire/#saved"));
+ }catch(e){box.appendChild(el("p","empty","Your Grimoire saves could not be read here. Nothing was changed."))}
+}
+function path(){
+ var box=document.getElementById("pathlist");box.textContent="";
+ try{
+  var d=load("path-v1")||{},log=list(d.log).filter(function(x){return x&&typeof x.game==="string"});
+  var names={glimpse:"Glimpse",foresee:"Foresee",sway:"Sway",send:"Send"};
+  if(!log.length)box.appendChild(el("p","empty","No P.A.T.H. practice saved in this browser yet."));
+  else{box.appendChild(el("p","",log.length+(log.length===1?" entry":" entries")+" so far. Your latest:"));
+   log.slice(-5).reverse().forEach(function(x){box.appendChild(item(names[x.game]||x.game,[x.id>1e11?day(x.id):"",x.note?String(x.note):""]))})}
+  box.appendChild(link("Open P.A.T.H.","../path/"));
+ }catch(e){box.appendChild(el("p","empty","Your P.A.T.H. journal could not be read here. Nothing was changed."))}
+}
+function draw(){grimoire();path()}
+window.addEventListener("storage",draw);window.addEventListener("pageshow",draw);draw();
 })();</script>
 </body></html>
