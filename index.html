@@ -146,14 +146,12 @@ body{margin:0;background:#09191f}
 <script>
 (function(){
 try{
-var M=window.MFS;if(!M||!M.themes||!M.start)return;
+var M=window.MFS;if(!M||!M.memos)return;
 var ny=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date()),p={};
 ny.forEach(function(x){p[x.type]=x.value});
 var wall=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-5*3600000;
 var day=new Date(wall);var dayUTC=Date.UTC(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate());
-var sp=M.start.split("-");var d=Math.round((dayUTC-Date.UTC(+sp[0],+sp[1]-1,+sp[2]))/86400000);
-if(d<0)return;
-var theme=M.themes[d%7],m=theme&&theme.messages[Math.floor(d/7)%4];
+var iso=new Date(dayUTC).toISOString().slice(0,10);var m=null;M.memos.forEach(function(x){if(x&&x.date===iso)m=x});
 if(!m)return;
 var label=new Date(dayUTC).toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
 var a=document.createElement("span");a.className="pinned";
@@ -162,7 +160,7 @@ add("span","pin","");
 var paper=document.createElement("span");paper.className="paper";a.appendChild(paper);
 var h=add("span","hdr","",paper);
 [["From:","Source"],["To:","You"],["Date:",label]].forEach(function(r,i){if(i)h.appendChild(document.createElement("br"));var b=document.createElement("b");b.textContent=r[0];h.appendChild(b);h.appendChild(document.createTextNode(" "+r[1]))});
-add("span","subj",theme.name,paper).style.display="block";
+add("span","subj",m.subject,paper).style.display="block";
 add("span","msg",m.t,paper).style.display="block";
 add("span","love",m.love||"",paper).style.display="block";
 
