@@ -32,12 +32,9 @@ body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color
 .card label.check{display:flex;align-items:center;gap:10px;font-weight:500;margin:2px 0 14px;cursor:pointer}
 .card .check input{width:19px;height:19px;flex:none;margin:0;accent-color:#f6e3a6}
 .trap{position:absolute;left:-9999px}
-.sm-simple{padding:18px 20px;text-align:center;background:#211c38}
-.sm-simple a{font:400 22px "Cinzel Decorative",Georgia,serif;color:#f3efff;text-decoration:none}
 </style>
 </head>
 <body>
-<header class="sm-simple"><a href="/">Selena Silvermoon</a></header>
 <main class="join">
 <h1>Join the List</h1>
 <p class="intro">Tarot, astrology, numerology, and whatever else I'm creating. Get it in your inbox.</p>
@@ -95,32 +92,6 @@ body{margin:0;min-height:100vh;font:500 20px/1.65 Raleway,Arial,sans-serif;color
       });
   });
 })();
-</script>
-<script>
-/* Copies the shared header and footer from the Memos From Source page, so they always match */
-fetch("/mfs/")
-  .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-  .then(function (html) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
-    var head = doc.querySelector(".sm-head");
-    var foot = doc.querySelector(".sm-foot");
-    var css = Array.prototype.map.call(doc.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
-    var start = css.indexOf("/* Silvermoon shared header and footer */");
-    if (!head || !foot || start < 0) return;
-    var style = document.createElement("style");
-    style.textContent = css.slice(start);
-    document.head.appendChild(style);
-    [head, foot].forEach(function (part) {
-      part.querySelectorAll("[aria-current]").forEach(function (a) { a.removeAttribute("aria-current"); });
-      part.querySelectorAll('a[href*="eo.page"]').forEach(function (a) {
-        a.setAttribute("href", "/join-the-list/");
-        a.removeAttribute("target");
-      });
-    });
-    document.querySelector(".sm-simple").replaceWith(document.importNode(head, true));
-    document.body.appendChild(document.importNode(foot, true));
-  })
-  .catch(function () {});
 </script>
 </body>
 </html>
