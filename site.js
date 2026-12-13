@@ -106,6 +106,18 @@
       { name: "YouTube", url: "https://www.youtube.com/@SelenaSilvermoon", path: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" },
       { name: "TikTok", url: "https://www.tiktok.com/@selenasilvermoon", path: "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" }
     ];
+    /* ---------- everything with a card on the home page, written once and reused in the header, phone menu and footer ---------- */
+    var EXPLORE = [
+      ["Memos From Source", "/mfs/"], ["Astrology", "/astrology/"], ["Astrocartography", "/astrocartography/"],
+      ["Tarot", "/tarot/"], ["Moon Phases", "/moon-phases/"], ["Numerology", "/numerology/"],
+      ["Human Design", "/explore-your-human-design/"], ["Grimoire", "/silvermoon-grimoire/"]
+    ];
+    var APPS = [["Sound Machine", "/sound-machine/"], ["P.A.T.H.", "/path/"]];
+    function linkList(list) {
+      var o = "";
+      for (var i = 0; i < list.length; i++) o += '<a href="' + list[i][1] + '">' + list[i][0] + '</a>';
+      return o;
+    }
     function socialLinks(withNames) {
       var out = "";
       for (var i = 0; i < SOCIAL.length; i++) {
@@ -140,10 +152,14 @@
 .sm-row .sm-dd svg,.sm-panel .sm-sub svg{width:18px;height:18px;fill:#ecd9a0;flex:none}
 .sm-row .sm-dd a:last-child{padding-right:20px;color:#ded8ee}
 .sm-panel .sm-sub a{padding:8px 20px 8px 38px}
+.sm-row .sm-dd.sm-ddl{left:0;right:auto;width:240px;max-height:calc(100vh - 130px);overflow-y:auto}
+.sm-row .sm-dd .sm-ddh.sm-ddh2{margin-top:6px;padding-top:10px;border-top:1px solid #594a78}
+.sm-soc summary.sm-cur{color:#f3efff;text-decoration:underline;text-decoration-color:#ecd9a0;text-underline-offset:6px}
+.sm-panel .sm-subh{display:block;padding:8px 20px 2px 38px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b6adcc}
 .sm-menu{display:none}
 .sm-menu summary{list-style:none;cursor:pointer;font-size:30px;line-height:1;padding:4px 8px;color:#f3efff}
 .sm-menu summary::-webkit-details-marker{display:none}
-.sm-panel{position:absolute;right:14px;top:100%;width:min(270px,calc(100% - 28px));background:#2b2340;border:1px solid #a395bd;padding:6px 0;text-align:left}
+.sm-panel{position:absolute;right:14px;top:100%;max-height:calc(100vh - 110px);overflow-y:auto;width:min(270px,calc(100% - 28px));background:#2b2340;border:1px solid #a395bd;padding:6px 0;text-align:left}
 .sm-panel a,.sm-panel details summary{display:block;padding:10px 20px;font-size:16px;line-height:1.5;font-weight:500;color:#ded8ee}
 .sm-panel details summary{cursor:pointer}
 .sm-panel .sm-sub a{padding:7px 20px 7px 38px;color:#cdc6e8}
@@ -159,7 +175,7 @@
 .sm-social a:hover{border-color:#ecd9a0}
 .sm-social svg{width:19px;height:19px;fill:#ecd9a0}
 .sm-foot .sm-copy{margin:30px auto 0;font-size:14px;color:#b6adcc}
-@media (max-width:1060px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
+@media (max-width:960px){.sm-head .sm-row{display:none}.sm-menu{display:block}.sm-foot .sm-row{display:flex}}
 @media (max-width:700px){.sm-foot .sm-row a{border-left:0;padding:6px 12px}.sm-foot .sm-row a:last-child{padding-right:12px}}
 /* Silvermoon moon strip */
 .sm-moonbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:7px 14px;background:#1a1530;border-top:1px solid #3c3254;font:500 15px/1.4 Raleway,Arial,sans-serif;color:#ded8ee;text-align:center;text-decoration:none}
@@ -176,13 +192,15 @@
     /* ---------- header ---------- */
     var HEAD = '<header class="sm-head"><div class="sm-bar">\n'
       + '<a class="sm-logo" href="/">Selena Silvermoon</a>\n'
-      + '<nav class="sm-row" aria-label="Main"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/my-page/">My Page</a>'
+      + '<nav class="sm-row" aria-label="Main"><a href="/">Home</a>'
+      + '<details class="sm-soc"><summary>Explore &#9662;</summary><div class="sm-dd sm-ddl"><span class="sm-ddh">Explore</span>' + linkList(EXPLORE) + '<span class="sm-ddh sm-ddh2">Apps</span>' + linkList(APPS) + '</div></details>'
+      + '<a href="/#about">About</a><a href="/my-page/">My Page</a>'
       + '<details class="sm-soc"><summary>Find Me &#9662;</summary><div class="sm-dd"><span class="sm-ddh">Find me on social media</span>' + socialLinks(true) + '</div></details>'
       + '<a href="/join-the-list/">Join List</a></nav>\n'
       + '<details class="sm-menu"><summary aria-label="Menu">&#9776;</summary><div class="sm-panel">\n'
       + '<a href="/">Home</a>\n'
-      + '<details><summary>Explore &#9662;</summary><div class="sm-sub"><a href="/tarot/">Tarot</a><a href="/astrology/">Astrology</a><a href="/numerology/">Numerology</a><a href="/explore-your-human-design/">Human Design</a><a href="/silvermoon-grimoire/">Grimoire</a><a href="/moon-phases/">Moon Phases</a></div></details>\n'
-      + '<a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/my-page/">My Page</a>'
+      + '<details><summary>Explore &#9662;</summary><div class="sm-sub">' + linkList(EXPLORE) + '<span class="sm-subh">Apps</span>' + linkList(APPS) + '</div></details>\n'
+      + '<a href="/#about">About</a><a href="/my-page/">My Page</a>'
       + '<details><summary>Find Me On Social Media &#9662;</summary><div class="sm-sub">' + socialLinks(true) + '</div></details>'
       + '<a class="sm-join" href="/join-the-list/">Join List</a>\n'
       + '</div></details>\n</div></header>';
@@ -191,11 +209,19 @@
     var CRESC_L = '<svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M5 2A8 8 0 0 1 5 18A11 11 0 0 0 5 2Z"/></svg>';
     var FULL = '<svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M9 2a8 8 0 1 0 .01 0Z"/></svg>';
     var CRESC_R = '<svg viewBox="0 0 18 20" aria-hidden="true"><path fill="#ecd9a0" d="M13 2A8 8 0 0 0 13 18A11 11 0 0 1 13 2Z"/></svg>';
+    function toolsRow() {
+      var all = EXPLORE.slice(1).concat(APPS), seps = [CRESC_L, FULL, CRESC_R, FULL], o = "";
+      for (var i = 0; i < all.length; i++) {
+        o += '<a href="' + all[i][1] + '">' + all[i][0] + '</a>';
+        if (i < all.length - 1) o += seps[i % 4];
+      }
+      return o;
+    }
     var FOOT = '<footer class="sm-foot">\n'
       + '<a class="sm-logo" href="/">Selena Silvermoon</a>\n'
       + '<p>Guiding curious souls through the mystical arts of tarot, astrology, and numerology, with a grimoire to explore.</p>\n'
-      + '<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/#blog">Blog</a><a href="/my-page/">My Page</a><a href="/join-the-list/">Join List</a></nav>\n'
-      + '<div class="sm-tools"><a href="/tarot/">Tarot</a>' + CRESC_L + '<a href="/astrology/">Astrology</a>' + FULL + '<a href="/numerology/">Numerology</a>' + CRESC_R + '<a href="/explore-your-human-design/">Human Design</a>' + FULL + '<a href="/silvermoon-grimoire/">Grimoire</a>' + CRESC_L + '<a href="/moon-phases/">Moon Phases</a></div>\n'
+      + '<nav class="sm-row" aria-label="Footer"><a href="/">Home</a><a href="/#services">Explore</a><a href="/mfs/">Memos From Source</a><a href="/#about">About</a><a href="/my-page/">My Page</a><a href="/join-the-list/">Join List</a></nav>\n'
+      + '<div class="sm-tools">' + toolsRow() + '</div>\n'
       + '<div class="sm-social" aria-label="Follow Selena">' + socialLinks(false) + '</div>\n'
       + '<p class="sm-copy">&copy; 2026 Selena Silvermoon. All rights reserved.</p>\n'
       + '</footer>';
@@ -225,7 +251,11 @@
       for (var i = 0; i < links.length; i++) {
         var raw = links[i].getAttribute("href") || "";
         if (raw.indexOf("#") > -1 || raw.charAt(0) !== "/") continue;
-        if (raw.replace(/index\.html$/, "") === path) links[i].setAttribute("aria-current", "page");
+        if (raw.replace(/index\.html$/, "") === path) {
+          links[i].setAttribute("aria-current", "page");
+          var dt = links[i].closest ? links[i].closest("details") : null;
+          if (dt && dt.firstElementChild && dt.firstElementChild.tagName === "SUMMARY") dt.firstElementChild.className += " sm-cur";
+        }
       }
     }
 
@@ -299,6 +329,16 @@
         headEl.appendChild(sc);
       }
     }
+    /* only one dropdown open at a time, and a click anywhere else (or Escape) closes it */
+    doc.addEventListener("click", function (e) {
+      var open = doc.querySelectorAll(".sm-head[data-site=shared] .sm-row details[open]");
+      for (var i = 0; i < open.length; i++) if (!open[i].contains(e.target)) open[i].removeAttribute("open");
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var open = doc.querySelectorAll(".sm-head[data-site=shared] details[open]");
+      for (var i = 0; i < open.length; i++) open[i].removeAttribute("open");
+    });
     if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", finish);
     else finish();
   } catch (e) {}
