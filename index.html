@@ -44,7 +44,7 @@ body{margin:0;background:#09191f}
 .ssm .mfs-memo:empty{display:none}
 .ssm .tool:hover{border-color:#ecd9a0}
 .ssm .hero .join{margin-top:2px}
-.ssm .hero-note{font-size:16px;color:#cdc6e8;margin:14px auto 0;max-width:520px}
+.ssm .hero-note{font-size:16px;color:#cdc6e8;margin:14px auto 0;max-width:520px}.ssm .hero-note a{color:#ecd9a0;border-bottom:1px solid rgba(236,217,160,.6)}
 .ssm .tool.apps{grid-column:1/-1;display:grid;grid-template-columns:190px minmax(0,1fr) 190px;align-items:center;gap:26px;padding:30px 32px;background:radial-gradient(1.5px 1.5px at 5% 18%,#fff,transparent),radial-gradient(1px 1px at 12% 84%,#fff,transparent),radial-gradient(1px 1px at 28% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 90%,#fff,transparent),radial-gradient(1px 1px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 74% 86%,#fff,transparent),radial-gradient(1px 1px at 90% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 96% 72%,#fff,transparent),radial-gradient(ellipse 50% 90% at 50% 50%,rgba(122,79,142,.4),transparent 75%),linear-gradient(90deg,#3c3254 0,#2a3a52 50%,#173f52 100%)}
 .ssm .tool.apps .art{max-width:190px}
 .ssm .apps h3{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}
@@ -86,7 +86,7 @@ body{margin:0;background:#09191f}
 .ssm .tool.wide .go{margin:14px 0 0}
 .ssm .grid>.tool:not(.apps):not(.wide) .art{max-width:200px}
 .ssm .tool.wide .feat{font-size:15px;line-height:1.7;color:#cdc6e8;margin:14px 0 0}
-.ssm .today{margin:30px auto 0;max-width:900px}
+.ssm .today{margin:34px auto 0;max-width:860px;padding:18px 18px 20px;border:1px solid rgba(217,194,122,.6);background:rgba(20,16,42,.5);position:relative}.ssm .today:before{content:"";position:absolute;inset:5px;border:1px solid rgba(217,194,122,.3);pointer-events:none}.ssm .today:empty{display:none}
 .ssm .today-h{display:block;font:800 12px/1.4 Raleway,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ecd9a0}
 .ssm .today-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .ssm .today-chip{display:flex;align-items:center;gap:10px;border:1px solid #594a78;background:rgba(33,28,56,.72);border-radius:8px;padding:9px 14px;font-size:16px;line-height:1.35;color:#ded8ee;text-align:left}
@@ -95,14 +95,14 @@ body{margin:0;background:#09191f}
 .ssm .today-chip.now{border-color:#ecd9a0;color:#f6e3a6}
 .ssm .today-chip.now .d{color:#d9c98f}
 .ssm .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide){position:relative;text-align:center;align-items:center;padding:28px 20px 7px;aspect-ratio:5/6.3;border-color:rgba(217,194,122,.8)}
-.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):hover{border-color:#f6e3a6}
-.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,194,122,.65);pointer-events:none}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide){position:relative;text-align:center;align-items:center;padding:28px 20px 7px;aspect-ratio:5/6.3;border-color:transparent}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):hover{border-color:transparent}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):hover:before{border-color:#f6e3a6}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,194,122,.55);pointer-events:none;transition:border-color .2s}
 .ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) .art{max-width:156px;margin-bottom:4px}
 .ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) p{font-size:15px;line-height:1.45;margin:14px 0 18px}
 .ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) p.go{display:none}
-.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3{order:99;align-self:stretch;margin:auto -13px 0;padding:12px 8px 13px;font-size:clamp(16px,1.8vw,21px);line-height:1.2;background:rgba(20,16,42,.55);border-top:1px solid rgba(217,194,122,.65);color:#f6e3a6}
-.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:before,.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:after{content:"";display:inline-block;width:.9em;height:1px;background:#d9c27a;vertical-align:middle;margin:0 .6em;opacity:.8}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3{order:99;align-self:stretch;margin:auto -13px 0;padding:14px 6px 15px;font-size:clamp(13px,1.5vw,18px);line-height:1.2;white-space:nowrap;background:rgba(20,16,42,.55);border-top:1px solid rgba(217,194,122,.65);color:#f6e3a6}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:before,.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:after{content:"";display:inline-block;width:.7em;height:1px;background:#d9c27a;vertical-align:middle;margin:0 .45em;opacity:.8}
 @media (max-width:900px){.ssm .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide){aspect-ratio:auto;padding-top:22px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) .art{max-width:120px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) p{font-size:13px;line-height:1.4;margin:10px 0 14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3{font-size:16px;padding:10px 4px 11px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:before,.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:after{margin:0 .35em}}
 .ssm .tool.t-astrocart{background:#4b3a6b}.ssm .tool.t-moon{background:#2f3a66}
 @media (max-width:900px){.ssm .tool.wide{grid-template-columns:130px minmax(0,1fr) 130px;gap:16px;padding:26px 20px}.ssm .tool.wide .art{max-width:130px}.ssm .tool.mfs{grid-template-columns:minmax(0,1fr) minmax(0,235px);gap:18px;padding:20px 18px}}
@@ -145,8 +145,6 @@ body{margin:0;background:#09191f}
 <h1>Selena Silvermoon</h1>
 <p class="tagline">Follow the threads of your curiosity.</p>
 <p class="narrow">I explore life's bigger questions and share what catches my curiosity along the way. Please join me and explore my website to see which tools fit best.</p>
-<a class="join" href="/my-page/">My Page</a>
-<p class="hero-note">Your saved charts, spells, places and journal entries, all in one place.</p>
 <div class="today" id="today"></div>
 </div></section>
 
@@ -192,6 +190,7 @@ body{margin:0;background:#09191f}
 <p class="narrow">Although I've been practicing for 20+ years, I'm just getting started on sharing my journey online. I'm always working on new apps to help fellow witches. I create tools that I want and need, and I feel like they could be helpful to others too.</p>
 <p class="narrow">Join my email list to get updates on new tools, news, and other offerings as they become available.</p>
 <a class="join" href="/join-the-list/">Join My Email List</a>
+<p class="hero-note">Looking for your saved charts, spells, places and journal entries? <a href="/my-page/">Go to My Page</a></p>
 </div></section>
 
 
