@@ -94,6 +94,16 @@ body{margin:0;background:#09191f}
 .ssm .today-chip .d{display:block;font-size:13px;color:#b6adcc}
 .ssm .today-chip.now{border-color:#ecd9a0;color:#f6e3a6}
 .ssm .today-chip.now .d{color:#d9c98f}
+.ssm .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide){position:relative;text-align:center;align-items:center;padding:28px 20px 7px;aspect-ratio:5/6.3;border-color:rgba(217,194,122,.8)}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):hover{border-color:#f6e3a6}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide):before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,194,122,.65);pointer-events:none}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) .art{max-width:156px;margin-bottom:4px}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) p{font-size:15px;line-height:1.45;margin:14px 0 18px}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) p.go{display:none}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3{order:99;align-self:stretch;margin:auto -13px 0;padding:12px 8px 13px;font-size:clamp(16px,1.8vw,21px);line-height:1.2;background:rgba(20,16,42,.55);border-top:1px solid rgba(217,194,122,.65);color:#f6e3a6}
+.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:before,.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:after{content:"";display:inline-block;width:.9em;height:1px;background:#d9c27a;vertical-align:middle;margin:0 .6em;opacity:.8}
+@media (max-width:900px){.ssm .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide){aspect-ratio:auto;padding-top:22px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) .art{max-width:120px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) p{font-size:13px;line-height:1.4;margin:10px 0 14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3{font-size:16px;padding:10px 4px 11px}.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:before,.ssm .grid>.tool:not(.mfs):not(.apps):not(.wide) h3:after{margin:0 .35em}}
 .ssm .tool.t-astrocart{background:#4b3a6b}.ssm .tool.t-moon{background:#2f3a66}
 @media (max-width:900px){.ssm .tool.wide{grid-template-columns:130px minmax(0,1fr) 130px;gap:16px;padding:26px 20px}.ssm .tool.wide .art{max-width:130px}.ssm .tool.mfs{grid-template-columns:minmax(0,1fr) minmax(0,235px);gap:18px;padding:20px 18px}}
 @media (max-width:700px){.ssm .tool.wide{grid-template-columns:minmax(0,1fr);gap:14px;padding:24px 18px}.ssm .tool.wide .art{max-width:140px}.ssm .tool.mfs{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 18px}}
