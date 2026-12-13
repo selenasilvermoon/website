@@ -4,205 +4,516 @@
 <script src="/site.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Media | selenasilvermoon</title>
-<meta name="description" content="Guided meditations and long-form sleep music from selenasilvermoon.">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500;600&display=swap" rel="stylesheet">
+<title>Astrocartography | Selena Silvermoon</title>
+<meta name="description" content="Enter your birth details and see where your planet lines fall on a world map, with places for love, money, career and home.">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Raleway:wght@500;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#09191f}
-.med{position:relative;overflow:clip;color:#ded8ee;font:500 20px/1.7 Raleway,Arial,sans-serif;text-align:center;background:linear-gradient(180deg,#211c38 0,#3c3254 30%,#122c36 65%,#09191f 100%)}
-.med *{box-sizing:border-box}
-.med h1,.med h2,.med h3{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.35;margin:0 0 14px}
-.med h1{font-size:clamp(34px,7vw,58px)}
-.med h2{font-size:clamp(28px,4.6vw,42px)}
-.med h3{font-size:21px;margin:14px 0 4px}
-.med p{margin:0 auto 18px;max-width:760px}
-.med a{color:#ecd9a0}
-.med a:focus-visible,.med button:focus-visible{outline:2px solid #ecd9a0;outline-offset:3px}
-.med .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.med .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite,drift 14s ease-in-out infinite}
-@keyframes tw{50%{opacity:.15}}
-@keyframes drift{50%{transform:translate(9px,-14px)}}
-@media (prefers-reduced-motion:reduce){.med .stars i{animation:none;opacity:.7}}
-.med section{position:relative;z-index:1;padding:54px 20px;scroll-margin-top:110px}
-.med .wrap{max-width:1000px;margin:0 auto}
-.med .hero{padding:44px 20px 34px}
-.med .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;margin-top:8px}
-.med .jump a{text-decoration:none;border-top:1px solid #ecd9a0;border-bottom:1px solid #ecd9a0;padding:8px 18px}
-.med .jump a:hover{background:#173f52}
-.med .b-new{background:rgba(89,74,120,.6);border-top:2px solid #ecd9a0;border-bottom:2px solid #ecd9a0}
-.med .b-med{background:rgba(64,52,91,.6)}
-.med .b-sleep{background:rgba(23,63,82,.75)}
-.med .b-it{background:rgba(14,44,56,.85);border-top:2px solid #ecd9a0}
-.med .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;margin-top:26px}
-.med .item{min-width:0}
-.med .item.full{grid-column:1/-1;max-width:820px;width:100%;margin:0 auto}
-.med .frame{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#09191f;border:1px solid #a395bd}
-.med .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.med button.frame{padding:0;cursor:pointer;overflow:hidden}
-.med button.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.med .play{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(33,28,56,.85);border:2px solid #f6e3a6}
-.med .play:after{content:"";position:absolute;left:27px;top:20px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #f6e3a6}
-.med button.frame:hover .play{background:#173f52}
-.med .note{font-size:18px;color:#cdc6e8;margin:0 auto}
-.med audio{width:100%;margin-top:8px}
-.med .soon{color:#ecd9a0;margin-top:20px}
-#it-player{max-width:760px;margin:24px auto}
-#it-player iframe{max-width:100%}
-@media (max-width:700px){.med .grid{grid-template-columns:minmax(0,1fr)}.med section{padding-left:14px;padding-right:14px}}
+.ac{color:#ded8ee;font:500 19px/1.65 Raleway,Arial,sans-serif;background:linear-gradient(180deg,#211c38,#3c3254 18%,#25273f 40%,#122c36 65%,#09191f);padding:24px 0 50px}
+.ac *{box-sizing:border-box}
+.ac h1,.ac h2{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;color:#f3efff;line-height:1.3;font-variant-ligatures:none}
+.ac h1{font-size:clamp(27px,7vw,52px);text-align:center;margin:0 0 8px}
+.ac h2{font-size:clamp(24px,4.5vw,34px);margin:0 0 12px}
+.ac .wrap{max-width:1000px;margin:0 auto;padding:0 12px}
+.ac .intro{text-align:center;max-width:680px;margin:0 auto 20px}
+.ac a{color:#ecd9a0}
+.ac .card{border:1px solid #594a78;border-radius:22px;background:#211c38;padding:20px 16px;margin:14px 0}
+.ac input,.ac select,.ac button{font:inherit;max-width:100%;padding:9px 12px;border-radius:4px;border:1px solid #a395bd;background:#fbf8f0;color:#211c38}
+.ac button{background:transparent;color:#ecd9a0;border-color:#ecd9a0;cursor:pointer}
+.ac button:hover{background:#173f52}
+.ac button[aria-pressed=true]{background:#ecd9a0;color:#211c38}
+.ac .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+.ac label{display:block}
+.ac .soft{color:#b8accb;font-size:.9em}
+.ac .err{color:#ffb9b9}
+.ac .warn{border-left:4px solid #ecd9a0;background:rgba(0,0,0,.25);padding:12px 16px;margin:12px 0}
+#map{width:100%;height:clamp(360px,115vw,640px);background:#0b1d28;border:1px solid #594a78;border-radius:12px;overflow:hidden}
+#map .nomap{padding:20px}
+.mapbox:fullscreen,.mapbox.maplibregl-pseudo-fullscreen{background:#09191f;width:100%!important;height:100%!important}
+.mapbox:fullscreen #map,.mapbox.maplibregl-pseudo-fullscreen #map{height:100%!important;border-radius:0}
+.mapbox.maplibregl-pseudo-fullscreen{position:fixed!important;top:0;left:0;z-index:2147483000}
+.ac .maplibregl-ctrl button{background:#fff;border:0;border-radius:0;padding:0}
+.ac .maplibregl-ctrl button[aria-pressed=true]{background:#fff}
+.ac .pick{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));align-items:center;gap:4px;border-top:1px solid #594a78;padding:6px 0;font-size:16px}
+.ac .pick button{border:0;padding:4px 0;text-align:left;color:#faf7ff;font-size:16px}
+.ac .pick button:hover{background:transparent;color:#ecd9a0}
+.ac .pick label{display:flex;align-items:center;gap:5px}
+.ac .pick input{width:20px;height:20px;padding:0;margin:0;accent-color:#ecd9a0}
+.ac .item{border-top:1px solid #594a78;padding:12px 0}
+.ac .item b{color:#ecd9a0}
+.ac .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.ac #focus button,.ac #views button{font-size:16px;padding:5px 11px}
+.ac #focus,.ac #views{gap:7px}
+.mapbox{position:relative;scroll-margin-top:80px}
+#lineinfo{z-index:5;position:absolute;left:8px;right:8px;bottom:8px;max-height:55%;overflow:auto;background:#211c38;border:1px solid #ecd9a0;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.6);font-size:17px;line-height:1.5}
+#lineinfo[hidden]{display:none}
+#lineinfo b{color:#ecd9a0}
+#lineinfo p{margin:6px 0 10px}
+.ac details{border-top:1px solid #594a78;scroll-margin-top:80px}
+.ac summary{cursor:pointer;padding:11px 0;color:#faf7ff}
+.ac details details{margin-left:14px}
+.ac details p{margin:0 0 10px}
+.ac details b{color:#ecd9a0}
+.ac button.more{font-size:15px;padding:4px 12px;margin-top:6px}
 </style>
 </head>
 <body>
-<main class="med">
-<div class="stars" aria-hidden="true"><i style="left:93.9%;top:39.7%;width:2px;height:2px;animation-delay:-0.2s,-11.5s"></i><i style="left:36.8%;top:6.7%;width:1px;height:1px;animation-delay:-2.0s,-0.5s"></i><i style="left:42.0%;top:24.6%;width:2px;height:2px;animation-delay:-2.2s,-0.8s"></i><i style="left:13.1%;top:22.9%;width:3px;height:3px;animation-delay:-2.5s,-13.3s"></i><i style="left:58.4%;top:5.9%;width:3px;height:3px;animation-delay:-0.9s,-7.8s"></i><i style="left:29.4%;top:15.1%;width:1px;height:1px;animation-delay:-0.5s,-4.3s"></i><i style="left:11.1%;top:57.0%;width:1px;height:1px;animation-delay:-0.8s,-1.4s"></i><i style="left:56.3%;top:61.7%;width:1px;height:1px;animation-delay:-2.0s,-7.4s"></i><i style="left:46.6%;top:91.5%;width:2px;height:2px;animation-delay:-1.4s,-3.5s"></i><i style="left:69.5%;top:24.9%;width:1px;height:1px;animation-delay:-2.3s,-7.4s"></i><i style="left:72.5%;top:29.2%;width:2px;height:2px;animation-delay:-3.9s,-1.7s"></i><i style="left:17.2%;top:34.5%;width:2px;height:2px;animation-delay:-3.7s,-5.9s"></i><i style="left:75.9%;top:57.2%;width:1px;height:1px;animation-delay:-3.5s,-4.4s"></i><i style="left:59.2%;top:57.8%;width:2px;height:2px;animation-delay:-1.8s,-11.8s"></i><i style="left:47.5%;top:66.1%;width:2px;height:2px;animation-delay:-0.2s,-9.8s"></i><i style="left:98.3%;top:81.5%;width:3px;height:3px;animation-delay:-1.1s,-5.4s"></i><i style="left:3.2%;top:46.2%;width:2px;height:2px;animation-delay:-0.7s,-1.6s"></i><i style="left:22.4%;top:29.2%;width:1px;height:1px;animation-delay:-3.0s,-5.6s"></i><i style="left:8.9%;top:45.0%;width:2px;height:2px;animation-delay:-2.2s,-12.4s"></i><i style="left:85.7%;top:28.3%;width:2px;height:2px;animation-delay:-1.7s,-5.0s"></i><i style="left:94.9%;top:15.8%;width:2px;height:2px;animation-delay:-0.7s,-3.2s"></i><i style="left:2.2%;top:82.4%;width:1px;height:1px;animation-delay:-0.7s,-3.9s"></i><i style="left:42.1%;top:37.2%;width:1px;height:1px;animation-delay:-2.3s,-13.3s"></i><i style="left:94.1%;top:65.2%;width:3px;height:3px;animation-delay:-3.0s,-6.4s"></i><i style="left:39.5%;top:40.1%;width:3px;height:3px;animation-delay:-0.4s,-8.9s"></i><i style="left:19.7%;top:97.5%;width:1px;height:1px;animation-delay:-1.8s,-1.5s"></i><i style="left:6.2%;top:1.0%;width:3px;height:3px;animation-delay:-0.6s,-1.4s"></i><i style="left:61.1%;top:7.9%;width:2px;height:2px;animation-delay:-0.8s,-5.3s"></i><i style="left:94.6%;top:60.0%;width:2px;height:2px;animation-delay:-1.9s,-1.6s"></i><i style="left:98.3%;top:46.7%;width:2px;height:2px;animation-delay:-1.9s,-1.2s"></i><i style="left:74.5%;top:73.6%;width:1px;height:1px;animation-delay:-1.9s,-9.7s"></i><i style="left:3.3%;top:94.2%;width:3px;height:3px;animation-delay:-2.1s,-2.1s"></i><i style="left:90.6%;top:75.3%;width:3px;height:3px;animation-delay:-1.2s,-9.0s"></i><i style="left:69.2%;top:26.6%;width:1px;height:1px;animation-delay:-1.5s,-2.3s"></i><i style="left:53.2%;top:77.3%;width:1px;height:1px;animation-delay:-1.3s,-3.1s"></i><i style="left:80.0%;top:81.2%;width:1px;height:1px;animation-delay:-3.0s,-3.2s"></i><i style="left:49.3%;top:72.6%;width:3px;height:3px;animation-delay:-4.0s,-11.1s"></i><i style="left:26.4%;top:68.9%;width:2px;height:2px;animation-delay:-3.8s,-6.3s"></i><i style="left:94.6%;top:36.7%;width:2px;height:2px;animation-delay:-0.9s,-3.2s"></i><i style="left:34.1%;top:48.3%;width:1px;height:1px;animation-delay:-3.9s,-8.5s"></i><i style="left:48.0%;top:65.0%;width:1px;height:1px;animation-delay:-3.2s,-1.2s"></i><i style="left:90.2%;top:77.7%;width:1px;height:1px;animation-delay:-3.0s,-6.7s"></i><i style="left:43.5%;top:63.3%;width:1px;height:1px;animation-delay:-0.3s,-13.2s"></i><i style="left:46.4%;top:73.8%;width:2px;height:2px;animation-delay:-0.3s,-2.2s"></i><i style="left:3.7%;top:58.9%;width:1px;height:1px;animation-delay:-1.9s,-9.2s"></i><i style="left:82.0%;top:97.1%;width:3px;height:3px;animation-delay:-2.6s,-4.9s"></i><i style="left:54.7%;top:3.1%;width:3px;height:3px;animation-delay:-3.2s,-10.2s"></i><i style="left:52.6%;top:92.5%;width:1px;height:1px;animation-delay:-1.7s,-12.2s"></i><i style="left:3.7%;top:21.9%;width:1px;height:1px;animation-delay:-2.0s,-10.7s"></i><i style="left:26.4%;top:42.1%;width:2px;height:2px;animation-delay:-0.5s,-12.7s"></i><i style="left:89.0%;top:65.9%;width:2px;height:2px;animation-delay:-3.3s,-7.2s"></i><i style="left:13.8%;top:15.9%;width:3px;height:3px;animation-delay:-2.0s,-12.2s"></i><i style="left:60.6%;top:77.1%;width:1px;height:1px;animation-delay:-0.6s,-2.0s"></i><i style="left:72.1%;top:55.5%;width:3px;height:3px;animation-delay:-1.3s,-7.3s"></i><i style="left:48.3%;top:77.1%;width:3px;height:3px;animation-delay:-3.5s,-0.8s"></i><i style="left:28.1%;top:76.7%;width:1px;height:1px;animation-delay:-2.0s,-7.9s"></i><i style="left:44.4%;top:61.0%;width:1px;height:1px;animation-delay:-2.0s,-7.2s"></i><i style="left:45.3%;top:53.3%;width:2px;height:2px;animation-delay:-1.9s,-13.2s"></i><i style="left:86.9%;top:93.3%;width:3px;height:3px;animation-delay:-1.0s,-7.8s"></i><i style="left:83.3%;top:14.4%;width:1px;height:1px;animation-delay:-0.5s,-6.2s"></i><i style="left:66.8%;top:43.0%;width:1px;height:1px;animation-delay:-0.9s,-4.2s"></i><i style="left:88.9%;top:16.1%;width:1px;height:1px;animation-delay:-2.9s,-9.2s"></i><i style="left:25.8%;top:14.5%;width:1px;height:1px;animation-delay:-1.9s,-10.5s"></i><i style="left:40.0%;top:48.8%;width:1px;height:1px;animation-delay:-4.0s,-11.7s"></i><i style="left:70.2%;top:98.4%;width:1px;height:1px;animation-delay:-1.6s,-5.9s"></i><i style="left:32.2%;top:71.8%;width:2px;height:2px;animation-delay:-0.1s,-7.8s"></i><i style="left:69.9%;top:38.7%;width:2px;height:2px;animation-delay:-2.1s,-4.1s"></i><i style="left:12.1%;top:91.0%;width:1px;height:1px;animation-delay:-0.9s,-12.3s"></i><i style="left:27.0%;top:4.9%;width:1px;height:1px;animation-delay:-3.1s,-3.8s"></i><i style="left:81.3%;top:84.3%;width:1px;height:1px;animation-delay:-2.7s,-13.2s"></i></div>
+<main class="ac"><div class="wrap">
+<h1>Astrocartography</h1>
+<p class="intro">Your birth chart, laid over the world. See where each planet was rising, setting, overhead or underfoot when you were born, and what those places might bring out in you.</p>
 
-<section class="hero"><div class="wrap">
-<h1>Media</h1>
-<p>Guided meditations and long-form sleep music. Settle in and press play.</p>
-<nav class="jump" aria-label="On this page"><a href="#latest">Latest</a><a href="#meditations">Meditations</a><a href="#sleep">Sleep Music</a><a href="#insight" id="it-jump">Insight Timer</a></nav>
-</div></section>
-
-<section class="b-new" id="latest"><div class="wrap">
-<h2>Latest Uploads</h2>
-<p>My newest YouTube uploads. Use the list button in the top corner of the player to choose another.</p>
-<div class="item full"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUsUDXxNubUA_9t2NYtBZFsg" title="Latest uploads from selenasilvermoon" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
-<p style="margin-top:20px"><a href="https://www.youtube.com/@SelenaSilvermoon" target="_blank" rel="noopener noreferrer">Visit my YouTube channel &rarr;</a></p>
-</div></section>
-
-<section class="b-med" id="meditations"><div class="wrap">
-<h2>Guided Meditations</h2>
-<div class="grid" id="list-meditations"></div>
-</div></section>
-
-<section class="b-sleep" id="sleep"><div class="wrap">
-<h2>Sleep Music</h2>
-<div class="grid" id="list-sleep"></div>
-</div></section>
-
-<section class="b-it" id="insight"><div class="wrap">
-<h2>On Insight Timer</h2>
-<p>You can also find my recordings on Insight Timer.</p>
-<div id="it-player">
-<!-- PASTE YOUR INSIGHT TIMER EMBED CODE ON THE LINE BELOW -->
-
-<!-- END OF INSIGHT TIMER EMBED CODE -->
+<section class="card" aria-labelledby="h-birth">
+<h2 id="h-birth">Your birth details</h2>
+<div class="row">
+<label>Month<br><select id="mo"><option value="">Month</option></select></label>
+<label>Day<br><input id="dy" inputmode="numeric" maxlength="2" size="3" autocomplete="off"></label>
+<label>Year<br><input id="yr" inputmode="numeric" maxlength="4" size="5" autocomplete="off"></label>
+<label>Birth time<br><input type="time" id="tm"></label>
 </div>
-<p><a id="it-link" href="#" target="_blank" rel="noopener noreferrer">Visit my Insight Timer profile &rarr;</a></p>
-</div></section>
-</main>
+<div class="row"><label>Birth city<br><input id="bcity" placeholder="City, State or Country" autocomplete="off"></label><button type="button" id="bfind">Find city</button></div>
+<select id="bpick" hidden aria-label="Matching birth cities"></select>
+<p id="bmsg" class="soft" role="status"></p>
+<label>Clock rule<br><select id="clock"><option value="auto">Daylight time when it was in effect (automatic)</option><option value="standard">Standard time only</option></select></label>
+<p class="soft">Lines depend on the exact birth time. Being one hour off moves every line about 15 degrees east or west, which is roughly 900 miles across the southern United States. Even 4 minutes moves them about 60 miles, so treat street level zoom as a closer look at towns, not an exact position.</p>
+<div class="row"><button type="button" id="go">Draw my map</button></div>
+<p id="err" class="err" role="alert"></p>
+<p class="soft">The map comes from <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> with OpenStreetMap data, so your browser loads map pieces from their server.</p>
+<p class="soft">Nothing is saved unless you tap Save to My Page. A city search sends only the city name you type to Open-Meteo.</p>
+</section>
 
+<div id="results" hidden>
+<div id="clocknote"></div>
+<section class="card" aria-labelledby="h-map">
+<h2 id="h-map">Your map</h2>
+<p>What are you looking for?</p>
+<div class="row" id="focus"></div>
+<p id="focusnote" class="soft"></p>
+<div class="row" id="views"></div>
+<div class="mapbox" id="mapbox"><div id="map" role="region" aria-label="World map with your planet lines"></div><div id="lineinfo" role="status" hidden></div></div>
+<p class="soft">Drag to move, pinch or use + and − to zoom, and tap a line, its name or a town to read about it. Zoom in to see smaller towns and streets. The square button makes the map full screen.<br>Solid: MC (career, being seen). Long dashes: IC (home, roots). Short dashes: AC (you, your body). Dots: DC (partners).</p>
+<h2>Choose your lines</h2>
+<p class="soft">Check only the lines you want to follow. Tap a planet name to switch all four. With 12 or fewer lines showing, gold rings mark where they cross.</p>
+<div class="row"><button type="button" id="allon">Check all</button><button type="button" id="alloff">Uncheck all</button></div>
+<div id="picks"></div>
+<p id="xnote" class="soft" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h-save">
+<h2 id="h-save">Save this map</h2>
+<p>Saves your birth details and the lines you have checked to My Page.</p>
+<div class="row"><label>Name this save (optional)<br><input id="who" maxlength="60" autocomplete="off"></label><button type="button" id="save">Save to My Page</button></div>
+<p id="savemsg" role="status"></p>
+<p class="soft">It stays in this browser on this device. Anyone using this browser can see it. <a href="/my-page/">Open My Page</a></p>
+</section>
+
+<section class="card" aria-labelledby="h-guide">
+<h2 id="h-guide">Guide to your lines</h2>
+<p>Open a planet, then a line. Lines feel strongest within about 150 miles and fade by about 700 miles.</p>
+<div id="guide"></div>
+</section>
+
+<section class="card" aria-labelledby="h-best">
+<h2 id="h-best">Places to explore</h2>
+<div class="row"><label>Show<br><select id="scope"><option value="all">Anywhere in the world</option><option value="us">United States only</option></select></label></div>
+<div id="best"></div>
+</section>
+
+<section class="card" aria-labelledby="h-city">
+<h2 id="h-city">Check any city</h2>
+<div class="row"><label>City<br><input id="ccity" placeholder="City, State or Country" autocomplete="off"></label><button type="button" id="cfind">Check this city</button></div>
+<select id="cpick" hidden aria-label="Matching cities"></select>
+<p id="cmsg" class="soft" role="status"></p>
+<div id="cityout"></div>
+</section>
+</div>
+<p class="intro"><a href="/astrology/">Back to my astrology page</a></p>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>var SM=(function(){
+var KEY="silvermoon.mypage.v1";
+function read(){var raw=localStorage.getItem(KEY);if(!raw)return {version:1,items:[],lastBackup:null};var d=JSON.parse(raw);if(!d||d.version!==1||!Array.isArray(d.items))throw new Error("unreadable");return d}
+function write(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function good(x){return !!x&&typeof x.id==="string"&&/^[a-z0-9-]{1,60}$/i.test(x.id)&&typeof x.app==="string"&&typeof x.title==="string"&&typeof x.updatedAt==="number"&&!!x.data&&typeof x.data==="object"}
+function same(a,b){return a.app===b.app&&!!a.match&&a.match===b.match}
+function save(item){var d=read(),now=Date.now(),old=d.items.filter(function(x){return same(x,item)})[0];
+if(old){var changed=JSON.stringify(old.data)!==JSON.stringify(item.data)||old.title!==item.title;if(changed){old.title=item.title;old.detail=item.detail;old.data=item.data;old.updatedAt=now;write(d)}return {id:old.id,state:changed?"updated":"already"}}
+item.id=newId();item.savedAt=item.updatedAt=now;d.items.push(item);write(d);return {id:item.id,state:"saved"}}
+function get(id){return read().items.filter(function(x){return x.id===id})[0]}
+function remove(id){var d=read();d.items=d.items.filter(function(x){return x.id!==id});write(d)}
+function merge(incoming){if(!incoming||incoming.version!==1||!Array.isArray(incoming.items))throw new Error("not a backup");var d=read(),added=0,updated=0,kept=0,skipped=0;
+incoming.items.forEach(function(n){if(!good(n)){skipped++;return}var i=-1;d.items.forEach(function(x,j){if(0>i&&(x.id===n.id||same(x,n)))i=j});
+if(0>i){d.items.push(n);added++}else if(n.updatedAt>d.items[i].updatedAt){d.items[i]=n;updated++}else kept++});
+write(d);return {added:added,updated:updated,kept:kept,skipped:skipped}}
+return {KEY:KEY,read:read,write:write,save:save,get:get,remove:remove,merge:merge}
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script>
-/* =====================================================
-   ADD YOUR RECORDINGS HERE
-   Each recording is one line between the [ ] brackets:
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)},A=window.Astronomy,RAD=Math.PI/180,MI=3958.8;
+if(!A){$("err").textContent="The planet calculation library did not load. Check your connection and refresh the page.";$("go").disabled=true;return}
+var PL={Sun:["☉","#ffd166"],Moon:["☽","#e8e6f5"],Mercury:["☿","#9ad9c8"],Venus:["♀","#ff9ecb"],Mars:["♂","#ff6b6b"],Jupiter:["♃","#b99cff"],Saturn:["♄","#c9a27a"],Uranus:["♅","#5fd4ff"],Neptune:["♆","#6f9cff"],Pluto:["♇","#d9629f"]};
+var NAMES=Object.keys(PL),ANG=["MC","IC","AC","DC"];
+var DASH={MC:"",IC:"10 5",AC:"5 4",DC:"1.5 4"};
+var ANGNAME={MC:"Midheaven",IC:"IC",AC:"Rising",DC:"Descendant"};
+var TXT={
+Sun:{MC:"You might be noticed here. Work, reputation and leadership could grow, and it can be easier to be known for who you are.",IC:"This can feel like a place to find yourself at the root. Home and family might become central to your identity.",AC:"You might feel more like yourself, with more energy and confidence. People may see you clearly and quickly.",DC:"Strong, confident people might enter your life. A partner here could help you see your own light."},
+Moon:{MC:"Your caring, intuitive side might become part of your public life. Feelings and work may be closely tied.",IC:"This can feel deeply like home. Comfort, family and memory might come forward, along with old emotions.",AC:"You might feel more sensitive and intuitive. Moods can run closer to the surface.",DC:"You might meet people who nurture you or want nurturing. Emotional bonds could form quickly."},
+Mercury:{MC:"Writing, teaching, speaking or selling might bring you recognition here.",IC:"Home could be busy with study, talk and ideas. It might suit working from home.",AC:"Your mind may feel quicker and you might talk, learn and move around more.",DC:"You might meet great conversation partners, collaborators and clients."},
+Venus:{MC:"Charm, art and beauty might open career doors. You may be well liked in public.",IC:"Home might feel soft, beautiful and peaceful. A lovely place to nest.",AC:"You might feel more attractive, social and at ease. Pleasure and creativity can flow.",DC:"A classic love line. Romance, partnership and sweet connections might find you more easily."},
+Mars:{MC:"Ambition and drive can run high. You might compete, push and achieve, with some conflict along the way.",IC:"Home could feel restless or heated. Good for renovating, harder for resting.",AC:"You might feel bold and energized. Watch for irritability, rushing and accidents.",DC:"Attraction can be fiery and so can arguments. Partners may challenge you."},
+Jupiter:{MC:"A favorite for career and money. Opportunity, growth and recognition might come more easily.",IC:"Home might feel roomy, lucky and supportive. Family could grow or expand.",AC:"You might feel hopeful and open. Luck, travel and learning may follow. It can be easy to overdo things.",DC:"Generous, helpful people and lucky partnerships might show up."},
+Saturn:{MC:"Serious career building. Success is possible through patience, hard work and responsibility.",IC:"Home might feel heavy or lonely, though it can teach you to build a strong foundation.",AC:"You might feel more serious, tired or restricted, and also more disciplined.",DC:"Relationships here can be committed and long lasting, or feel like duty."},
+Uranus:{MC:"Your work might take sudden turns. Good for doing something original.",IC:"Home life could be unsettled, with sudden moves or unusual living arrangements.",AC:"You might feel free, electric and ready to reinvent yourself. Restlessness is likely.",DC:"Unexpected, unusual connections. They can be exciting and hard to hold on to."},
+Neptune:{MC:"Art, healing and spiritual work might flourish. The path can also feel foggy.",IC:"Home might feel dreamy and spiritual. Check practical details carefully.",AC:"Intuition and imagination may open up. Boundaries and energy can blur.",DC:"Romantic, soulful connections. Look closely so you see the real person."},
+Pluto:{MC:"Powerful career change and influence. Power struggles can come with it.",IC:"Deep family or inner work might surface. Life at home can be transforming.",AC:"You might go through a major personal rebirth here. It can be intense.",DC:"Magnetic, intense relationships that change you. Watch for control."}};
+var MORE={"Sun": {"MC": ["People may hand you the lead, notice your work and remember your name. Goals can feel clearer, and you might be willing to be seen.", "Pride, overwork and tying your whole worth to your job or your reputation.", "What do I want to be known for?"], "IC": ["You might turn inward to sort out who you are apart from work and roles. Family history or a parent may take on new meaning.", "Feeling unseen in the wider world, or letting home become your whole identity.", "Who am I when nobody is watching?"], "AC": ["Energy and confidence can rise. You may dress, speak and choose more like yourself, and people tend to respond to it.", "Coming on strong, needing attention or running yourself hot.", "Where have I been dimming myself?"], "DC": ["You may be drawn to bright, capable, outspoken people: partners, mentors or rivals who reflect your own power back.", "Orbiting someone else and letting them be the star of your life.", "What do I admire in others that is also in me?"]}, "Moon": {"MC": ["The public may see your soft side. Care work, food, family, healing or anything that answers people's needs might fit.", "Moods showing at work and feeling exposed or responsible for everyone.", "How can my care become work without draining me?"], "IC": ["You might want to nest, cook, rest and stay close to water or family. It can feel familiar even on a first visit.", "Old memories and childhood patterns resurfacing, or never wanting to leave the house.", "What makes me feel safe?"], "AC": ["Dreams, gut feelings and body signals can get louder. You may read a room quickly.", "Soaking up other people's feelings and riding big mood swings.", "What am I feeling, and is it mine?"], "DC": ["Connections may feel like family fast. You might meet people you want to feed, hold or be held by.", "Mothering a partner, clinging, or confusing need with closeness.", "What do I need from the people close to me?"]}, "Mercury": {"MC": ["Your words may carry you: writing, teaching, speaking, tech, sales or consulting. Contacts can lead to openings.", "Scattered focus and saying more in public than you meant to.", "What do I have to say?"], "IC": ["Your home might become a study, studio or meeting spot. Good for courses, research and family conversations.", "A busy mind that will not settle at night.", "What do I need to learn or talk through at home?"], "AC": ["You may feel curious, quick and chatty, with more errands, short trips and new ideas.", "Nervous energy, overthinking and starting ten things at once.", "What am I curious about right now?"], "DC": ["You might find people who get your humor and sharpen your ideas. Good for business partners and clients.", "Keeping things all in the head, or arguing for sport.", "Who do I really enjoy talking to?"]}, "Venus": {"MC": ["Beauty, design, art, wellness or people-centered work might open up. Support can come through being liked.", "Coasting on charm or choosing what looks good over what fulfills you.", "What would I love to be paid to make or do?"], "IC": ["You may want to decorate, garden, host and slow down. Family relations can soften.", "Comfort spending and getting so cozy you stop reaching.", "What would make home feel beautiful to me?"], "AC": ["You might enjoy your body and style more, attract compliments and make friends easily.", "Overindulging and people-pleasing to keep things pleasant.", "What brings me pleasure?"], "DC": ["Affection and partnership may show up more readily. Existing relationships can warm up.", "Losing yourself in the romance or keeping the peace at your own cost.", "What kind of love do I want to receive?"]}, "Mars": {"MC": ["You may work hard, compete and go after big goals. Fields that need courage or physical energy can suit it.", "Clashes with bosses, rivals and burnout.", "What am I willing to fight for?"], "IC": ["Energy can go into building, fixing, moving or clearing out. Buried anger may surface at home.", "Household arguments, poor rest and accidents during projects.", "What anger have I kept indoors?"], "AC": ["Stamina and nerve can rise. It may suit training, launching or a fresh start.", "Hurry, short temper and injuries from pushing too fast.", "Where do I need to be braver?"], "DC": ["Chemistry can be instant. Direct people may push you to state what you want.", "Fights, power plays and mistaking drama for passion.", "Can I disagree and still feel safe?"]}, "Jupiter": {"MC": ["Doors may open: promotions, clients, publishing, teaching or a bigger audience.", "Promising too much and expecting luck to do the work.", "What would I try if I expected it to go well?"], "IC": ["You might find a generous home, supportive neighbors or a sense of belonging. Good for putting down roots.", "Spending big on the house, or taking on more space and people than you can manage.", "Where do I feel there is room for me?"], "AC": ["Optimism can rise. Study, travel, spiritual growth and helpful chances may come your way.", "Excess of any kind: food, spending, commitments.", "What do I want more of?"], "DC": ["Mentors, patrons and big-hearted partners may appear. Good for legal and business alliances.", "Relying on someone else's generosity or overlooking red flags.", "Who helps me grow?"]}, "Saturn": {"MC": ["Responsibility may land on you. Slow, steady effort can build lasting authority.", "Exhaustion, harsh self-judgment and feeling that nothing is enough.", "What am I ready to commit to for years?"], "IC": ["Duties to family or property may increase. You might learn to make your own stability.", "Loneliness and carrying everyone alone.", "What foundation do I need to build?"], "AC": ["You may get serious, organized and private. Good for finishing hard things.", "Low energy, stiffness in how you present and feeling held back.", "What discipline would help me?"], "DC": ["You might meet older or steady partners and define clear agreements.", "Coldness, control or staying only out of duty.", "What does commitment mean to me?"]}, "Uranus": {"MC": ["A career turn, self-employment, technology, astrology or other unusual work may call.", "Instability in income and quitting on impulse.", "What would I do if I did not have to fit in?"], "IC": ["You might live differently: a new kind of home, chosen family or frequent moves.", "Sudden disruption and never feeling settled.", "What kind of home breaks the rules in a good way?"], "AC": ["You may change your look, habits or whole direction. Ideas can arrive in flashes.", "Jumpiness, poor sleep and rebelling just to rebel.", "Where do I need more freedom?"], "DC": ["People who wake you up may appear, and connections can start fast.", "On and off relationships and partners who will not be pinned down.", "How much space do I need inside love?"]}, "Neptune": {"MC": ["Music, film, healing, spiritual or compassionate work might suit you. Others may see you as inspiring.", "Unclear job terms, being idealized and undercharging.", "What am I here to offer?"], "IC": ["Home may become a sanctuary for meditation and creativity, especially near water.", "Leaks, mold, vague leases and family confusion. Check the paperwork.", "What helps me feel connected to something bigger?"], "AC": ["Psychic and creative senses may open. You might feel softer and harder to define.", "Fatigue, escapism and sensitivity to substances.", "Where do my edges need to be firmer?"], "DC": ["A connection may feel fated or dreamlike, with deep compassion.", "Rescuing, deception and loving someone's potential.", "What do I see when I take the glow away?"]}, "Pluto": {"MC": ["Your work may gain depth and influence: healing, research, psychology, finance or leadership.", "Power struggles, obsession and public upheaval.", "How do I want to use my power?"], "IC": ["Family secrets and old wounds may rise so they can be healed. You might rebuild home from the ground up.", "Heavy moods and control battles at home.", "What is ready to be released from my roots?"], "AC": ["You may shed an old self and come out stronger. People might sense your intensity.", "Feeling consumed, guarded or in crisis.", "Who am I becoming?"], "DC": ["Relationships can be all in and life changing, and they may show you your shadow.", "Jealousy, manipulation and not being able to walk away.", "Where do I give my power away?"]}};
+var ANGLE={"MC": "Career, reputation and what you are seen doing. The planet was at the top of the sky along this line.", "IC": "Home, roots, family and your private self. The planet was underfoot, on the far side of the Earth.", "AC": "You: your body, energy and how you come across. The planet was rising on this line. This tends to be felt personally and strongly.", "DC": "Partners and close one-to-one relationships. The planet was setting on this line."};
+var PLANET={"Sun": "Identity, vitality and purpose.", "Moon": "Feelings, needs, comfort and memory.", "Mercury": "Thinking, talking, learning and trade.", "Venus": "Love, beauty, pleasure and money.", "Mars": "Drive, courage, anger and desire.", "Jupiter": "Growth, luck, belief and abundance.", "Saturn": "Discipline, limits, time and lessons.", "Uranus": "Change, freedom and surprise.", "Neptune": "Dreams, intuition and spirit.", "Pluto": "Power, endings and rebirth."};
+var BLEND={"Sun+Moon": "who you are and what you feel can line up. Work and home may both ask for your whole self.", "Sun+Mercury": "your voice and identity team up. Speaking, writing or teaching may get you noticed.", "Sun+Venus": "charm, creativity and confidence meet. A warm spot for love, art and being appreciated.", "Sun+Mars": "a big burst of drive. Great for bold goals, with a risk of clashes and burnout.", "Sun+Jupiter": "one of the brighter mixes: confidence, opportunity and recognition.", "Sun+Saturn": "serious growth through responsibility. It may feel like you are being tested.", "Sun+Uranus": "reinvention. You might break from an old identity quickly.", "Sun+Neptune": "spiritual and artistic expression, with some confusion about who you are.", "Sun+Pluto": "intense personal power and transformation. Power struggles can come up.", "Moon+Mercury": "feelings find words. Good for journaling, writing and honest talks.", "Moon+Venus": "comfort, affection and beauty. A sweet spot for home and love.", "Moon+Mars": "emotions run hot. Passionate and protective, and quick to react.", "Moon+Jupiter": "emotional generosity and belonging. Family and home may grow.", "Moon+Saturn": "duty and feelings mix. It can feel lonely, and it can also build deep steadiness.", "Moon+Uranus": "changing moods and changing homes. Freedom matters here.", "Moon+Neptune": "very intuitive and dreamy. Protect your energy.", "Moon+Pluto": "deep emotional release. Old family material may surface.", "Mercury+Venus": "graceful communication. Good for art, sales, networking and love letters.", "Mercury+Mars": "a sharp, fast mind. Good for debate and decisions, with a sharp tongue to watch.", "Mercury+Jupiter": "big ideas. A favorite for study, publishing, teaching and business.", "Mercury+Saturn": "focused, careful thinking. Good for finishing a book or a certification.", "Mercury+Uranus": "flashes of insight and unusual ideas. Restless mind.", "Mercury+Neptune": "poetic, psychic thinking. Double check details and contracts.", "Mercury+Pluto": "research, investigation and truth telling. Thoughts can get obsessive.", "Venus+Mars": "attraction and chemistry. A strong romance and creativity point.", "Venus+Jupiter": "often seen as the luckiest mix for love, money and enjoyment. Watch overindulgence.", "Venus+Saturn": "lasting commitment and careful money. Love may feel slow or serious.", "Venus+Uranus": "sudden attraction and unconventional love.", "Venus+Neptune": "soulful, dreamy romance and art. Keep your eyes open.", "Venus+Pluto": "magnetic, all-consuming attraction. Money and power may mix with love.", "Mars+Jupiter": "courage and momentum. Good for launching, with a risk of overreaching.", "Mars+Saturn": "one of the harder mixes: frustration and pressure. It can build real endurance.", "Mars+Uranus": "volatile, sudden energy. Move carefully.", "Mars+Neptune": "drive can scatter or turn toward a cause. Watch for tiredness.", "Mars+Pluto": "raw intensity. Power and conflict run high.", "Jupiter+Saturn": "growth with structure. Strong for building a business that lasts.", "Jupiter+Uranus": "lucky breaks and surprise openings.", "Jupiter+Neptune": "faith, healing and big dreams. Keep one foot on the ground.", "Jupiter+Pluto": "ambition and influence, sometimes money through big change.", "Saturn+Uranus": "tension between staying safe and breaking free.", "Saturn+Neptune": "giving dreams a shape, though it can feel discouraging first.", "Saturn+Pluto": "heavy, demanding change that asks for resilience.", "Uranus+Neptune": "awakening and spiritual shifts, felt along with a whole generation.", "Uranus+Pluto": "deep upheaval and rebirth, shared with your generation.", "Neptune+Pluto": "slow soul-level currents shared with your generation."};
+var AREA={"MC": "career and being seen", "IC": "home and roots", "AC": "you and your body", "DC": "partnership"};
+var FOCUS={
+all:["Everything","All of your lines.",null],
+love:["Love","Venus lines, plus Moon, Jupiter and Sun on the Descendant.",["Venus MC","Venus IC","Venus AC","Venus DC","Moon DC","Jupiter DC","Sun DC"]],
+money:["Money","Jupiter and Venus lines, plus the Sun on the Midheaven.",["Jupiter MC","Jupiter IC","Jupiter AC","Jupiter DC","Venus MC","Venus AC","Sun MC"]],
+career:["Career","Sun, Jupiter, Saturn and Mercury at the top of the chart, plus the Sun rising.",["Sun MC","Sun AC","Jupiter MC","Saturn MC","Mercury MC"]],
+home:["Home","Moon, Venus, Jupiter and Sun at the bottom of the chart (IC).",["Moon IC","Venus IC","Jupiter IC","Sun IC"]],
+care:["Handle with care","Mars, Saturn and Pluto. These lines tend to feel harder, and can also be places of real growth.",ANG.reduce(function(a,g){return a.concat(["Mars "+g,"Saturn "+g,"Pluto "+g])},[])]};
+var CITIES="New York,40.71,-74.01,u;Los Angeles,34.05,-118.24,u;Chicago,41.88,-87.63,u;Houston,29.76,-95.37,u;Phoenix,33.45,-112.07,u;Philadelphia,39.95,-75.17,u;San Antonio,29.42,-98.49,u;San Diego,32.72,-117.16,u;Dallas,32.78,-96.80,u;Austin,30.27,-97.74,u;Jacksonville,30.33,-81.66,u;Columbus,39.96,-83.00,u;Charlotte,35.23,-80.84,u;San Francisco,37.77,-122.42,u;Seattle,47.61,-122.33,u;Denver,39.74,-104.99,u;Washington DC,38.91,-77.04,u;Boston,42.36,-71.06,u;Nashville,36.16,-86.78,u;Memphis,35.15,-90.05,u;Portland OR,45.52,-122.68,u;Las Vegas,36.17,-115.14,u;Albuquerque,35.08,-106.65,u;Tucson,32.22,-110.97,u;Sacramento,38.58,-121.49,u;Kansas City,39.10,-94.58,u;Atlanta,33.75,-84.39,u;Miami,25.76,-80.19,u;Tampa,27.95,-82.46,u;Orlando,28.54,-81.38,u;New Orleans,29.95,-90.07,u;Baton Rouge,30.45,-91.19,u;Lafayette LA,30.22,-92.02,u;Shreveport,32.53,-93.75,u;Little Rock,34.75,-92.29,u;Birmingham AL,33.52,-86.80,u;Jackson MS,32.30,-90.18,u;Pensacola,30.42,-87.22,u;Savannah,32.08,-81.09,u;Asheville,35.60,-82.55,u;Richmond,37.54,-77.44,u;Pittsburgh,40.44,-80.00,u;Cleveland,41.50,-81.69,u;Detroit,42.33,-83.05,u;Indianapolis,39.77,-86.16,u;St. Louis,38.63,-90.20,u;Minneapolis,44.98,-93.27,u;Milwaukee,43.04,-87.91,u;Omaha,41.26,-95.93,u;Oklahoma City,35.47,-97.52,u;Santa Fe,35.69,-105.94,u;Salt Lake City,40.76,-111.89,u;Boise,43.62,-116.21,u;Billings,45.78,-108.50,u;Fargo,46.88,-96.79,u;Rapid City,44.08,-103.23,u;Burlington VT,44.48,-73.21,u;Portland ME,43.66,-70.26,u;Anchorage,61.22,-149.90,u;Honolulu,21.31,-157.86,u;"+
+"Toronto,43.65,-79.38;Montreal,45.50,-73.57;Vancouver,49.28,-123.12;Halifax,44.65,-63.57;Mexico City,19.43,-99.13;Cancun,21.16,-86.85;Guadalajara,20.66,-103.35;Havana,23.11,-82.37;San Juan,18.47,-66.11;Guatemala City,14.63,-90.51;San Jose Costa Rica,9.93,-84.08;Panama City,8.98,-79.52;Bogota,4.71,-74.07;Quito,-0.18,-78.47;Lima,-12.05,-77.04;Cusco,-13.53,-71.97;Santiago,-33.45,-70.67;Buenos Aires,-34.60,-58.38;Montevideo,-34.90,-56.16;Sao Paulo,-23.55,-46.63;Rio de Janeiro,-22.91,-43.17;Salvador Brazil,-12.97,-38.50;Caracas,10.48,-66.90;Reykjavik,64.15,-21.94;Dublin,53.35,-6.26;Edinburgh,55.95,-3.19;London,51.51,-0.13;Paris,48.86,2.35;Marseille,43.30,5.37;Lisbon,38.72,-9.14;Madrid,40.42,-3.70;Barcelona,41.39,2.17;Amsterdam,52.37,4.90;Brussels,50.85,4.35;Berlin,52.52,13.41;Munich,48.14,11.58;Zurich,47.37,8.54;Rome,41.90,12.50;Florence,43.77,11.26;Vienna,48.21,16.37;Prague,50.08,14.44;Warsaw,52.23,21.01;Budapest,47.50,19.04;Athens,37.98,23.73;Istanbul,41.01,28.98;Copenhagen,55.68,12.57;Oslo,59.91,10.75;Stockholm,59.33,18.07;Helsinki,60.17,24.94;Kyiv,50.45,30.52;Moscow,55.76,37.62;Marrakesh,31.63,-7.99;Cairo,30.04,31.24;Dakar,14.72,-17.47;Accra,5.60,-0.19;Lagos,6.52,3.38;Addis Ababa,9.03,38.74;Nairobi,-1.29,36.82;Zanzibar,-6.17,39.20;Cape Town,-33.92,18.42;Johannesburg,-26.20,28.05;Jerusalem,31.77,35.21;Dubai,25.20,55.27;Tehran,35.69,51.39;Delhi,28.61,77.21;Mumbai,19.08,72.88;Bengaluru,12.97,77.59;Kathmandu,27.72,85.32;Colombo,6.93,79.86;Bangkok,13.76,100.50;Chiang Mai,18.79,98.98;Hanoi,21.03,105.85;Ho Chi Minh City,10.82,106.63;Kuala Lumpur,3.14,101.69;Singapore,1.35,103.82;Denpasar Bali,-8.65,115.22;Manila,14.60,120.98;Hong Kong,22.32,114.17;Taipei,25.03,121.57;Shanghai,31.23,121.47;Beijing,39.90,116.41;Seoul,37.57,126.98;Tokyo,35.68,139.69;Kyoto,35.01,135.77;Ulaanbaatar,47.89,106.91;Almaty,43.24,76.89;Tashkent,41.30,69.24;Perth,-31.95,115.86;Adelaide,-34.93,138.60;Melbourne,-37.81,144.96;Sydney,-33.87,151.21;Brisbane,-27.47,153.03;Auckland,-36.85,174.76;Wellington,-41.29,174.78;Suva Fiji,-18.14,178.44;Papeete Tahiti,-17.54,-149.57";
+CITIES=CITIES.split(";").map(function(s){var p=s.split(",");return {name:p[0],lat:+p[1],lon:+p[2],us:p[3]==="u"}});
 
-   { title: "Name of recording", link: "PASTE LINK", note: "Short description" },
+var norm180=function(x){return ((x+540)%360)-180};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})};
+var subs=null,focus="all",birth=null,lastCity=null;
 
-   The link can be:
-   - a YouTube video link
-   - a YouTube playlist link (new videos you add to it show up on their own)
-   - an audio file you uploaded to the media folder, like "my-track.mp3"
-   ===================================================== */
+/* ---------- city search ---------- */
+var STATES="al:alabama,ak:alaska,az:arizona,ar:arkansas,ca:california,co:colorado,ct:connecticut,de:delaware,fl:florida,ga:georgia,hi:hawaii,id:idaho,il:illinois,in:indiana,ia:iowa,ks:kansas,ky:kentucky,la:louisiana,me:maine,md:maryland,ma:massachusetts,mi:michigan,mn:minnesota,ms:mississippi,mo:missouri,mt:montana,ne:nebraska,nv:nevada,nh:new hampshire,nj:new jersey,nm:new mexico,ny:new york,nc:north carolina,nd:north dakota,oh:ohio,ok:oklahoma,or:oregon,pa:pennsylvania,ri:rhode island,sc:south carolina,sd:south dakota,tn:tennessee,tx:texas,ut:utah,vt:vermont,va:virginia,wa:washington,wv:west virginia,wi:wisconsin,wy:wyoming".split(",").reduce(function(o,x){var p=x.split(":");o[p[0]]=p[1];return o},{});
+function search(input,pick,msg,done){
+ var parts=$(input).value.split(",").map(function(x){return x.trim()}).filter(Boolean);
+ done(null);$(pick).hidden=true;
+ if(!parts.length){$(msg).textContent="Type a city name first.";return}
+ $(msg).textContent="Searching...";
+ fetch("https://geocoding-api.open-meteo.com/v1/search?count=20&language=en&format=json&name="+encodeURIComponent(parts[0]))
+ .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var list=(j.results||[]).filter(function(p){return p.timezone});
+  var wants=parts.slice(1).map(function(x){return x.toLowerCase()});
+  var score=function(p){var hay=[p.admin1,p.country,p.country_code].join("|").toLowerCase().split("|");return wants.filter(function(w){return hay.indexOf(w)>=0||hay.indexOf(STATES[w])>=0}).length};
+  if(wants.length)list.sort(function(a,b){return score(b)-score(a)});
+  list=list.slice(0,10);
+  if(!list.length){$(msg).textContent="No match. Try only the city name, or a larger town nearby.";return}
+  var label=function(p){return [p.name,p.admin2,p.admin1,p.country].filter(Boolean).join(", ")};
+  $(pick).innerHTML=list.map(function(p,i){return '<option value="'+i+'">'+esc(label(p))+"</option>"}).join("");
+  $(pick).hidden=false;$(msg).textContent="Check that the right place is selected.";
+  var choose=function(){var p=list[+$(pick).value];done({lat:p.latitude,lon:p.longitude,tz:p.timezone,name:label(p)})};
+  $(pick).onchange=choose;choose();
+ }).catch(function(){$(msg).textContent="The city search did not work. Check your connection and try again."});
+}
+function bindSearch(input,btn,pick,msg,done){
+ var run=function(){search(input,pick,msg,done)};
+ $(btn).onclick=run;
+ $(input).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();run()}});
+}
+bindSearch("bcity","bfind","bpick","bmsg",function(p){birth=p});
+bindSearch("ccity","cfind","cpick","cmsg",function(p){lastCity=p;cityReport();if(p&&map)map.jumpTo({center:[p.lon,p.lat],zoom:7})});
+$("bcity").addEventListener("input",function(){birth=null;$("bpick").hidden=true});
 
-var MEDITATIONS = [
+/* ---------- time ---------- */
+function zoneOffset(ms,tz){
+ var f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}),v={};
+ f.formatToParts(new Date(ms)).forEach(function(p){v[p.type]=p.value});
+ return (Date.UTC(+v.year,v.month-1,+v.day,(+v.hour)%24,+v.minute,+v.second)-Math.floor(ms/1000)*1000)/60000;
+}
+function autoOffset(wall,tz){
+ var offs=[-36,-12,0,12,36].map(function(h){return zoneOffset(wall+h*36e5,tz)});
+ var good=offs.filter(function(o){return Math.abs(zoneOffset(wall-o*60000,tz)-o)<0.01});
+ return good.length?Math.max.apply(null,good):Math.min.apply(null,offs);
+}
+function stdOffset(y,tz){return Math.min(zoneOffset(Date.UTC(y,0,1),tz),zoneOffset(Date.UTC(y,6,1),tz))}
 
-];
-
-var SLEEP_MUSIC = [
-
-];
-
-/* Your Insight Timer profile link, between the quotes */
-var INSIGHT_TIMER_PROFILE = "";
-
-/* ========== No changes needed below this line ========== */
-(function () {
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
+/* ---------- astronomy: where each planet was straight overhead ---------- */
+function compute(date){
+ var time=A.MakeTime(date),rot=A.Rotation_EQJ_EQD(time),gast=A.SiderealTime(time)*15,o={};
+ NAMES.forEach(function(n){
+  var eq=A.EquatorFromVector(A.RotateVector(rot,A.GeoVector(A.Body[n],time,true)));
+  o[n]={lat:eq.dec,lon:norm180(eq.ra*15-gast)};
+ });
+ return o;
+}
+function angDist(a1,o1,a2,o2){
+ var s=Math.sin((a2-a1)*RAD/2),t=Math.sin((o2-o1)*RAD/2);
+ return 2*Math.asin(Math.min(1,Math.sqrt(s*s+Math.cos(a1*RAD)*Math.cos(a2*RAD)*t*t)))/RAD;
+}
+/* miles from a place to one line */
+function miles(p,planet,g){
+ var s=subs[planet];
+ if(g==="MC"||g==="IC"){
+  var d=Math.abs(norm180(p.lon-(g==="MC"?s.lon:s.lon+180)));
+  var a=d<=90?Math.asin(Math.cos(p.lat*RAD)*Math.sin(d*RAD))/RAD:90-Math.abs(p.lat);
+  return a*RAD*MI;
+ }
+ var h=norm180(p.lon-s.lon),half=g==="AC"?h<0:h>0,dist=Math.abs(90-angDist(p.lat,p.lon,s.lat,s.lon))*RAD*MI;
+ if(half)return dist;
+ /* nearest end of this half of the line */
+ var e=90-Math.abs(s.lat);
+ return Math.min(angDist(p.lat,p.lon,e,s.lat>0?s.lon+180:s.lon),angDist(p.lat,p.lon,-e,s.lat>0?s.lon:s.lon+180))*RAD*MI;
+}
+/* list of [lon,lat] points along a line */
+function linePoints(planet,g){
+ var s=subs[planet],pts=[],i;
+ if(g==="MC"||g==="IC"){var x=norm180(g==="MC"?s.lon:s.lon+180);return [[x,-89],[x,89]]}
+ var d=s.lat*RAD,end=89.999-Math.abs(s.lat),top=90-Math.abs(s.lat);
+ for(i=0;i<=1440;i++){
+  var lat=-end*Math.cos(Math.PI*i/1440);
+  if(Math.abs(lat)>top)continue;
+  var c=Math.max(-1,Math.min(1,-Math.tan(lat*RAD)*Math.tan(d))),H=Math.acos(c)/RAD;
+  pts.push([norm180(s.lon+(g==="AC"?-H:H)),lat]);
+ }
+ return pts;
+}
+function inFocus(n,g){var f=FOCUS[focus][2];return !f||f.indexOf(n+" "+g)>=0}
+function allLines(){var a=[];NAMES.forEach(function(n){ANG.forEach(function(g){if(inFocus(n,g))a.push([n,g])})});return a}
+var on={},XS=[],picked=null;
+function mapLines(){var a=[];NAMES.forEach(function(n){ANG.forEach(function(g){if(on[n+" "+g])a.push([n,g])})});return a}
+function preset(){on={};allLines().forEach(function(l){on[l[0]+" "+l[1]]=true})}
+function vec(la,lo){return [Math.cos(la*RAD)*Math.cos(lo*RAD),Math.cos(la*RAD)*Math.sin(lo*RAD),Math.sin(la*RAD)]}
+function rightSide(n,g,lon){var h=norm180(lon-subs[n].lon);return g==="AC"?h<0:h>0}
+/* exact points where two shown lines meet */
+function crossings(lines){
+ var out=[],i,j,flat=function(g){return g==="MC"||g==="IC"};
+ for(i=0;i<lines.length;i++)for(j=i+1;j<lines.length;j++){
+  var a=lines[i],b=lines[j];if(a[0]===b[0])continue;
+  if(flat(a[1])&&flat(b[1]))continue;
+  if(flat(a[1])||flat(b[1])){
+   var m=flat(a[1])?a:b,h=flat(a[1])?b:a,s=subs[h[0]],lon=norm180(subs[m[0]].lon+(m[1]==="IC"?180:0));
+   var lat=Math.atan(-Math.cos(norm180(lon-s.lon)*RAD)/Math.tan(s.lat*RAD))/RAD;
+   if(rightSide(h[0],h[1],lon))out.push({a:a,b:b,lat:lat,lon:lon});
+  }else{
+   var u=vec(subs[a[0]].lat,subs[a[0]].lon),v=vec(subs[b[0]].lat,subs[b[0]].lon);
+   var c=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(c[0],c[1],c[2]);
+   if(len<1e-6)continue;
+   [1,-1].forEach(function(k){
+    var la=Math.asin(k*c[2]/len)/RAD,lo=Math.atan2(k*c[1],k*c[0])/RAD;
+    if(rightSide(a[0],a[1],lo)&&rightSide(b[0],b[1],lo))out.push({a:a,b:b,lat:la,lon:lo});
+   });
   }
-  function videoId(u) {
-    var m = u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);
-    return m ? m[1] : "";
-  }
-  function playlistId(u) {
-    var m = u.match(/[?&]list=([A-Za-z0-9_-]+)/);
-    return m ? m[1] : "";
-  }
-  function frame(src, title) {
-    var f = el("iframe");
-    f.src = src;
-    f.title = title;
-    f.loading = "lazy";
-    f.referrerPolicy = "strict-origin-when-cross-origin";
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    return f;
-  }
-  function player(r) {
-    var link = r.link || "", title = r.title || "Recording";
-    var item = el("div", "item");
-    var v = videoId(link), p = playlistId(link);
-    if (/youtube\.com\/playlist/.test(link) && p) {
-      var box = el("div", "frame");
-      box.appendChild(frame("https://www.youtube-nocookie.com/embed/videoseries?list=" + p, title));
-      item.appendChild(box);
-      item.className = "item full";
-    } else if (v) {
-      var b = el("button", "frame");
-      b.type = "button";
-      b.setAttribute("aria-label", "Play " + title);
-      var img = el("img");
-      img.src = "https://i.ytimg.com/vi/" + v + "/hqdefault.jpg";
-      img.alt = "";
-      img.loading = "lazy";
-      b.appendChild(img);
-      b.appendChild(el("span", "play"));
-      b.onclick = function () {
-        var box = el("div", "frame");
-        box.appendChild(frame("https://www.youtube-nocookie.com/embed/" + v + "?autoplay=1", title));
-        item.replaceChild(box, b);
-      };
-      item.appendChild(b);
-    } else if (/\.(mp3|m4a|wav|ogg)(\?.*)?$/i.test(link)) {
-      var a = el("audio");
-      a.controls = true;
-      a.preload = "none";
-      a.src = link;
-      item.appendChild(el("h3", "", title));
-      if (r.note) item.appendChild(el("p", "note", r.note));
-      item.appendChild(a);
-      return item;
-    } else {
-      return null;
-    }
-    item.appendChild(el("h3", "", title));
-    if (r.note) item.appendChild(el("p", "note", r.note));
-    return item;
-  }
-  function fill(id, list) {
-    var box = document.getElementById(id), count = 0;
-    list.forEach(function (r) {
-      var node = player(r);
-      if (node) { box.appendChild(node); count++; }
-    });
-    if (!count) {
-      box.className = "";
-      box.appendChild(el("p", "soon", "More coming soon."));
-    }
-  }
-  fill("list-meditations", MEDITATIONS);
-  fill("list-sleep", SLEEP_MUSIC);
+ }
+ return out.filter(function(x){return Math.abs(x.lat)<=72});
+}
 
-  var hasPlayer = document.getElementById("it-player").children.length > 0;
-  var link = document.getElementById("it-link");
-  if (INSIGHT_TIMER_PROFILE) link.href = INSIGHT_TIMER_PROFILE;
-  else link.parentNode.style.display = "none";
-  if (!hasPlayer && !INSIGHT_TIMER_PROFILE) {
-    document.getElementById("insight").style.display = "none";
-    document.getElementById("it-jump").style.display = "none";
+/* ---------- map (OpenStreetMap detail, drawn by MapLibre with OpenFreeMap tiles) ---------- */
+var VIEWS={World:null,"United States":[[-125,24],[-66,50]],Europe:[[-11,35],[32,60]],"South America":[[-83,-56],[-34,13]],Africa:[[-19,-35],[52,37]],Asia:[[40,0],[146,55]],Australia:[[112,-45],[179,-10]]};
+var map=null,ready=false,pin=null,DASHES={MC:null,IC:[5,2.5],AC:[2.5,2],DC:[0.8,2]};
+function gj(features){return {type:"FeatureCollection",features:features}}
+function feature(type,coords,props){return {type:"Feature",geometry:{type:type,coordinates:coords},properties:props}}
+function lineData(){
+ return gj(mapLines().map(function(l){
+  var parts=[[]],prev=null;
+  linePoints(l[0],l[1]).forEach(function(p){
+   if(prev!==null&&Math.abs(p[0]-prev)>180)parts.push([]);
+   parts[parts.length-1].push([p[0],Math.max(-85,Math.min(85,p[1]))]);prev=p[0];
+  });
+  return feature("MultiLineString",parts.filter(function(x){return x.length>1}),{n:l[0],g:l[1],color:PL[l[0]][1],label:l[0]+" "+l[1]});
+ }));
+}
+function applyView(){
+ if(!ready)return;
+ map.getSource("acg-lines").setData(lineData());
+ map.getSource("acg-xs").setData(gj(XS.map(function(x,i){return feature("Point",[x.lon,x.lat],{i:i})})));
+ map.getSource("acg-band").setData(gj(picked?[feature("LineString",[[-180,picked.lat],[0,picked.lat],[180,picked.lat]],{})]:[]));
+ if(pin){pin.remove();pin=null}
+ if(lastCity)pin=new maplibregl.Marker({color:"#ecd9a0"}).setLngLat([lastCity.lon,lastCity.lat]).addTo(map);
+}
+function addLayers(){
+ /* place names in English where the map has them */
+ map.getStyle().layers.forEach(function(l){
+  if(l.type==="symbol"&&/^(place|water_name|waterway|poi)$/.test(l["source-layer"]||""))map.setLayoutProperty(l.id,"text-field",["coalesce",["get","name_en"],["get","name:latin"],["get","name"]]);
+ });
+ ["acg-lines","acg-xs","acg-band"].forEach(function(id){map.addSource(id,{type:"geojson",data:gj([])})});
+ map.addLayer({id:"acg-band",type:"line",source:"acg-band",paint:{"line-color":"#ecd9a0","line-width":1.5,"line-dasharray":[1,4]}});
+ ANG.forEach(function(g){
+  var paint={"line-color":["get","color"],"line-width":2.5};if(DASHES[g])paint["line-dasharray"]=DASHES[g];
+  map.addLayer({id:"acg-"+g,type:"line",source:"acg-lines",filter:["==",["get","g"],g],paint:paint});
+ });
+ map.addLayer({id:"acg-names",type:"symbol",source:"acg-lines",layout:{"symbol-placement":"line","symbol-spacing":260,"text-field":["get","label"],"text-font":["Noto Sans Regular"],"text-size":14},paint:{"text-color":["get","color"],"text-halo-color":"#0b1d28","text-halo-width":2}});
+ map.addLayer({id:"acg-rings",type:"circle",source:"acg-xs",paint:{"circle-radius":6,"circle-color":"#0b1d28","circle-stroke-color":"#ecd9a0","circle-stroke-width":3}});
+}
+function onMapClick(e){
+ var p=e.point,found=map.queryRenderedFeatures([[p.x-11,p.y-11],[p.x+11,p.y+11]]);
+ var ring=found.filter(function(f){return f.layer.id==="acg-rings"})[0];
+ if(ring){showCross(ring.properties.i);return}
+ var line=found.filter(function(f){return f.source==="acg-lines"})[0];
+ if(line){showLine(line.properties.n,line.properties.g);return}
+ var town=found.filter(function(f){return f.sourceLayer==="place"&&f.geometry.type==="Point"&&!/^(country|state|province|continent)$/.test(f.properties["class"])})[0];
+ if(town){var q=town.properties,c=town.geometry.coordinates;showCity(q.name_en||q["name:latin"]||q.name,c[1],c[0]);return}
+ $("lineinfo").hidden=true;
+}
+function mapFailed(){$("map").innerHTML='<p class="nomap">The map could not load on this device or connection. Your places list, city check and line guide below still work.</p>'}
+function ensureMap(){
+ if(map)return;
+ if(!window.maplibregl){mapFailed();return}
+ try{
+  map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/fiord",center:birth?[birth.lon,birth.lat]:[0,20],zoom:3.2,minZoom:-1,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+ }catch(x){map=null;mapFailed();return}
+ map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+ map.addControl(new maplibregl.FullscreenControl({container:$("mapbox")}),"top-right");
+ map.on("load",function(){addLayers();ready=true;applyView()});
+ map.on("click",onMapClick);
+}
+function drawMap(){
+ var lines=mapLines();XS=lines.length<=12?crossings(lines):[];picked=null;
+ ensureMap();applyView();
+}
+function dot(n){return '<span class="dot" style="background:'+PL[n][1]+'"></span>'}
+function moreButton(n,g){return '<button type="button" class="more" data-more="'+n+" "+g+'">See more</button>'}
+function showLine(n,g){
+ var box=$("lineinfo");
+ box.innerHTML=dot(n)+"<b>"+n+" "+ANGNAME[g]+" line</b><p>"+TXT[n][g]+"</p>"+moreButton(n,g)+' <button type="button" class="more" id="closeinfo">Close</button>';
+ box.hidden=false;box.scrollTop=0;
+ $("closeinfo").onclick=function(){box.hidden=true};
+}
+function showCity(name,lat,lon){
+ var p={lat:lat,lon:lon},box=$("lineinfo");
+ var list=near(p).slice(0,3);
+ box.innerHTML="<b>"+esc(name)+"</b><p>Closest lines"+(focus==="all"?"":" for "+FOCUS[focus][0].toLowerCase())+":</p>"+list.map(function(x){return "<p>"+dot(x.n)+x.n+" "+ANGNAME[x.g]+": "+about(x.d)+" miles, "+strength(x.d)+"<br>"+moreButton(x.n,x.g)+"</p>"}).join("")+'<button type="button" class="more" id="closeinfo">Close</button>';
+ box.hidden=false;box.scrollTop=0;
+ $("closeinfo").onclick=function(){box.hidden=true};
+}
+function showCross(i){
+ var x=XS[i],box=$("lineinfo"),a=x.a,b=x.b;
+ if(NAMES.indexOf(a[0])>NAMES.indexOf(b[0])){a=x.b;b=x.a}
+ picked=x;
+ box.innerHTML="<b>Crossing: "+a[0]+" "+ANGNAME[a[1]]+" + "+b[0]+" "+ANGNAME[b[1]]+"</b><p>"+a[0]+" meets "+b[0]+": "+BLEND[a[0]+"+"+b[0]]+"</p><p>"+(a[1]===b[1]?"Both play out through "+AREA[a[1]]+".":"It plays out through "+AREA[a[1]]+" ("+a[0]+") and "+AREA[b[1]]+" ("+b[0]+").")+"</p><p class=\"soft\">Strongest within about 75 miles. The dotted line shows this latitude, where many astrologers say the blend carries around the world.</p>"+moreButton(a[0],a[1]).replace("See more","See more: "+a[0])+" "+moreButton(b[0],b[1]).replace("See more","See more: "+b[0])+' <button type="button" class="more" id="closeinfo">Close</button>';
+ box.hidden=false;box.scrollTop=0;applyView();
+ $("closeinfo").onclick=function(){box.hidden=true;picked=null;applyView()};
+}
+function seeMore(n,g){
+ if(document.fullscreenElement)document.exitFullscreen();
+ else{var sh=document.querySelector(".maplibregl-pseudo-fullscreen .maplibregl-ctrl-shrink");if(sh)sh.click()}
+ var p=$("g-"+n),d=$("g-"+n+"-"+g);
+ $("lineinfo").hidden=true;p.open=true;d.open=true;
+ d.scrollIntoView({behavior:"smooth",block:"start"});
+ d.querySelector("summary").focus({preventScroll:true});
+}
+$("results").addEventListener("click",function(e){
+ var v=e.target.getAttribute("data-more");
+ if(v){var p=v.split(" ");seeMore(p[0],p[1])}
+ if(e.target.getAttribute("data-back"))$("mapbox").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("guide").innerHTML=NAMES.map(function(n){
+ return '<details id="g-'+n+'"><summary>'+dot(n)+PL[n][0]+"\uFE0E <b>"+n+"</b></summary><p>"+PLANET[n]+"</p>"+ANG.map(function(g){
+  var m=MORE[n][g];
+  return '<details id="g-'+n+"-"+g+'"><summary>'+n+" "+ANGNAME[g]+(g==="IC"?"":" ("+g+")")+"</summary><p class=\"soft\">"+ANGLE[g]+"</p><p>"+TXT[n][g]+"</p><p><b>How it might show up:</b> "+m[0]+"</p><p><b>Watch for:</b> "+m[1]+"</p><p><b>Ask yourself:</b> "+m[2]+'</p><p><button type="button" class="more" data-back="1">Back to map</button></p></details>';
+ }).join("")+"</details>";
+}).join("")+'<details><summary><b>Where lines cross</b></summary><p>A crossing blends both planets, and each one still speaks through its own angle. Astrologers treat crossings as strong spots, felt within about 75 miles, and many also follow the same latitude east and west around the world.</p><p>Two easy planets, such as Venus and Jupiter, tend to support each other. A mix with Mars, Saturn or Pluto can ask more of you.</p><p>To see them, check just a few lines and tap a gold ring.</p></details>';
+function button(box,text,fn){var b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=fn;$(box).appendChild(b);return b}
+Object.keys(VIEWS).forEach(function(k){button("views",k,function(){
+ $("lineinfo").hidden=true;if(!map)return;
+ if(VIEWS[k])map.fitBounds(VIEWS[k],{padding:10,duration:600});else map.easeTo({center:[0,20],zoom:Math.log2(map.getContainer().clientWidth/512),duration:600});
+})});
+Object.keys(FOCUS).forEach(function(k){
+ var b=button("focus",FOCUS[k][0],function(){focus=k;preset();refresh()});b.dataset.k=k;
+});
+$("picks").innerHTML=NAMES.map(function(n){
+ return '<div class="pick"><button type="button" data-p="'+n+'"><span class="dot" style="background:'+PL[n][1]+'"></span>'+n+"</button>"+ANG.map(function(g){return '<label><input type="checkbox" value="'+n+" "+g+'" aria-label="'+n+" "+ANGNAME[g]+'">'+g+"</label>"}).join("")+"</div>";
+}).join("");
+function syncPicks(){
+ Array.prototype.forEach.call($("picks").querySelectorAll("input"),function(i){i.checked=!!on[i.value]});
+ var c=mapLines().length;
+ $("xnote").textContent=c>12?c+" lines showing. Uncheck some to see where they cross.":c?c+(c===1?" line":" lines")+" showing, "+XS.length+(XS.length===1?" crossing.":" crossings."):"No lines showing. Check one to follow it.";
+}
+function redraw(){$("lineinfo").hidden=true;drawMap();syncPicks()}
+$("picks").addEventListener("change",function(e){on[e.target.value]=e.target.checked;redraw()});
+$("picks").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;var n=b.getAttribute("data-p"),all=ANG.every(function(g){return on[n+" "+g]});
+ ANG.forEach(function(g){on[n+" "+g]=!all});redraw();
+});
+$("allon").onclick=function(){NAMES.forEach(function(n){ANG.forEach(function(g){on[n+" "+g]=true})});redraw()};
+$("alloff").onclick=function(){on={};redraw()};
+
+/* ---------- reports ---------- */
+function near(p){
+ return allLines().map(function(l){return {n:l[0],g:l[1],d:miles(p,l[0],l[1])}}).sort(function(a,b){return a.d-b.d});
+}
+var strength=function(d){return d<=150?"very strong":d<=400?"strong":d<=700?"gentle":"faint"};
+var about=function(d){return d<10?"less than 10":String(Math.round(d/10)*10)};
+function cityReport(){
+ if(!subs)return;
+ if(!lastCity){$("cityout").innerHTML="";applyView();return}
+ var all=near(lastCity),list=all.filter(function(x){return x.d<=700}),h="<p><b>"+esc(lastCity.name)+"</b></p>";
+ if(!list.length){list=all.slice(0,2);h+='<p>No '+(focus==="all"?"":"lines for this topic ")+(focus==="all"?"lines ":"")+"within 700 miles, so their pull here would be faint. These are the closest.</p>"}
+ h+=list.map(function(x){return '<div class="item"><span class="dot" style="background:'+PL[x.n][1]+'"></span><b>'+x.n+" "+ANGNAME[x.g]+"</b>: "+about(x.d)+" miles away, "+strength(x.d)+"<br>"+TXT[x.n][x.g]+"<br>"+moreButton(x.n,x.g)+"</div>"}).join("");
+ $("cityout").innerHTML=h;applyView();
+}
+function bestPlaces(){
+ if(focus==="all"){$("best").innerHTML="<p>Choose Love, Money, Career or Home above the map to see places near those lines.</p>";return}
+ var us=$("scope").value==="us";
+ var list=CITIES.filter(function(c){return !us||c.us}).map(function(c){var x=near(c)[0];return {c:c,x:x}}).filter(function(o){return o.x.d<=400}).sort(function(a,b){return a.x.d-b.x.d}).slice(0,10);
+ if(!list.length){$("best").innerHTML="<p>None of the cities on my list is within 400 miles of these lines"+(us?" in the United States. Try Anywhere in the world.":".")+" You can still follow the lines on the map.</p>";return}
+ $("best").innerHTML="<p class=\"soft\">"+(focus==="care"?"Cities closest to your harder lines.":"Larger cities closest to your "+FOCUS[focus][0].toLowerCase()+" lines.")+" Smaller towns along a line count too.</p>"+list.map(function(o){
+  var x=o.x,extra="";
+  if(focus!=="care"){
+   var hard=[];["Mars","Saturn","Pluto"].forEach(function(n){ANG.forEach(function(g){if(!inFocus(n,g)&&miles(o.c,n,g)<=250)hard.push(n+" "+ANGNAME[g])})});
+   if(hard.length)extra='<br><span class="soft">Also near your '+hard.join(" and ")+" line, so it may ask more of you.</span>";
   }
+  return '<div class="item"><span class="dot" style="background:'+PL[x.n][1]+'"></span><b>'+o.c.name+"</b>: "+about(x.d)+" miles from your "+x.n+" "+ANGNAME[x.g]+" line ("+strength(x.d)+")"+extra+"<br>"+moreButton(x.n,x.g)+"</div>";
+ }).join("");
+}
+$("scope").onchange=bestPlaces;
+function refresh(){
+ if(!subs)return;
+ Array.prototype.forEach.call($("focus").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===focus)});
+ $("focusnote").textContent=FOCUS[focus][1];$("lineinfo").hidden=true;
+ drawMap();syncPicks();bestPlaces();cityReport();
+}
+
+/* ---------- birth form ---------- */
+"January February March April May June July August September October November December".split(" ").forEach(function(m,i){$("mo").add(new Option(m,i+1))});
+$("go").onclick=function(){
+ var err=$("err"),m=+$("mo").value,d=+$("dy").value,y=+$("yr").value,t=$("tm").value;err.textContent="";
+ var chk=new Date(Date.UTC(y,m-1,d));
+ if(!m||!d||!(y>=1900&&y<=2100)||chk.getUTCMonth()!==m-1){err.textContent="Enter a real birth date with a four digit year.";return}
+ if(!t){err.textContent="Enter your birth time. The lines cannot be drawn without it.";return}
+ if(!birth){err.textContent="Tap Find city and pick your birth city first.";return}
+ var hm=t.split(":"),wall=Date.UTC(y,m-1,d,+hm[0],+hm[1]),a=autoOffset(wall,birth.tz),s=stdOffset(y,birth.tz),std=$("clock").value==="standard";
+ subs=compute(new Date(wall-(std?s:a)*60000));if(map)map.jumpTo({center:[birth.lon,birth.lat],zoom:3.2});
+ $("clocknote").innerHTML=a!==s?'<div class="warn"><b>Clock check:</b> daylight time was in effect for this birth date. This map uses <b>'+(std?"standard":"daylight")+' time</b>. Change the clock rule and draw again to compare. If a chart you trust used the other one, your lines will sit about 15 degrees apart.</div>':"";
+ drawn={mo:$("mo").value,dy:$("dy").value,yr:$("yr").value,tm:t,clock:$("clock").value,birth:birth};$("savemsg").textContent="";
+ $("results").hidden=false;if($("results").dataset.drawn!=="1"){preset();$("results").dataset.drawn="1"}refresh();
+ $("results").scrollIntoView({behavior:"smooth"});
+};
+$("clock").onchange=function(){if(subs)$("go").click()};
+
+/* ---------- save and reopen ---------- */
+var drawn=null;
+$("save").onclick=function(){
+ var m=$("savemsg");if(!drawn)return;
+ try{
+  var who=$("who").value.trim(),d=JSON.parse(JSON.stringify(drawn));
+  d.who=who;d.focus=focus;d.lines=mapLines().map(function(l){return l[0]+" "+l[1]});
+  var born=$("mo").options[+d.mo].text+" "+(+d.dy)+", "+d.yr;
+  var r=SM.save({app:"astrocartography",match:[d.yr,d.mo,d.dy,d.tm,d.clock,d.birth.name,who.toLowerCase()].join("|"),title:who||"Map for "+born,detail:"Born "+born+" at "+d.tm+", "+d.birth.name+". "+d.lines.length+(d.lines.length===1?" line":" lines")+" showing.",data:d});
+  history.replaceState(null,"","#saved="+r.id);
+  m.innerHTML=(r.state==="saved"?"<b>Saved.</b>":r.state==="updated"?"<b>Your saved map was updated.</b>":"<b>This map is already saved.</b>")+' <a href="/my-page/">Go to My Page</a>';
+ }catch(e){m.innerHTML="<b>Not saved.</b> This browser would not let the page store it. Private browsing, blocked site data or full storage can cause this."}
+};
+function openSaved(){
+ var q=/^#saved=([a-z0-9-]+)$/i.exec(location.hash),item;if(!q)return;
+ try{item=SM.get(q[1])}catch(e){item=null}
+ if(!item||item.app!=="astrocartography"){$("err").textContent="That saved map was not found in this browser.";return}
+ try{
+  var d=item.data;
+  ["mo","dy","yr","tm","clock"].forEach(function(k){$(k).value=d[k]});
+  birth=d.birth;$("bcity").value=birth.name;$("who").value=d.who||"";
+  focus=FOCUS[d.focus]?d.focus:"all";on={};d.lines.forEach(function(l){on[l]=true});
+  $("results").dataset.drawn="1";$("go").click();
+ }catch(e){$("err").textContent="That saved map could not be opened."}
+}
+window.addEventListener("hashchange",openSaved);openSaved();
 })();
 </script>
 </body>
