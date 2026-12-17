@@ -343,3 +343,82 @@
     else finish();
   } catch (e) {}
 })();
+
+/* ---------- stay current ----------
+   Phones keep old copies of pages, and a site saved to the iPhone home screen can stay frozen on an old copy for days.
+   This checks the site for a newer copy of the page and of its scripts (like this file) when the page opens, when you
+   come back to it, and every 10 minutes while it stays open. If something changed it reloads the page by itself.
+   If you have typed something into a box on the page, it shows a small "Update ready" bar instead of reloading,
+   so nothing you are writing gets lost. Nothing is stored and nothing leaves the site. */
+(function () {
+  try {
+    if (!window.fetch || !window.Promise || !/^https?:$/.test(location.protocol)) return;
+    var doc = document, base = {}, last = 0, busy = false, ready = false;
+
+    function urls() {
+      var list = [location.href.split("#")[0]], s = doc.querySelectorAll("script[src]");
+      for (var i = 0; i < s.length; i++) {
+        try {
+          var u = new URL(s[i].getAttribute("src"), location.href);
+          if (u.origin === location.origin && list.indexOf(u.href) < 0) list.push(u.href);
+        } catch (e) {}
+      }
+      return list;
+    }
+    function get(u, mode) {
+      return fetch(u, { cache: mode, credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : null; }, function () { return null; });
+    }
+    /* what this page is made of right now (the copy the browser already has) */
+    var snap = Promise.all(urls().map(function (u) {
+      return get(u, "force-cache").then(function (t) { if (t !== null) base[u] = t; });
+    }));
+
+    function typed() {
+      var f = doc.querySelectorAll("input, textarea, select"), n = 0;
+      for (var i = 0; i < f.length; i++) {
+        var t = (f[i].type || "").toLowerCase();
+        if (t === "hidden" || t === "button" || t === "submit" || t === "range" || t === "radio" || t === "checkbox" || t === "file") continue;
+        if (f[i].tagName === "SELECT" ? f[i].selectedIndex > 0 : f[i].value !== "" && f[i].value !== f[i].defaultValue) n++;
+      }
+      return n > 0;
+    }
+    function bar() {
+      if (doc.getElementById("sm-update")) return;
+      var b = doc.createElement("button");
+      b.id = "sm-update"; b.type = "button"; b.setAttribute("data-site", "shared");
+      b.textContent = "Update ready. Tap to refresh.";
+      b.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;max-width:calc(100% - 28px);padding:11px 20px;background:#2b2340;color:#ecd9a0;border:1px solid #ecd9a0;font:500 15px/1.4 Raleway,Arial,sans-serif;cursor:pointer";
+      b.onclick = function () { location.reload(); };
+      doc.body.appendChild(b);
+    }
+    function apply() {
+      if (typed()) { bar(); return; }
+      var k = "sm-updated", now = Date.now(), prev = 0;
+      try { prev = +sessionStorage.getItem(k) || 0; sessionStorage.setItem(k, String(now)); } catch (e) {}
+      if (now - prev < 30000) return; /* never loop */
+      location.reload();
+    }
+    function check() {
+      var now = Date.now();
+      if (busy || ready || now - last < 20000 || navigator.onLine === false) return;
+      busy = true; last = now;
+      snap.then(function () {
+        return Promise.all(urls().map(function (u) {
+          return get(u, "reload").then(function (t) {
+            if (t === null) return false;
+            if (base[u] === undefined) { base[u] = t; return false; }
+            return base[u] !== t;
+          });
+        }));
+      }).then(function (res) {
+        busy = false;
+        if (res.indexOf(true) > -1) { ready = true; apply(); }
+      }, function () { busy = false; });
+    }
+    setTimeout(check, 1500);
+    doc.addEventListener("visibilitychange", function () { if (doc.visibilityState === "visible") check(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { last = 0; check(); } });
+    window.addEventListener("focus", check);
+    setInterval(function () { if (doc.visibilityState === "visible") check(); }, 600000);
+  } catch (e) {}
+})();
