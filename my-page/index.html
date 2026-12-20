@@ -61,7 +61,7 @@ ul{padding-left:22px}li{margin-bottom:8px}
 
 <main>
 <div class="intro"><h1>My Page</h1><p>The things you save, in one place.</p></div>
-<section class="band saves"><div class="in"><h2>Charts and maps</h2><div id="list"></div><p class="soft">Astrology, tarot and numerology do not save yet.</p></div></section>
+<section class="band saves"><div class="in"><h2>Charts and maps</h2><div id="list"></div><p class="soft">Tarot and numerology do not save yet.</p></div></section>
 <section class="band saves"><div class="in"><h2>Your Grimoire</h2><div id="grim"></div></div></section>
 <section class="band know"><div class="in"><h2>Your P.A.T.H. journal</h2><div id="pathlist"></div></div></section>
 <section class="band backup"><div class="in"><h2>Backup and restore</h2><p><b>This backup covers your charts and maps only.</b> Back up spells from the Grimoire, and download your journal from P.A.T.H.</p><p id="status"></p>
@@ -100,14 +100,14 @@ return {KEY:KEY,read:read,write:write,save:save,get:get,remove:remove,merge:merg
 </script>
 <script>(function(){
 function $(i){return document.getElementById(i)}
-var APPS={"human-design":{name:"Human Design",path:"../explore-your-human-design/"},"astrocartography":{name:"Astrocartography",path:"../astrocartography/"}};
+var APPS={"human-design":{name:"Human Design",path:"../explore-your-human-design/"},"astrology":{name:"Astrology",path:"../astrology/"},"astrocartography":{name:"Astrocartography",path:"../astrocartography/"}};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function day(ms){return new Date(ms).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
 function button(t,c,f){var b=el("button","btn "+c,t);b.type="button";b.onclick=f;return b}
 var asking=null,broken=false;
 function draw(){var box=$("list");box.textContent="";var d;
 try{d=SM.read();broken=false}catch(e){broken=true;box.appendChild(el("p","empty","This browser would not let My Page read your saves, or the saved data is damaged. Nothing has been erased."));$("status").textContent="Backup is not available right now.";$("backup").disabled=$("restore").disabled=true;return}
-if(!d.items.length){var em=el("p","empty","Nothing is saved in this browser yet. Save from: ");["human-design","astrocartography"].forEach(function(k,i){if(i)em.appendChild(document.createTextNode(" or "));var a=el("a","",APPS[k].name);a.href=APPS[k].path;em.appendChild(a)});box.appendChild(em)}
+if(!d.items.length){var em=el("p","empty","Nothing is saved in this browser yet. Save from: ");["human-design","astrology","astrocartography"].forEach(function(k,i){if(i)em.appendChild(document.createTextNode(i===2?", or ":", "));var a=el("a","",APPS[k].name);a.href=APPS[k].path;em.appendChild(a)});box.appendChild(em)}
 var groups={};d.items.forEach(function(x){(groups[x.app]=groups[x.app]||[]).push(x)});
 Object.keys(groups).forEach(function(k){var g=el("div","group"),app=APPS.hasOwnProperty(k)?APPS[k]:null;g.appendChild(el("h3","",app?app.name:"Other saves"));
 groups[k].sort(function(a,b){return b.updatedAt-a.updatedAt}).forEach(function(x){var it=el("div","item");it.appendChild(el("strong","",x.title));if(typeof x.detail==="string")it.appendChild(el("div","",x.detail));it.appendChild(el("div","when","Last saved "+day(x.updatedAt)));
